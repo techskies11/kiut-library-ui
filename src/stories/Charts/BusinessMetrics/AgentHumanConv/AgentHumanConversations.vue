@@ -18,7 +18,7 @@
     <div class="card-body">
       <div
         v-if="hasData"
-        class="agent-human-conv flex flex-row gap-2 overflow-hidden"
+        class="agent-human-conv grid grid-cols-5 gap-2 overflow-hidden"
         :class="{ 'agent-human-conv--dark': isDark }"
       >
         <CardMetric
@@ -241,6 +241,30 @@
             </svg>
           </template>
         </CardMetric>
+
+        <CardMetric
+          label="Ended without reply"
+          label-position="header"
+          :value="formatNumber(totalClosedWithoutReply)"
+          :theme="theme"
+          :icon-color="iconColor"
+          :current-value="totalClosedWithoutReply"
+        >
+          <template #icon>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
+              />
+            </svg>
+          </template>
+        </CardMetric>
       </div>
 
       <ChartMetricContainer
@@ -313,6 +337,11 @@
                 formatAbandonedDisplay(row.abandonedByAgent as number)
               }}</span>
             </template>
+            <template #cell-closedWithoutReply="{ row }">
+              <span class="cell-plain cell-plain--red">{{
+                formatAbandonedDisplay(row.closedWithoutReply as number)
+              }}</span>
+            </template>
             <template #cell-connected="{ row }">
               <span class="cell-plain cell-plain--muted">{{
                 formatOptionalDisplay(row.connected_at as string | null)
@@ -366,6 +395,10 @@
           </p>
         </div>
       </div>
+
+      <div v-if="$slots.afterTable" class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <slot name="afterTable" />
+      </div>
     </div>
   </ChartMetricContainer>
 </template>
@@ -402,6 +435,7 @@ interface AgentDayData {
   abandoned_count?: number;
   abandoned_by_customer_count?: number;
   abandoned_by_agent_count?: number;
+  closed_without_agent_reply_count?: number;
   avg_time_to_assign_seconds?: DurationInput;
   avg_conversation_duration_seconds?: DurationInput;
   day_total_assigned?: number;
@@ -434,6 +468,7 @@ interface AgentHumanConvData {
   total_abandoned?: number;
   total_abandoned_by_customer?: number;
   total_abandoned_by_agent?: number;
+  total_closed_without_agent_reply?: number;
   avg_time_to_assign_seconds?: DurationInput;
   avg_conversation_duration_seconds?: DurationInput;
   agents_by_day?: AgentDayData[];
@@ -452,6 +487,8 @@ interface AgentTableRow {
   abandonedByCustomer: number;
   /** Assigned case whose first-response SLA breached. */
   abandonedByAgent: number;
+  /** Assigned conversation that ended before the agent replied. */
+  closedWithoutReply: number;
   connected_at: string | null;
   disconnected_at: string | null;
   online_time_display: string | null;
@@ -473,6 +510,7 @@ type SortKey =
   | "transfersMade"
   | "abandonedByCustomer"
   | "abandonedByAgent"
+  | "closedWithoutReply"
   | "avgAssignation"
   | "avgResolution";
 
@@ -548,13 +586,15 @@ function isDisplayableAgentRow(agent: AgentDayData): boolean {
   const transfersMade = getTransfersMadeCount(agent);
   const abandonedByCustomer = getAbandonedByCustomerCount(agent);
   const abandonedByAgent = getAbandonedByAgentCount(agent);
+  const closedWithoutReply = agent.closed_without_agent_reply_count ?? 0;
   return (
     assigned > 0 ||
     closed > 0 ||
     transfersReceived > 0 ||
     transfersMade > 0 ||
     abandonedByCustomer > 0 ||
-    abandonedByAgent > 0
+    abandonedByAgent > 0 ||
+    closedWithoutReply > 0
   );
 }
 
@@ -621,7 +661,8 @@ const hasData = computed(() => {
   const hasAbandoned =
     (props.data?.total_abandoned ?? 0) > 0 ||
     (props.data?.total_abandoned_by_customer ?? 0) > 0 ||
-    (props.data?.total_abandoned_by_agent ?? 0) > 0;
+    (props.data?.total_abandoned_by_agent ?? 0) > 0 ||
+    (props.data?.total_closed_without_agent_reply ?? 0) > 0;
   return (
     hasAgentRows.value ||
     hasEnqueued ||
@@ -747,6 +788,9 @@ const totalAbandonedByCustomer = computed(() => {
 const totalAbandonedByAgent = computed(
   () => props.data?.total_abandoned_by_agent ?? 0,
 );
+const totalClosedWithoutReply = computed(
+  () => props.data?.total_closed_without_agent_reply ?? 0,
+);
 const avgAssignSeconds = computed(
   () => props.data?.avg_time_to_assign_seconds ?? null,
 );
@@ -786,6 +830,7 @@ function mapAgentToRow(agent: AgentDayData, index: number): AgentTableRow {
     transfersMade: getTransfersMadeCount(agent),
     abandonedByCustomer: getAbandonedByCustomerCount(agent),
     abandonedByAgent: getAbandonedByAgentCount(agent),
+    closedWithoutReply: agent.closed_without_agent_reply_count ?? 0,
     connected_at: agent.connected_at ?? null,
     disconnected_at: agent.disconnected_at ?? null,
     online_time_display:
@@ -820,6 +865,7 @@ function aggregateAgents(agents: AgentDayData[]): AgentTableRow[] {
       transfersMade: number;
       abandonedByCustomer: number;
       abandonedByAgent: number;
+      closedWithoutReply: number;
       assignSum: number;
       assignWeight: number;
       resolutionSum: number;
@@ -840,6 +886,7 @@ function aggregateAgents(agents: AgentDayData[]): AgentTableRow[] {
         transfersMade: 0,
         abandonedByCustomer: 0,
         abandonedByAgent: 0,
+        closedWithoutReply: 0,
         assignSum: 0,
         assignWeight: 0,
         resolutionSum: 0,
@@ -855,6 +902,7 @@ function aggregateAgents(agents: AgentDayData[]): AgentTableRow[] {
     acc.transfersMade += getTransfersMadeCount(agent);
     acc.abandonedByCustomer += getAbandonedByCustomerCount(agent);
     acc.abandonedByAgent += getAbandonedByAgentCount(agent);
+    acc.closedWithoutReply += agent.closed_without_agent_reply_count ?? 0;
 
     if (agent.agent_name?.trim()) {
       acc.agent_name = agent.agent_name.trim();
@@ -889,6 +937,7 @@ function aggregateAgents(agents: AgentDayData[]): AgentTableRow[] {
       transfersMade: acc.transfersMade,
       abandonedByCustomer: acc.abandonedByCustomer,
       abandonedByAgent: acc.abandonedByAgent,
+      closedWithoutReply: acc.closedWithoutReply,
       connected_at: null,
       disconnected_at: null,
       online_time_display: null,
@@ -947,6 +996,9 @@ function compareRows(
       break;
     case "abandonedByAgent":
       cmp = (a.abandonedByAgent ?? 0) - (b.abandonedByAgent ?? 0);
+      break;
+    case "closedWithoutReply":
+      cmp = (a.closedWithoutReply ?? 0) - (b.closedWithoutReply ?? 0);
       break;
     case "avgAssignation":
       cmp =
@@ -1026,6 +1078,14 @@ const agentTableColumns = computed<TableColumn[]>(() => {
       sortable: true,
       headerTooltip:
         "The case was assigned and the first-response SLA breached without agent action.",
+    },
+    {
+      key: "closedWithoutReply",
+      label: "Ended without reply",
+      align: "center",
+      sortable: true,
+      headerTooltip:
+        "Assigned to a human agent and ended before that agent sent a reply.",
     },
     {
       key: "connected",

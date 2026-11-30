@@ -17,6 +17,8 @@
 - ConversationVolume: rename custom_tags breakdown option label from Tags to Label (dropdown and default chart title).
 
 ### Added
+- Agent Human Conversations shows chats assigned to a human that ended before the agent replied.
+- Agent Human Conversations accepts an `afterTable` slot rendered under the agent table.
 - DAI-568: Bar chart of average minutes until a human agent sends the first reply after a chat lands in their inbox.
 - Circular `Checkbox` input (`role="checkbox"`) for boolean preferences such as notification sound.
 - Export `ButtonNotification` and `NotificationCard` for the backoffice inbox. View all closes the bell menu.
