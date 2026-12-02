@@ -2,6 +2,7 @@
 
 ## [current]
 ### Changed
+- DAI-462: Avg First Response Time is a daily line with All, By Channel, and By Human Agent. Agent Human Conversations shows that average on a card and a table column.
 - DAI-485: Agent Human Conversations splits abandonment into customer (left before a reply) and agent (first-response SLA breach).
 
 ### Changed
