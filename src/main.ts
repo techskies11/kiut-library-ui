@@ -44,7 +44,7 @@ import AgentHumanConversations from "./stories/Charts/BusinessMetrics/AgentHuman
 import ChannelMetrics from "./stories/Charts/BusinessMetrics/ChannelMetrics/ChannelMetrics.vue";
 import ConversationsHandledByAgent from "./stories/Charts/BusinessMetrics/ConversationsHandledByAgent/ConversationsHandledByAgent.vue";
 import HumanFirstResponseTime from "./stories/Charts/BusinessMetrics/HumanFirstResponseTime/HumanFirstResponseTime.vue";
-export type { HumanFirstResponseTimeItem } from "./stories/Charts/BusinessMetrics/HumanFirstResponseTime/HumanFirstResponseTime.vue";
+export type { FirstResponsePoint, FirstResponseSeries } from "./stories/Charts/BusinessMetrics/HumanFirstResponseTime/HumanFirstResponseTime.vue";
 export type { ConversationsHandledByAgentItem } from "./stories/Charts/BusinessMetrics/ConversationsHandledByAgent/ConversationsHandledByAgent.vue";
 import ConversationVolume from "./stories/Charts/BusinessMetrics/ConversationVolume/ConversationVolume.vue";
 import TriageCombinations from "./stories/Charts/BusinessMetrics/TriageCombinations/TriageCombinations.vue";

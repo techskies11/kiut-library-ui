@@ -162,6 +162,21 @@
         </CardMetric>
 
         <CardMetric
+          label="Avg First Response Time"
+          label-position="header"
+          :value="formatDurationDisplay(avgFirstResponseSeconds)"
+          :theme="theme"
+          :icon-color="iconColor"
+          :current-value="hhmmssToSeconds(avgFirstResponseSeconds) ?? 0"
+        >
+          <template #icon>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+          </template>
+        </CardMetric>
+
+        <CardMetric
           label="Avg Resolution Time"
           label-position="header"
           :value="formatDurationDisplay(avgResolutionSeconds)"
@@ -365,6 +380,9 @@
             <template #cell-avgAssignation="{ row }">
               <span class="cell-plain">{{ row.avg_assignation_display }}</span>
             </template>
+            <template #cell-avgFirstResponse="{ row }">
+              <span class="cell-plain">{{ row.avg_first_response_display }}</span>
+            </template>
             <template #cell-avgResolution="{ row }">
               <span class="cell-plain">{{ row.avg_resolution_display }}</span>
             </template>
@@ -438,6 +456,7 @@ interface AgentDayData {
   closed_without_agent_reply_count?: number;
   avg_time_to_assign_seconds?: DurationInput;
   avg_conversation_duration_seconds?: DurationInput;
+  avg_first_response_seconds?: DurationInput;
   day_total_assigned?: number;
   day_total_closed?: number;
   day_total_enqueued?: number;
@@ -471,6 +490,7 @@ interface AgentHumanConvData {
   total_closed_without_agent_reply?: number;
   avg_time_to_assign_seconds?: DurationInput;
   avg_conversation_duration_seconds?: DurationInput;
+  avg_first_response_seconds?: DurationInput;
   agents_by_day?: AgentDayData[];
 }
 
@@ -497,6 +517,7 @@ interface AgentTableRow {
   avg_resolution_seconds: number | null;
   avg_assignation_display: string;
   avg_resolution_display: string;
+  avg_first_response_display: string;
 }
 
 type DurationInput = string | number | null | undefined;
@@ -797,6 +818,9 @@ const avgAssignSeconds = computed(
 const avgResolutionSeconds = computed(
   () => props.data?.avg_conversation_duration_seconds ?? null,
 );
+const avgFirstResponseSeconds = computed(
+  () => props.data?.avg_first_response_seconds ?? null,
+);
 
 const closedPctLabel = computed(() => {
   if (totalEnqueued.value <= 0) return null;
@@ -847,6 +871,9 @@ function mapAgentToRow(agent: AgentDayData, index: number): AgentTableRow {
     ),
     avg_assignation_display: formatDurationDisplay(
       agent.avg_time_to_assign_seconds,
+    ),
+    avg_first_response_display: formatDurationDisplay(
+      agent.avg_first_response_seconds,
     ),
     avg_resolution_display: formatDurationDisplay(
       agent.avg_conversation_duration_seconds,
@@ -947,6 +974,7 @@ function aggregateAgents(agents: AgentDayData[]): AgentTableRow[] {
       avg_assignation_display:
         assignAvg !== null ? secondsToHhmmss(assignAvg) : "—",
       avg_resolution_display: resAvg !== null ? secondsToHhmmss(resAvg) : "—",
+      avg_first_response_display: "—",
     };
   });
 }
@@ -1120,6 +1148,13 @@ const agentTableColumns = computed<TableColumn[]>(() => {
       label: "Avg Assignation",
       align: "center",
       sortable: true,
+    },
+    {
+      key: "avgFirstResponse",
+      label: "Avg First Response",
+      align: "center",
+      sortable: false,
+      headerTooltip: "Average time from this agent's assignment until their first reply.",
     },
     {
       key: "avgResolution",
