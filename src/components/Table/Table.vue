@@ -601,7 +601,7 @@ function ariaSortForColumn(key: string): "none" | "ascending" | "descending" {
 
 <style scoped>
 .kiut-table {
-  font-family: var(--kiut-table-font, "Inter", system-ui, sans-serif);
+  font-family: var(--kiut-table-font, var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif));
   border-collapse: separate;
   border-spacing: 0;
 }

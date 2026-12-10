@@ -6,7 +6,7 @@
     :collapsible="false"
     :loading="loading"
   >
-    <div class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <div class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
 
     <div class="card-body">
       <section v-if="chartData.labels && chartData.labels.length" class="chart-section">
@@ -45,6 +45,7 @@ import CardInfo from '../../Utils/CardInfo/CardInfo.vue'
 import { useNumberFormat } from '../../../../plugins/numberFormat'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
+import { chartFontFamily } from '../../chartInterFont'
 
 // Modelo de datos para conversations_by_day
 interface ConversationsByDay {
@@ -135,7 +136,7 @@ const chartOptions = computed(() => {
         align: 'end' as const,
         labels: {
           font: {
-            family: "'DM Sans', sans-serif",
+            family: chartFontFamily(),
             size: 13,
             weight: 500 as any,
           },
@@ -158,12 +159,12 @@ const chartOptions = computed(() => {
         padding: 12,
         cornerRadius: 8,
         titleFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 13,
           weight: 600 as any,
         },
         bodyFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 12,
           weight: 500 as any,
         },
@@ -186,7 +187,7 @@ const chartOptions = computed(() => {
         border: { display: false },
         grid: { color: colors.value.gridLines, lineWidth: 1, drawTicks: false },
         ticks: {
-          font: { family: "'DM Sans', sans-serif", size: 12, weight: 500 as any },
+          font: { family: chartFontFamily(), size: 12, weight: 500 as any },
           color: colors.value.textSecondary,
           padding: 8,
         }
@@ -200,7 +201,7 @@ const chartOptions = computed(() => {
           drawTicks: false,
         },
         ticks: {
-          font: { family: "'DM Sans', sans-serif", size: 12, weight: 500 as any },
+          font: { family: chartFontFamily(), size: 12, weight: 500 as any },
           color: colors.value.textSecondary,
           padding: 8,
         }

@@ -87,9 +87,7 @@ defineExpose({ isDark })
 }
 
 .art-values__number {
-  font-family:
-    'Inter',
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
@@ -99,9 +97,7 @@ defineExpose({ isDark })
 }
 
 .art-values__label {
-  font-family:
-    'Inter',
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 10px;
   font-weight: 600;
   line-height: 1.2;

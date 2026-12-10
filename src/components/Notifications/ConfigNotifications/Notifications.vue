@@ -1,6 +1,6 @@
 <template>
   <section
-    class="font-['Inter',system-ui,sans-serif] text-[color:var(--kiut-text-primary)]"
+    class="font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[color:var(--kiut-text-primary)]"
     data-testid="notifications"
   >
     <p class="mb-5 max-w-5xl text-[15px] leading-relaxed text-[color:var(--kiut-text-secondary)]">

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="nps-metrics-container flex flex-col gap-6 font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]"
+    class="nps-metrics-container flex flex-col gap-6 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
   >
     <div class="grid w-full grid-cols-1 items-start gap-6 md:grid-cols-2">
       <NpsOverviewMetrics

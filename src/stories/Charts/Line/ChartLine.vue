@@ -1,6 +1,6 @@
 <template>
   <div
-    class="chart-line-root flex h-full min-h-[230px] w-full shrink-0 flex-col bg-transparent font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif] min-w-0"
+    class="chart-line-root flex h-full min-h-[230px] w-full shrink-0 flex-col bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] min-w-0"
   >
     <div class="chart-line-canvas-host relative min-h-0 w-full flex-1">
       <Line
@@ -19,7 +19,7 @@
       <li v-for="(entry, i) in legendEntries" :key="entry.key" role="listitem">
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-medium leading-snug transition-opacity outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--kiut-bg-secondary)] dark:focus-visible:ring-offset-[#1a1a1d]"
+          class="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[11px] font-medium leading-snug transition-opacity outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--kiut-bg-secondary)] dark:focus-visible:ring-offset-[#1a1a1d]"
           :class="datasetVisible[i] !== false ? 'opacity-100' : 'opacity-45 line-through'"
           :style="{ color: entry.color }"
           :aria-pressed="datasetVisible[i] !== false"
@@ -65,7 +65,7 @@ import {
 } from '../chartAxisTicks';
 import {
   applyInterFontToChartOptions,
-  CHART_INTER_FONT_FAMILY,
+  chartFontFamily,
 } from '../chartInterFont';
 
 const props = defineProps<{
@@ -105,7 +105,7 @@ ChartJS.register(
   Legend,
 );
 
-ChartJS.defaults.font.family = CHART_INTER_FONT_FAMILY;
+ChartJS.defaults.font.family = chartFontFamily();
 
 const lineChartRef = ref<{ chart: ChartJS | null } | null>(null);
 
@@ -258,7 +258,7 @@ function deepMergeChartOptions(
 const computedOptions = computed(() => {
   const defaults: Record<string, any> = {
     font: {
-      family: CHART_INTER_FONT_FAMILY,
+      family: chartFontFamily(),
     },
     color: colors.value.textSecondary,
     responsive: true,
@@ -294,12 +294,12 @@ const computedOptions = computed(() => {
         cornerRadius: 8,
         displayColors: true,
         titleFont: {
-          family: CHART_INTER_FONT_FAMILY,
+          family: chartFontFamily(),
           size: 14,
           weight: '600',
         },
         bodyFont: {
-          family: CHART_INTER_FONT_FAMILY,
+          family: chartFontFamily(),
           size: 13,
         },
         callbacks: {
@@ -339,7 +339,7 @@ const computedOptions = computed(() => {
           minRotation: 0,
           maxRotation: 0,
           font: {
-            family: CHART_INTER_FONT_FAMILY,
+            family: chartFontFamily(),
             size: 11,
           },
           color: colors.value.textSecondary,
@@ -356,7 +356,7 @@ const computedOptions = computed(() => {
         ticks: {
           maxTicksLimit: CHART_Y_MAX_TICKS,
           font: {
-            family: CHART_INTER_FONT_FAMILY,
+            family: chartFontFamily(),
             size: 11,
           },
           color: colors.value.textSecondary,

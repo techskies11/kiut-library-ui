@@ -549,7 +549,7 @@ const calculatePercentage = (value: number, total: number): string =>
 }
 
 .section-title {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--kiut-text-primary);

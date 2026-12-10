@@ -134,9 +134,7 @@ defineExpose({ isDark, changePercent })
 }
 
 .metric-value {
-  font-family:
-    'Inter',
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
@@ -145,9 +143,7 @@ defineExpose({ isDark, changePercent })
 }
 
 .metric-daily {
-  font-family:
-    'Inter',
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.2;
@@ -159,10 +155,7 @@ defineExpose({ isDark, changePercent })
 }
 
 .change-badge {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif),
-    'Inter',
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 6px 12px;

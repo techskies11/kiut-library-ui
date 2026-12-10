@@ -1,5 +1,5 @@
 <template>
-  <section class="text-left font-['Inter',system-ui,sans-serif]">
+  <section class="text-left font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
     <header
       v-if="$slots.description || $slots.tabs || $slots.filters || $slots.actions"
       class=""

@@ -93,10 +93,7 @@ defineExpose({ isDark, changePercent })
 
 <style scoped>
 .change-badge {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif),
-    'Inter',
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 6px 12px;

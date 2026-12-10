@@ -129,6 +129,7 @@ import {
 } from "../../../../composables/useThemeDetection";
 import CardInfo from "../../Utils/CardInfo/CardInfo.vue";
 import Table, { type TableColumn } from "../../Utils/Table/Table.vue";
+import { chartFontFamily } from '../../chartInterFont';
 
 // Modelo de datos que recibe el componente
 interface TriageCombinationsData {
@@ -314,12 +315,12 @@ const barOptions = computed(() => ({
       padding: 12,
       cornerRadius: 8,
       titleFont: {
-        family: "'DM Sans', sans-serif",
+        family: chartFontFamily(),
         size: 13,
         weight: 600 as any,
       },
       bodyFont: {
-        family: "'DM Sans', sans-serif",
+        family: chartFontFamily(),
         size: 12,
         weight: 500 as any,
       },
@@ -383,7 +384,7 @@ defineExpose({ isDark });
 
 .triage-pct {
   font-weight: 700;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   letter-spacing: -0.01em;
   font-size: 0.875rem;
 }

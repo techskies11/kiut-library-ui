@@ -1,7 +1,7 @@
 import type { KiutTagColor } from './tagTypes';
 
 export const tagSemanticBaseClass =
-  "inline-flex w-min max-w-full min-h-[22px] items-center justify-center whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-['Inter',system-ui,sans-serif] font-semibold leading-snug tracking-tight";
+  "inline-flex w-min max-w-full min-h-[22px] items-center justify-center whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] font-semibold leading-snug tracking-tight";
 
 export function getTagSemanticClass(color: KiutTagColor, outlined: boolean): string {
   switch (color) {

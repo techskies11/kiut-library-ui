@@ -6,7 +6,7 @@
     :loading="loading"
   >
     <div
-      class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]"
+      class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     >
         <div class="container-value">
           <div class="value">

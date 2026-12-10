@@ -72,7 +72,7 @@
           :fill="svgColors.tickText"
           font-size="12"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           {{ tick.value }}
         </text>
@@ -86,7 +86,7 @@
         :fill="svgColors.labelText"
         font-size="14"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         :transform="`rotate(-90, ${chartMargin - 35}, ${chartHeight / 2})`"
       >
         {{ capitalizeText(yAxisLabel) }}
@@ -207,7 +207,7 @@
           :fill="svgColors.labelText"
           font-size="13"
           font-weight="600"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           {{ capitalizeText(candle.label) }}
         </text>
@@ -219,7 +219,7 @@
           :fill="svgColors.tickText"
           font-size="11"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           n={{ candle.responseCount }}
         </text>
@@ -230,7 +230,7 @@
         <!-- Min -->
         <g transform="translate(-180, 0)">
           <circle cx="0" cy="0" r="5" fill="var(--kiut-primary-default)" :stroke="svgColors.dotStroke" stroke-width="1.5" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Min
           </text>
         </g>
@@ -238,7 +238,7 @@
         <!-- Q1 -->
         <g transform="translate(-120, 0)">
           <rect x="-6" y="-6" width="12" height="12" fill="color-mix(in srgb, var(--kiut-primary-light) 15%, transparent)" stroke="var(--kiut-primary-light)" stroke-width="1.5" rx="2" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Q1
           </text>
         </g>
@@ -246,7 +246,7 @@
         <!-- Q3 -->
         <g transform="translate(-60, 0)">
           <rect x="-6" y="-6" width="12" height="12" fill="color-mix(in srgb, var(--kiut-primary-light) 15%, transparent)" stroke="var(--kiut-primary-light)" stroke-width="1.5" rx="2" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Q3
           </text>
         </g>
@@ -254,7 +254,7 @@
         <!-- Max -->
         <g transform="translate(0, 0)">
           <circle cx="0" cy="0" r="5" fill="var(--kiut-primary-light)" :stroke="svgColors.dotStroke" stroke-width="1.5" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Max
           </text>
         </g>
@@ -262,7 +262,7 @@
         <!-- Average -->
         <g transform="translate(60, 0)">
           <line x1="0" y1="0" x2="14" y2="0" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Avg
           </text>
         </g>
@@ -270,7 +270,7 @@
         <!-- Median -->
         <g transform="translate(130, 0)">
           <line x1="0" y1="0" x2="14" y2="0" stroke="var(--kiut-primary)" stroke-width="2.5" />
-          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Median
           </text>
         </g>
@@ -300,7 +300,7 @@
           :fill="tooltipPalette.text"
           font-size="13"
           font-weight="600"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
           dominant-baseline="hanging"
         >
           {{ tooltip.title }}
@@ -312,18 +312,7 @@
           :fill="tooltipPalette.secondary"
           font-size="12"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
-          dominant-baseline="hanging"
-        >
-          {{ tooltip.text }}
-        </text>
-      </g>
-    </svg>
-  </div>
-</template>
-
-<script setup lang="ts">
-import { computed, ref, toRef } from 'vue';
+          font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
 import { useThemeDetection, type Theme } from '../../../composables/useThemeDetection';
 
 interface CandlestickData {
@@ -542,7 +531,7 @@ defineExpose({ isDark });
 
 <style scoped>
 .chart-container {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   height: 100%;
   min-height: 400px;
   border-radius: 16px;

@@ -7,7 +7,7 @@
     :loading="loading"
   >
     <div
-      class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]"
+      class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     >
       <div class="card-body">
         <section
@@ -69,6 +69,7 @@
 
 <script setup lang="ts">
 import { kiutColor } from '../../../../utils/kiutColor'
+import { chartFontFamily } from '../../chartInterFont'
 
 import { computed, toRef } from "vue";
 import moment from "moment";
@@ -134,8 +135,6 @@ defineEmits<{
 
 const { isDark, colors } = useThemeDetection(toRef(props, "theme"));
 
-const chartFontFamily =
-  "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const LEGEND_BOX_PX = 10;
 const BAR_TOP_RADIUS = 3;
 
@@ -278,7 +277,7 @@ const chartOptions = computed(() => {
         align: "center" as const,
         labels: {
           font: {
-            family: chartFontFamily,
+            family: chartFontFamily(),
             size: 13,
             weight: "500",
           },
@@ -301,12 +300,12 @@ const chartOptions = computed(() => {
         padding: 12,
         cornerRadius: 8,
         titleFont: {
-          family: chartFontFamily,
+          family: chartFontFamily(),
           size: 13,
           weight: "600",
         },
         bodyFont: {
-          family: chartFontFamily,
+          family: chartFontFamily(),
           size: 12,
           weight: "500",
         },
@@ -330,7 +329,7 @@ const chartOptions = computed(() => {
         border: { display: false },
         grid: { display: false },
         ticks: {
-          font: { family: chartFontFamily, size: 12, weight: "500" },
+          font: { family: chartFontFamily(), size: 12, weight: "500" },
           color: colors.value.textSecondary,
           padding: 8,
           maxTicksLimit: 8,
@@ -347,7 +346,7 @@ const chartOptions = computed(() => {
           borderDash: [4, 4],
         },
         ticks: {
-          font: { family: chartFontFamily, size: 12, weight: "500" },
+          font: { family: chartFontFamily(), size: 12, weight: "500" },
           color: colors.value.textSecondary,
           padding: 8,
           callback: function (value: string | number) {

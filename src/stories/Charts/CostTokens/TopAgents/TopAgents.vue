@@ -6,7 +6,7 @@
     :collapsible="false"
     :loading="loading"
   >
-    <div class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <div class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
 
     <div class="card-body">
       <section v-if="hasData" class="chart-section">
@@ -39,6 +39,7 @@ import ChartMetricContainer from '../../Utils/ChartMetricContainer/ChartMetricCo
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
 import { normalizeAgentDisplayName } from '../../../../utils/agentDisplayName'
+import { chartFontFamily } from '../../chartInterFont'
 
 // Modelo de datos para un agente
 interface AgentData {
@@ -166,7 +167,7 @@ const chartOptions = computed(() => {
         position: 'bottom' as const,
         labels: {
           font: {
-            family: "'DM Sans', sans-serif",
+            family: chartFontFamily(),
             size: 12,
             weight: 500 as any,
           },
@@ -187,12 +188,12 @@ const chartOptions = computed(() => {
         padding: 12,
         cornerRadius: 8,
         titleFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 13,
           weight: 600 as any,
         },
         bodyFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 12,
           weight: 500 as any,
         },

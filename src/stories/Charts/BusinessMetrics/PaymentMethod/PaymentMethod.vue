@@ -481,7 +481,7 @@ defineExpose({ isDark });
 }
 
 .badge-value {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--kiut-text-primary);
@@ -497,7 +497,7 @@ defineExpose({ isDark });
 }
 
 .currency-breakdown-item {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--kiut-text-primary);

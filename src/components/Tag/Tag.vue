@@ -2,7 +2,7 @@
   <span
     v-if="isLiveMode"
     role="status"
-    class="inline-flex w-min max-w-full min-h-[22px] items-center gap-2 whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-['Inter',system-ui,sans-serif] leading-snug"
+    class="inline-flex w-min max-w-full min-h-[22px] items-center gap-2 whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] leading-snug"
     :class="liveContainerClass"
   >
     <span

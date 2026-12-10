@@ -9,6 +9,7 @@ import { computed, toRef } from 'vue';
 import { Pie } from 'vue-chartjs';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { useThemeDetection, type Theme } from '../../../composables/useThemeDetection';
+import { chartFontFamily } from '../chartInterFont';
 
 const props = defineProps<{
   data: {
@@ -42,9 +43,6 @@ const capitalizeText = (text: any): any => {
   return text;
 };
 
-const chartFontFamily =
-  "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-
 // Computed options that react to theme changes
 const computedOptions = computed(() => {
   if (props.options) return props.options;
@@ -60,7 +58,7 @@ const computedOptions = computed(() => {
         align: 'center' as const,
         labels: {
           font: {
-            family: chartFontFamily,
+            family: chartFontFamily(),
             size: 13,
             weight: 500 as any,
           },
@@ -113,12 +111,12 @@ const computedOptions = computed(() => {
         cornerRadius: 8,
         displayColors: true,
         titleFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 13,
           weight: 600 as any,
         },
         bodyFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 12,
           weight: 500 as any,
         },
@@ -160,7 +158,7 @@ defineExpose({ isDark });
 
 <style scoped>
 .chart-container {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   height: 100%;
   min-height: 320px;
   max-height: 420px;

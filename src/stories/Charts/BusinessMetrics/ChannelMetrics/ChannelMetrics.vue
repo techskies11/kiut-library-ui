@@ -24,7 +24,7 @@
       />
     </template>
     <div
-      class="flex min-h-0 w-full shrink-0 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]"
+      class="flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     >
       <div class="w-full shrink-0 flex min-h-0 flex-col">
         <section

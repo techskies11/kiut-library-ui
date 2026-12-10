@@ -2,7 +2,7 @@
   <!-- ── DESKTOP: two-rail sidebar ── -->
   <aside
     v-if="!isMobile"
-    class="kiut-app-shell-nav flex flex-col h-full overflow-hidden font-['Inter',system-ui,sans-serif]"
+    class="kiut-app-shell-nav flex flex-col h-full overflow-hidden font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     role="navigation"
     aria-label="Main navigation"
     v-bind="restAttrs"
@@ -114,7 +114,7 @@
   <!-- ── MOBILE: fixed bottom tab bar + bottom sheet ── -->
   <div
     v-else
-    class="kiut-app-shell-nav font-['Inter',system-ui,sans-serif]"
+    class="kiut-app-shell-nav font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     role="navigation"
     aria-label="Main navigation"
     v-bind="restAttrs"

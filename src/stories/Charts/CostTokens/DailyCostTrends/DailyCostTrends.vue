@@ -29,7 +29,7 @@
       </div>
     </template>
 
-    <div class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <div class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
 
     <div class="card-body">
       <section v-if="hasData" class="chart-section">
@@ -67,7 +67,7 @@ import Select, {
   type KiutSelectOption,
   type KiutSelectValue,
 } from '../../../../components/Inputs/Select.vue'
-import { CHART_INTER_FONT_FAMILY } from '../../chartInterFont'
+import { chartFontFamily } from '../../chartInterFont'
 
 type AverageCostMetricType = 'per_conversation' | 'per_interaction'
 type AverageCostScopeBreakdown = 'all'
@@ -297,12 +297,12 @@ const chartOptions = computed(() => {
         padding: 12,
         cornerRadius: 8,
         titleFont: {
-          family: CHART_INTER_FONT_FAMILY,
+          family: chartFontFamily(),
           size: 13,
           weight: 600 as any,
         },
         bodyFont: {
-          family: CHART_INTER_FONT_FAMILY,
+          family: chartFontFamily(),
           size: 12,
           weight: 500 as any,
         },
@@ -330,7 +330,7 @@ const chartOptions = computed(() => {
           borderDash: [4, 4],
         },
         ticks: {
-          font: { family: CHART_INTER_FONT_FAMILY, size: 12, weight: 500 as any },
+          font: { family: chartFontFamily(), size: 12, weight: 500 as any },
           color: colors.value.textSecondary,
           padding: 8,
           maxTicksLimit: 8,
@@ -346,7 +346,7 @@ const chartOptions = computed(() => {
           borderDash: [4, 4],
         },
         ticks: {
-          font: { family: CHART_INTER_FONT_FAMILY, size: 12, weight: 500 as any },
+          font: { family: chartFontFamily(), size: 12, weight: 500 as any },
           color: colors.value.textSecondary,
           padding: 8,
           callback: function(value: string | number) {

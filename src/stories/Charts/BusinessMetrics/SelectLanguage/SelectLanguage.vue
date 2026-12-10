@@ -64,6 +64,7 @@ import {
   useThemeDetection,
   type Theme,
 } from "../../../../composables/useThemeDetection";
+import { chartFontFamily } from '../../chartInterFont';
 
 interface LanguageDayItem {
   date: string;
@@ -170,7 +171,7 @@ const pieOptions = computed(() => ({
         usePointStyle: true,
         pointStyle: "circle",
         padding: 16,
-        font: { family: "'DM Sans', sans-serif", size: 12 },
+        font: { family: chartFontFamily(), size: 12 },
         color: colors.value.textSecondary,
       },
     },
@@ -185,11 +186,11 @@ const pieOptions = computed(() => ({
       padding: 12,
       cornerRadius: 8,
       titleFont: {
-        family: "'Space Grotesk', sans-serif",
+        family: chartFontFamily(),
         size: 13,
         weight: 600 as any,
       },
-      bodyFont: { family: "'DM Sans', sans-serif", size: 12 },
+      bodyFont: { family: chartFontFamily(), size: 12 },
       callbacks: {
         label: (ctx: any) => {
           const value = ctx.raw || 0;
@@ -255,7 +256,7 @@ defineExpose({ isDark });
   align-items: flex-end;
 }
 .language-count {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--kiut-text-primary, #1e293b);
@@ -283,7 +284,7 @@ defineExpose({ isDark });
   margin-bottom: 16px;
 }
 .section-title {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 1rem;
   font-weight: 600;
   color: var(--kiut-text-primary, #1e293b);

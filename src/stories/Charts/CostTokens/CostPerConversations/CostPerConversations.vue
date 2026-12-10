@@ -14,7 +14,7 @@
         :loading="exportLoading"
       />
     </template>
-    <div class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <div class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
 
     <div class="card-body">
       <section v-if="chartData.labels && chartData.labels.length" class="chart-section">
@@ -67,6 +67,7 @@ import { FooterExport, type ExportFormat } from '../../Utils/FooterExport'
 import { useCurrencyFormat, useNumberFormat } from '../../../../plugins/numberFormat'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
 import { normalizeAgentDisplayName } from '../../../../utils/agentDisplayName'
+import { chartFontFamily } from '../../chartInterFont'
 
 // Modelo de datos para cada agente
 interface TopAgent {
@@ -252,12 +253,12 @@ const chartOptions = computed(() => {
         padding: 12,
         cornerRadius: 8,
         titleFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 13,
           weight: 600 as any,
         },
         bodyFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 12,
           weight: 500 as any,
         },
@@ -288,7 +289,7 @@ const chartOptions = computed(() => {
           drawTicks: false,
         },
         ticks: {
-          font: { family: "'DM Sans', sans-serif", size: 12, weight: 500 as any },
+          font: { family: chartFontFamily(), size: 12, weight: 500 as any },
           color: colors.value.textSecondary,
           padding: 8,
           callback: function(value: any) {
@@ -301,7 +302,7 @@ const chartOptions = computed(() => {
         border: { display: false },
         grid: { color: colors.value.gridLines, lineWidth: 1, drawTicks: false },
         ticks: {
-          font: { family: "'DM Sans', sans-serif", size: 12, weight: 500 as any },
+          font: { family: chartFontFamily(), size: 12, weight: 500 as any },
           color: colors.value.textSecondary,
           padding: 8,
         }

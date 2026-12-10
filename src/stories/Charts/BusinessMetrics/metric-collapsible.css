@@ -9,10 +9,7 @@ details.metric-collapsible {
   --mc-pad-block-collapsed: 14px;
   --mc-pad-inline: 32px;
   padding: var(--mc-pad-block) var(--mc-pad-inline);
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif),
-    'Inter',
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   color: #17171c;
   background-color: #ffffff;
   border: 1px solid #d9d9dd;
@@ -112,10 +109,7 @@ details.metric-collapsible[open] .metric-collapsible__chevron {
  */
 details.metric-collapsible .metric-collapsible__summary .card-title,
 details.metric-collapsible .metric-collapsible__summary .card-subtitle {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif),
-    'Inter',
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
 }
 
 details.metric-collapsible .metric-collapsible__summary .card-title {

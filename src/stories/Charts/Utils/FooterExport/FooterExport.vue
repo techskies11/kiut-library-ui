@@ -191,14 +191,7 @@ const handleExport = (format: ExportFormat) => {
   padding: 6px 12px;
   font-size: 0.75rem;
   font-weight: 500;
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif),
-    'Inter',
-    'DM Sans',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   color: var(--kiut-text-secondary, #64748b);
   background: transparent;
   border: 1px solid var(--kiut-border-light, rgba(0, 0, 0, 0.05));
@@ -211,10 +204,7 @@ const handleExport = (format: ExportFormat) => {
 .chart-export-inline .export-btn {
   padding: 4px 8px;
   font-size: 10px;
-  font-family:
-    'Inter',
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif),
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   line-height: 1.25;
 }
 

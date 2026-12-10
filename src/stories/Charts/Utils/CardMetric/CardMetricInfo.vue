@@ -119,7 +119,7 @@ onUnmounted(() => {
       v-if="showTooltip"
       ref="tooltipRef"
       role="tooltip"
-      class="pointer-events-none w-max max-w-[min(20rem,calc(100vw-1.5rem))] rounded-xl px-3 py-2.5 font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif] shadow-lg"
+      class="pointer-events-none w-max max-w-[min(20rem,calc(100vw-1.5rem))] rounded-xl px-3 py-2.5 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] shadow-lg"
       :class="
         dark
           ? 'bg-[#25252e] text-white shadow-black/50 ring-1 ring-white/10'

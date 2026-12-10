@@ -26,7 +26,7 @@
           :fill="svgColors.tooltipText"
           font-size="12"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
           dominant-baseline="middle"
         >
           {{ tooltip.text }}
@@ -66,7 +66,7 @@
           :fill="svgColors.tickText"
           font-size="12"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           {{ tick.value }}
         </text>
@@ -282,7 +282,7 @@
           :fill="svgColors.labelText"
           font-size="13"
           font-weight="600"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           {{ capitalizeText(boxplot.label) }}
         </text>
@@ -294,7 +294,7 @@
           :fill="svgColors.tickText"
           font-size="11"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           n={{ boxplot.responseCount }}
         </text>
@@ -305,7 +305,7 @@
         <!-- Min -->
         <g transform="translate(-200, 0)">
           <circle cx="0" cy="0" r="5" fill="var(--kiut-primary-default)" :stroke="svgColors.dotStroke" stroke-width="1.5" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Min
           </text>
         </g>
@@ -313,7 +313,7 @@
         <!-- Q1 -->
         <g transform="translate(-130, 0)">
           <circle cx="0" cy="0" r="5" fill="var(--kiut-primary-light)" :stroke="svgColors.dotStroke" stroke-width="1.5" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Q1
           </text>
         </g>
@@ -321,7 +321,7 @@
         <!-- Q3 -->
         <g transform="translate(-60, 0)">
           <circle cx="0" cy="0" r="5" fill="var(--kiut-primary-hover)" :stroke="svgColors.dotStroke" stroke-width="1.5" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Q3
           </text>
         </g>
@@ -329,7 +329,7 @@
         <!-- Max -->
         <g transform="translate(10, 0)">
           <circle cx="0" cy="0" r="5" fill="var(--kiut-primary-light)" :stroke="svgColors.dotStroke" stroke-width="1.5" />
-          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="10" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Max
           </text>
         </g>
@@ -337,7 +337,7 @@
         <!-- Average -->
         <g transform="translate(80, 0)">
           <line x1="0" y1="0" x2="14" y2="0" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Avg
           </text>
         </g>
@@ -345,17 +345,7 @@
         <!-- Median -->
         <g transform="translate(150, 0)">
           <line x1="0" y1="0" x2="14" y2="0" stroke="var(--kiut-primary)" stroke-width="2.5" />
-          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="'DM Sans', sans-serif" font-weight="500">
-            Median
-          </text>
-        </g>
-      </g>
-    </svg>
-  </div>
-</template>
-
-<script setup lang="ts">
-import { computed, ref, toRef } from 'vue';
+          font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
 import { useThemeDetection, type Theme } from '../../../composables/useThemeDetection';
 
 interface BoxplotData {
@@ -488,7 +478,7 @@ defineExpose({ isDark });
 
 <style scoped>
 .chart-container {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   height: 100%;
   min-height: 400px;
   max-height: 500px;

@@ -4,10 +4,19 @@ export const CHART_INTER_FONT_FAMILY =
 
 const TOOLTIP_FONT_KEYS = ['titleFont', 'bodyFont', 'footerFont'] as const;
 
-/** Fuerza Inter en ejes, leyenda y tooltips aunque el consumidor pase otra familia en `options`. */
+/** Family actually painted on canvas. Hosts override it with `--kiut-font-ui`. */
+export function chartFontFamily(): string {
+  if (typeof document === 'undefined') return CHART_INTER_FONT_FAMILY;
+  const override = getComputedStyle(document.documentElement)
+    .getPropertyValue('--kiut-font-ui')
+    .trim();
+  return override || CHART_INTER_FONT_FAMILY;
+}
+
+/** Fuerza la familia de UI en ejes, leyenda y tooltips aunque el consumidor pase otra en `options`. */
 export function applyInterFontToChartOptions(
   options: Record<string, unknown>,
-  family: string = CHART_INTER_FONT_FAMILY,
+  family: string = chartFontFamily(),
 ): Record<string, unknown> {
   if (!options || typeof options !== 'object') return options;
 

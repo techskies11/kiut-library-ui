@@ -50,6 +50,7 @@ import {
   type Theme,
 } from "../../../../composables/useThemeDetection";
 import { normalizeAgentDisplayName } from "../../../../utils/agentDisplayName";
+import { chartFontFamily } from '../../chartInterFont';
 
 // Tipo para un agente individual
 interface TopAgent {
@@ -180,7 +181,7 @@ const chartOptions = computed(() => {
           usePointStyle: true,
           padding: 20,
           font: {
-            family: "'DM Sans', sans-serif",
+            family: chartFontFamily(),
             size: 13,
             weight: 500 as any,
           },
@@ -199,12 +200,12 @@ const chartOptions = computed(() => {
         padding: 12,
         cornerRadius: 8,
         titleFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 13,
           weight: 600 as any,
         },
         bodyFont: {
-          family: "'DM Sans', sans-serif",
+          family: chartFontFamily(),
           size: 12,
           weight: 500 as any,
         },
