@@ -333,8 +333,7 @@ defineExpose({ isDark });
 }
 
 .kpi-value-with-count__main {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
@@ -343,8 +342,7 @@ defineExpose({ isDark });
 }
 
 .kpi-value-with-count__secondary {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 10px;
   font-weight: 700;
   line-height: 1.2;
@@ -352,9 +350,7 @@ defineExpose({ isDark });
 }
 
 .percent-trend-badge {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif), "Inter",
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 9px;
   font-weight: 600;
   padding: 4px 6px;

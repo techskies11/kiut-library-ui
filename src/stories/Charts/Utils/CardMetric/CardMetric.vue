@@ -379,9 +379,7 @@ defineExpose({ isDark, changePercent });
 }
 
 .change-badge {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif), "Inter",
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 6px 12px;
@@ -439,8 +437,7 @@ defineExpose({ isDark, changePercent });
 }
 
 .metric-prefix {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
@@ -449,8 +446,7 @@ defineExpose({ isDark, changePercent });
 }
 
 .metric-value {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
@@ -464,8 +460,7 @@ defineExpose({ isDark, changePercent });
 }
 
 .metric-label {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.25;
@@ -567,8 +562,7 @@ defineExpose({ isDark, changePercent });
 }
 
 .metric-details__label {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.25;
@@ -576,8 +570,7 @@ defineExpose({ isDark, changePercent });
 }
 
 .metric-details__value {
-  font-family:
-    "Inter", var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.25;

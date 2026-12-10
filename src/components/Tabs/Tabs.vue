@@ -195,7 +195,7 @@ async function onKeydown(e: KeyboardEvent, index: number) {
 
 <style scoped>
 .tabs {
-  font-family: var(--tabs-font, 'Inter', system-ui, sans-serif);
+  font-family: var(--tabs-font, var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif));
 }
 
 .tabs-tab__label {

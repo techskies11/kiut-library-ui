@@ -72,7 +72,7 @@
           :fill="svgColors.tickText"
           font-size="12"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           {{ tick.value }}
         </text>
@@ -86,7 +86,7 @@
         :fill="svgColors.labelText"
         font-size="14"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         :transform="`rotate(-90, ${chartMargin - 35}, ${chartHeight / 2})`"
       >
         Count
@@ -125,7 +125,7 @@
           :fill="svgColors.labelText"
           font-size="13"
           font-weight="600"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
         >
           {{ tick.score }}
         </text>
@@ -139,7 +139,7 @@
         :fill="svgColors.labelText"
         font-size="14"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Score
       </text>
@@ -194,7 +194,7 @@
         fill="var(--kiut-primary-default)"
         font-size="12"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Min: {{ minValue.toFixed(1) }}
       </text>
@@ -219,7 +219,7 @@
         fill="var(--kiut-primary-light)"
         font-size="12"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Q1: {{ q1Value.toFixed(1) }}
       </text>
@@ -244,7 +244,7 @@
         fill="var(--kiut-primary)"
         font-size="13"
         font-weight="700"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Median: {{ medianValue.toFixed(1) }}
       </text>
@@ -269,7 +269,7 @@
         fill="#f97316"
         font-size="13"
         font-weight="700"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Avg: {{ averageValue.toFixed(1) }}
       </text>
@@ -294,7 +294,7 @@
         fill="var(--kiut-primary-hover)"
         font-size="12"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Q3: {{ q3Value.toFixed(1) }}
       </text>
@@ -319,7 +319,7 @@
         fill="var(--kiut-primary-light)"
         font-size="12"
         font-weight="600"
-        font-family="'DM Sans', sans-serif"
+        font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
       >
         Max: {{ maxValue.toFixed(1) }}
       </text>
@@ -329,7 +329,7 @@
         <!-- Gaussian curve -->
         <g transform="translate(-220, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="var(--kiut-primary)" stroke-width="2.5" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Gaussian
           </text>
         </g>
@@ -337,7 +337,7 @@
         <!-- Min -->
         <g transform="translate(-140, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="var(--kiut-primary-default)" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Min
           </text>
         </g>
@@ -345,7 +345,7 @@
         <!-- Q1 -->
         <g transform="translate(-80, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="var(--kiut-primary-light)" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Q1
           </text>
         </g>
@@ -353,7 +353,7 @@
         <!-- Median -->
         <g transform="translate(-20, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="var(--kiut-primary)" stroke-width="3" stroke-dasharray="6,4" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Median
           </text>
         </g>
@@ -361,7 +361,7 @@
         <!-- Average -->
         <g transform="translate(60, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="#f97316" stroke-width="3" stroke-dasharray="6,4" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Avg
           </text>
         </g>
@@ -369,7 +369,7 @@
         <!-- Q3 -->
         <g transform="translate(130, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="var(--kiut-primary-hover)" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Q3
           </text>
         </g>
@@ -377,7 +377,7 @@
         <!-- Max -->
         <g transform="translate(180, 0)">
           <line x1="0" y1="0" x2="20" y2="0" stroke="var(--kiut-primary-light)" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="'DM Sans', sans-serif" font-weight="500">
+          <text x="24" y="4" :fill="svgColors.legendText" font-size="11" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
             Max
           </text>
         </g>
@@ -407,7 +407,7 @@
           :fill="tooltipPalette.text"
           font-size="13"
           font-weight="600"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
           dominant-baseline="hanging"
         >
           {{ tooltip.title }}
@@ -419,7 +419,7 @@
           :fill="tooltipPalette.secondary"
           font-size="12"
           font-weight="500"
-          font-family="'DM Sans', sans-serif"
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
           dominant-baseline="hanging"
         >
           {{ tooltip.text }}
@@ -936,7 +936,7 @@ defineExpose({ isDark });
 
 <style scoped>
 .chart-container {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   width: 100%;
   border-radius: 16px;
   position: relative;

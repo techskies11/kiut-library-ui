@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative w-full shrink-0 bg-transparent font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]"
+    class="relative w-full shrink-0 bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     :style="{ height: `${heightPx}px` }"
   >
     <Bar :data="chartData" :options="computedOptions" />
@@ -27,7 +27,7 @@ import {
 } from '../chartAxisTicks'
 import {
   applyInterFontToChartOptions,
-  CHART_INTER_FONT_FAMILY,
+  chartFontFamily,
 } from '../chartInterFont'
 
 const props = defineProps<{
@@ -61,7 +61,7 @@ const props = defineProps<{
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
-ChartJS.defaults.font.family = CHART_INTER_FONT_FAMILY
+ChartJS.defaults.font.family = chartFontFamily()
 
 const { isDark, colors } = useThemeDetection(toRef(props, 'theme'))
 
@@ -110,7 +110,7 @@ function deepMergeChartOptions(
 const computedOptions = computed(() => {
   const defaults: Record<string, any> = {
     font: {
-      family: CHART_INTER_FONT_FAMILY,
+      family: chartFontFamily(),
     },
     responsive: true,
     maintainAspectRatio: false,
@@ -125,7 +125,7 @@ const computedOptions = computed(() => {
         align: 'center' as const,
         labels: {
           font: {
-            family: CHART_INTER_FONT_FAMILY,
+            family: chartFontFamily(),
             size: 13,
             weight: '500',
           },
@@ -175,12 +175,12 @@ const computedOptions = computed(() => {
         cornerRadius: 8,
         displayColors: true,
         titleFont: {
-          family: CHART_INTER_FONT_FAMILY,
+          family: chartFontFamily(),
           size: 13,
           weight: '600',
         },
         bodyFont: {
-          family: CHART_INTER_FONT_FAMILY,
+          family: chartFontFamily(),
           size: 12,
           weight: '500',
         },
@@ -217,7 +217,7 @@ const computedOptions = computed(() => {
         ticks: {
           maxTicksLimit: CHART_Y_MAX_TICKS,
           font: {
-            family: CHART_INTER_FONT_FAMILY,
+            family: chartFontFamily(),
             size: 12,
             weight: '500',
           },
@@ -244,7 +244,7 @@ const computedOptions = computed(() => {
           minRotation: 0,
           maxRotation: 0,
           font: {
-            family: CHART_INTER_FONT_FAMILY,
+            family: chartFontFamily(),
             size: 12,
             weight: '500',
           },

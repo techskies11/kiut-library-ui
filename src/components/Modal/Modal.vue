@@ -3,7 +3,7 @@
     <Transition name="kiut-modal">
       <div
         v-if="modelValue"
-        class="fixed inset-0 z-[200] flex items-center justify-center p-4 [font-family:'Inter',sans-serif]"
+        class="fixed inset-0 z-[200] flex items-center justify-center p-4 [font-family:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
         aria-hidden="false"
       >
       <div

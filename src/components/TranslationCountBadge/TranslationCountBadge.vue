@@ -37,7 +37,7 @@ const tooltipRef = ref<HTMLElement | null>(null);
 
 const badgeClass = computed(() => {
   const base =
-    'whitespace-nowrap rounded-md px-2 py-0.5 text-xs cursor-default font-[\'Inter\',system-ui,sans-serif]';
+    "whitespace-nowrap rounded-md px-2 py-0.5 text-xs cursor-default font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]";
   if (props.variant === 'configured') {
     return `${base} border border-[color:var(--kiut-primary)]/40 text-[color:var(--kiut-primary-default)] dark:border-[color:var(--kiut-primary-light)]/50 dark:text-[color:var(--kiut-primary-light)]`;
   }

@@ -9,6 +9,11 @@
    CSS Variables - Light Mode (Default)
    ============================================ */
 :root {
+  /*
+   * Unset on purpose. Each rule falls back to Inter.
+   * A host sets --kiut-font-ui (SITA uses Saans) and that value wins.
+   */
+
   /* Brand Colors - Same in both themes */
   --kiut-primary: #8b5cf6;
   --kiut-primary-hover: #7c3aed;

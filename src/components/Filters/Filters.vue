@@ -1,6 +1,6 @@
 <template>
   <div
-    class="kiut-filters font-[Inter] text-xs"
+    class="kiut-filters font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-xs"
     role="region"
     :aria-label="regionAriaLabel"
   >

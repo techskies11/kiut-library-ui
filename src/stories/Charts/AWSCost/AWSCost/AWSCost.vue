@@ -5,7 +5,7 @@
     :collapsible="false"
     :loading="loading"
   >
-    <div class="flex w-full shrink-0 flex-col min-h-0 font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <div class="flex w-full shrink-0 flex-col min-h-0 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
       <!-- Chart + totals -->
       <div v-if="normalizedData.daily.length > 0" class="flex w-full shrink-0 flex-col min-h-0">
         <div class="flex h-[230px] max-h-[230px] w-full shrink-0 flex-col min-h-0 mb-4">
@@ -53,6 +53,7 @@ import CardInfo from '../../Utils/CardInfo/CardInfo.vue'
 import { useCurrencyFormat } from '../../../../plugins/numberFormat'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
 import { useThemeDetection } from '../../../../composables/useThemeDetection'
+import { chartFontFamily } from '../../chartInterFont'
 
 const props = defineProps({
   data: {
@@ -205,7 +206,7 @@ const chartOptions = computed(() => ({
       },
       ticks: {
         color: colors.value.textSecondary,
-        font: { family: "'Inter', ui-sans-serif, system-ui, sans-serif", size: 10 },
+        font: { family: chartFontFamily(), size: 10 },
         callback: (val) => useCurrencyFormat(val),
       },
     },
@@ -216,14 +217,14 @@ const chartOptions = computed(() => ({
       grid: { display: false },
       ticks: {
         color: colors.value.textSecondary,
-        font: { family: "'Inter', ui-sans-serif, system-ui, sans-serif", size: 10 },
+        font: { family: chartFontFamily(), size: 10 },
       },
     },
     x: {
       grid: { display: false },
       ticks: {
         color: colors.value.textSecondary,
-        font: { family: "'Inter', ui-sans-serif, system-ui, sans-serif", size: 10 },
+        font: { family: chartFontFamily(), size: 10 },
       },
     },
   },

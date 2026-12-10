@@ -268,9 +268,7 @@ function onToggle(event: Event): void {
 @import "../../BusinessMetrics/metric-collapsible.css";
 
 .chart-metric-container {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif), "Inter",
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   background-color: var(--kiut-bg-card, #ffffff);
   border-radius: 0.75rem;
   padding: 16px;
@@ -435,9 +433,7 @@ details.chart-metric-container.metric-collapsible[open]::details-content {
   color: var(--kiut-text-secondary, #64748b);
   background: transparent;
   cursor: pointer;
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif), "Inter",
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
 }
 
 .chart-metric-container:hover .cmc-refresh {
@@ -488,9 +484,7 @@ details.chart-metric-container.metric-collapsible[open]::details-content {
 }
 
 .chart-metric-container .card-title {
-  font-family:
-    var(--kiut-font-ui, ui-sans-serif, system-ui, sans-serif), "Inter",
-    sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   margin: 0;
   letter-spacing: -0.02em;
   background: none;

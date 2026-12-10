@@ -100,7 +100,7 @@ const handleExport = async (format) => {
             align-items: center;
             justify-content: center;
             color: var(--kiut-text-secondary, #64748b);
-            font-family: 'DM Sans', sans-serif;
+            font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
             font-size: 14px;
             border: 2px dashed var(--kiut-border-color, rgba(93, 75, 147, 0.1));
             border-radius: 12px;
@@ -151,7 +151,7 @@ export const Inline: Story = {
           background: var(--kiut-bg-card, #fff);
         ">
           <div style="flex: 1; min-width: 0;">
-            <div style="font-weight: 600; font-size: 1.125rem; font-family: Inter, sans-serif;">Título</div>
+            <div style="font-weight: 600; font-size: 1.125rem; font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);">Título</div>
             <div style="font-size: 0.875rem; color: var(--kiut-text-secondary, #737373);">Subtítulo</div>
           </div>
           <story />

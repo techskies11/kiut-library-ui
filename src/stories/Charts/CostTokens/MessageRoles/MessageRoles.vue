@@ -14,7 +14,7 @@
         :loading="exportLoading"
       />
     </template>
-    <div class="flex min-h-0 flex-1 flex-col font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <div class="flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]">
     <div class="card-body">
       <!-- Table Data -->
       <div v-if="hasData" class="message-roles-table-block">

@@ -233,6 +233,7 @@ import {
   type Theme,
 } from "../../../../composables/useThemeDetection";
 import Table, { type TableColumn } from "../../Utils/Table/Table.vue";
+import { chartFontFamily } from '../../chartInterFont';
 
 interface DocumentCountItem {
   date: string;
@@ -488,7 +489,7 @@ const trendOptions = computed(() => ({
       grid: { display: false },
       ticks: {
         font: {
-          family: "'Inter', ui-sans-serif, system-ui, sans-serif",
+          family: chartFontFamily(),
           size: 11,
         },
         color: colors.value.textSecondary,
@@ -503,7 +504,7 @@ const trendOptions = computed(() => ({
       grid: { color: colors.value.gridLines },
       ticks: {
         font: {
-          family: "'Inter', ui-sans-serif, system-ui, sans-serif",
+          family: chartFontFamily(),
           size: 11,
         },
         color: colors.value.textSecondary,
@@ -513,7 +514,7 @@ const trendOptions = computed(() => ({
         display: true,
         text: "Success Rate",
         font: {
-          family: "'Inter', ui-sans-serif, system-ui, sans-serif",
+          family: chartFontFamily(),
           size: 11,
         },
         color: colors.value.textSecondary,
@@ -527,7 +528,7 @@ const trendOptions = computed(() => ({
       grid: { drawOnChartArea: false },
       ticks: {
         font: {
-          family: "'Inter', ui-sans-serif, system-ui, sans-serif",
+          family: chartFontFamily(),
           size: 11,
         },
         color: colors.value.textSecondary,
@@ -536,7 +537,7 @@ const trendOptions = computed(() => ({
         display: true,
         text: "Volume",
         font: {
-          family: "'Inter', ui-sans-serif, system-ui, sans-serif",
+          family: chartFontFamily(),
           size: 11,
         },
         color: colors.value.textSecondary,
@@ -590,7 +591,7 @@ defineExpose({ isDark });
   margin-bottom: 12px;
 }
 .section-title {
-  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   font-size: 1rem;
   font-weight: 600;
   color: var(--kiut-text-primary, #1e293b);

@@ -14,7 +14,7 @@
       />
     </template>
     <div
-      class="flex w-full shrink-0 flex-col min-h-0 font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif]"
+      class="flex w-full shrink-0 flex-col min-h-0 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]"
     >
       <Transition name="bm-fade" mode="out-in">
         <section

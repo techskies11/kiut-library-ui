@@ -44,6 +44,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { useThemeDetection, type Theme } from '../../../composables/useThemeDetection';
 import { useBreakpoint, type Breakpoint } from '../../../composables/useBreakpoint';
 import { formatSankeyPercentage } from './sankeyFormatters';
+import { chartFontFamily } from '../chartInterFont';
 
 echarts.use([TooltipComponent, TitleComponent, SankeyChart, CanvasRenderer]);
 
@@ -1154,7 +1155,7 @@ const setOptions = () => {
         textStyle: {
           color: colors.value.tooltipText,
           fontSize: 13,
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: chartFontFamily(),
           fontWeight: 500,
         },
         shadowBlur: 10,
@@ -1200,7 +1201,7 @@ const setOptions = () => {
                 ? { width: cfg.labelTextWidth }
                 : {}),
             ...(cfg.labelDistance > 0 ? { distance: cfg.labelDistance } : {}),
-            fontFamily: "'Inter', 'DM Sans', sans-serif",
+            fontFamily: chartFontFamily(),
             formatter: (params: any) => params.data?.displayLabel || params.name || '',
           },
           labelLayout: cfg.labelPosition === 'inside'
@@ -1223,7 +1224,7 @@ const setOptions = () => {
                 fontSize: cfg.edgeLabelFontSize,
                 color: edgeLabelColor,
                 fontWeight: 500,
-                fontFamily: "'Inter', 'DM Sans', sans-serif",
+                fontFamily: chartFontFamily(),
                 formatter: (params: any) => {
                   const originalValue = Number(params.data?.originalValue ?? params.value ?? 0);
                   const sourceName = params.data?.source || params.source || '';
@@ -1342,7 +1343,7 @@ defineExpose({ isDark });
 
 <style scoped>
 .chart-container {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
   position: relative;
   overflow: hidden;
   background-color: transparent;

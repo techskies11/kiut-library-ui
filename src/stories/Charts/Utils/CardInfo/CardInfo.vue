@@ -1,6 +1,6 @@
 <template>
   <div
-    class="card-info box-border flex w-full min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl px-3 py-2 text-center font-[family-name:Inter,ui-sans-serif,system-ui,sans-serif] text-[color:var(--kiut-text-secondary,#64748b)]"
+    class="card-info box-border flex w-full min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl px-3 py-2 text-center font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[color:var(--kiut-text-secondary,#64748b)]"
     :class="subvalue ? 'h-[75px]' : 'h-[58px]'"
   >
     <div class="flex w-full min-w-0 justify-center">

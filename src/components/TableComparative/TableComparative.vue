@@ -344,7 +344,7 @@ function toneValueClass(tone: TableComparativeTone | undefined): string {
 /*  background-color: color-mix(in srgb, var(--kiut-bg-secondary) 88%, var(--kiut-primary) 12%); */
 
 .kiut-table-comparative {
-  font-family: var(--kiut-table-font, "Inter", system-ui, sans-serif);
+  font-family: var(--kiut-table-font, var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif));
   border-collapse: separate;
   border-spacing: 0;
   --kiut-table-comparative-thead-h: 2.75rem;
