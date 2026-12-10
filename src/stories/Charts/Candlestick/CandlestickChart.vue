@@ -312,7 +312,18 @@
           :fill="tooltipPalette.secondary"
           font-size="12"
           font-weight="500"
-          font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
+          font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
+          dominant-baseline="hanging"
+        >
+          {{ tooltip.text }}
+        </text>
+      </g>
+    </svg>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, toRef } from 'vue';
 import { useThemeDetection, type Theme } from '../../../composables/useThemeDetection';
 
 interface CandlestickData {

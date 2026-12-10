@@ -345,7 +345,17 @@
         <!-- Median -->
         <g transform="translate(150, 0)">
           <line x1="0" y1="0" x2="14" y2="0" stroke="var(--kiut-primary)" stroke-width="2.5" />
-          font-family: var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif);
+          <text x="18" y="4" :fill="svgColors.legendText" font-size="12" font-family="var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)" font-weight="500">
+            Median
+          </text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, toRef } from 'vue';
 import { useThemeDetection, type Theme } from '../../../composables/useThemeDetection';
 
 interface BoxplotData {
