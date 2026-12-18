@@ -48,7 +48,7 @@ import { computed, toRef } from 'vue'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
 import ChartMetricContainer from '../../Utils/ChartMetricContainer/ChartMetricContainer.vue'
 import { FooterExport, type ExportFormat } from '../../Utils/FooterExport'
-import { useCurrencyFormat, useNumberFormat } from '../../../../plugins/numberFormat'
+import { useCostCurrencyFormat, useNumberFormat } from '../../../../plugins/numberFormat'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
 
 import Table, { type TableColumn } from '../../Utils/Table/Table.vue'
@@ -150,7 +150,7 @@ const formatNumber = (value: number | undefined): string => {
 
 const formatCurrency = (value: number | undefined): string => {
   if (value === undefined || value === null) return '$0.00';
-  return useCurrencyFormat(value);
+  return useCostCurrencyFormat(value);
 };
 
 const formatRoleName = (role: string): string => {

@@ -61,7 +61,7 @@ import moment from 'moment'
 import LineChart from '../../Line/ChartLine.vue'
 import ChartMetricContainer from '../../Utils/ChartMetricContainer/ChartMetricContainer.vue'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
-import { useCurrencyFormat } from '../../../../plugins/numberFormat'
+import { useCostCurrencyFormat } from '../../../../plugins/numberFormat'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
 import Select, {
   type KiutSelectOption,
@@ -174,13 +174,7 @@ const chartSubtitle = computed(() => {
 
 const formatDate = (dateStr: string): string => moment(dateStr).format('MMM D')
 
-const formatAxisCurrency = (value: number): string =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 3,
-    maximumFractionDigits: 3,
-  }).format(value)
+const formatAxisCurrency = (value: number): string => useCostCurrencyFormat(value, 3)
 
 function onMetricTypeChange(value: KiutSelectValue): void {
   if (value !== 'per_conversation' && value !== 'per_interaction') return
@@ -313,7 +307,7 @@ const chartOptions = computed(() => {
               label += ': ';
             }
             if (context.parsed.y !== null) {
-              label += useCurrencyFormat(context.parsed.y);
+              label += useCostCurrencyFormat(context.parsed.y);
             }
             return label;
           }

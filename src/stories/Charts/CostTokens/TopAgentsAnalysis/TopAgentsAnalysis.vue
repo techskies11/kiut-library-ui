@@ -49,7 +49,7 @@ import { computed, toRef } from 'vue'
 import BarChart from '../../Bar/ChartBar.vue'
 import ChartMetricContainer from '../../Utils/ChartMetricContainer/ChartMetricContainer.vue'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
-import { useCurrencyFormat } from '../../../../plugins/numberFormat'
+import { useCostCurrencyFormat } from '../../../../plugins/numberFormat'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
 import { normalizeAgentDisplayName } from '../../../../utils/agentDisplayName'
 import { chartFontFamily } from '../../chartInterFont'
@@ -200,11 +200,11 @@ const costChartOptions = computed(() => {
             if (!agent) return 'No data';
             
             return [
-              `Total Cost: ${useCurrencyFormat(agent.total_cost)}`,
-              `Input Cost: ${useCurrencyFormat(agent.total_input_tokens_cost)}`,
-              `Output Cost: ${useCurrencyFormat(agent.total_output_tokens_cost)}`,
-              `Cache Read: ${useCurrencyFormat(agent.total_read_tokens_cost)}`,
-              `Cache Write: ${useCurrencyFormat(agent.total_write_tokens_cost)}`,
+              `Total Cost: ${useCostCurrencyFormat(agent.total_cost)}`,
+              `Input Cost: ${useCostCurrencyFormat(agent.total_input_tokens_cost)}`,
+              `Output Cost: ${useCostCurrencyFormat(agent.total_output_tokens_cost)}`,
+              `Cache Read: ${useCostCurrencyFormat(agent.total_read_tokens_cost)}`,
+              `Cache Write: ${useCostCurrencyFormat(agent.total_write_tokens_cost)}`,
             ];
           }
         }
@@ -233,7 +233,7 @@ const costChartOptions = computed(() => {
           color: colors.value.textSecondary,
           padding: 8,
           callback: function(value: any) {
-            return useCurrencyFormat(value);
+            return useCostCurrencyFormat(value);
           }
         }
       }

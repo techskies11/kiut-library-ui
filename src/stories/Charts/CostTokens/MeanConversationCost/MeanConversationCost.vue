@@ -45,6 +45,7 @@
 import { computed, ref, toRef } from 'vue'
 import CardMetric from '../../Utils/CardMetric/CardMetric.vue'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
+import { useCostCurrencyFormat } from '../../../../plugins/numberFormat'
 
 const DEFAULT_LABEL = 'Avg cost per conversation'
 const DEFAULT_TOOLTIP =
@@ -83,13 +84,8 @@ const { isDark } = useThemeDetection(toRef(props, 'theme'))
 
 const formattedMean = computed(() => {
   const value = props.mean
-  const fractionDigits = Math.abs(value) < 1 ? 3 : 2
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  }).format(value)
+  const baseDigits = Math.abs(value) < 1 ? 3 : 2
+  return useCostCurrencyFormat(value, baseDigits)
 })
 
 const hasPreviousData = computed(

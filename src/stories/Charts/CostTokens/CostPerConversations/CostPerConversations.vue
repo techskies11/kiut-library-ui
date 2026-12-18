@@ -33,10 +33,10 @@
             title="Total Conversations"
             :value="useNumberFormat(totalConversations)"
           />
-          <CardInfo title="Total Cost" :value="useCurrencyFormat(totalCost)" />
+          <CardInfo title="Total Cost" :value="useCostCurrencyFormat(totalCost)" />
           <CardInfo
             title="Avg Cost / Conv."
-            :value="useCurrencyFormat(avgCostPerConversation)"
+            :value="useCostCurrencyFormat(avgCostPerConversation)"
           />
         </footer>
       </section>
@@ -64,7 +64,7 @@ import ChartMetricContainer from '../../Utils/ChartMetricContainer/ChartMetricCo
 import { CardInfo } from '../../Utils/CardInfo'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
 import { FooterExport, type ExportFormat } from '../../Utils/FooterExport'
-import { useCurrencyFormat, useNumberFormat } from '../../../../plugins/numberFormat'
+import { useCostCurrencyFormat, useNumberFormat } from '../../../../plugins/numberFormat'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
 import { normalizeAgentDisplayName } from '../../../../utils/agentDisplayName'
 import { chartFontFamily } from '../../chartInterFont'
@@ -270,9 +270,9 @@ const chartOptions = computed(() => {
           label: function(context: any) {
             const agent = topAgents.value[context.dataIndex];
             return [
-              `Cost: ${useCurrencyFormat(context.parsed.x)}`,
+              `Cost: ${useCostCurrencyFormat(context.parsed.x)}`,
               `Conversations: ${useNumberFormat(agent.conversations)}`,
-              `Total Cost: ${useCurrencyFormat(agent.total_cost)}`
+              `Total Cost: ${useCostCurrencyFormat(agent.total_cost)}`
             ];
           }
         }
@@ -293,7 +293,7 @@ const chartOptions = computed(() => {
           color: colors.value.textSecondary,
           padding: 8,
           callback: function(value: any) {
-            return useCurrencyFormat(value);
+            return useCostCurrencyFormat(value);
           }
         }
       },

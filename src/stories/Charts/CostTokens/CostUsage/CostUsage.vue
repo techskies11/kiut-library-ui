@@ -78,7 +78,7 @@ import ChartMetricContainer from "../../Utils/ChartMetricContainer/ChartMetricCo
 import CardInfo from "../../Utils/CardInfo/CardInfo.vue";
 import { ChartBarIcon } from "@heroicons/vue/24/outline";
 import { type ExportFormat } from "../../Utils/FooterExport";
-import { useCurrencyFormat } from "../../../../plugins/numberFormat";
+import { useCostCurrencyFormat } from "../../../../plugins/numberFormat";
 import {
   useThemeDetection,
   type Theme,
@@ -147,12 +147,7 @@ const costColors = {
   cache_write: "#fb923c",
 };
 
-const formatCompactUsd = (value: number): string =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value);
+const formatCompactUsd = (value: number): string => useCostCurrencyFormat(value, 0);
 
 const totalInputCost = computed(() => {
   const costsData = props.data?.costs_by_day || {};
@@ -316,7 +311,7 @@ const chartOptions = computed(() => {
               label += ": ";
             }
             if (context.parsed.y !== null) {
-              label += useCurrencyFormat(context.parsed.y);
+              label += useCostCurrencyFormat(context.parsed.y);
             }
             return label;
           },
