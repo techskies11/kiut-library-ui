@@ -1,8 +1,8 @@
-import { defineComponent as le, shallowRef as Ol, h as at, ref as X, onMounted as lt, onUnmounted as bt, watch as Ee, toRaw as Jo, nextTick as Qe, version as Ec, isProxy as Vl, computed as C, toRef as Te, openBlock as h, createElementBlock as x, normalizeStyle as Ie, createVNode as V, unref as L, createElementVNode as c, Fragment as re, renderList as ge, normalizeClass as K, toDisplayString as T, createCommentVNode as E, onBeforeUnmount as Nl, createStaticVNode as es, useSlots as Rn, renderSlot as we, Transition as Ct, withCtx as I, Comment as Pc, createBlock as Y, resolveDynamicComponent as nt, createTextVNode as Pe, Teleport as ga, withDirectives as it, withModifiers as Fe, vModelText as sa, vShow as Gt, mergeProps as ht, useCssVars as Fc, createSlots as Rt, useAttrs as In, withKeys as Sa, inject as zl } from "vue";
+import { defineComponent as le, shallowRef as Ol, h as nt, ref as X, onMounted as rt, onUnmounted as bt, watch as Ee, toRaw as Jo, nextTick as Je, version as Pc, isProxy as Vl, computed as C, toRef as Te, openBlock as h, createElementBlock as x, normalizeStyle as Ie, createVNode as V, unref as L, createElementVNode as c, Fragment as re, renderList as pe, normalizeClass as K, toDisplayString as T, createCommentVNode as E, onBeforeUnmount as Nl, createStaticVNode as es, useSlots as Rn, renderSlot as we, Transition as Ct, withCtx as I, Comment as Fc, createBlock as Y, resolveDynamicComponent as ot, createTextVNode as Pe, Teleport as pa, withDirectives as lt, withModifiers as Fe, vModelText as sa, vShow as Gt, mergeProps as ht, useCssVars as Oc, createSlots as Rt, useAttrs as In, withKeys as Sa, inject as zl } from "vue";
 import * as Vs from "echarts/core";
-import { TooltipComponent as Oc, TitleComponent as Vc } from "echarts/components";
-import { SankeyChart as Nc } from "echarts/charts";
-import { CanvasRenderer as zc } from "echarts/renderers";
+import { TooltipComponent as Vc, TitleComponent as Nc } from "echarts/components";
+import { SankeyChart as zc } from "echarts/charts";
+import { CanvasRenderer as jc } from "echarts/renderers";
 import Ne from "moment";
 function En(e) {
   return e + 0.5 | 0;
@@ -20,8 +20,8 @@ function ha(e) {
 function Ns(e) {
   return _a(En(e * 100), 0, 100);
 }
-const Ut = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, a: 10, b: 11, c: 12, d: 13, e: 14, f: 15 }, ts = [..."0123456789ABCDEF"], jc = (e) => ts[e & 15], Hc = (e) => ts[(e & 240) >> 4] + ts[e & 15], Fn = (e) => (e & 240) >> 4 === (e & 15), Wc = (e) => Fn(e.r) && Fn(e.g) && Fn(e.b) && Fn(e.a);
-function Kc(e) {
+const Ut = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, a: 10, b: 11, c: 12, d: 13, e: 14, f: 15 }, ts = [..."0123456789ABCDEF"], Hc = (e) => ts[e & 15], Wc = (e) => ts[(e & 240) >> 4] + ts[e & 15], Fn = (e) => (e & 240) >> 4 === (e & 15), Kc = (e) => Fn(e.r) && Fn(e.g) && Fn(e.b) && Fn(e.a);
+function Uc(e) {
   var a = e.length, t;
   return e[0] === "#" && (a === 4 || a === 5 ? t = {
     r: 255 & Ut[e[1]] * 17,
@@ -35,34 +35,34 @@ function Kc(e) {
     a: a === 9 ? Ut[e[7]] << 4 | Ut[e[8]] : 255
   })), t;
 }
-const Uc = (e, a) => e < 255 ? a(e) : "";
-function Yc(e) {
-  var a = Wc(e) ? jc : Hc;
-  return e ? "#" + a(e.r) + a(e.g) + a(e.b) + Uc(e.a, a) : void 0;
+const Yc = (e, a) => e < 255 ? a(e) : "";
+function qc(e) {
+  var a = Kc(e) ? Hc : Wc;
+  return e ? "#" + a(e.r) + a(e.g) + a(e.b) + Yc(e.a, a) : void 0;
 }
-const qc = /^(hsla?|hwb|hsv)\(\s*([-+.e\d]+)(?:deg)?[\s,]+([-+.e\d]+)%[\s,]+([-+.e\d]+)%(?:[\s,]+([-+.e\d]+)(%)?)?\s*\)$/;
+const Gc = /^(hsla?|hwb|hsv)\(\s*([-+.e\d]+)(?:deg)?[\s,]+([-+.e\d]+)%[\s,]+([-+.e\d]+)%(?:[\s,]+([-+.e\d]+)(%)?)?\s*\)$/;
 function jl(e, a, t) {
   const n = a * Math.min(t, 1 - t), o = (s, i = (s + e / 30) % 12) => t - n * Math.max(Math.min(i - 3, 9 - i, 1), -1);
   return [o(0), o(8), o(4)];
 }
-function Gc(e, a, t) {
+function Xc(e, a, t) {
   const n = (o, s = (o + e / 60) % 6) => t - t * a * Math.max(Math.min(s, 4 - s, 1), 0);
   return [n(5), n(3), n(1)];
 }
-function Xc(e, a, t) {
+function Zc(e, a, t) {
   const n = jl(e, 1, 0.5);
   let o;
   for (a + t > 1 && (o = 1 / (a + t), a *= o, t *= o), o = 0; o < 3; o++)
     n[o] *= 1 - a - t, n[o] += a;
   return n;
 }
-function Zc(e, a, t, n, o) {
+function Qc(e, a, t, n, o) {
   return e === o ? (a - t) / n + (a < t ? 6 : 0) : a === o ? (t - e) / n + 2 : (e - a) / n + 4;
 }
 function us(e) {
   const t = e.r / 255, n = e.g / 255, o = e.b / 255, s = Math.max(t, n, o), i = Math.min(t, n, o), l = (s + i) / 2;
   let r, d, u;
-  return s !== i && (u = s - i, d = l > 0.5 ? u / (2 - s - i) : u / (s + i), r = Zc(t, n, o, u, s), r = r * 60 + 0.5), [r | 0, d || 0, l];
+  return s !== i && (u = s - i, d = l > 0.5 ? u / (2 - s - i) : u / (s + i), r = Qc(t, n, o, u, s), r = r * 60 + 0.5), [r | 0, d || 0, l];
 }
 function hs(e, a, t, n) {
   return (Array.isArray(a) ? e(a[0], a[1], a[2]) : e(a, t, n)).map($a);
@@ -70,34 +70,34 @@ function hs(e, a, t, n) {
 function fs(e, a, t) {
   return hs(jl, e, a, t);
 }
-function Qc(e, a, t) {
-  return hs(Xc, e, a, t);
-}
 function Jc(e, a, t) {
-  return hs(Gc, e, a, t);
+  return hs(Zc, e, a, t);
+}
+function ed(e, a, t) {
+  return hs(Xc, e, a, t);
 }
 function Hl(e) {
   return (e % 360 + 360) % 360;
 }
-function ed(e) {
-  const a = qc.exec(e);
+function td(e) {
+  const a = Gc.exec(e);
   let t = 255, n;
   if (!a)
     return;
   a[5] !== n && (t = a[6] ? fn(+a[5]) : $a(+a[5]));
   const o = Hl(+a[2]), s = +a[3] / 100, i = +a[4] / 100;
-  return a[1] === "hwb" ? n = Qc(o, s, i) : a[1] === "hsv" ? n = Jc(o, s, i) : n = fs(o, s, i), {
+  return a[1] === "hwb" ? n = Jc(o, s, i) : a[1] === "hsv" ? n = ed(o, s, i) : n = fs(o, s, i), {
     r: n[0],
     g: n[1],
     b: n[2],
     a: t
   };
 }
-function td(e, a) {
+function ad(e, a) {
   var t = us(e);
   t[0] = Hl(t[0] + a), t = fs(t), e.r = t[0], e.g = t[1], e.b = t[2];
 }
-function ad(e) {
+function nd(e) {
   if (!e)
     return;
   const a = us(e), t = a[0], n = Ns(a[1]), o = Ns(a[2]);
@@ -281,7 +281,7 @@ const zs = {
   Lw: "ffff00",
   LwgYF: "9acd32"
 };
-function nd() {
+function od() {
   const e = {}, a = Object.keys(js), t = Object.keys(zs);
   let n, o, s, i, l;
   for (n = 0; n < a.length; n++) {
@@ -292,8 +292,8 @@ function nd() {
   return e;
 }
 let On;
-function od(e) {
-  On || (On = nd(), On.transparent = [0, 0, 0, 0]);
+function sd(e) {
+  On || (On = od(), On.transparent = [0, 0, 0, 0]);
   const a = On[e.toLowerCase()];
   return a && {
     r: a[0],
@@ -302,9 +302,9 @@ function od(e) {
     a: a.length === 4 ? a[3] : 255
   };
 }
-const sd = /^rgba?\(\s*([-+.\d]+)(%)?[\s,]+([-+.e\d]+)(%)?[\s,]+([-+.e\d]+)(%)?(?:[\s,/]+([-+.e\d]+)(%)?)?\s*\)$/;
-function id(e) {
-  const a = sd.exec(e);
+const id = /^rgba?\(\s*([-+.\d]+)(%)?[\s,]+([-+.e\d]+)(%)?[\s,]+([-+.e\d]+)(%)?(?:[\s,/]+([-+.e\d]+)(%)?)?\s*\)$/;
+function ld(e) {
+  const a = id.exec(e);
   let t = 255, n, o, s;
   if (a) {
     if (a[7] !== n) {
@@ -319,11 +319,11 @@ function id(e) {
     };
   }
 }
-function ld(e) {
+function rd(e) {
   return e && (e.a < 255 ? `rgba(${e.r}, ${e.g}, ${e.b}, ${ha(e.a)})` : `rgb(${e.r}, ${e.g}, ${e.b})`);
 }
 const Do = (e) => e <= 31308e-7 ? e * 12.92 : Math.pow(e, 1 / 2.4) * 1.055 - 0.055, Ha = (e) => e <= 0.04045 ? e / 12.92 : Math.pow((e + 0.055) / 1.055, 2.4);
-function rd(e, a, t) {
+function cd(e, a, t) {
   const n = Ha(ha(e.r)), o = Ha(ha(e.g)), s = Ha(ha(e.b));
   return {
     r: $a(Do(n + t * (Ha(ha(a.r)) - n))),
@@ -345,8 +345,8 @@ function Hs(e) {
   var a = { r: 0, g: 0, b: 0, a: 255 };
   return Array.isArray(e) ? e.length >= 3 && (a = { r: e[0], g: e[1], b: e[2], a: 255 }, e.length > 3 && (a.a = $a(e[3]))) : (a = Wl(e, { r: 0, g: 0, b: 0, a: 1 }), a.a = $a(a.a)), a;
 }
-function cd(e) {
-  return e.charAt(0) === "r" ? id(e) : ed(e);
+function dd(e) {
+  return e.charAt(0) === "r" ? ld(e) : td(e);
 }
 class kn {
   constructor(a) {
@@ -354,7 +354,7 @@ class kn {
       return a;
     const t = typeof a;
     let n;
-    t === "object" ? n = Hs(a) : t === "string" && (n = Kc(a) || od(a) || cd(a)), this._rgb = n, this._valid = !!n;
+    t === "object" ? n = Hs(a) : t === "string" && (n = Uc(a) || sd(a) || dd(a)), this._rgb = n, this._valid = !!n;
   }
   get valid() {
     return this._valid;
@@ -367,13 +367,13 @@ class kn {
     this._rgb = Hs(a);
   }
   rgbString() {
-    return this._valid ? ld(this._rgb) : void 0;
+    return this._valid ? rd(this._rgb) : void 0;
   }
   hexString() {
-    return this._valid ? Yc(this._rgb) : void 0;
+    return this._valid ? qc(this._rgb) : void 0;
   }
   hslString() {
-    return this._valid ? ad(this._rgb) : void 0;
+    return this._valid ? nd(this._rgb) : void 0;
   }
   mix(a, t) {
     if (a) {
@@ -385,7 +385,7 @@ class kn {
     return this;
   }
   interpolate(a, t) {
-    return a && (this._rgb = rd(this._rgb, a._rgb, t)), this;
+    return a && (this._rgb = cd(this._rgb, a._rgb, t)), this;
   }
   clone() {
     return new kn(this.rgb);
@@ -422,19 +422,19 @@ class kn {
     return Vn(this._rgb, 1, -a), this;
   }
   rotate(a) {
-    return td(this._rgb, a), this;
+    return ad(this._rgb, a), this;
   }
 }
 function ca() {
 }
-const dd = /* @__PURE__ */ (() => {
+const ud = /* @__PURE__ */ (() => {
   let e = 0;
   return () => e++;
 })();
 function Ue(e) {
   return e == null;
 }
-function pt(e) {
+function gt(e) {
   if (Array.isArray && Array.isArray(e))
     return !0;
   const a = Object.prototype.toString.call(e);
@@ -452,14 +452,14 @@ function ea(e, a) {
 function Oe(e, a) {
   return typeof e > "u" ? a : e;
 }
-const ud = (e, a) => typeof e == "string" && e.endsWith("%") ? parseFloat(e) / 100 : +e / a, Kl = (e, a) => typeof e == "string" && e.endsWith("%") ? parseFloat(e) / 100 * a : +e;
-function tt(e, a, t) {
+const hd = (e, a) => typeof e == "string" && e.endsWith("%") ? parseFloat(e) / 100 : +e / a, Kl = (e, a) => typeof e == "string" && e.endsWith("%") ? parseFloat(e) / 100 * a : +e;
+function at(e, a, t) {
   if (e && typeof e.call == "function")
     return e.apply(t, a);
 }
 function Ye(e, a, t, n) {
   let o, s, i;
-  if (pt(e))
+  if (gt(e))
     for (s = e.length, o = 0; o < s; o++)
       a.call(t, e[o], o);
   else if (ze(e))
@@ -476,7 +476,7 @@ function io(e, a) {
   return !0;
 }
 function lo(e) {
-  if (pt(e))
+  if (gt(e))
     return e.map(lo);
   if (ze(e)) {
     const a = /* @__PURE__ */ Object.create(null), t = Object.keys(e), n = t.length;
@@ -494,20 +494,20 @@ function Ul(e) {
     "constructor"
   ].indexOf(e) === -1;
 }
-function hd(e, a, t, n) {
+function fd(e, a, t, n) {
   if (!Ul(e))
     return;
   const o = a[e], s = t[e];
   ze(o) && ze(s) ? xn(o, s, n) : a[e] = lo(s);
 }
 function xn(e, a, t) {
-  const n = pt(a) ? a : [
+  const n = gt(a) ? a : [
     a
   ], o = n.length;
   if (!ze(e))
     return e;
   t = t || {};
-  const s = t.merger || hd;
+  const s = t.merger || fd;
   let i;
   for (let l = 0; l < o; ++l) {
     if (i = n[l], !ze(i))
@@ -518,16 +518,16 @@ function xn(e, a, t) {
   }
   return e;
 }
-function pn(e, a) {
+function gn(e, a) {
   return xn(e, a, {
-    merger: fd
+    merger: md
   });
 }
-function fd(e, a, t) {
+function md(e, a, t) {
   if (!Ul(e))
     return;
   const n = a[e], o = t[e];
-  ze(n) && ze(o) ? pn(n, o) : Object.prototype.hasOwnProperty.call(a, e) || (a[e] = lo(o));
+  ze(n) && ze(o) ? gn(n, o) : Object.prototype.hasOwnProperty.call(a, e) || (a[e] = lo(o));
 }
 const Ws = {
   // Chart.helpers.core resolveObjectKey should resolve empty key to root object
@@ -536,7 +536,7 @@ const Ws = {
   x: (e) => e.x,
   y: (e) => e.y
 };
-function md(e) {
+function pd(e) {
   const a = e.split("."), t = [];
   let n = "";
   for (const o of a)
@@ -544,7 +544,7 @@ function md(e) {
   return t;
 }
 function gd(e) {
-  const a = md(e);
+  const a = pd(e);
   return (t) => {
     for (const n of a) {
       if (n === "")
@@ -568,10 +568,10 @@ const _n = (e) => typeof e < "u", Ma = (e) => typeof e == "function", Ks = (e, a
       return !1;
   return !0;
 };
-function pd(e) {
+function vd(e) {
   return e.type === "mouseup" || e.type === "click" || e.type === "contextmenu";
 }
-const qe = Math.PI, ot = 2 * qe, vd = ot + qe, ro = Number.POSITIVE_INFINITY, bd = qe / 180, xt = qe / 2, Da = qe / 4, Us = qe * 2 / 3, Yl = Math.log10, ia = Math.sign;
+const qe = Math.PI, st = 2 * qe, bd = st + qe, ro = Number.POSITIVE_INFINITY, yd = qe / 180, xt = qe / 2, Da = qe / 4, Us = qe * 2 / 3, Yl = Math.log10, ia = Math.sign;
 function vn(e, a, t) {
   return Math.abs(e - a) < t;
 }
@@ -581,24 +581,24 @@ function Ys(e) {
   const t = Math.pow(10, Math.floor(Yl(e))), n = e / t;
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * t;
 }
-function yd(e) {
+function kd(e) {
   const a = [], t = Math.sqrt(e);
   let n;
   for (n = 1; n < t; n++)
     e % n === 0 && (a.push(n), a.push(e / n));
   return t === (t | 0) && a.push(t), a.sort((o, s) => o - s).pop(), a;
 }
-function kd(e) {
+function xd(e) {
   return typeof e == "symbol" || typeof e == "object" && e !== null && !(Symbol.toPrimitive in e || "toString" in e || "valueOf" in e);
 }
 function wn(e) {
-  return !kd(e) && !isNaN(parseFloat(e)) && isFinite(e);
+  return !xd(e) && !isNaN(parseFloat(e)) && isFinite(e);
 }
-function xd(e, a) {
+function _d(e, a) {
   const t = Math.round(e);
   return t - a <= e && t + a >= e;
 }
-function _d(e, a, t) {
+function wd(e, a, t) {
   let n, o, s;
   for (n = 0, o = e.length; n < o; n++)
     s = e[n][t], isNaN(s) || (a.min = Math.min(a.min, s), a.max = Math.max(a.max, s));
@@ -606,7 +606,7 @@ function _d(e, a, t) {
 function fa(e) {
   return e * (qe / 180);
 }
-function wd(e) {
+function Cd(e) {
   return e * (180 / qe);
 }
 function qs(e) {
@@ -620,7 +620,7 @@ function qs(e) {
 function ql(e, a) {
   const t = a.x - e.x, n = a.y - e.y, o = Math.sqrt(t * t + n * n);
   let s = Math.atan2(n, t);
-  return s < -0.5 * qe && (s += ot), {
+  return s < -0.5 * qe && (s += st), {
     angle: s,
     distance: o
   };
@@ -628,11 +628,11 @@ function ql(e, a) {
 function as(e, a) {
   return Math.sqrt(Math.pow(a.x - e.x, 2) + Math.pow(a.y - e.y, 2));
 }
-function Cd(e, a) {
-  return (e - a + vd) % ot - qe;
+function $d(e, a) {
+  return (e - a + bd) % st - qe;
 }
 function Ht(e) {
-  return (e % ot + ot) % ot;
+  return (e % st + st) % st;
 }
 function Cn(e, a, t, n) {
   const o = Ht(e), s = Ht(a), i = Ht(t), l = Ht(s - o), r = Ht(i - o), d = Ht(o - s), u = Ht(o - i);
@@ -641,13 +641,13 @@ function Cn(e, a, t, n) {
 function Tt(e, a, t) {
   return Math.max(a, Math.min(t, e));
 }
-function $d(e) {
+function Sd(e) {
   return Tt(e, -32768, 32767);
 }
 function ma(e, a, t, n = 1e-6) {
   return e >= Math.min(a, t) - n && e <= Math.max(a, t) + n;
 }
-function gs(e, a, t) {
+function ps(e, a, t) {
   t = t || ((i) => e[i] < a);
   let n = e.length - 1, o = 0, s;
   for (; n - o > 1; )
@@ -657,11 +657,11 @@ function gs(e, a, t) {
     hi: n
   };
 }
-const Ia = (e, a, t, n) => gs(e, t, n ? (o) => {
+const Ia = (e, a, t, n) => ps(e, t, n ? (o) => {
   const s = e[o][a];
   return s < t || s === t && e[o + 1][a] === t;
-} : (o) => e[o][a] < t), Sd = (e, a, t) => gs(e, t, (n) => e[n][a] >= t);
-function Md(e, a, t) {
+} : (o) => e[o][a] < t), Md = (e, a, t) => ps(e, t, (n) => e[n][a] >= t);
+function Td(e, a, t) {
   let n = 0, o = e.length;
   for (; n < o && e[n] < a; )
     n++;
@@ -676,7 +676,7 @@ const Gl = [
   "splice",
   "unshift"
 ];
-function Td(e, a) {
+function Dd(e, a) {
   if (e._chartjs) {
     e._chartjs.listeners.push(a);
     return;
@@ -729,19 +729,19 @@ function Ql(e, a) {
     }));
   };
 }
-function Dd(e, a) {
+function Ad(e, a) {
   let t;
   return function(...n) {
     return a ? (clearTimeout(t), t = setTimeout(e, a, n)) : e.apply(this, n), a;
   };
 }
-const ps = (e) => e === "start" ? "left" : e === "end" ? "right" : "center", Mt = (e, a, t) => e === "start" ? a : e === "end" ? t : (a + t) / 2, Ad = (e, a, t, n) => e === (n ? "left" : "right") ? t : e === "center" ? (a + t) / 2 : a;
-function Bd(e, a, t) {
+const gs = (e) => e === "start" ? "left" : e === "end" ? "right" : "center", Mt = (e, a, t) => e === "start" ? a : e === "end" ? t : (a + t) / 2, Bd = (e, a, t, n) => e === (n ? "left" : "right") ? t : e === "center" ? (a + t) / 2 : a;
+function Ld(e, a, t) {
   const n = a.length;
   let o = 0, s = n;
   if (e._sorted) {
-    const { iScale: i, vScale: l, _parsed: r } = e, d = e.dataset && e.dataset.options ? e.dataset.options.spanGaps : null, u = i.axis, { min: m, max: f, minDefined: p, maxDefined: g } = i.getUserBounds();
-    if (p) {
+    const { iScale: i, vScale: l, _parsed: r } = e, d = e.dataset && e.dataset.options ? e.dataset.options.spanGaps : null, u = i.axis, { min: m, max: f, minDefined: g, maxDefined: p } = i.getUserBounds();
+    if (g) {
       if (o = Math.min(
         // @ts-expect-error Need to type _parsed
         Ia(r, u, m).lo,
@@ -753,7 +753,7 @@ function Bd(e, a, t) {
       }
       o = Tt(o, 0, n - 1);
     }
-    if (g) {
+    if (p) {
       let y = Math.max(
         // @ts-expect-error Need to type _parsed
         Ia(r, i.axis, f, !0).hi + 1,
@@ -773,7 +773,7 @@ function Bd(e, a, t) {
     count: s
   };
 }
-function Ld(e) {
+function Rd(e) {
   const { xScale: a, yScale: t, _scaleRanges: n } = e, o = {
     xmin: a.min,
     xmax: a.max,
@@ -785,7 +785,7 @@ function Ld(e) {
   const s = n.xmin !== a.min || n.xmax !== a.max || n.ymin !== t.min || n.ymax !== t.max;
   return Object.assign(n, o), s;
 }
-const Nn = (e) => e === 0 || e === 1, Xs = (e, a, t) => -(Math.pow(2, 10 * (e -= 1)) * Math.sin((e - a) * ot / t)), Zs = (e, a, t) => Math.pow(2, -10 * e) * Math.sin((e - a) * ot / t) + 1, bn = {
+const Nn = (e) => e === 0 || e === 1, Xs = (e, a, t) => -(Math.pow(2, 10 * (e -= 1)) * Math.sin((e - a) * st / t)), Zs = (e, a, t) => Math.pow(2, -10 * e) * Math.sin((e - a) * st / t) + 1, bn = {
   linear: (e) => e,
   easeInQuad: (e) => e * e,
   easeOutQuad: (e) => -e * (e - 2),
@@ -842,18 +842,18 @@ function Qs(e) {
 function Ao(e) {
   return vs(e) ? e : new kn(e).saturate(0.5).darken(0.1).hexString();
 }
-const Rd = [
+const Id = [
   "x",
   "y",
   "borderWidth",
   "radius",
   "tension"
-], Id = [
+], Ed = [
   "color",
   "borderColor",
   "backgroundColor"
 ];
-function Ed(e) {
+function Pd(e) {
   e.set("animation", {
     delay: void 0,
     duration: 1e3,
@@ -870,11 +870,11 @@ function Ed(e) {
   }), e.set("animations", {
     colors: {
       type: "color",
-      properties: Id
+      properties: Ed
     },
     numbers: {
       type: "number",
-      properties: Rd
+      properties: Id
     }
   }), e.describe("animations", {
     _fallback: "animation"
@@ -914,7 +914,7 @@ function Ed(e) {
     }
   });
 }
-function Pd(e) {
+function Fd(e) {
   e.set("layout", {
     autoPadding: !0,
     padding: {
@@ -926,18 +926,18 @@ function Pd(e) {
   });
 }
 const Js = /* @__PURE__ */ new Map();
-function Fd(e, a) {
+function Od(e, a) {
   a = a || {};
   const t = e + JSON.stringify(a);
   let n = Js.get(t);
   return n || (n = new Intl.NumberFormat(e, a), Js.set(t, n)), n;
 }
 function bs(e, a, t) {
-  return Fd(a, t).format(e);
+  return Od(a, t).format(e);
 }
-const Od = {
+const Vd = {
   values(e) {
-    return pt(e) ? e : "" + e;
+    return gt(e) ? e : "" + e;
   },
   numeric(e, a, t) {
     if (e === 0)
@@ -946,7 +946,7 @@ const Od = {
     let o, s = e;
     if (t.length > 1) {
       const d = Math.max(Math.abs(t[0].value), Math.abs(t[t.length - 1].value));
-      (d < 1e-4 || d > 1e15) && (o = "scientific"), s = Vd(e, t);
+      (d < 1e-4 || d > 1e15) && (o = "scientific"), s = Nd(e, t);
     }
     const i = Yl(Math.abs(s)), l = isNaN(i) ? 1 : Math.max(Math.min(-1 * Math.floor(i), 20), 0), r = {
       notation: o,
@@ -956,14 +956,14 @@ const Od = {
     return Object.assign(r, this.options.ticks.format), bs(e, n, r);
   }
 };
-function Vd(e, a) {
+function Nd(e, a) {
   let t = a.length > 3 ? a[2].value - a[1].value : a[1].value - a[0].value;
   return Math.abs(t) >= 1 && e !== Math.floor(e) && (t = e - Math.floor(e)), t;
 }
 var Jl = {
-  formatters: Od
+  formatters: Vd
 };
-function Nd(e) {
+function zd(e) {
   e.set("scale", {
     display: !0,
     offset: !1,
@@ -1041,7 +1041,7 @@ function yn(e, a) {
 function Bo(e, a, t) {
   return typeof a == "string" ? xn(yn(e, a), t) : xn(yn(e, ""), a);
 }
-class zd {
+class jd {
   constructor(a, t) {
     this.animation = void 0, this.backgroundColor = "rgba(0,0,0,0.1)", this.borderColor = "rgba(0,0,0,0.1)", this.color = "#666", this.datasets = {}, this.devicePixelRatio = (n) => n.chart.platform.getDevicePixelRatio(), this.elements = {}, this.events = [
       "mousemove",
@@ -1096,7 +1096,7 @@ class zd {
     a.forEach((t) => t(this));
   }
 }
-var ft = /* @__PURE__ */ new zd({
+var ft = /* @__PURE__ */ new jd({
   _scriptable: (e) => !e.startsWith("on"),
   _indexable: (e) => e !== "events",
   hover: {
@@ -1107,11 +1107,11 @@ var ft = /* @__PURE__ */ new zd({
     _indexable: !1
   }
 }, [
-  Ed,
   Pd,
-  Nd
+  Fd,
+  zd
 ]);
-function jd(e) {
+function Hd(e) {
   return !e || Ue(e.size) || Ue(e.family) ? null : (e.style ? e.style + " " : "") + (e.weight ? e.weight + " " : "") + e.size + "px " + e.family;
 }
 function ei(e, a, t, n, o) {
@@ -1130,17 +1130,17 @@ function os(e, a, t, n) {
 }
 function er(e, a, t, n, o) {
   let s, i, l, r, d, u, m, f;
-  const p = a.pointStyle, g = a.rotation, y = a.radius;
-  let k = (g || 0) * bd;
-  if (p && typeof p == "object" && (s = p.toString(), s === "[object HTMLImageElement]" || s === "[object HTMLCanvasElement]")) {
-    e.save(), e.translate(t, n), e.rotate(k), e.drawImage(p, -p.width / 2, -p.height / 2, p.width, p.height), e.restore();
+  const g = a.pointStyle, p = a.rotation, y = a.radius;
+  let k = (p || 0) * yd;
+  if (g && typeof g == "object" && (s = g.toString(), s === "[object HTMLImageElement]" || s === "[object HTMLCanvasElement]")) {
+    e.save(), e.translate(t, n), e.rotate(k), e.drawImage(g, -g.width / 2, -g.height / 2, g.width, g.height), e.restore();
     return;
   }
   if (!(isNaN(y) || y <= 0)) {
-    switch (e.beginPath(), p) {
+    switch (e.beginPath(), g) {
       // Default includes circle
       default:
-        o ? e.ellipse(t, n, o / 2, y, 0, 0, ot) : e.arc(t, n, y, 0, ot), e.closePath();
+        o ? e.ellipse(t, n, o / 2, y, 0, 0, st) : e.arc(t, n, y, 0, st), e.closePath();
         break;
       case "triangle":
         u = o ? o / 2 : y, e.moveTo(t + Math.sin(k) * u, n - Math.cos(k) * y), k += Us, e.lineTo(t + Math.sin(k) * u, n - Math.cos(k) * y), k += Us, e.lineTo(t + Math.sin(k) * u, n - Math.cos(k) * y), e.closePath();
@@ -1149,7 +1149,7 @@ function er(e, a, t, n, o) {
         d = y * 0.516, r = y - d, i = Math.cos(k + Da) * r, m = Math.cos(k + Da) * (o ? o / 2 - d : r), l = Math.sin(k + Da) * r, f = Math.sin(k + Da) * (o ? o / 2 - d : r), e.arc(t - m, n - l, d, k - qe, k - xt), e.arc(t + f, n - i, d, k - xt, k), e.arc(t + m, n + l, d, k, k + xt), e.arc(t - f, n + i, d, k + xt, k + qe), e.closePath();
         break;
       case "rect":
-        if (!g) {
+        if (!p) {
           r = Math.SQRT1_2 * y, u = o ? o / 2 : r, e.rect(t - u, n - r, 2 * u, 2 * r);
           break;
         }
@@ -1189,7 +1189,7 @@ function vo(e, a) {
 function bo(e) {
   e.restore();
 }
-function Hd(e, a, t, n, o) {
+function Wd(e, a, t, n, o) {
   if (!a)
     return e.lineTo(t.x, t.y);
   if (o === "middle") {
@@ -1198,40 +1198,40 @@ function Hd(e, a, t, n, o) {
   } else o === "after" != !!n ? e.lineTo(a.x, t.y) : e.lineTo(t.x, a.y);
   e.lineTo(t.x, t.y);
 }
-function Wd(e, a, t, n) {
+function Kd(e, a, t, n) {
   if (!a)
     return e.lineTo(t.x, t.y);
   e.bezierCurveTo(n ? a.cp1x : a.cp2x, n ? a.cp1y : a.cp2y, n ? t.cp2x : t.cp1x, n ? t.cp2y : t.cp1y, t.x, t.y);
 }
-function Kd(e, a) {
+function Ud(e, a) {
   a.translation && e.translate(a.translation[0], a.translation[1]), Ue(a.rotation) || e.rotate(a.rotation), a.color && (e.fillStyle = a.color), a.textAlign && (e.textAlign = a.textAlign), a.textBaseline && (e.textBaseline = a.textBaseline);
 }
-function Ud(e, a, t, n, o) {
+function Yd(e, a, t, n, o) {
   if (o.strikethrough || o.underline) {
     const s = e.measureText(n), i = a - s.actualBoundingBoxLeft, l = a + s.actualBoundingBoxRight, r = t - s.actualBoundingBoxAscent, d = t + s.actualBoundingBoxDescent, u = o.strikethrough ? (r + d) / 2 : d;
     e.strokeStyle = e.fillStyle, e.beginPath(), e.lineWidth = o.decorationWidth || 2, e.moveTo(i, u), e.lineTo(l, u), e.stroke();
   }
 }
-function Yd(e, a) {
+function qd(e, a) {
   const t = e.fillStyle;
   e.fillStyle = a.color, e.fillRect(a.left, a.top, a.width, a.height), e.fillStyle = t;
 }
 function Sn(e, a, t, n, o, s = {}) {
-  const i = pt(a) ? a : [
+  const i = gt(a) ? a : [
     a
   ], l = s.strokeWidth > 0 && s.strokeColor !== "";
   let r, d;
-  for (e.save(), e.font = o.string, Kd(e, s), r = 0; r < i.length; ++r)
-    d = i[r], s.backdrop && Yd(e, s.backdrop), l && (s.strokeColor && (e.strokeStyle = s.strokeColor), Ue(s.strokeWidth) || (e.lineWidth = s.strokeWidth), e.strokeText(d, t, n, s.maxWidth)), e.fillText(d, t, n, s.maxWidth), Ud(e, t, n, d, s), n += Number(o.lineHeight);
+  for (e.save(), e.font = o.string, Ud(e, s), r = 0; r < i.length; ++r)
+    d = i[r], s.backdrop && qd(e, s.backdrop), l && (s.strokeColor && (e.strokeStyle = s.strokeColor), Ue(s.strokeWidth) || (e.lineWidth = s.strokeWidth), e.strokeText(d, t, n, s.maxWidth)), e.fillText(d, t, n, s.maxWidth), Yd(e, t, n, d, s), n += Number(o.lineHeight);
   e.restore();
 }
 function co(e, a) {
   const { x: t, y: n, w: o, h: s, radius: i } = a;
   e.arc(t + i.topLeft, n + i.topLeft, i.topLeft, 1.5 * qe, qe, !0), e.lineTo(t, n + s - i.bottomLeft), e.arc(t + i.bottomLeft, n + s - i.bottomLeft, i.bottomLeft, qe, xt, !0), e.lineTo(t + o - i.bottomRight, n + s), e.arc(t + o - i.bottomRight, n + s - i.bottomRight, i.bottomRight, xt, 0, !0), e.lineTo(t + o, n + i.topRight), e.arc(t + o - i.topRight, n + i.topRight, i.topRight, 0, -xt, !0), e.lineTo(t + i.topLeft, n);
 }
-const qd = /^(normal|(\d+(?:\.\d+)?)(px|em|%)?)$/, Gd = /^(normal|italic|initial|inherit|unset|(oblique( -?[0-9]?[0-9]deg)?))$/;
-function Xd(e, a) {
-  const t = ("" + e).match(qd);
+const Gd = /^(normal|(\d+(?:\.\d+)?)(px|em|%)?)$/, Xd = /^(normal|italic|initial|inherit|unset|(oblique( -?[0-9]?[0-9]deg)?))$/;
+function Zd(e, a) {
+  const t = ("" + e).match(Gd);
   if (!t || t[1] === "normal")
     return a * 1.2;
   switch (e = +t[2], t[3]) {
@@ -1243,11 +1243,11 @@ function Xd(e, a) {
   }
   return a * e;
 }
-const Zd = (e) => +e || 0;
+const Qd = (e) => +e || 0;
 function ys(e, a) {
   const t = {}, n = ze(a), o = n ? Object.keys(a) : a, s = ze(e) ? n ? (i) => Oe(e[i], e[a[i]]) : (i) => e[i] : () => e;
   for (const i of o)
-    t[i] = Zd(s(i));
+    t[i] = Qd(s(i));
   return t;
 }
 function tr(e) {
@@ -1275,16 +1275,16 @@ function Dt(e, a) {
   let t = Oe(e.size, a.size);
   typeof t == "string" && (t = parseInt(t, 10));
   let n = Oe(e.style, a.style);
-  n && !("" + n).match(Gd) && (console.warn('Invalid font style specified: "' + n + '"'), n = void 0);
+  n && !("" + n).match(Xd) && (console.warn('Invalid font style specified: "' + n + '"'), n = void 0);
   const o = {
     family: Oe(e.family, a.family),
-    lineHeight: Xd(Oe(e.lineHeight, a.lineHeight), t),
+    lineHeight: Zd(Oe(e.lineHeight, a.lineHeight), t),
     size: t,
     style: n,
     weight: Oe(e.weight, a.weight),
     string: ""
   };
-  return o.string = jd(o), o;
+  return o.string = Hd(o), o;
 }
 function zn(e, a, t, n) {
   let o, s, i;
@@ -1292,7 +1292,7 @@ function zn(e, a, t, n) {
     if (i = e[o], i !== void 0 && i !== void 0)
       return i;
 }
-function Qd(e, a, t) {
+function Jd(e, a, t) {
   const { min: n, max: o } = e, s = Kl(a, (o - n) / 2), i = (l, r) => t && l === 0 ? 0 : l + r;
   return {
     min: i(n, -Math.abs(s)),
@@ -1330,7 +1330,7 @@ function ks(e, a = [
     * A trap for getting property values.
     */
     get(l, r) {
-      return nr(l, r, () => iu(r, a, e, l));
+      return nr(l, r, () => lu(r, a, e, l));
     },
     /**
     * A trap for Object.getOwnPropertyDescriptor.
@@ -1388,7 +1388,7 @@ function en(e, a, t, n) {
     * A trap for getting property values.
     */
     get(s, i, l) {
-      return nr(s, i, () => eu(s, i, l));
+      return nr(s, i, () => tu(s, i, l));
     },
     /**
     * A trap for Object.getOwnPropertyDescriptor.
@@ -1439,19 +1439,19 @@ function ar(e, a = {
     isIndexable: Ma(n) ? n : () => n
   };
 }
-const Jd = (e, a) => e ? e + ms(a) : a, xs = (e, a) => ze(a) && e !== "adapters" && (Object.getPrototypeOf(a) === null || a.constructor === Object);
+const eu = (e, a) => e ? e + ms(a) : a, xs = (e, a) => ze(a) && e !== "adapters" && (Object.getPrototypeOf(a) === null || a.constructor === Object);
 function nr(e, a, t) {
   if (Object.prototype.hasOwnProperty.call(e, a) || a === "constructor")
     return e[a];
   const n = t();
   return e[a] = n, n;
 }
-function eu(e, a, t) {
+function tu(e, a, t) {
   const { _proxy: n, _context: o, _subProxy: s, _descriptors: i } = e;
   let l = n[a];
-  return Ma(l) && i.isScriptable(a) && (l = tu(a, l, e, t)), pt(l) && l.length && (l = au(a, l, e, i.isIndexable)), xs(a, l) && (l = en(l, o, s && s[a], i)), l;
+  return Ma(l) && i.isScriptable(a) && (l = au(a, l, e, t)), gt(l) && l.length && (l = nu(a, l, e, i.isIndexable)), xs(a, l) && (l = en(l, o, s && s[a], i)), l;
 }
-function tu(e, a, t, n) {
+function au(e, a, t, n) {
   const { _proxy: o, _context: s, _subProxy: i, _stack: l } = t;
   if (l.has(e))
     throw new Error("Recursion detected: " + Array.from(l).join("->") + "->" + e);
@@ -1459,7 +1459,7 @@ function tu(e, a, t, n) {
   let r = a(s, i || n);
   return l.delete(e), xs(e, r) && (r = _s(o._scopes, o, e, r)), r;
 }
-function au(e, a, t, n) {
+function nu(e, a, t, n) {
   const { _proxy: o, _context: s, _subProxy: i, _descriptors: l } = t;
   if (typeof s.index < "u" && n(e))
     return a[s.index % a.length];
@@ -1476,10 +1476,10 @@ function au(e, a, t, n) {
 function or(e, a, t) {
   return Ma(e) ? e(a, t) : e;
 }
-const nu = (e, a) => e === !0 ? a : typeof e == "string" ? Oa(a, e) : void 0;
-function ou(e, a, t, n, o) {
+const ou = (e, a) => e === !0 ? a : typeof e == "string" ? Oa(a, e) : void 0;
+function su(e, a, t, n, o) {
   for (const s of a) {
-    const i = nu(t, s);
+    const i = ou(t, s);
     if (i) {
       e.add(i);
       const l = or(i._fallback, t, o);
@@ -1499,23 +1499,23 @@ function _s(e, a, t, n) {
   let r = ai(l, i, t, s || t, n);
   return r === null || typeof s < "u" && s !== t && (r = ai(l, i, s, r, n), r === null) ? !1 : ks(Array.from(l), [
     ""
-  ], o, s, () => su(a, t, n));
+  ], o, s, () => iu(a, t, n));
 }
 function ai(e, a, t, n, o) {
   for (; t; )
-    t = ou(e, a, t, n, o);
+    t = su(e, a, t, n, o);
   return t;
 }
-function su(e, a, t) {
+function iu(e, a, t) {
   const n = e._getTarget();
   a in n || (n[a] = {});
   const o = n[a];
-  return pt(o) && ze(t) ? t : o || {};
+  return gt(o) && ze(t) ? t : o || {};
 }
-function iu(e, a, t, n) {
+function lu(e, a, t, n) {
   let o;
   for (const s of a)
-    if (o = sr(Jd(s, e), t), typeof o < "u")
+    if (o = sr(eu(s, e), t), typeof o < "u")
       return xs(e, o) ? _s(t, n, e, o) : o;
 }
 function sr(e, a) {
@@ -1529,17 +1529,17 @@ function sr(e, a) {
 }
 function ni(e) {
   let a = e._keys;
-  return a || (a = e._keys = lu(e._scopes)), a;
+  return a || (a = e._keys = ru(e._scopes)), a;
 }
-function lu(e) {
+function ru(e) {
   const a = /* @__PURE__ */ new Set();
   for (const t of e)
     for (const n of Object.keys(t).filter((o) => !o.startsWith("_")))
       a.add(n);
   return Array.from(a);
 }
-const ru = Number.EPSILON || 1e-14, tn = (e, a) => a < e.length && !e[a].skip && e[a], ir = (e) => e === "x" ? "y" : "x";
-function cu(e, a, t, n) {
+const cu = Number.EPSILON || 1e-14, tn = (e, a) => a < e.length && !e[a].skip && e[a], ir = (e) => e === "x" ? "y" : "x";
+function du(e, a, t, n) {
   const o = e.skip ? a : e, s = a, i = t.skip ? a : t, l = as(s, o), r = as(i, s);
   let d = l / (l + r), u = r / (l + r);
   d = isNaN(d) ? 0 : d, u = isNaN(u) ? 0 : u;
@@ -1555,19 +1555,19 @@ function cu(e, a, t, n) {
     }
   };
 }
-function du(e, a, t) {
+function uu(e, a, t) {
   const n = e.length;
   let o, s, i, l, r, d = tn(e, 0);
   for (let u = 0; u < n - 1; ++u)
     if (r = d, d = tn(e, u + 1), !(!r || !d)) {
-      if (vn(a[u], 0, ru)) {
+      if (vn(a[u], 0, cu)) {
         t[u] = t[u + 1] = 0;
         continue;
       }
       o = t[u] / a[u], s = t[u + 1] / a[u], l = Math.pow(o, 2) + Math.pow(s, 2), !(l <= 9) && (i = 3 / Math.sqrt(l), t[u] = o * i * a[u], t[u + 1] = s * i * a[u]);
     }
 }
-function uu(e, a, t = "x") {
+function hu(e, a, t = "x") {
   const n = ir(t), o = e.length;
   let s, i, l, r = tn(e, 0);
   for (let d = 0; d < o; ++d) {
@@ -1577,7 +1577,7 @@ function uu(e, a, t = "x") {
     i && (s = (u - i[t]) / 3, l[`cp1${t}`] = u - s, l[`cp1${n}`] = m - s * a[d]), r && (s = (r[t] - u) / 3, l[`cp2${t}`] = u + s, l[`cp2${n}`] = m + s * a[d]);
   }
 }
-function hu(e, a = "x") {
+function fu(e, a = "x") {
   const t = ir(a), n = e.length, o = Array(n).fill(0), s = Array(n);
   let i, l, r, d = tn(e, 0);
   for (i = 0; i < n; ++i)
@@ -1588,26 +1588,26 @@ function hu(e, a = "x") {
       }
       s[i] = l ? d ? ia(o[i - 1]) !== ia(o[i]) ? 0 : (o[i - 1] + o[i]) / 2 : o[i - 1] : o[i];
     }
-  du(e, o, s), uu(e, s, a);
+  uu(e, o, s), hu(e, s, a);
 }
 function jn(e, a, t) {
   return Math.max(Math.min(e, t), a);
 }
-function fu(e, a) {
+function mu(e, a) {
   let t, n, o, s, i, l = $n(e[0], a);
   for (t = 0, n = e.length; t < n; ++t)
     i = s, s = l, l = t < n - 1 && $n(e[t + 1], a), s && (o = e[t], i && (o.cp1x = jn(o.cp1x, a.left, a.right), o.cp1y = jn(o.cp1y, a.top, a.bottom)), l && (o.cp2x = jn(o.cp2x, a.left, a.right), o.cp2y = jn(o.cp2y, a.top, a.bottom)));
 }
-function mu(e, a, t, n, o) {
+function pu(e, a, t, n, o) {
   let s, i, l, r;
   if (a.spanGaps && (e = e.filter((d) => !d.skip)), a.cubicInterpolationMode === "monotone")
-    hu(e, o);
+    fu(e, o);
   else {
     let d = n ? e[e.length - 1] : e[0];
     for (s = 0, i = e.length; s < i; ++s)
-      l = e[s], r = cu(d, l, e[Math.min(s + 1, i - (n ? 0 : 1)) % i], a.tension), l.cp1x = r.previous.x, l.cp1y = r.previous.y, l.cp2x = r.next.x, l.cp2y = r.next.y, d = l;
+      l = e[s], r = du(d, l, e[Math.min(s + 1, i - (n ? 0 : 1)) % i], a.tension), l.cp1x = r.previous.x, l.cp1y = r.previous.y, l.cp2x = r.next.x, l.cp2y = r.next.y, d = l;
   }
-  a.capBezierPoints && fu(e, t);
+  a.capBezierPoints && mu(e, t);
 }
 function ws() {
   return typeof window < "u" && typeof document < "u";
@@ -1624,7 +1624,7 @@ const yo = (e) => e.ownerDocument.defaultView.getComputedStyle(e, null);
 function gu(e, a) {
   return yo(e).getPropertyValue(a);
 }
-const pu = [
+const vu = [
   "top",
   "right",
   "bottom",
@@ -1634,16 +1634,16 @@ function Fa(e, a, t) {
   const n = {};
   t = t ? "-" + t : "";
   for (let o = 0; o < 4; o++) {
-    const s = pu[o];
+    const s = vu[o];
     n[s] = parseFloat(e[a + "-" + s + t]) || 0;
   }
   return n.width = n.left + n.right, n.height = n.top + n.bottom, n;
 }
-const vu = (e, a, t) => (e > 0 || a > 0) && (!t || !t.shadowRoot);
-function bu(e, a) {
+const bu = (e, a, t) => (e > 0 || a > 0) && (!t || !t.shadowRoot);
+function yu(e, a) {
   const t = e.touches, n = t && t.length ? t[0] : e, { offsetX: o, offsetY: s } = n;
   let i = !1, l, r;
-  if (vu(o, s, e.target))
+  if (bu(o, s, e.target))
     l = o, r = s;
   else {
     const d = a.getBoundingClientRect();
@@ -1658,14 +1658,14 @@ function bu(e, a) {
 function La(e, a) {
   if ("native" in e)
     return e;
-  const { canvas: t, currentDevicePixelRatio: n } = a, o = yo(t), s = o.boxSizing === "border-box", i = Fa(o, "padding"), l = Fa(o, "border", "width"), { x: r, y: d, box: u } = bu(e, t), m = i.left + (u && l.left), f = i.top + (u && l.top);
-  let { width: p, height: g } = a;
-  return s && (p -= i.width + l.width, g -= i.height + l.height), {
-    x: Math.round((r - m) / p * t.width / n),
-    y: Math.round((d - f) / g * t.height / n)
+  const { canvas: t, currentDevicePixelRatio: n } = a, o = yo(t), s = o.boxSizing === "border-box", i = Fa(o, "padding"), l = Fa(o, "border", "width"), { x: r, y: d, box: u } = yu(e, t), m = i.left + (u && l.left), f = i.top + (u && l.top);
+  let { width: g, height: p } = a;
+  return s && (g -= i.width + l.width, p -= i.height + l.height), {
+    x: Math.round((r - m) / g * t.width / n),
+    y: Math.round((d - f) / p * t.height / n)
   };
 }
-function yu(e, a, t) {
+function ku(e, a, t) {
   let n, o;
   if (a === void 0 || t === void 0) {
     const s = e && Cs(e);
@@ -1684,12 +1684,12 @@ function yu(e, a, t) {
   };
 }
 const wa = (e) => Math.round(e * 10) / 10;
-function ku(e, a, t, n) {
-  const o = yo(e), s = Fa(o, "margin"), i = uo(o.maxWidth, e, "clientWidth") || ro, l = uo(o.maxHeight, e, "clientHeight") || ro, r = yu(e, a, t);
+function xu(e, a, t, n) {
+  const o = yo(e), s = Fa(o, "margin"), i = uo(o.maxWidth, e, "clientWidth") || ro, l = uo(o.maxHeight, e, "clientHeight") || ro, r = ku(e, a, t);
   let { width: d, height: u } = r;
   if (o.boxSizing === "content-box") {
-    const f = Fa(o, "border", "width"), p = Fa(o, "padding");
-    d -= p.width + f.width, u -= p.height + f.height;
+    const f = Fa(o, "border", "width"), g = Fa(o, "padding");
+    d -= g.width + f.width, u -= g.height + f.height;
   }
   return d = Math.max(0, d - s.width), u = Math.max(0, n ? d / n : u - s.height), d = wa(Math.min(d, i, r.maxWidth)), u = wa(Math.min(u, l, r.maxHeight)), d && !u && (u = wa(d / 2)), (a !== void 0 || t !== void 0) && n && r.height && u > r.height && (u = r.height, d = wa(Math.floor(u * n))), {
     width: d,
@@ -1702,7 +1702,7 @@ function oi(e, a, t) {
   const i = e.canvas;
   return i.style && (t || !i.style.height && !i.style.width) && (i.style.height = `${e.height}px`, i.style.width = `${e.width}px`), e.currentDevicePixelRatio !== n || i.height !== o || i.width !== s ? (e.currentDevicePixelRatio = n, i.height = o, i.width = s, e.ctx.setTransform(n, 0, 0, n, 0, 0), !0) : !1;
 }
-const xu = (function() {
+const _u = (function() {
   let e = !1;
   try {
     const a = {
@@ -1725,13 +1725,13 @@ function Ra(e, a, t, n) {
     y: e.y + t * (a.y - e.y)
   };
 }
-function _u(e, a, t, n) {
+function wu(e, a, t, n) {
   return {
     x: e.x + t * (a.x - e.x),
     y: n === "middle" ? t < 0.5 ? e.y : a.y : n === "after" ? t < 1 ? e.y : a.y : t > 0 ? a.y : e.y
   };
 }
-function wu(e, a, t, n) {
+function Cu(e, a, t, n) {
   const o = {
     x: e.cp2x,
     y: e.cp2y
@@ -1741,7 +1741,7 @@ function wu(e, a, t, n) {
   }, i = Ra(e, o, t), l = Ra(o, s, t), r = Ra(s, a, t), d = Ra(i, l, t), u = Ra(l, r, t);
   return Ra(d, u, t);
 }
-const Cu = function(e, a) {
+const $u = function(e, a) {
   return {
     x(t) {
       return e + e + a - t;
@@ -1759,7 +1759,7 @@ const Cu = function(e, a) {
       return t - n;
     }
   };
-}, $u = function() {
+}, Su = function() {
   return {
     x(e) {
       return e;
@@ -1778,7 +1778,7 @@ const Cu = function(e, a) {
   };
 };
 function Ja(e, a, t) {
-  return e ? Cu(a, t) : $u();
+  return e ? $u(a, t) : Su();
 }
 function lr(e, a) {
   let t, n;
@@ -1793,7 +1793,7 @@ function rr(e, a) {
 function cr(e) {
   return e === "angle" ? {
     between: Cn,
-    compare: Cd,
+    compare: $d,
     normalize: Ht
   } : {
     between: ma,
@@ -1809,11 +1809,11 @@ function ii({ start: e, end: a, count: t, loop: n, style: o }) {
     style: o
   };
 }
-function Su(e, a, t) {
+function Mu(e, a, t) {
   const { property: n, start: o, end: s } = t, { between: i, normalize: l } = cr(n), r = a.length;
-  let { start: d, end: u, loop: m } = e, f, p;
+  let { start: d, end: u, loop: m } = e, f, g;
   if (m) {
-    for (d += r, u += r, f = 0, p = r; f < p && i(l(a[d % r][n]), o, s); ++f)
+    for (d += r, u += r, f = 0, g = r; f < g && i(l(a[d % r][n]), o, s); ++f)
       d--, u--;
     d %= r, u %= r;
   }
@@ -1829,24 +1829,24 @@ function dr(e, a, t) {
     return [
       e
     ];
-  const { property: n, start: o, end: s } = t, i = a.length, { compare: l, between: r, normalize: d } = cr(n), { start: u, end: m, loop: f, style: p } = Su(e, a, t), g = [];
+  const { property: n, start: o, end: s } = t, i = a.length, { compare: l, between: r, normalize: d } = cr(n), { start: u, end: m, loop: f, style: g } = Mu(e, a, t), p = [];
   let y = !1, k = null, v, _, w;
   const b = () => r(o, w, v) && l(o, w) !== 0, $ = () => l(s, v) === 0 || r(s, w, v), S = () => y || b(), M = () => !y || $();
   for (let D = u, B = u; D <= m; ++D)
-    _ = a[D % i], !_.skip && (v = d(_[n]), v !== w && (y = r(v, o, s), k === null && S() && (k = l(v, o) === 0 ? D : B), k !== null && M() && (g.push(ii({
+    _ = a[D % i], !_.skip && (v = d(_[n]), v !== w && (y = r(v, o, s), k === null && S() && (k = l(v, o) === 0 ? D : B), k !== null && M() && (p.push(ii({
       start: k,
       end: D,
       loop: f,
       count: i,
-      style: p
+      style: g
     })), k = null), B = D, w = v));
-  return k !== null && g.push(ii({
+  return k !== null && p.push(ii({
     start: k,
     end: m,
     loop: f,
     count: i,
-    style: p
-  })), g;
+    style: g
+  })), p;
 }
 function ur(e, a) {
   const t = [], n = e.segments;
@@ -1856,7 +1856,7 @@ function ur(e, a) {
   }
   return t;
 }
-function Mu(e, a, t, n) {
+function Tu(e, a, t, n) {
   let o = 0, s = a - 1;
   if (t && !n)
     for (; o < a && !e[o].skip; )
@@ -1870,7 +1870,7 @@ function Mu(e, a, t, n) {
     end: s
   };
 }
-function Tu(e, a, t, n) {
+function Du(e, a, t, n) {
   const o = e.length, s = [];
   let i = a, l = e[a], r;
   for (r = a + 1; r <= t; ++r) {
@@ -1887,11 +1887,11 @@ function Tu(e, a, t, n) {
     loop: n
   }), s;
 }
-function Du(e, a) {
+function Au(e, a) {
   const t = e.points, n = e.options.spanGaps, o = t.length;
   if (!o)
     return [];
-  const s = !!e._loop, { start: i, end: l } = Mu(t, o, s, n);
+  const s = !!e._loop, { start: i, end: l } = Tu(t, o, s, n);
   if (n === !0)
     return li(e, [
       {
@@ -1901,33 +1901,33 @@ function Du(e, a) {
       }
     ], t, a);
   const r = l < i ? l + o : l, d = !!e._fullLoop && i === 0 && l === o - 1;
-  return li(e, Tu(t, i, r, d), t, a);
+  return li(e, Du(t, i, r, d), t, a);
 }
 function li(e, a, t, n) {
-  return !n || !n.setContext || !t ? a : Au(e, a, t, n);
+  return !n || !n.setContext || !t ? a : Bu(e, a, t, n);
 }
-function Au(e, a, t, n) {
+function Bu(e, a, t, n) {
   const o = e._chart.getContext(), s = ri(e.options), { _datasetIndex: i, options: { spanGaps: l } } = e, r = t.length, d = [];
   let u = s, m = a[0].start, f = m;
-  function p(g, y, k, v) {
+  function g(p, y, k, v) {
     const _ = l ? -1 : 1;
-    if (g !== y) {
-      for (g += r; t[g % r].skip; )
-        g -= _;
+    if (p !== y) {
+      for (p += r; t[p % r].skip; )
+        p -= _;
       for (; t[y % r].skip; )
         y += _;
-      g % r !== y % r && (d.push({
-        start: g % r,
+      p % r !== y % r && (d.push({
+        start: p % r,
         end: y % r,
         loop: k,
         style: v
       }), u = v, m = y % r);
     }
   }
-  for (const g of a) {
-    m = l ? m : g.start;
+  for (const p of a) {
+    m = l ? m : p.start;
     let y = t[m % r], k;
-    for (f = m + 1; f <= g.end; f++) {
+    for (f = m + 1; f <= p.end; f++) {
       const v = t[f % r];
       k = ri(n.setContext(za(o, {
         type: "segment",
@@ -1936,9 +1936,9 @@ function Au(e, a, t, n) {
         p0DataIndex: (f - 1) % r,
         p1DataIndex: f % r,
         datasetIndex: i
-      }))), Bu(k, u) && p(m, f - 1, g.loop, u), y = v, u = k;
+      }))), Lu(k, u) && g(m, f - 1, p.loop, u), y = v, u = k;
     }
-    m < f - 1 && p(m, f - 1, g.loop, u);
+    m < f - 1 && g(m, f - 1, p.loop, u);
   }
   return d;
 }
@@ -1953,7 +1953,7 @@ function ri(e) {
     borderColor: e.borderColor
   };
 }
-function Bu(e, a) {
+function Lu(e, a) {
   if (!a)
     return !1;
   const t = [], n = function(o, s) {
@@ -1964,7 +1964,7 @@ function Bu(e, a) {
 function Hn(e, a, t) {
   return e.options.clip ? e[t] : a[t];
 }
-function Lu(e, a) {
+function Ru(e, a) {
   const { xScale: t, yScale: n } = e;
   return t && n ? {
     left: Hn(t, a, "left"),
@@ -1977,7 +1977,7 @@ function hr(e, a) {
   const t = a._clip;
   if (t.disabled)
     return !1;
-  const n = Lu(a, e.chartArea);
+  const n = Ru(a, e.chartArea);
   return {
     left: t.left === !1 ? 0 : n.left - (t.left === !0 ? 0 : t.left),
     right: t.right === !1 ? e.width : n.right + (t.right === !0 ? 0 : t.right),
@@ -1985,7 +1985,7 @@ function hr(e, a) {
     bottom: t.bottom === !1 ? e.height : n.bottom + (t.bottom === !0 ? 0 : t.bottom)
   };
 }
-class Ru {
+class Iu {
   constructor() {
     this._request = null, this._charts = /* @__PURE__ */ new Map(), this._running = !1, this._lastDate = void 0;
   }
@@ -2061,8 +2061,8 @@ class Ru {
     return this._charts.delete(a);
   }
 }
-var da = /* @__PURE__ */ new Ru();
-const ci = "transparent", Iu = {
+var da = /* @__PURE__ */ new Iu();
+const ci = "transparent", Eu = {
   boolean(e, a, t) {
     return t > 0.5 ? a : e;
   },
@@ -2074,7 +2074,7 @@ const ci = "transparent", Iu = {
     return e + (a - e) * t;
   }
 };
-class Eu {
+class Pu {
   constructor(a, t, n, o) {
     const s = t[n];
     o = zn([
@@ -2088,7 +2088,7 @@ class Eu {
       s,
       o
     ]);
-    this._active = !0, this._fn = a.fn || Iu[a.type || typeof i], this._easing = bn[a.easing] || bn.linear, this._start = Math.floor(Date.now() + (a.delay || 0)), this._duration = this._total = Math.floor(a.duration), this._loop = !!a.loop, this._target = t, this._prop = n, this._from = i, this._to = o, this._promises = void 0;
+    this._active = !0, this._fn = a.fn || Eu[a.type || typeof i], this._easing = bn[a.easing] || bn.linear, this._start = Math.floor(Date.now() + (a.delay || 0)), this._duration = this._total = Math.floor(a.duration), this._loop = !!a.loop, this._target = t, this._prop = n, this._from = i, this._to = o, this._promises = void 0;
   }
   active() {
     return this._active;
@@ -2155,7 +2155,7 @@ class fr {
       const i = {};
       for (const l of t)
         i[l] = s[l];
-      (pt(s.properties) && s.properties || [
+      (gt(s.properties) && s.properties || [
         o
       ]).forEach((l) => {
         (l === o || !n.has(l)) && n.set(l, i);
@@ -2163,11 +2163,11 @@ class fr {
     });
   }
   _animateOptions(a, t) {
-    const n = t.options, o = Fu(a, n);
+    const n = t.options, o = Ou(a, n);
     if (!o)
       return [];
     const s = this._createAnimations(o, n);
-    return n.$shared && Pu(a.options.$animations, n).then(() => {
+    return n.$shared && Fu(a.options.$animations, n).then(() => {
       a.options = n;
     }, () => {
     }), s;
@@ -2196,7 +2196,7 @@ class fr {
         a[d] = u;
         continue;
       }
-      s[d] = m = new Eu(f, a, d, u), o.push(m);
+      s[d] = m = new Pu(f, a, d, u), o.push(m);
     }
     return o;
   }
@@ -2210,7 +2210,7 @@ class fr {
       return da.add(this._chart, n), !0;
   }
 }
-function Pu(e, a) {
+function Fu(e, a) {
   const t = [], n = Object.keys(a);
   for (let o = 0; o < n.length; o++) {
     const s = e[n[o]];
@@ -2218,7 +2218,7 @@ function Pu(e, a) {
   }
   return Promise.all(t);
 }
-function Fu(e, a) {
+function Ou(e, a) {
   if (!a)
     return;
   let t = e.options;
@@ -2238,7 +2238,7 @@ function di(e, a) {
     end: n ? o : s
   };
 }
-function Ou(e, a, t) {
+function Vu(e, a, t) {
   if (t === !1)
     return !1;
   const n = di(e, t), o = di(a, t);
@@ -2249,7 +2249,7 @@ function Ou(e, a, t) {
     left: n.start
   };
 }
-function Vu(e) {
+function Nu(e) {
   let a, t, n, o;
   return ze(e) ? (a = e.top, t = e.right, n = e.bottom, o = e.left) : a = t = n = o = e, {
     top: a,
@@ -2282,7 +2282,7 @@ function ui(e, a, t, n = {}) {
   }
   return !u && !n.all ? 0 : a;
 }
-function Nu(e, a) {
+function zu(e, a) {
   const { iScale: t, vScale: n } = a, o = t.axis === "x" ? "x" : "y", s = n.axis === "x" ? "x" : "y", i = Object.keys(e), l = new Array(i.length);
   let r, d, u;
   for (r = 0, d = i.length; r < d; ++r)
@@ -2296,17 +2296,17 @@ function Lo(e, a) {
   const t = e && e.options.stacked;
   return t || t === void 0 && a.stack !== void 0;
 }
-function zu(e, a, t) {
+function ju(e, a, t) {
   return `${e.id}.${a.id}.${t.stack || t.type}`;
 }
-function ju(e) {
+function Hu(e) {
   const { min: a, max: t, minDefined: n, maxDefined: o } = e.getUserBounds();
   return {
     min: n ? a : Number.NEGATIVE_INFINITY,
     max: o ? t : Number.POSITIVE_INFINITY
   };
 }
-function Hu(e, a, t) {
+function Wu(e, a, t) {
   const n = e[a] || (e[a] = {});
   return n[t] || (n[t] = {});
 }
@@ -2319,11 +2319,11 @@ function hi(e, a, t, n) {
   return null;
 }
 function fi(e, a) {
-  const { chart: t, _cachedMeta: n } = e, o = t._stacks || (t._stacks = {}), { iScale: s, vScale: i, index: l } = n, r = s.axis, d = i.axis, u = zu(s, i, n), m = a.length;
+  const { chart: t, _cachedMeta: n } = e, o = t._stacks || (t._stacks = {}), { iScale: s, vScale: i, index: l } = n, r = s.axis, d = i.axis, u = ju(s, i, n), m = a.length;
   let f;
-  for (let p = 0; p < m; ++p) {
-    const g = a[p], { [r]: y, [d]: k } = g, v = g._stacks || (g._stacks = {});
-    f = v[d] = Hu(o, u, y), f[l] = k, f._top = hi(f, i, !0, n.type), f._bottom = hi(f, i, !1, n.type);
+  for (let g = 0; g < m; ++g) {
+    const p = a[g], { [r]: y, [d]: k } = p, v = p._stacks || (p._stacks = {});
+    f = v[d] = Wu(o, u, y), f[l] = k, f._top = hi(f, i, !0, n.type), f._bottom = hi(f, i, !1, n.type);
     const _ = f._visualValues || (f._visualValues = {});
     _[l] = k;
   }
@@ -2332,7 +2332,7 @@ function Ro(e, a) {
   const t = e.scales;
   return Object.keys(t).filter((n) => t[n].axis === a).shift();
 }
-function Wu(e, a) {
+function Ku(e, a) {
   return za(e, {
     active: !1,
     dataset: void 0,
@@ -2342,7 +2342,7 @@ function Wu(e, a) {
     type: "dataset"
   });
 }
-function Ku(e, a, t) {
+function Uu(e, a, t) {
   return za(e, {
     active: !1,
     dataIndex: a,
@@ -2366,7 +2366,7 @@ function ln(e, a) {
     }
   }
 }
-const Io = (e) => e === "reset" || e === "none", mi = (e, a) => a ? e : Object.assign({}, e), Uu = (e, a, t) => e && !a.hidden && a._stacked && {
+const Io = (e) => e === "reset" || e === "none", mi = (e, a) => a ? e : Object.assign({}, e), Yu = (e, a, t) => e && !a.hidden && a._stacked && {
   keys: mr(t, !0),
   values: null
 };
@@ -2385,7 +2385,7 @@ class ko {
     this.index !== a && ln(this._cachedMeta), this.index = a;
   }
   linkScales() {
-    const a = this.chart, t = this._cachedMeta, n = this.getDataset(), o = (m, f, p, g) => m === "x" ? f : m === "r" ? g : p, s = t.xAxisID = Oe(n.xAxisID, Ro(a, "x")), i = t.yAxisID = Oe(n.yAxisID, Ro(a, "y")), l = t.rAxisID = Oe(n.rAxisID, Ro(a, "r")), r = t.indexAxis, d = t.iAxisID = o(r, s, i, l), u = t.vAxisID = o(r, i, s, l);
+    const a = this.chart, t = this._cachedMeta, n = this.getDataset(), o = (m, f, g, p) => m === "x" ? f : m === "r" ? p : g, s = t.xAxisID = Oe(n.xAxisID, Ro(a, "x")), i = t.yAxisID = Oe(n.yAxisID, Ro(a, "y")), l = t.rAxisID = Oe(n.rAxisID, Ro(a, "r")), r = t.indexAxis, d = t.iAxisID = o(r, s, i, l), u = t.vAxisID = o(r, i, s, l);
     t.xScale = this.getScaleForId(s), t.yScale = this.getScaleForId(i), t.rScale = this.getScaleForId(l), t.iScale = this.getScaleForId(d), t.vScale = this.getScaleForId(u);
   }
   getDataset() {
@@ -2412,14 +2412,14 @@ class ko {
     const a = this.getDataset(), t = a.data || (a.data = []), n = this._data;
     if (ze(t)) {
       const o = this._cachedMeta;
-      this._data = Nu(t, o);
+      this._data = zu(t, o);
     } else if (n !== t) {
       if (n) {
         Gs(n, this);
         const o = this._cachedMeta;
         ln(o), o._parsed = [];
       }
-      t && Object.isExtensible(t) && Td(t, this), this._syncList = [], this._data = t;
+      t && Object.isExtensible(t) && Dd(t, this), this._syncList = [], this._data = t;
     }
   }
   addElements() {
@@ -2443,21 +2443,21 @@ class ko {
     if (this._parsing === !1)
       n._parsed = o, n._sorted = !0, f = o;
     else {
-      pt(o[a]) ? f = this.parseArrayData(n, o, a, t) : ze(o[a]) ? f = this.parseObjectData(n, o, a, t) : f = this.parsePrimitiveData(n, o, a, t);
-      const p = () => m[l] === null || d && m[l] < d[l];
+      gt(o[a]) ? f = this.parseArrayData(n, o, a, t) : ze(o[a]) ? f = this.parseObjectData(n, o, a, t) : f = this.parsePrimitiveData(n, o, a, t);
+      const g = () => m[l] === null || d && m[l] < d[l];
       for (u = 0; u < t; ++u)
-        n._parsed[u + a] = m = f[u], r && (p() && (r = !1), d = m);
+        n._parsed[u + a] = m = f[u], r && (g() && (r = !1), d = m);
       n._sorted = r;
     }
     i && fi(this, f);
   }
   parsePrimitiveData(a, t, n, o) {
     const { iScale: s, vScale: i } = a, l = s.axis, r = i.axis, d = s.getLabels(), u = s === i, m = new Array(o);
-    let f, p, g;
-    for (f = 0, p = o; f < p; ++f)
-      g = f + n, m[f] = {
-        [l]: u || s.parse(d[g], g),
-        [r]: i.parse(t[g], g)
+    let f, g, p;
+    for (f = 0, g = o; f < g; ++f)
+      p = f + n, m[f] = {
+        [l]: u || s.parse(d[p], p),
+        [r]: i.parse(t[p], p)
       };
     return m;
   }
@@ -2473,11 +2473,11 @@ class ko {
   }
   parseObjectData(a, t, n, o) {
     const { xScale: s, yScale: i } = a, { xAxisKey: l = "x", yAxisKey: r = "y" } = this._parsing, d = new Array(o);
-    let u, m, f, p;
+    let u, m, f, g;
     for (u = 0, m = o; u < m; ++u)
-      f = u + n, p = t[f], d[u] = {
-        x: s.parse(Oa(p, l), f),
-        y: i.parse(Oa(p, r), f)
+      f = u + n, g = t[f], d[u] = {
+        x: s.parse(Oa(g, l), f),
+        y: i.parse(Oa(g, r), f)
       };
     return d;
   }
@@ -2503,22 +2503,22 @@ class ko {
     o && l && (o.values = l, i = ui(o, s, this._cachedMeta.index)), a.min = Math.min(a.min, i), a.max = Math.max(a.max, i);
   }
   getMinMax(a, t) {
-    const n = this._cachedMeta, o = n._parsed, s = n._sorted && a === n.iScale, i = o.length, l = this._getOtherScale(a), r = Uu(t, n, this.chart), d = {
+    const n = this._cachedMeta, o = n._parsed, s = n._sorted && a === n.iScale, i = o.length, l = this._getOtherScale(a), r = Yu(t, n, this.chart), d = {
       min: Number.POSITIVE_INFINITY,
       max: Number.NEGATIVE_INFINITY
-    }, { min: u, max: m } = ju(l);
-    let f, p;
-    function g() {
-      p = o[f];
-      const y = p[l.axis];
-      return !At(p[a.axis]) || u > y || m < y;
+    }, { min: u, max: m } = Hu(l);
+    let f, g;
+    function p() {
+      g = o[f];
+      const y = g[l.axis];
+      return !At(g[a.axis]) || u > y || m < y;
     }
-    for (f = 0; f < i && !(!g() && (this.updateRangeFromParsed(d, a, p, r), s)); ++f)
+    for (f = 0; f < i && !(!p() && (this.updateRangeFromParsed(d, a, g, r), s)); ++f)
       ;
     if (s) {
       for (f = i - 1; f >= 0; --f)
-        if (!g()) {
-          this.updateRangeFromParsed(d, a, p, r);
+        if (!p()) {
+          this.updateRangeFromParsed(d, a, g, r);
           break;
         }
     }
@@ -2543,7 +2543,7 @@ class ko {
   }
   _update(a) {
     const t = this._cachedMeta;
-    this.update(a || "default"), t._clip = Vu(Oe(this.options.clip, Ou(t.xScale, t.yScale, this.getMaxOverflow())));
+    this.update(a || "default"), t._clip = Nu(Oe(this.options.clip, Vu(t.xScale, t.yScale, this.getMaxOverflow())));
   }
   update(a) {
   }
@@ -2566,9 +2566,9 @@ class ko {
     let s;
     if (a >= 0 && a < this._cachedMeta.data.length) {
       const i = this._cachedMeta.data[a];
-      s = i.$context || (i.$context = Ku(this.getContext(), a, i)), s.parsed = this.getParsed(a), s.raw = o.data[a], s.index = s.dataIndex = a;
+      s = i.$context || (i.$context = Uu(this.getContext(), a, i)), s.parsed = this.getParsed(a), s.raw = o.data[a], s.index = s.dataIndex = a;
     } else
-      s = this.$context || (this.$context = Wu(this.chart.getContext(), this.index)), s.dataset = o, s.index = s.datasetIndex = this.index;
+      s = this.$context || (this.$context = Ku(this.chart.getContext(), this.index)), s.dataset = o, s.index = s.datasetIndex = this.index;
     return s.active = !!t, s.mode = n, s;
   }
   resolveDatasetElementOptions(a) {
@@ -2589,7 +2589,7 @@ class ko {
     ] : [
       a,
       ""
-    ], f = d.getOptionScopes(this.getDataset(), u), p = Object.keys(ft.elements[a]), g = () => this.getContext(n, o, t), y = d.resolveNamedOptions(f, p, g, m);
+    ], f = d.getOptionScopes(this.getDataset(), u), g = Object.keys(ft.elements[a]), p = () => this.getContext(n, o, t), y = d.resolveNamedOptions(f, g, p, m);
     return y.$shared && (y.$shared = r, s[i] = Object.freeze(mi(y, r))), y;
   }
   _resolveAnimations(a, t, n) {
@@ -2729,7 +2729,7 @@ class ko {
     ]);
   }
 }
-function Yu(e, a) {
+function qu(e, a) {
   if (!e._cache.$bar) {
     const t = e.getMatchingVisibleMetas(a);
     let n = [];
@@ -2739,8 +2739,8 @@ function Yu(e, a) {
   }
   return e._cache.$bar;
 }
-function qu(e) {
-  const a = e.iScale, t = Yu(a, e.type);
+function Gu(e) {
+  const a = e.iScale, t = qu(a, e.type);
   let n = a._length, o, s, i, l;
   const r = () => {
     i === 32767 || i === -32768 || (_n(l) && (n = Math.min(n, Math.abs(i - l) || n)), l = i);
@@ -2751,7 +2751,7 @@ function qu(e) {
     i = a.getPixelForTick(o), r();
   return n;
 }
-function Gu(e, a, t, n) {
+function Xu(e, a, t, n) {
   const o = t.barThickness;
   let s, i;
   return Ue(o) ? (s = a.min * t.categoryPercentage, i = t.barPercentage) : (s = o * n, i = 1), {
@@ -2760,7 +2760,7 @@ function Gu(e, a, t, n) {
     start: a.pixels[e] - s / 2
   };
 }
-function Xu(e, a, t, n) {
+function Zu(e, a, t, n) {
   const o = a.pixels, s = o[e];
   let i = e > 0 ? o[e - 1] : null, l = e < o.length - 1 ? o[e + 1] : null;
   const r = t.categoryPercentage;
@@ -2772,7 +2772,7 @@ function Xu(e, a, t, n) {
     start: d
   };
 }
-function Zu(e, a, t, n) {
+function Qu(e, a, t, n) {
   const o = t.parse(e[0], n), s = t.parse(e[1], n), i = Math.min(o, s), l = Math.max(o, s);
   let r = i, d = l;
   Math.abs(i) > Math.abs(l) && (r = l, d = i), a[t.axis] = d, a._custom = {
@@ -2784,23 +2784,23 @@ function Zu(e, a, t, n) {
     max: l
   };
 }
-function gr(e, a, t, n) {
-  return pt(e) ? Zu(e, a, t, n) : a[t.axis] = t.parse(e, n), a;
+function pr(e, a, t, n) {
+  return gt(e) ? Qu(e, a, t, n) : a[t.axis] = t.parse(e, n), a;
 }
-function gi(e, a, t, n) {
+function pi(e, a, t, n) {
   const o = e.iScale, s = e.vScale, i = o.getLabels(), l = o === s, r = [];
   let d, u, m, f;
   for (d = t, u = t + n; d < u; ++d)
-    f = a[d], m = {}, m[o.axis] = l || o.parse(i[d], d), r.push(gr(f, m, s, d));
+    f = a[d], m = {}, m[o.axis] = l || o.parse(i[d], d), r.push(pr(f, m, s, d));
   return r;
 }
 function Eo(e) {
   return e && e.barStart !== void 0 && e.barEnd !== void 0;
 }
-function Qu(e, a, t) {
+function Ju(e, a, t) {
   return e !== 0 ? ia(e) : (a.isHorizontal() ? 1 : -1) * (a.min >= t ? 1 : -1);
 }
-function Ju(e) {
+function eh(e) {
   let a, t, n, o, s;
   return e.horizontal ? (a = e.base > e.x, t = "left", n = "right") : (a = e.base < e.y, t = "bottom", n = "top"), a ? (o = "end", s = "start") : (o = "start", s = "end"), {
     start: t,
@@ -2810,7 +2810,7 @@ function Ju(e) {
     bottom: s
   };
 }
-function eh(e, a, t, n) {
+function th(e, a, t, n) {
   let o = a.borderSkipped;
   const s = {};
   if (!o) {
@@ -2826,22 +2826,22 @@ function eh(e, a, t, n) {
     };
     return;
   }
-  const { start: i, end: l, reverse: r, top: d, bottom: u } = Ju(e);
-  o === "middle" && t && (e.enableBorderRadius = !0, (t._top || 0) === n ? o = d : (t._bottom || 0) === n ? o = u : (s[pi(u, i, l, r)] = !0, o = d)), s[pi(o, i, l, r)] = !0, e.borderSkipped = s;
+  const { start: i, end: l, reverse: r, top: d, bottom: u } = eh(e);
+  o === "middle" && t && (e.enableBorderRadius = !0, (t._top || 0) === n ? o = d : (t._bottom || 0) === n ? o = u : (s[gi(u, i, l, r)] = !0, o = d)), s[gi(o, i, l, r)] = !0, e.borderSkipped = s;
 }
-function pi(e, a, t, n) {
-  return n ? (e = th(e, a, t), e = vi(e, t, a)) : e = vi(e, a, t), e;
+function gi(e, a, t, n) {
+  return n ? (e = ah(e, a, t), e = vi(e, t, a)) : e = vi(e, a, t), e;
 }
-function th(e, a, t) {
+function ah(e, a, t) {
   return e === a ? t : e === t ? a : e;
 }
 function vi(e, a, t) {
   return e === "start" ? a : e === "end" ? t : e;
 }
-function ah(e, { inflateAmount: a }, t) {
+function nh(e, { inflateAmount: a }, t) {
   e.inflateAmount = a === "auto" ? t === 1 ? 0.33 : 0 : a;
 }
-class nh extends ko {
+class oh extends ko {
   static id = "bar";
   static defaults = {
     datasetElementType: !1,
@@ -2878,16 +2878,16 @@ class nh extends ko {
     }
   };
   parsePrimitiveData(a, t, n, o) {
-    return gi(a, t, n, o);
+    return pi(a, t, n, o);
   }
   parseArrayData(a, t, n, o) {
-    return gi(a, t, n, o);
+    return pi(a, t, n, o);
   }
   parseObjectData(a, t, n, o) {
     const { iScale: s, vScale: i } = a, { xAxisKey: l = "x", yAxisKey: r = "y" } = this._parsing, d = s.axis === "x" ? l : r, u = i.axis === "x" ? l : r, m = [];
-    let f, p, g, y;
-    for (f = n, p = n + o; f < p; ++f)
-      y = t[f], g = {}, g[s.axis] = s.parse(Oa(y, d), f), m.push(gr(Oa(y, u), g, i, f));
+    let f, g, p, y;
+    for (f = n, g = n + o; f < g; ++f)
+      y = t[f], p = {}, p[s.axis] = s.parse(Oa(y, d), f), m.push(pr(Oa(y, u), p, i, f));
     return m;
   }
   updateRangeFromParsed(a, t, n, o) {
@@ -2916,27 +2916,27 @@ class nh extends ko {
   }
   updateElements(a, t, n, o) {
     const s = o === "reset", { index: i, _cachedMeta: { vScale: l } } = this, r = l.getBasePixel(), d = l.isHorizontal(), u = this._getRuler(), { sharedOptions: m, includeOptions: f } = this._getSharedOptions(t, o);
-    for (let p = t; p < t + n; p++) {
-      const g = this.getParsed(p), y = s || Ue(g[l.axis]) ? {
+    for (let g = t; g < t + n; g++) {
+      const p = this.getParsed(g), y = s || Ue(p[l.axis]) ? {
         base: r,
         head: r
-      } : this._calculateBarValuePixels(p), k = this._calculateBarIndexPixels(p, u), v = (g._stacks || {})[l.axis], _ = {
+      } : this._calculateBarValuePixels(g), k = this._calculateBarIndexPixels(g, u), v = (p._stacks || {})[l.axis], _ = {
         horizontal: d,
         base: y.base,
-        enableBorderRadius: !v || Eo(g._custom) || i === v._top || i === v._bottom,
+        enableBorderRadius: !v || Eo(p._custom) || i === v._top || i === v._bottom,
         x: d ? y.head : k.center,
         y: d ? k.center : y.head,
         height: d ? k.size : Math.abs(y.size),
         width: d ? Math.abs(y.size) : k.size
       };
-      f && (_.options = m || this.resolveDataElementOptions(p, a[p].active ? "active" : o));
-      const w = _.options || a[p].options;
-      eh(_, w, v, i), ah(_, w, u.ratio), this.updateElement(a[p], p, _, o);
+      f && (_.options = m || this.resolveDataElementOptions(g, a[g].active ? "active" : o));
+      const w = _.options || a[g].options;
+      th(_, w, v, i), nh(_, w, u.ratio), this.updateElement(a[g], g, _, o);
     }
   }
   _getStacks(a, t) {
     const { iScale: n } = this._cachedMeta, o = n.getMatchingVisibleMetas(this._type).filter((u) => u.controller.options.grouped), s = n.options.stacked, i = [], l = this._cachedMeta.controller.getParsed(t), r = l && l[n.axis], d = (u) => {
-      const m = u._parsed.find((p) => p[n.axis] === r), f = m && m[u.vScale.axis];
+      const m = u._parsed.find((g) => g[n.axis] === r), f = m && m[u.vScale.axis];
       if (Ue(f) || isNaN(f))
         return !0;
     };
@@ -2972,7 +2972,7 @@ class nh extends ko {
       o.push(n.getPixelForValue(this.getParsed(s)[n.axis], s));
     const l = a.barThickness;
     return {
-      min: l || qu(t),
+      min: l || Gu(t),
       pixels: o,
       start: n._startPixel,
       end: n._endPixel,
@@ -2984,14 +2984,14 @@ class nh extends ko {
   }
   _calculateBarValuePixels(a) {
     const { _cachedMeta: { vScale: t, _stacked: n, index: o }, options: { base: s, minBarLength: i } } = this, l = s || 0, r = this.getParsed(a), d = r._custom, u = Eo(d);
-    let m = r[t.axis], f = 0, p = n ? this.applyStack(t, r, n) : m, g, y;
-    p !== m && (f = p - m, p = m), u && (m = d.barStart, p = d.barEnd - d.barStart, m !== 0 && ia(m) !== ia(d.barEnd) && (f = 0), f += m);
+    let m = r[t.axis], f = 0, g = n ? this.applyStack(t, r, n) : m, p, y;
+    g !== m && (f = g - m, g = m), u && (m = d.barStart, g = d.barEnd - d.barStart, m !== 0 && ia(m) !== ia(d.barEnd) && (f = 0), f += m);
     const k = !Ue(s) && !u ? s : f;
     let v = t.getPixelForValue(k);
-    if (this.chart.getDataVisibility(a) ? g = t.getPixelForValue(f + p) : g = v, y = g - v, Math.abs(y) < i) {
-      y = Qu(y, t, l) * i, m === l && (v -= y / 2);
+    if (this.chart.getDataVisibility(a) ? p = t.getPixelForValue(f + g) : p = v, y = p - v, Math.abs(y) < i) {
+      y = Ju(y, t, l) * i, m === l && (v -= y / 2);
       const _ = t.getPixelForDecimal(0), w = t.getPixelForDecimal(1), b = Math.min(_, w), $ = Math.max(_, w);
-      v = Math.max(Math.min(v, $), b), g = v + y, n && !u && (r._stacks[t.axis]._visualValues[o] = t.getValueForPixel(g) - t.getValueForPixel(v));
+      v = Math.max(Math.min(v, $), b), p = v + y, n && !u && (r._stacks[t.axis]._visualValues[o] = t.getValueForPixel(p) - t.getValueForPixel(v));
     }
     if (v === t.getPixelForValue(l)) {
       const _ = ia(y) * t.getLineWidthForValue(l) / 2;
@@ -3000,8 +3000,8 @@ class nh extends ko {
     return {
       size: y,
       base: v,
-      head: g,
-      center: g + y / 2
+      head: p,
+      center: p + y / 2
     };
   }
   _calculateBarIndexPixels(a, t) {
@@ -3009,8 +3009,8 @@ class nh extends ko {
     let l, r;
     const d = this._getAxisCount();
     if (t.grouped) {
-      const u = s ? this._getStackCount(a) : t.stackCount, m = o.barThickness === "flex" ? Xu(a, t, o, u * d) : Gu(a, t, o, u * d), f = this.chart.options.indexAxis === "x" ? this.getDataset().xAxisID : this.getDataset().yAxisID, p = this._getAxis().indexOf(Oe(f, this.getFirstScaleIdForIndexAxis())), g = this._getStackIndex(this.index, this._cachedMeta.stack, s ? a : void 0) + p;
-      l = m.start + m.chunk * g + m.chunk / 2, r = Math.min(i, m.chunk * m.ratio);
+      const u = s ? this._getStackCount(a) : t.stackCount, m = o.barThickness === "flex" ? Zu(a, t, o, u * d) : Xu(a, t, o, u * d), f = this.chart.options.indexAxis === "x" ? this.getDataset().xAxisID : this.getDataset().yAxisID, g = this._getAxis().indexOf(Oe(f, this.getFirstScaleIdForIndexAxis())), p = this._getStackIndex(this.index, this._cachedMeta.stack, s ? a : void 0) + g;
+      l = m.start + m.chunk * p + m.chunk / 2, r = Math.min(i, m.chunk * m.ratio);
     } else
       l = n.getPixelForValue(this.getParsed(a)[n.axis], a), r = Math.min(i, t.min * t.ratio);
     return {
@@ -3027,10 +3027,10 @@ class nh extends ko {
       this.getParsed(s)[t.axis] !== null && !n[s].hidden && n[s].draw(this._ctx);
   }
 }
-function oh(e, a, t) {
+function sh(e, a, t) {
   let n = 1, o = 1, s = 0, i = 0;
-  if (a < ot) {
-    const l = e, r = l + a, d = Math.cos(l), u = Math.sin(l), m = Math.cos(r), f = Math.sin(r), p = (w, b, $) => Cn(w, l, r, !0) ? 1 : Math.max(b, b * t, $, $ * t), g = (w, b, $) => Cn(w, l, r, !0) ? -1 : Math.min(b, b * t, $, $ * t), y = p(0, d, m), k = p(xt, u, f), v = g(qe, d, m), _ = g(qe + xt, u, f);
+  if (a < st) {
+    const l = e, r = l + a, d = Math.cos(l), u = Math.sin(l), m = Math.cos(r), f = Math.sin(r), g = (w, b, $) => Cn(w, l, r, !0) ? 1 : Math.max(b, b * t, $, $ * t), p = (w, b, $) => Cn(w, l, r, !0) ? -1 : Math.min(b, b * t, $, $ * t), y = g(0, d, m), k = g(xt, u, f), v = p(qe, d, m), _ = p(qe + xt, u, f);
     n = (y - v) / 2, o = (k - _) / 2, s = -(y + v) / 2, i = -(k + _) / 2;
   }
   return {
@@ -3040,7 +3040,7 @@ function oh(e, a, t) {
     offsetY: i
   };
 }
-class sh extends ko {
+class ih extends ko {
   static id = "doughnut";
   static defaults = {
     datasetElementType: !1,
@@ -3137,7 +3137,7 @@ class sh extends ko {
     return fa(this.options.circumference);
   }
   _getRotationExtents() {
-    let a = ot, t = -ot;
+    let a = st, t = -st;
     for (let n = 0; n < this.chart.data.datasets.length; ++n)
       if (this.chart.isDatasetVisible(n) && this.chart.getDatasetMeta(n).type === this._type) {
         const o = this.chart.getDatasetMeta(n).controller, s = o._getRotation(), i = o._getCircumference();
@@ -3149,15 +3149,15 @@ class sh extends ko {
     };
   }
   update(a) {
-    const t = this.chart, { chartArea: n } = t, o = this._cachedMeta, s = o.data, i = this.getMaxBorderWidth() + this.getMaxOffset(s) + this.options.spacing, l = Math.max((Math.min(n.width, n.height) - i) / 2, 0), r = Math.min(ud(this.options.cutout, l), 1), d = this._getRingWeight(this.index), { circumference: u, rotation: m } = this._getRotationExtents(), { ratioX: f, ratioY: p, offsetX: g, offsetY: y } = oh(m, u, r), k = (n.width - i) / f, v = (n.height - i) / p, _ = Math.max(Math.min(k, v) / 2, 0), w = Kl(this.options.radius, _), b = Math.max(w * r, 0), $ = (w - b) / this._getVisibleDatasetWeightTotal();
-    this.offsetX = g * w, this.offsetY = y * w, o.total = this.calculateTotal(), this.outerRadius = w - $ * this._getRingWeightOffset(this.index), this.innerRadius = Math.max(this.outerRadius - $ * d, 0), this.updateElements(s, 0, s.length, a);
+    const t = this.chart, { chartArea: n } = t, o = this._cachedMeta, s = o.data, i = this.getMaxBorderWidth() + this.getMaxOffset(s) + this.options.spacing, l = Math.max((Math.min(n.width, n.height) - i) / 2, 0), r = Math.min(hd(this.options.cutout, l), 1), d = this._getRingWeight(this.index), { circumference: u, rotation: m } = this._getRotationExtents(), { ratioX: f, ratioY: g, offsetX: p, offsetY: y } = sh(m, u, r), k = (n.width - i) / f, v = (n.height - i) / g, _ = Math.max(Math.min(k, v) / 2, 0), w = Kl(this.options.radius, _), b = Math.max(w * r, 0), $ = (w - b) / this._getVisibleDatasetWeightTotal();
+    this.offsetX = p * w, this.offsetY = y * w, o.total = this.calculateTotal(), this.outerRadius = w - $ * this._getRingWeightOffset(this.index), this.innerRadius = Math.max(this.outerRadius - $ * d, 0), this.updateElements(s, 0, s.length, a);
   }
   _circumference(a, t) {
     const n = this.options, o = this._cachedMeta, s = this._getCircumference();
-    return t && n.animation.animateRotate || !this.chart.getDataVisibility(a) || o._parsed[a] === null || o.data[a].hidden ? 0 : this.calculateCircumference(o._parsed[a] * s / ot);
+    return t && n.animation.animateRotate || !this.chart.getDataVisibility(a) || o._parsed[a] === null || o.data[a].hidden ? 0 : this.calculateCircumference(o._parsed[a] * s / st);
   }
   updateElements(a, t, n, o) {
-    const s = o === "reset", i = this.chart, l = i.chartArea, d = i.options.animation, u = (l.left + l.right) / 2, m = (l.top + l.bottom) / 2, f = s && d.animateScale, p = f ? 0 : this.innerRadius, g = f ? 0 : this.outerRadius, { sharedOptions: y, includeOptions: k } = this._getSharedOptions(t, o);
+    const s = o === "reset", i = this.chart, l = i.chartArea, d = i.options.animation, u = (l.left + l.right) / 2, m = (l.top + l.bottom) / 2, f = s && d.animateScale, g = f ? 0 : this.innerRadius, p = f ? 0 : this.outerRadius, { sharedOptions: y, includeOptions: k } = this._getSharedOptions(t, o);
     let v = this._getRotation(), _;
     for (_ = 0; _ < t; ++_)
       v += this._circumference(_, s);
@@ -3168,8 +3168,8 @@ class sh extends ko {
         startAngle: v,
         endAngle: v + w,
         circumference: w,
-        outerRadius: g,
-        innerRadius: p
+        outerRadius: p,
+        innerRadius: g
       };
       k && ($.options = y || this.resolveDataElementOptions(_, b.active ? "active" : o)), v += w, this.updateElement(b, _, $, o);
     }
@@ -3185,7 +3185,7 @@ class sh extends ko {
   }
   calculateCircumference(a) {
     const t = this._cachedMeta.total;
-    return t > 0 && !isNaN(a) ? ot * (Math.abs(a) / t) : 0;
+    return t > 0 && !isNaN(a) ? st * (Math.abs(a) / t) : 0;
   }
   getLabelAndValue(a) {
     const t = this._cachedMeta, n = this.chart, o = n.data.labels || [], s = bs(t._parsed[a], n.options.locale);
@@ -3232,7 +3232,7 @@ class sh extends ko {
     return this._getRingWeightOffset(this.chart.data.datasets.length) || 1;
   }
 }
-class ih extends ko {
+class lh extends ko {
   static id = "line";
   static defaults = {
     datasetElementType: "line",
@@ -3255,8 +3255,8 @@ class ih extends ko {
   }
   update(a) {
     const t = this._cachedMeta, { dataset: n, data: o = [], _dataset: s } = t, i = this.chart._animationsDisabled;
-    let { start: l, count: r } = Bd(t, o, i);
-    this._drawStart = l, this._drawCount = r, Ld(t) && (l = 0, r = o.length), n._chart = this.chart, n._datasetIndex = this.index, n._decimated = !!s._decimated, n.points = o;
+    let { start: l, count: r } = Ld(t, o, i);
+    this._drawStart = l, this._drawCount = r, Rd(t) && (l = 0, r = o.length), n._chart = this.chart, n._datasetIndex = this.index, n._decimated = !!s._decimated, n.points = o;
     const d = this.resolveDatasetElementOptions(a);
     this.options.showLine || (d.borderWidth = 0), d.segment = this.options.segment, this.updateElement(n, void 0, {
       animated: !i,
@@ -3264,7 +3264,7 @@ class ih extends ko {
     }, a), this.updateElements(o, l, r, a);
   }
   updateElements(a, t, n, o) {
-    const s = o === "reset", { iScale: i, vScale: l, _stacked: r, _dataset: d } = this._cachedMeta, { sharedOptions: u, includeOptions: m } = this._getSharedOptions(t, o), f = i.axis, p = l.axis, { spanGaps: g, segment: y } = this.options, k = wn(g) ? g : Number.POSITIVE_INFINITY, v = this.chart._animationsDisabled || s || o === "none", _ = t + n, w = a.length;
+    const s = o === "reset", { iScale: i, vScale: l, _stacked: r, _dataset: d } = this._cachedMeta, { sharedOptions: u, includeOptions: m } = this._getSharedOptions(t, o), f = i.axis, g = l.axis, { spanGaps: p, segment: y } = this.options, k = wn(p) ? p : Number.POSITIVE_INFINITY, v = this.chart._animationsDisabled || s || o === "none", _ = t + n, w = a.length;
     let b = t > 0 && this.getParsed(t - 1);
     for (let $ = 0; $ < w; ++$) {
       const S = a[$], M = v ? S : {};
@@ -3272,7 +3272,7 @@ class ih extends ko {
         M.skip = !0;
         continue;
       }
-      const D = this.getParsed($), B = Ue(D[p]), P = M[f] = i.getPixelForValue(D[f], $), A = M[p] = s || B ? l.getBasePixel() : l.getPixelForValue(r ? this.applyStack(l, D, r) : D[p], $);
+      const D = this.getParsed($), B = Ue(D[g]), P = M[f] = i.getPixelForValue(D[f], $), A = M[g] = s || B ? l.getBasePixel() : l.getPixelForValue(r ? this.applyStack(l, D, r) : D[g], $);
       M.skip = isNaN(P) || isNaN(A) || B, M.stop = $ > 0 && Math.abs(D[f] - b[f]) > k, y && (M.parsed = D, M.raw = d.data[$]), m && (M.options = u || this.resolveDataElementOptions($, S.active ? "active" : o)), v || this.updateElement(S, $, M, o), b = D;
     }
   }
@@ -3288,7 +3288,7 @@ class ih extends ko {
     a.dataset.updateControlPoints(this.chart.chartArea, a.iScale.axis), super.draw();
   }
 }
-class lh extends sh {
+class rh extends ih {
   static id = "pie";
   static defaults = {
     cutout: 0,
@@ -3343,31 +3343,31 @@ class $s {
     return Ba();
   }
 }
-var rh = {
+var ch = {
   _date: $s
 };
-function ch(e, a, t, n) {
+function dh(e, a, t, n) {
   const { controller: o, data: s, _sorted: i } = e, l = o._cachedMeta.iScale, r = e.dataset && e.dataset.options ? e.dataset.options.spanGaps : null;
   if (l && a === l.axis && a !== "r" && i && s.length) {
-    const d = l._reversePixels ? Sd : Ia;
+    const d = l._reversePixels ? Md : Ia;
     if (n) {
       if (o._sharedOptions) {
         const u = s[0], m = typeof u.getRange == "function" && u.getRange(a);
         if (m) {
-          const f = d(s, a, t - m), p = d(s, a, t + m);
+          const f = d(s, a, t - m), g = d(s, a, t + m);
           return {
             lo: f.lo,
-            hi: p.hi
+            hi: g.hi
           };
         }
       }
     } else {
       const u = d(s, a, t);
       if (r) {
-        const { vScale: m } = o._cachedMeta, { _parsed: f } = e, p = f.slice(0, u.lo + 1).reverse().findIndex((y) => !Ue(y[m.axis]));
-        u.lo -= Math.max(0, p);
-        const g = f.slice(u.hi).findIndex((y) => !Ue(y[m.axis]));
-        u.hi += Math.max(0, g);
+        const { vScale: m } = o._cachedMeta, { _parsed: f } = e, g = f.slice(0, u.lo + 1).reverse().findIndex((y) => !Ue(y[m.axis]));
+        u.lo -= Math.max(0, g);
+        const p = f.slice(u.hi).findIndex((y) => !Ue(y[m.axis]));
+        u.hi += Math.max(0, p);
       }
       return u;
     }
@@ -3380,14 +3380,14 @@ function ch(e, a, t, n) {
 function xo(e, a, t, n, o) {
   const s = e.getSortedVisibleDatasetMetas(), i = t[a];
   for (let l = 0, r = s.length; l < r; ++l) {
-    const { index: d, data: u } = s[l], { lo: m, hi: f } = ch(s[l], a, i, o);
-    for (let p = m; p <= f; ++p) {
-      const g = u[p];
-      g.skip || n(g, d, p);
+    const { index: d, data: u } = s[l], { lo: m, hi: f } = dh(s[l], a, i, o);
+    for (let g = m; g <= f; ++g) {
+      const p = u[g];
+      p.skip || n(p, d, g);
     }
   }
 }
-function dh(e) {
+function uh(e) {
   const a = e.indexOf("x") !== -1, t = e.indexOf("y") !== -1;
   return function(n, o) {
     const s = a ? Math.abs(n.x - o.x) : 0, i = t ? Math.abs(n.y - o.y) : 0;
@@ -3404,7 +3404,7 @@ function Po(e, a, t, n, o) {
     });
   }, !0), s;
 }
-function uh(e, a, t, n) {
+function hh(e, a, t, n) {
   let o = [];
   function s(i, l, r) {
     const { startAngle: d, endAngle: u } = i.getProps([
@@ -3422,18 +3422,18 @@ function uh(e, a, t, n) {
   }
   return xo(e, t, a, s), o;
 }
-function hh(e, a, t, n, o, s) {
+function fh(e, a, t, n, o, s) {
   let i = [];
-  const l = dh(t);
+  const l = uh(t);
   let r = Number.POSITIVE_INFINITY;
   function d(u, m, f) {
-    const p = u.inRange(a.x, a.y, o);
-    if (n && !p)
+    const g = u.inRange(a.x, a.y, o);
+    if (n && !g)
       return;
-    const g = u.getCenterPoint(o);
-    if (!(!!s || e.isPointInArea(g)) && !p)
+    const p = u.getCenterPoint(o);
+    if (!(!!s || e.isPointInArea(p)) && !g)
       return;
-    const k = l(a, g);
+    const k = l(a, p);
     k < r ? (i = [
       {
         element: u,
@@ -3449,7 +3449,7 @@ function hh(e, a, t, n, o, s) {
   return xo(e, t, a, d), i;
 }
 function Fo(e, a, t, n, o, s) {
-  return !s && !e.isPointInArea(a) ? [] : t === "r" && !n ? uh(e, a, t, o) : hh(e, a, t, n, o, s);
+  return !s && !e.isPointInArea(a) ? [] : t === "r" && !n ? hh(e, a, t, o) : fh(e, a, t, n, o, s);
 }
 function bi(e, a, t, n, o) {
   const s = [], i = t === "x" ? "inXRange" : "inYRange";
@@ -3462,7 +3462,7 @@ function bi(e, a, t, n, o) {
     }), l = l || r.inRange(a.x, a.y, o));
   }), n && !l ? [] : s;
 }
-var fh = {
+var mh = {
   modes: {
     index(e, a, t, n) {
       const o = La(a, e), s = t.axis || "x", i = t.includeInvisible || !1, l = t.intersect ? Po(e, o, s, n, i) : Fo(e, o, s, !1, n, i), r = [];
@@ -3508,7 +3508,7 @@ var fh = {
     }
   }
 };
-const pr = [
+const gr = [
   "left",
   "top",
   "right",
@@ -3518,7 +3518,7 @@ function rn(e, a) {
   return e.filter((t) => t.pos === a);
 }
 function yi(e, a) {
-  return e.filter((t) => pr.indexOf(t.pos) === -1 && t.box.axis === a);
+  return e.filter((t) => gr.indexOf(t.pos) === -1 && t.box.axis === a);
 }
 function cn(e, a) {
   return e.sort((t, n) => {
@@ -3526,7 +3526,7 @@ function cn(e, a) {
     return o.weight === s.weight ? o.index - s.index : o.weight - s.weight;
   });
 }
-function mh(e) {
+function ph(e) {
   const a = [];
   let t, n, o, s, i, l;
   for (t = 0, n = (e || []).length; t < n; ++t)
@@ -3545,7 +3545,7 @@ function gh(e) {
   const a = {};
   for (const t of e) {
     const { stack: n, pos: o, stackWeight: s } = t;
-    if (!n || !pr.includes(o))
+    if (!n || !gr.includes(o))
       continue;
     const i = a[n] || (a[n] = {
       count: 0,
@@ -3557,7 +3557,7 @@ function gh(e) {
   }
   return a;
 }
-function ph(e, a) {
+function vh(e, a) {
   const t = gh(e), { vBoxMaxWidth: n, hBoxMaxHeight: o } = a;
   let s, i, l;
   for (s = 0, i = e.length; s < i; ++s) {
@@ -3567,8 +3567,8 @@ function ph(e, a) {
   }
   return t;
 }
-function vh(e) {
-  const a = mh(e), t = cn(a.filter((d) => d.box.fullSize), !0), n = cn(rn(a, "left"), !0), o = cn(rn(a, "right")), s = cn(rn(a, "top"), !0), i = cn(rn(a, "bottom")), l = yi(a, "x"), r = yi(a, "y");
+function bh(e) {
+  const a = ph(e), t = cn(a.filter((d) => d.box.fullSize), !0), n = cn(rn(a, "left"), !0), o = cn(rn(a, "right")), s = cn(rn(a, "top"), !0), i = cn(rn(a, "bottom")), l = yi(a, "x"), r = yi(a, "y");
   return {
     fullSize: t,
     leftAndTop: n.concat(s),
@@ -3584,7 +3584,7 @@ function ki(e, a, t, n) {
 function vr(e, a) {
   e.top = Math.max(e.top, a.top), e.left = Math.max(e.left, a.left), e.bottom = Math.max(e.bottom, a.bottom), e.right = Math.max(e.right, a.right);
 }
-function bh(e, a, t, n) {
+function yh(e, a, t, n) {
   const { pos: o, box: s } = t, i = e.maxPadding;
   if (!ze(o)) {
     t.size && (e[o] -= t.size);
@@ -3604,7 +3604,7 @@ function bh(e, a, t, n) {
     other: d
   };
 }
-function yh(e) {
+function kh(e) {
   const a = e.maxPadding;
   function t(n) {
     const o = Math.max(a[n] - e[n], 0);
@@ -3612,7 +3612,7 @@ function yh(e) {
   }
   e.y += t("top"), e.x += t("left"), t("right"), t("bottom");
 }
-function kh(e, a) {
+function xh(e, a) {
   const t = a.maxPadding;
   function n(o) {
     const s = {
@@ -3637,8 +3637,8 @@ function mn(e, a, t, n) {
   const o = [];
   let s, i, l, r, d, u;
   for (s = 0, i = e.length, d = 0; s < i; ++s) {
-    l = e[s], r = l.box, r.update(l.width || a.w, l.height || a.h, kh(l.horizontal, a));
-    const { same: m, other: f } = bh(a, t, l, n);
+    l = e[s], r = l.box, r.update(l.width || a.w, l.height || a.h, xh(l.horizontal, a));
+    const { same: m, other: f } = yh(a, t, l, n);
     d |= m && o.length, u = u || f, r.fullSize || o.push(l);
   }
   return d && mn(o, a, t, n) || u;
@@ -3687,7 +3687,7 @@ var qt = {
   update(e, a, t, n) {
     if (!e)
       return;
-    const o = Xt(e.options.layout.padding), s = Math.max(a - o.width, 0), i = Math.max(t - o.height, 0), l = vh(e.boxes), r = l.vertical, d = l.horizontal;
+    const o = Xt(e.options.layout.padding), s = Math.max(a - o.width, 0), i = Math.max(t - o.height, 0), l = bh(e.boxes), r = l.vertical, d = l.horizontal;
     Ye(e.boxes, (y) => {
       typeof y.beforeLayout == "function" && y.beforeLayout();
     });
@@ -3701,23 +3701,23 @@ var qt = {
       hBoxMaxHeight: i / 2
     }), f = Object.assign({}, o);
     vr(f, Xt(n));
-    const p = Object.assign({
+    const g = Object.assign({
       maxPadding: f,
       w: s,
       h: i,
       x: o.left,
       y: o.top
-    }, o), g = ph(r.concat(d), m);
-    mn(l.fullSize, p, m, g), mn(r, p, m, g), mn(d, p, m, g) && mn(r, p, m, g), yh(p), xi(l.leftAndTop, p, m, g), p.x += p.w, p.y += p.h, xi(l.rightAndBottom, p, m, g), e.chartArea = {
-      left: p.left,
-      top: p.top,
-      right: p.left + p.w,
-      bottom: p.top + p.h,
-      height: p.h,
-      width: p.w
+    }, o), p = vh(r.concat(d), m);
+    mn(l.fullSize, g, m, p), mn(r, g, m, p), mn(d, g, m, p) && mn(r, g, m, p), kh(g), xi(l.leftAndTop, g, m, p), g.x += g.w, g.y += g.h, xi(l.rightAndBottom, g, m, p), e.chartArea = {
+      left: g.left,
+      top: g.top,
+      right: g.left + g.w,
+      bottom: g.top + g.h,
+      height: g.h,
+      width: g.w
     }, Ye(l.chartArea, (y) => {
       const k = y.box;
-      Object.assign(k, e.chartArea), k.update(p.w, p.h, {
+      Object.assign(k, e.chartArea), k.update(g.w, g.h, {
         left: 0,
         top: 0,
         right: 0,
@@ -3751,7 +3751,7 @@ class br {
   updateConfig(a) {
   }
 }
-class xh extends br {
+class _h extends br {
   acquireContext(a) {
     return a && a.getContext && a.getContext("2d") || null;
   }
@@ -3759,7 +3759,7 @@ class xh extends br {
     a.options.animation = !1;
   }
 }
-const no = "$chartjs", _h = {
+const no = "$chartjs", wh = {
   touchstart: "mousedown",
   touchmove: "mousemove",
   touchend: "mouseup",
@@ -3770,7 +3770,7 @@ const no = "$chartjs", _h = {
   pointerleave: "mouseout",
   pointerout: "mouseout"
 }, _i = (e) => e === null || e === "";
-function wh(e, a) {
+function Ch(e, a) {
   const t = e.style, n = e.getAttribute("height"), o = e.getAttribute("width");
   if (e[no] = {
     initial: {
@@ -3795,17 +3795,17 @@ function wh(e, a) {
     }
   return e;
 }
-const yr = xu ? {
+const yr = _u ? {
   passive: !0
 } : !1;
-function Ch(e, a, t) {
+function $h(e, a, t) {
   e && e.addEventListener(a, t, yr);
 }
-function $h(e, a, t) {
+function Sh(e, a, t) {
   e && e.canvas && e.canvas.removeEventListener(a, t, yr);
 }
-function Sh(e, a) {
-  const t = _h[e.type] || e.type, { x: n, y: o } = La(e, a);
+function Mh(e, a) {
+  const t = wh[e.type] || e.type, { x: n, y: o } = La(e, a);
   return {
     type: t,
     chart: a,
@@ -3819,7 +3819,7 @@ function ho(e, a) {
     if (t === a || t.contains(a))
       return !0;
 }
-function Mh(e, a, t) {
+function Th(e, a, t) {
   const n = e.canvas, o = new MutationObserver((s) => {
     let i = !1;
     for (const l of s)
@@ -3831,7 +3831,7 @@ function Mh(e, a, t) {
     subtree: !0
   }), o;
 }
-function Th(e, a, t) {
+function Dh(e, a, t) {
   const n = e.canvas, o = new MutationObserver((s) => {
     let i = !1;
     for (const l of s)
@@ -3851,13 +3851,13 @@ function kr() {
     t.currentDevicePixelRatio !== e && a();
   }));
 }
-function Dh(e, a) {
+function Ah(e, a) {
   Mn.size || window.addEventListener("resize", kr), Mn.set(e, a);
 }
-function Ah(e) {
+function Bh(e) {
   Mn.delete(e), Mn.size || window.removeEventListener("resize", kr);
 }
-function Bh(e, a, t) {
+function Lh(e, a, t) {
   const n = e.canvas, o = n && Cs(n);
   if (!o)
     return;
@@ -3868,21 +3868,21 @@ function Bh(e, a, t) {
     const r = l[0], d = r.contentRect.width, u = r.contentRect.height;
     d === 0 && u === 0 || s(d, u);
   });
-  return i.observe(o), Dh(e, s), i;
+  return i.observe(o), Ah(e, s), i;
 }
 function Oo(e, a, t) {
-  t && t.disconnect(), a === "resize" && Ah(e);
+  t && t.disconnect(), a === "resize" && Bh(e);
 }
-function Lh(e, a, t) {
+function Rh(e, a, t) {
   const n = e.canvas, o = Ql((s) => {
-    e.ctx !== null && t(Sh(s, e));
+    e.ctx !== null && t(Mh(s, e));
   }, e);
-  return Ch(n, a, o), o;
+  return $h(n, a, o), o;
 }
-class Rh extends br {
+class Ih extends br {
   acquireContext(a, t) {
     const n = a && a.getContext && a.getContext("2d");
-    return n && n.canvas === a ? (wh(a, t), n) : null;
+    return n && n.canvas === a ? (Ch(a, t), n) : null;
   }
   releaseContext(a) {
     const t = a.canvas;
@@ -3904,10 +3904,10 @@ class Rh extends br {
   addEventListener(a, t, n) {
     this.removeEventListener(a, t);
     const o = a.$proxies || (a.$proxies = {}), i = {
-      attach: Mh,
-      detach: Th,
-      resize: Bh
-    }[t] || Lh;
+      attach: Th,
+      detach: Dh,
+      resize: Lh
+    }[t] || Rh;
     o[t] = i(a, t, n);
   }
   removeEventListener(a, t) {
@@ -3918,21 +3918,21 @@ class Rh extends br {
       attach: Oo,
       detach: Oo,
       resize: Oo
-    }[t] || $h)(a, t, o), n[t] = void 0;
+    }[t] || Sh)(a, t, o), n[t] = void 0;
   }
   getDevicePixelRatio() {
     return window.devicePixelRatio;
   }
   getMaximumSize(a, t, n, o) {
-    return ku(a, t, n, o);
+    return xu(a, t, n, o);
   }
   isAttached(a) {
     const t = a && Cs(a);
     return !!(t && t.isConnected);
   }
 }
-function Ih(e) {
-  return !ws() || typeof OffscreenCanvas < "u" && e instanceof OffscreenCanvas ? xh : Rh;
+function Eh(e) {
+  return !ws() || typeof OffscreenCanvas < "u" && e instanceof OffscreenCanvas ? _h : Ih;
 }
 let va = class {
   static defaults = {};
@@ -3965,29 +3965,29 @@ let va = class {
     }), o;
   }
 };
-function Eh(e, a) {
-  const t = e.options.ticks, n = Ph(e), o = Math.min(t.maxTicksLimit || n, n), s = t.major.enabled ? Oh(a) : [], i = s.length, l = s[0], r = s[i - 1], d = [];
+function Ph(e, a) {
+  const t = e.options.ticks, n = Fh(e), o = Math.min(t.maxTicksLimit || n, n), s = t.major.enabled ? Vh(a) : [], i = s.length, l = s[0], r = s[i - 1], d = [];
   if (i > o)
-    return Vh(a, d, s, i / o), d;
-  const u = Fh(s, a, o);
+    return Nh(a, d, s, i / o), d;
+  const u = Oh(s, a, o);
   if (i > 0) {
     let m, f;
-    const p = i > 1 ? Math.round((r - l) / (i - 1)) : null;
-    for (Kn(a, d, u, Ue(p) ? 0 : l - p, l), m = 0, f = i - 1; m < f; m++)
+    const g = i > 1 ? Math.round((r - l) / (i - 1)) : null;
+    for (Kn(a, d, u, Ue(g) ? 0 : l - g, l), m = 0, f = i - 1; m < f; m++)
       Kn(a, d, u, s[m], s[m + 1]);
-    return Kn(a, d, u, r, Ue(p) ? a.length : r + p), d;
+    return Kn(a, d, u, r, Ue(g) ? a.length : r + g), d;
   }
   return Kn(a, d, u), d;
 }
-function Ph(e) {
+function Fh(e) {
   const a = e.options.offset, t = e._tickSize(), n = e._length / t + (a ? 0 : 1), o = e._maxLength / t;
   return Math.floor(Math.min(n, o));
 }
-function Fh(e, a, t) {
-  const n = Nh(e), o = a.length / t;
+function Oh(e, a, t) {
+  const n = zh(e), o = a.length / t;
   if (!n)
     return Math.max(o, 1);
-  const s = yd(n);
+  const s = kd(n);
   for (let i = 0, l = s.length - 1; i < l; i++) {
     const r = s[i];
     if (r > o)
@@ -3995,14 +3995,14 @@ function Fh(e, a, t) {
   }
   return Math.max(o, 1);
 }
-function Oh(e) {
+function Vh(e) {
   const a = [];
   let t, n;
   for (t = 0, n = e.length; t < n; t++)
     e[t].major && a.push(t);
   return a;
 }
-function Vh(e, a, t, n) {
+function Nh(e, a, t, n) {
   let o = 0, s = t[0], i;
   for (n = Math.ceil(n), i = 0; i < e.length; i++)
     i === s && (a.push(e[i]), o++, s = t[o * n]);
@@ -4015,7 +4015,7 @@ function Kn(e, a, t, n, o) {
   for (d = Math.max(s, 0); d < i; d++)
     d === u && (a.push(e[d]), l++, u = Math.round(s + l * t));
 }
-function Nh(e) {
+function zh(e) {
   const a = e.length;
   let t, n;
   if (a < 2)
@@ -4025,7 +4025,7 @@ function Nh(e) {
       return !1;
   return n;
 }
-const zh = (e) => e === "left" ? "right" : e === "right" ? "left" : e, Ci = (e, a, t) => a === "top" || a === "left" ? e[a] + t : e[a] - t, $i = (e, a) => Math.min(a || e, e);
+const jh = (e) => e === "left" ? "right" : e === "right" ? "left" : e, Ci = (e, a, t) => a === "top" || a === "left" ? e[a] + t : e[a] - t, $i = (e, a) => Math.min(a || e, e);
 function Si(e, a) {
   const t = [], n = e.length / a, o = e.length;
   let s = 0;
@@ -4033,13 +4033,13 @@ function Si(e, a) {
     t.push(e[Math.floor(s)]);
   return t;
 }
-function jh(e, a, t) {
+function Hh(e, a, t) {
   const n = e.ticks.length, o = Math.min(a, n - 1), s = e._startPixel, i = e._endPixel, l = 1e-6;
   let r = e.getPixelForTick(o), d;
   if (!(t && (n === 1 ? d = Math.max(r - s, i - r) : a === 0 ? d = (e.getPixelForTick(1) - r) / 2 : d = (r - e.getPixelForTick(o - 1)) / 2, r += o < a ? d : -d, r < s - l || r > i + l)))
     return r;
 }
-function Hh(e, a) {
+function Wh(e, a) {
   Ye(e, (t) => {
     const n = t.gc, o = n.length / 2;
     let s;
@@ -4057,45 +4057,45 @@ function Mi(e, a) {
   if (!e.display)
     return 0;
   const t = Dt(e.font, a), n = Xt(e.padding);
-  return (pt(e.text) ? e.text.length : 1) * t.lineHeight + n.height;
+  return (gt(e.text) ? e.text.length : 1) * t.lineHeight + n.height;
 }
-function Wh(e, a) {
+function Kh(e, a) {
   return za(e, {
     scale: a,
     type: "scale"
   });
 }
-function Kh(e, a, t) {
+function Uh(e, a, t) {
   return za(e, {
     tick: t,
     index: a,
     type: "tick"
   });
 }
-function Uh(e, a, t) {
-  let n = ps(e);
-  return (t && a !== "right" || !t && a === "right") && (n = zh(n)), n;
+function Yh(e, a, t) {
+  let n = gs(e);
+  return (t && a !== "right" || !t && a === "right") && (n = jh(n)), n;
 }
-function Yh(e, a, t, n) {
+function qh(e, a, t, n) {
   const { top: o, left: s, bottom: i, right: l, chart: r } = e, { chartArea: d, scales: u } = r;
-  let m = 0, f, p, g;
+  let m = 0, f, g, p;
   const y = i - o, k = l - s;
   if (e.isHorizontal()) {
-    if (p = Mt(n, s, l), ze(t)) {
+    if (g = Mt(n, s, l), ze(t)) {
       const v = Object.keys(t)[0], _ = t[v];
-      g = u[v].getPixelForValue(_) + y - a;
-    } else t === "center" ? g = (d.bottom + d.top) / 2 + y - a : g = Ci(e, t, a);
+      p = u[v].getPixelForValue(_) + y - a;
+    } else t === "center" ? p = (d.bottom + d.top) / 2 + y - a : p = Ci(e, t, a);
     f = l - s;
   } else {
     if (ze(t)) {
       const v = Object.keys(t)[0], _ = t[v];
-      p = u[v].getPixelForValue(_) - k + a;
-    } else t === "center" ? p = (d.left + d.right) / 2 - k + a : p = Ci(e, t, a);
-    g = Mt(n, i, o), m = t === "left" ? -xt : xt;
+      g = u[v].getPixelForValue(_) - k + a;
+    } else t === "center" ? g = (d.left + d.right) / 2 - k + a : g = Ci(e, t, a);
+    p = Mt(n, i, o), m = t === "left" ? -xt : xt;
   }
   return {
-    titleX: p,
-    titleY: g,
+    titleX: g,
+    titleY: p,
     maxWidth: f,
     rotation: m
   };
@@ -4161,7 +4161,7 @@ class nn extends va {
     this._cache = {}, this._dataLimitsCached = !1;
   }
   beforeUpdate() {
-    tt(this.options.beforeUpdate, [
+    at(this.options.beforeUpdate, [
       this
     ]);
   }
@@ -4172,21 +4172,21 @@ class nn extends va {
       right: 0,
       top: 0,
       bottom: 0
-    }, n), this.ticks = null, this._labelSizes = null, this._gridLineItems = null, this._labelItems = null, this.beforeSetDimensions(), this.setDimensions(), this.afterSetDimensions(), this._maxLength = this.isHorizontal() ? this.width + n.left + n.right : this.height + n.top + n.bottom, this._dataLimitsCached || (this.beforeDataLimits(), this.determineDataLimits(), this.afterDataLimits(), this._range = Qd(this, s, o), this._dataLimitsCached = !0), this.beforeBuildTicks(), this.ticks = this.buildTicks() || [], this.afterBuildTicks();
+    }, n), this.ticks = null, this._labelSizes = null, this._gridLineItems = null, this._labelItems = null, this.beforeSetDimensions(), this.setDimensions(), this.afterSetDimensions(), this._maxLength = this.isHorizontal() ? this.width + n.left + n.right : this.height + n.top + n.bottom, this._dataLimitsCached || (this.beforeDataLimits(), this.determineDataLimits(), this.afterDataLimits(), this._range = Jd(this, s, o), this._dataLimitsCached = !0), this.beforeBuildTicks(), this.ticks = this.buildTicks() || [], this.afterBuildTicks();
     const r = l < this.ticks.length;
-    this._convertTicksToLabels(r ? Si(this.ticks, l) : this.ticks), this.configure(), this.beforeCalculateLabelRotation(), this.calculateLabelRotation(), this.afterCalculateLabelRotation(), i.display && (i.autoSkip || i.source === "auto") && (this.ticks = Eh(this, this.ticks), this._labelSizes = null, this.afterAutoSkip()), r && this._convertTicksToLabels(this.ticks), this.beforeFit(), this.fit(), this.afterFit(), this.afterUpdate();
+    this._convertTicksToLabels(r ? Si(this.ticks, l) : this.ticks), this.configure(), this.beforeCalculateLabelRotation(), this.calculateLabelRotation(), this.afterCalculateLabelRotation(), i.display && (i.autoSkip || i.source === "auto") && (this.ticks = Ph(this, this.ticks), this._labelSizes = null, this.afterAutoSkip()), r && this._convertTicksToLabels(this.ticks), this.beforeFit(), this.fit(), this.afterFit(), this.afterUpdate();
   }
   configure() {
     let a = this.options.reverse, t, n;
     this.isHorizontal() ? (t = this.left, n = this.right) : (t = this.top, n = this.bottom, a = !a), this._startPixel = t, this._endPixel = n, this._reversePixels = a, this._length = n - t, this._alignToPixels = this.options.alignToPixels;
   }
   afterUpdate() {
-    tt(this.options.afterUpdate, [
+    at(this.options.afterUpdate, [
       this
     ]);
   }
   beforeSetDimensions() {
-    tt(this.options.beforeSetDimensions, [
+    at(this.options.beforeSetDimensions, [
       this
     ]);
   }
@@ -4194,12 +4194,12 @@ class nn extends va {
     this.isHorizontal() ? (this.width = this.maxWidth, this.left = 0, this.right = this.width) : (this.height = this.maxHeight, this.top = 0, this.bottom = this.height), this.paddingLeft = 0, this.paddingTop = 0, this.paddingRight = 0, this.paddingBottom = 0;
   }
   afterSetDimensions() {
-    tt(this.options.afterSetDimensions, [
+    at(this.options.afterSetDimensions, [
       this
     ]);
   }
   _callHooks(a) {
-    this.chart.notifyPlugins(a, this.getContext()), tt(this.options[a], [
+    this.chart.notifyPlugins(a, this.getContext()), at(this.options[a], [
       this
     ]);
   }
@@ -4221,7 +4221,7 @@ class nn extends va {
     this._callHooks("afterBuildTicks");
   }
   beforeTickToLabelConversion() {
-    tt(this.options.beforeTickToLabelConversion, [
+    at(this.options.beforeTickToLabelConversion, [
       this
     ]);
   }
@@ -4229,19 +4229,19 @@ class nn extends va {
     const t = this.options.ticks;
     let n, o, s;
     for (n = 0, o = a.length; n < o; n++)
-      s = a[n], s.label = tt(t.callback, [
+      s = a[n], s.label = at(t.callback, [
         s.value,
         n,
         a
       ], this);
   }
   afterTickToLabelConversion() {
-    tt(this.options.afterTickToLabelConversion, [
+    at(this.options.afterTickToLabelConversion, [
       this
     ]);
   }
   beforeCalculateLabelRotation() {
-    tt(this.options.beforeCalculateLabelRotation, [
+    at(this.options.beforeCalculateLabelRotation, [
       this
     ]);
   }
@@ -4252,18 +4252,18 @@ class nn extends va {
       this.labelRotation = o;
       return;
     }
-    const u = this._getLabelSizes(), m = u.widest.width, f = u.highest.height, p = Tt(this.chart.width - m, 0, this.maxWidth);
-    l = a.offset ? this.maxWidth / n : p / (n - 1), m + 6 > l && (l = p / (n - (a.offset ? 0.5 : 1)), r = this.maxHeight - dn(a.grid) - t.padding - Mi(a.title, this.chart.options.font), d = Math.sqrt(m * m + f * f), i = wd(Math.min(Math.asin(Tt((u.highest.height + 6) / l, -1, 1)), Math.asin(Tt(r / d, -1, 1)) - Math.asin(Tt(f / d, -1, 1)))), i = Math.max(o, Math.min(s, i))), this.labelRotation = i;
+    const u = this._getLabelSizes(), m = u.widest.width, f = u.highest.height, g = Tt(this.chart.width - m, 0, this.maxWidth);
+    l = a.offset ? this.maxWidth / n : g / (n - 1), m + 6 > l && (l = g / (n - (a.offset ? 0.5 : 1)), r = this.maxHeight - dn(a.grid) - t.padding - Mi(a.title, this.chart.options.font), d = Math.sqrt(m * m + f * f), i = Cd(Math.min(Math.asin(Tt((u.highest.height + 6) / l, -1, 1)), Math.asin(Tt(r / d, -1, 1)) - Math.asin(Tt(f / d, -1, 1)))), i = Math.max(o, Math.min(s, i))), this.labelRotation = i;
   }
   afterCalculateLabelRotation() {
-    tt(this.options.afterCalculateLabelRotation, [
+    at(this.options.afterCalculateLabelRotation, [
       this
     ]);
   }
   afterAutoSkip() {
   }
   beforeFit() {
-    tt(this.options.beforeFit, [
+    at(this.options.beforeFit, [
       this
     ]);
   }
@@ -4275,13 +4275,13 @@ class nn extends va {
     if (i) {
       const r = Mi(o, t.options.font);
       if (l ? (a.width = this.maxWidth, a.height = dn(s) + r) : (a.height = this.maxHeight, a.width = dn(s) + r), n.display && this.ticks.length) {
-        const { first: d, last: u, widest: m, highest: f } = this._getLabelSizes(), p = n.padding * 2, g = fa(this.labelRotation), y = Math.cos(g), k = Math.sin(g);
+        const { first: d, last: u, widest: m, highest: f } = this._getLabelSizes(), g = n.padding * 2, p = fa(this.labelRotation), y = Math.cos(p), k = Math.sin(p);
         if (l) {
           const v = n.mirror ? 0 : k * m.width + y * f.height;
-          a.height = Math.min(this.maxHeight, a.height + v + p);
+          a.height = Math.min(this.maxHeight, a.height + v + g);
         } else {
           const v = n.mirror ? 0 : y * m.width + k * f.height;
-          a.width = Math.min(this.maxWidth, a.width + v + p);
+          a.width = Math.min(this.maxWidth, a.width + v + g);
         }
         this._calculatePadding(d, u, k, y);
       }
@@ -4292,8 +4292,8 @@ class nn extends va {
     const { ticks: { align: s, padding: i }, position: l } = this.options, r = this.labelRotation !== 0, d = l !== "top" && this.axis === "x";
     if (this.isHorizontal()) {
       const u = this.getPixelForTick(0) - this.left, m = this.right - this.getPixelForTick(this.ticks.length - 1);
-      let f = 0, p = 0;
-      r ? d ? (f = o * a.width, p = n * t.height) : (f = n * a.height, p = o * t.width) : s === "start" ? p = t.width : s === "end" ? f = a.width : s !== "inner" && (f = a.width / 2, p = t.width / 2), this.paddingLeft = Math.max((f - u + i) * this.width / (this.width - u), 0), this.paddingRight = Math.max((p - m + i) * this.width / (this.width - m), 0);
+      let f = 0, g = 0;
+      r ? d ? (f = o * a.width, g = n * t.height) : (f = n * a.height, g = o * t.width) : s === "start" ? g = t.width : s === "end" ? f = a.width : s !== "inner" && (f = a.width / 2, g = t.width / 2), this.paddingLeft = Math.max((f - u + i) * this.width / (this.width - u), 0), this.paddingRight = Math.max((g - m + i) * this.width / (this.width - m), 0);
     } else {
       let u = t.height / 2, m = a.height / 2;
       s === "start" ? (u = 0, m = a.height) : s === "end" && (u = t.height, m = 0), this.paddingTop = u + i, this.paddingBottom = m + i;
@@ -4303,7 +4303,7 @@ class nn extends va {
     this._margins && (this._margins.left = Math.max(this.paddingLeft, this._margins.left), this._margins.top = Math.max(this.paddingTop, this._margins.top), this._margins.right = Math.max(this.paddingRight, this._margins.right), this._margins.bottom = Math.max(this.paddingBottom, this._margins.bottom));
   }
   afterFit() {
-    tt(this.options.afterFit, [
+    at(this.options.afterFit, [
       this
     ]);
   }
@@ -4332,19 +4332,19 @@ class nn extends va {
   }
   _computeLabelSizes(a, t, n) {
     const { ctx: o, _longestTextCache: s } = this, i = [], l = [], r = Math.floor(t / $i(t, n));
-    let d = 0, u = 0, m, f, p, g, y, k, v, _, w, b, $;
+    let d = 0, u = 0, m, f, g, p, y, k, v, _, w, b, $;
     for (m = 0; m < t; m += r) {
-      if (g = a[m].label, y = this._resolveTickFontOptions(m), o.font = k = y.string, v = s[k] = s[k] || {
+      if (p = a[m].label, y = this._resolveTickFontOptions(m), o.font = k = y.string, v = s[k] = s[k] || {
         data: {},
         gc: []
-      }, _ = y.lineHeight, w = b = 0, !Ue(g) && !pt(g))
-        w = ei(o, v.data, v.gc, w, g), b = _;
-      else if (pt(g))
-        for (f = 0, p = g.length; f < p; ++f)
-          $ = g[f], !Ue($) && !pt($) && (w = ei(o, v.data, v.gc, w, $), b += _);
+      }, _ = y.lineHeight, w = b = 0, !Ue(p) && !gt(p))
+        w = ei(o, v.data, v.gc, w, p), b = _;
+      else if (gt(p))
+        for (f = 0, g = p.length; f < g; ++f)
+          $ = p[f], !Ue($) && !gt($) && (w = ei(o, v.data, v.gc, w, $), b += _);
       i.push(w), l.push(b), d = Math.max(w, d), u = Math.max(b, u);
     }
-    Hh(s, t);
+    Wh(s, t);
     const S = i.indexOf(d), M = l.indexOf(u), D = (B) => ({
       width: i[B] || 0,
       height: l[B] || 0
@@ -4373,7 +4373,7 @@ class nn extends va {
   getPixelForDecimal(a) {
     this._reversePixels && (a = 1 - a);
     const t = this._startPixel + a * this._length;
-    return $d(this._alignToPixels ? Aa(this.chart, t, 0) : t);
+    return Sd(this._alignToPixels ? Aa(this.chart, t, 0) : t);
   }
   getDecimalForPixel(a) {
     const t = (a - this._startPixel) / this._length;
@@ -4390,9 +4390,9 @@ class nn extends va {
     const t = this.ticks || [];
     if (a >= 0 && a < t.length) {
       const n = t[a];
-      return n.$context || (n.$context = Kh(this.getContext(), a, n));
+      return n.$context || (n.$context = Uh(this.getContext(), a, n));
     }
-    return this.$context || (this.$context = Wh(this.chart.getContext(), this));
+    return this.$context || (this.$context = Kh(this.chart.getContext(), this));
   }
   _tickSize() {
     const a = this.options.ticks, t = fa(this.labelRotation), n = Math.abs(Math.cos(t)), o = Math.abs(Math.sin(t)), s = this._getLabelSizes(), i = a.autoSkipPadding || 0, l = s ? s.widest.width + i : 0, r = s ? s.highest.height + i : 0;
@@ -4403,7 +4403,7 @@ class nn extends va {
     return a !== "auto" ? !!a : this.getMatchingVisibleMetas().length > 0;
   }
   _computeGridLineItems(a) {
-    const t = this.axis, n = this.chart, o = this.options, { grid: s, position: i, border: l } = o, r = s.offset, d = this.isHorizontal(), m = this.ticks.length + (r ? 1 : 0), f = dn(s), p = [], g = l.setContext(this.getContext()), y = g.display ? g.width : 0, k = y / 2, v = function(N) {
+    const t = this.axis, n = this.chart, o = this.options, { grid: s, position: i, border: l } = o, r = s.offset, d = this.isHorizontal(), m = this.ticks.length + (r ? 1 : 0), f = dn(s), g = [], p = l.setContext(this.getContext()), y = p.display ? p.width : 0, k = y / 2, v = function(N) {
       return Aa(n, N, y);
     };
     let _, w, b, $, S, M, D, B, P, A, O, j;
@@ -4435,7 +4435,7 @@ class nn extends va {
     const H = Oe(o.ticks.maxTicksLimit, m), F = Math.max(1, Math.ceil(m / H));
     for (w = 0; w < m; w += F) {
       const N = this.getContext(w), G = s.setContext(N), U = l.setContext(N), ie = G.lineWidth, oe = G.color, fe = U.dash || [], q = U.dashOffset, ee = G.tickWidth, R = G.tickColor, ae = G.tickBorderDash || [], Q = G.tickBorderDashOffset;
-      b = jh(this, w, r), b !== void 0 && ($ = Aa(n, b, ie), d ? S = D = P = O = $ : M = B = A = j = $, p.push({
+      b = Hh(this, w, r), b !== void 0 && ($ = Aa(n, b, ie), d ? S = D = P = O = $ : M = B = A = j = $, g.push({
         tx1: S,
         ty1: M,
         tx2: D,
@@ -4454,15 +4454,15 @@ class nn extends va {
         tickBorderDashOffset: Q
       }));
     }
-    return this._ticksLength = m, this._borderValue = _, p;
+    return this._ticksLength = m, this._borderValue = _, g;
   }
   _computeLabelItems(a) {
-    const t = this.axis, n = this.options, { position: o, ticks: s } = n, i = this.isHorizontal(), l = this.ticks, { align: r, crossAlign: d, padding: u, mirror: m } = s, f = dn(n.grid), p = f + u, g = m ? -u : p, y = -fa(this.labelRotation), k = [];
+    const t = this.axis, n = this.options, { position: o, ticks: s } = n, i = this.isHorizontal(), l = this.ticks, { align: r, crossAlign: d, padding: u, mirror: m } = s, f = dn(n.grid), g = f + u, p = m ? -u : g, y = -fa(this.labelRotation), k = [];
     let v, _, w, b, $, S, M, D, B, P, A, O, j = "middle";
     if (o === "top")
-      S = this.bottom - g, M = this._getXAxisLabelAlignment();
+      S = this.bottom - p, M = this._getXAxisLabelAlignment();
     else if (o === "bottom")
-      S = this.top + g, M = this._getXAxisLabelAlignment();
+      S = this.top + p, M = this._getXAxisLabelAlignment();
     else if (o === "left") {
       const F = this._getYAxisLabelAlignment(f);
       M = F.textAlign, $ = F.x;
@@ -4471,15 +4471,15 @@ class nn extends va {
       M = F.textAlign, $ = F.x;
     } else if (t === "x") {
       if (o === "center")
-        S = (a.top + a.bottom) / 2 + p;
+        S = (a.top + a.bottom) / 2 + g;
       else if (ze(o)) {
         const F = Object.keys(o)[0], N = o[F];
-        S = this.chart.scales[F].getPixelForValue(N) + p;
+        S = this.chart.scales[F].getPixelForValue(N) + g;
       }
       M = this._getXAxisLabelAlignment();
     } else if (t === "y") {
       if (o === "center")
-        $ = (a.left + a.right) / 2 - p;
+        $ = (a.left + a.right) / 2 - g;
       else if (ze(o)) {
         const F = Object.keys(o)[0], N = o[F];
         $ = this.chart.scales[F].getPixelForValue(N);
@@ -4491,7 +4491,7 @@ class nn extends va {
     for (v = 0, _ = l.length; v < _; ++v) {
       w = l[v], b = w.label;
       const F = s.setContext(this.getContext(v));
-      D = this.getPixelForTick(v) + s.labelOffset, B = this._resolveTickFontOptions(v), P = B.lineHeight, A = pt(b) ? b.length : 1;
+      D = this.getPixelForTick(v) + s.labelOffset, B = this._resolveTickFontOptions(v), P = B.lineHeight, A = gt(b) ? b.length : 1;
       const N = A / 2, G = F.color, U = F.textStrokeColor, ie = F.textStrokeWidth;
       let oe = M;
       i ? ($ = D, M === "inner" && (v === _ - 1 ? oe = this.options.reverse ? "left" : "right" : v === 0 ? oe = this.options.reverse ? "right" : "left" : oe = "center"), o === "top" ? d === "near" || y !== 0 ? O = -A * P + P / 2 : d === "center" ? O = -H.highest.height / 2 - N * P + P : O = -H.highest.height + P / 2 : d === "near" || y !== 0 ? O = P / 2 : d === "center" ? O = H.highest.height / 2 - N * P : O = H.highest.height - A * P, m && (O *= -1), y !== 0 && !F.showLabelBackdrop && ($ += P / 2 * Math.sin(y))) : (S = D, O = (1 - A) * P / 2);
@@ -4647,13 +4647,13 @@ class nn extends va {
       return;
     const s = Dt(n.font), i = Xt(n.padding), l = n.align;
     let r = s.lineHeight / 2;
-    t === "bottom" || t === "center" || ze(t) ? (r += i.bottom, pt(n.text) && (r += s.lineHeight * (n.text.length - 1))) : r += i.top;
-    const { titleX: d, titleY: u, maxWidth: m, rotation: f } = Yh(this, r, t, l);
+    t === "bottom" || t === "center" || ze(t) ? (r += i.bottom, gt(n.text) && (r += s.lineHeight * (n.text.length - 1))) : r += i.top;
+    const { titleX: d, titleY: u, maxWidth: m, rotation: f } = qh(this, r, t, l);
     Sn(a, n.text, 0, 0, s, {
       color: n.color,
       maxWidth: m,
       rotation: f,
-      textAlign: Uh(l, t, o),
+      textAlign: Yh(l, t, o),
       textBaseline: "middle",
       translation: [
         d,
@@ -4722,11 +4722,11 @@ class Un {
   register(a) {
     const t = Object.getPrototypeOf(a);
     let n;
-    Xh(t) && (n = this.register(t));
+    Zh(t) && (n = this.register(t));
     const o = this.items, s = a.id, i = this.scope + "." + s;
     if (!s)
       throw new Error("class does not have id: " + a);
-    return s in o || (o[s] = a, qh(a, i, n), this.override && ft.override(a.id, a.overrides)), i;
+    return s in o || (o[s] = a, Gh(a, i, n), this.override && ft.override(a.id, a.overrides)), i;
   }
   get(a) {
     return this.items[a];
@@ -4736,15 +4736,15 @@ class Un {
     n in t && delete t[n], o && n in ft[o] && (delete ft[o][n], this.override && delete Va[n]);
   }
 }
-function qh(e, a, t) {
+function Gh(e, a, t) {
   const n = xn(/* @__PURE__ */ Object.create(null), [
     t ? ft.get(t) : {},
     ft.get(a),
     e.defaults
   ]);
-  ft.set(a, n), e.defaultRoutes && Gh(a, e.defaultRoutes), e.descriptors && ft.describe(a, e.descriptors);
+  ft.set(a, n), e.defaultRoutes && Xh(a, e.defaultRoutes), e.descriptors && ft.describe(a, e.descriptors);
 }
-function Gh(e, a) {
+function Xh(e, a) {
   Object.keys(a).forEach((t) => {
     const n = t.split("."), o = n.pop(), s = [
       e
@@ -4752,10 +4752,10 @@ function Gh(e, a) {
     ft.route(s, o, r, l);
   });
 }
-function Xh(e) {
+function Zh(e) {
   return "id" in e && "defaults" in e;
 }
-class Zh {
+class Qh {
   constructor() {
     this.controllers = new Un(ko, "datasets", !0), this.elements = new Un(va, "elements"), this.plugins = new Un(Object, "plugins"), this.scales = new Un(nn, "scales"), this._typedRegistries = [
       this.controllers,
@@ -4818,7 +4818,7 @@ class Zh {
   }
   _exec(a, t, n) {
     const o = ms(a);
-    tt(n["before" + o], [], n), t[a](n), tt(n["after" + o], [], n);
+    at(n["before" + o], [], n), t[a](n), at(n["after" + o], [], n);
   }
   _getRegistryForType(a) {
     for (let t = 0; t < this._typedRegistries.length; t++) {
@@ -4835,8 +4835,8 @@ class Zh {
     return o;
   }
 }
-var aa = /* @__PURE__ */ new Zh();
-class Qh {
+var aa = /* @__PURE__ */ new Qh();
+class Jh {
   constructor() {
     this._init = void 0;
   }
@@ -4854,7 +4854,7 @@ class Qh {
         o,
         s.options
       ];
-      if (tt(l, r, i) === !1 && o.cancelable)
+      if (at(l, r, i) === !1 && o.cancelable)
         return !1;
     }
     return !0;
@@ -4869,15 +4869,15 @@ class Qh {
     return this._notifyStateChanges(a), t;
   }
   _createDescriptors(a, t) {
-    const n = a && a.config, o = Oe(n.options && n.options.plugins, {}), s = Jh(n);
-    return o === !1 && !t ? [] : tf(a, s, o, t);
+    const n = a && a.config, o = Oe(n.options && n.options.plugins, {}), s = ef(n);
+    return o === !1 && !t ? [] : af(a, s, o, t);
   }
   _notifyStateChanges(a) {
     const t = this._oldCache || [], n = this._cache, o = (s, i) => s.filter((l) => !i.some((r) => l.plugin.id === r.plugin.id));
     this._notify(o(t, n), a, "stop"), this._notify(o(n, t), a, "start");
   }
 }
-function Jh(e) {
+function ef(e) {
   const a = {}, t = [], n = Object.keys(aa.plugins.items);
   for (let s = 0; s < n.length; s++)
     t.push(aa.getPlugin(n[s]));
@@ -4891,16 +4891,16 @@ function Jh(e) {
     localIds: a
   };
 }
-function ef(e, a) {
+function tf(e, a) {
   return !a && e === !1 ? null : e === !0 ? {} : e;
 }
-function tf(e, { plugins: a, localIds: t }, n, o) {
+function af(e, { plugins: a, localIds: t }, n, o) {
   const s = [], i = e.getContext();
   for (const l of a) {
-    const r = l.id, d = ef(n[r], o);
+    const r = l.id, d = tf(n[r], o);
     d !== null && s.push({
       plugin: l,
-      options: af(e.config, {
+      options: nf(e.config, {
         plugin: l,
         local: t[r]
       }, d, i)
@@ -4908,7 +4908,7 @@ function tf(e, { plugins: a, localIds: t }, n, o) {
   }
   return s;
 }
-function af(e, { plugin: a, local: t }, n, o) {
+function nf(e, { plugin: a, local: t }, n, o) {
   const s = e.pluginScopeKeys(a), i = e.getOptionScopes(n, s);
   return t && a.defaults && i.push(a.defaults), e.createResolver(i, o, [
     ""
@@ -4922,18 +4922,18 @@ function ss(e, a) {
   const t = ft.datasets[e] || {};
   return ((a.datasets || {})[e] || {}).indexAxis || a.indexAxis || t.indexAxis || "x";
 }
-function nf(e, a) {
+function of(e, a) {
   let t = e;
   return e === "_index_" ? t = a : e === "_value_" && (t = a === "x" ? "y" : "x"), t;
 }
-function of(e, a) {
+function sf(e, a) {
   return e === a ? "_index_" : "_value_";
 }
 function Ti(e) {
   if (e === "x" || e === "y" || e === "r")
     return e;
 }
-function sf(e) {
+function lf(e) {
   if (e === "top" || e === "bottom")
     return "x";
   if (e === "left" || e === "right")
@@ -4943,7 +4943,7 @@ function is(e, ...a) {
   if (Ti(e))
     return e;
   for (const t of a) {
-    const n = t.axis || sf(t.position) || e.length > 1 && Ti(e[0].toLowerCase());
+    const n = t.axis || lf(t.position) || e.length > 1 && Ti(e[0].toLowerCase());
     if (n)
       return n;
   }
@@ -4955,7 +4955,7 @@ function Di(e, a, t) {
       axis: a
     };
 }
-function lf(e, a) {
+function rf(e, a) {
   if (a.data && a.data.datasets) {
     const t = a.data.datasets.filter((n) => n.xAxisID === e || n.yAxisID === e);
     if (t.length)
@@ -4963,7 +4963,7 @@ function lf(e, a) {
   }
   return {};
 }
-function rf(e, a) {
+function cf(e, a) {
   const t = Va[e.type] || {
     scales: {}
   }, n = a.scales || {}, o = ss(e.type, a), s = /* @__PURE__ */ Object.create(null);
@@ -4973,8 +4973,8 @@ function rf(e, a) {
       return console.error(`Invalid scale configuration for scale: ${i}`);
     if (l._proxy)
       return console.warn(`Ignoring resolver passed as options for scale: ${i}`);
-    const r = is(i, l, lf(i, e), ft.scales[l.type]), d = of(r, o), u = t.scales || {};
-    s[i] = pn(/* @__PURE__ */ Object.create(null), [
+    const r = is(i, l, rf(i, e), ft.scales[l.type]), d = sf(r, o), u = t.scales || {};
+    s[i] = gn(/* @__PURE__ */ Object.create(null), [
       {
         axis: r
       },
@@ -4985,18 +4985,18 @@ function rf(e, a) {
   }), e.data.datasets.forEach((i) => {
     const l = i.type || e.type, r = i.indexAxis || ss(l, a), u = (Va[l] || {}).scales || {};
     Object.keys(u).forEach((m) => {
-      const f = nf(m, r), p = i[f + "AxisID"] || f;
-      s[p] = s[p] || /* @__PURE__ */ Object.create(null), pn(s[p], [
+      const f = of(m, r), g = i[f + "AxisID"] || f;
+      s[g] = s[g] || /* @__PURE__ */ Object.create(null), gn(s[g], [
         {
           axis: f
         },
-        n[p],
+        n[g],
         u[m]
       ]);
     });
   }), Object.keys(s).forEach((i) => {
     const l = s[i];
-    pn(l, [
+    gn(l, [
       ft.scales[l.type],
       ft.scale
     ]);
@@ -5004,12 +5004,12 @@ function rf(e, a) {
 }
 function xr(e) {
   const a = e.options || (e.options = {});
-  a.plugins = Oe(a.plugins, {}), a.scales = rf(e, a);
+  a.plugins = Oe(a.plugins, {}), a.scales = cf(e, a);
 }
 function _r(e) {
   return e = e || {}, e.datasets = e.datasets || [], e.labels = e.labels || [], e;
 }
-function cf(e) {
+function df(e) {
   return e = e || {}, e.data = _r(e.data), xr(e), e;
 }
 const Ai = /* @__PURE__ */ new Map(), wr = /* @__PURE__ */ new Set();
@@ -5021,9 +5021,9 @@ const un = (e, a, t) => {
   const n = Oa(a, t);
   n !== void 0 && e.add(n);
 };
-class df {
+class uf {
   constructor(a) {
-    this._config = cf(a), this._scopeCache = /* @__PURE__ */ new Map(), this._resolverCache = /* @__PURE__ */ new Map();
+    this._config = df(a), this._scopeCache = /* @__PURE__ */ new Map(), this._resolverCache = /* @__PURE__ */ new Map();
   }
   get platform() {
     return this._config.platform;
@@ -5131,7 +5131,7 @@ class df {
       $shared: !0
     }, { resolver: i, subPrefixes: l } = Bi(this._resolverCache, a, o);
     let r = i;
-    if (hf(i, t)) {
+    if (ff(i, t)) {
       s.$shared = !1, n = Ma(n) ? n() : n;
       const d = this.createResolver(a, n, l);
       r = en(i, n, d);
@@ -5157,18 +5157,18 @@ function Bi(e, a, t) {
     subPrefixes: t.filter((l) => !l.toLowerCase().includes("hover"))
   }, n.set(o, s)), s;
 }
-const uf = (e) => ze(e) && Object.getOwnPropertyNames(e).some((a) => Ma(e[a]));
-function hf(e, a) {
+const hf = (e) => ze(e) && Object.getOwnPropertyNames(e).some((a) => Ma(e[a]));
+function ff(e, a) {
   const { isScriptable: t, isIndexable: n } = ar(e);
   for (const o of a) {
     const s = t(o), i = n(o), l = (i || s) && e[o];
-    if (s && (Ma(l) || uf(l)) || i && pt(l))
+    if (s && (Ma(l) || hf(l)) || i && gt(l))
       return !0;
   }
   return !1;
 }
-var ff = "4.5.1";
-const mf = [
+var mf = "4.5.1";
+const pf = [
   "top",
   "bottom",
   "left",
@@ -5176,7 +5176,7 @@ const mf = [
   "chartArea"
 ];
 function Li(e, a) {
-  return e === "top" || e === "bottom" || mf.indexOf(e) === -1 && a === "x";
+  return e === "top" || e === "bottom" || pf.indexOf(e) === -1 && a === "x";
 }
 function Ri(e, a) {
   return function(t, n) {
@@ -5185,13 +5185,13 @@ function Ri(e, a) {
 }
 function Ii(e) {
   const a = e.chart, t = a.options.animation;
-  a.notifyPlugins("afterRender"), tt(t && t.onComplete, [
+  a.notifyPlugins("afterRender"), at(t && t.onComplete, [
     e
   ], a);
 }
 function gf(e) {
   const a = e.chart, t = a.options.animation;
-  tt(t && t.onProgress, [
+  at(t && t.onProgress, [
     e
   ], a);
 }
@@ -5202,7 +5202,7 @@ const oo = {}, Ei = (e) => {
   const a = Cr(e);
   return Object.values(oo).filter((t) => t.canvas === a).pop();
 };
-function pf(e, a, t) {
+function vf(e, a, t) {
   const n = Object.keys(e);
   for (const o of n) {
     const s = +o;
@@ -5212,7 +5212,7 @@ function pf(e, a, t) {
     }
   }
 }
-function vf(e, a, t, n) {
+function bf(e, a, t, n) {
   return !t || e.type === "mouseout" ? null : n ? a : e;
 }
 let Ta = class {
@@ -5220,7 +5220,7 @@ let Ta = class {
   static instances = oo;
   static overrides = Va;
   static registry = aa;
-  static version = ff;
+  static version = mf;
   static getChart = Ei;
   static register(...a) {
     aa.add(...a), Pi();
@@ -5229,13 +5229,13 @@ let Ta = class {
     aa.remove(...a), Pi();
   }
   constructor(a, t) {
-    const n = this.config = new df(t), o = Cr(a), s = Ei(o);
+    const n = this.config = new uf(t), o = Cr(a), s = Ei(o);
     if (s)
       throw new Error("Canvas is already in use. Chart with ID '" + s.id + "' must be destroyed before the canvas with ID '" + s.canvas.id + "' can be reused.");
     const i = n.createResolver(n.chartOptionScopes(), this.getContext());
-    this.platform = new (n.platform || Ih(o))(), this.platform.updateConfig(n);
+    this.platform = new (n.platform || Eh(o))(), this.platform.updateConfig(n);
     const l = this.platform.acquireContext(o, i.aspectRatio), r = l && l.canvas, d = r && r.height, u = r && r.width;
-    if (this.id = dd(), this.ctx = l, this.canvas = r, this.width = u, this.height = d, this._options = i, this._aspectRatio = this.aspectRatio, this._layers = [], this._metasets = [], this._stacks = void 0, this.boxes = [], this.currentDevicePixelRatio = void 0, this.chartArea = void 0, this._active = [], this._lastEvent = void 0, this._listeners = {}, this._responsiveListeners = void 0, this._sortedMetasets = [], this.scales = {}, this._plugins = new Qh(), this.$proxies = {}, this._hiddenIndices = {}, this.attached = !1, this._animationsDisabled = void 0, this.$context = void 0, this._doResize = Dd((m) => this.update(m), i.resizeDelay || 0), this._dataChanges = [], oo[this.id] = this, !l || !r) {
+    if (this.id = ud(), this.ctx = l, this.canvas = r, this.width = u, this.height = d, this._options = i, this._aspectRatio = this.aspectRatio, this._layers = [], this._metasets = [], this._stacks = void 0, this.boxes = [], this.currentDevicePixelRatio = void 0, this.chartArea = void 0, this._active = [], this._lastEvent = void 0, this._listeners = {}, this._responsiveListeners = void 0, this._sortedMetasets = [], this.scales = {}, this._plugins = new Jh(), this.$proxies = {}, this._hiddenIndices = {}, this.attached = !1, this._animationsDisabled = void 0, this.$context = void 0, this._doResize = Ad((m) => this.update(m), i.resizeDelay || 0), this._dataChanges = [], oo[this.id] = this, !l || !r) {
       console.error("Failed to create chart: can't acquire context from the given item");
       return;
     }
@@ -5279,7 +5279,7 @@ let Ta = class {
     const n = this.options, o = this.canvas, s = n.maintainAspectRatio && this.aspectRatio, i = this.platform.getMaximumSize(o, a, t, s), l = n.devicePixelRatio || this.platform.getDevicePixelRatio(), r = this.width ? "resize" : "attach";
     this.width = i.width, this.height = i.height, this._aspectRatio = this.aspectRatio, oi(this, l, !0) && (this.notifyPlugins("resize", {
       size: i
-    }), tt(n.onResize, [
+    }), at(n.onResize, [
       this,
       i
     ], this), this.attached && this._doResize(r) && this.render());
@@ -5401,7 +5401,7 @@ let Ta = class {
     const { _hiddenIndices: a } = this, t = this._getUniformDataChanges() || [];
     for (const { method: n, start: o, count: s } of t) {
       const i = n === "_removeElements" ? -s : s;
-      pf(a, o, i);
+      vf(a, o, i);
     }
   }
   _getUniformDataChanges() {
@@ -5515,7 +5515,7 @@ let Ta = class {
     return $n(a, this.chartArea, this._minPadding);
   }
   getElementsAtEventForMode(a, t, n, o) {
-    const s = fh.modes[t];
+    const s = mh.modes[t];
     return typeof s == "function" ? s(this, a, n, o) : [];
   }
   getDatasetMeta(a) {
@@ -5674,12 +5674,12 @@ let Ta = class {
     return n.cancelable = !1, this.notifyPlugins("afterEvent", n, o), (s || n.changed) && this.render(), this;
   }
   _handleEvent(a, t, n) {
-    const { _active: o = [], options: s } = this, i = t, l = this._getActiveElements(a, o, n, i), r = pd(a), d = vf(a, this._lastEvent, n, r);
-    n && (this._lastEvent = null, tt(s.onHover, [
+    const { _active: o = [], options: s } = this, i = t, l = this._getActiveElements(a, o, n, i), r = vd(a), d = bf(a, this._lastEvent, n, r);
+    n && (this._lastEvent = null, at(s.onHover, [
       a,
       l,
       this
-    ], this), r && tt(s.onClick, [
+    ], this), r && at(s.onClick, [
       a,
       l,
       this
@@ -5699,7 +5699,7 @@ let Ta = class {
 function Pi() {
   return Ye(Ta.instances, (e) => e._plugins.invalidate());
 }
-function bf(e, a, t) {
+function yf(e, a, t) {
   const { startAngle: n, x: o, y: s, outerRadius: i, innerRadius: l, options: r } = a, { borderWidth: d, borderJoinStyle: u } = r, m = Math.min(d / i, Ht(n - t));
   if (e.beginPath(), e.arc(o, s, i - d / 2, n + m / 2, t - m / 2), l > 0) {
     const f = Math.min(d / l, Ht(n - t));
@@ -5709,18 +5709,18 @@ function bf(e, a, t) {
     if (u === "round")
       e.arc(o, s, f, t - qe / 2, n + qe / 2, !0);
     else if (u === "bevel") {
-      const p = 2 * f * f, g = -p * Math.cos(t + qe / 2) + o, y = -p * Math.sin(t + qe / 2) + s, k = p * Math.cos(n + qe / 2) + o, v = p * Math.sin(n + qe / 2) + s;
-      e.lineTo(g, y), e.lineTo(k, v);
+      const g = 2 * f * f, p = -g * Math.cos(t + qe / 2) + o, y = -g * Math.sin(t + qe / 2) + s, k = g * Math.cos(n + qe / 2) + o, v = g * Math.sin(n + qe / 2) + s;
+      e.lineTo(p, y), e.lineTo(k, v);
     }
   }
   e.closePath(), e.moveTo(0, 0), e.rect(0, 0, e.canvas.width, e.canvas.height), e.clip("evenodd");
 }
-function yf(e, a, t) {
+function kf(e, a, t) {
   const { startAngle: n, pixelMargin: o, x: s, y: i, outerRadius: l, innerRadius: r } = a;
   let d = o / l;
   e.beginPath(), e.arc(s, i, l, n - d, t + d), r > o ? (d = o / r, e.arc(s, i, r, t + d, n - d, !0)) : e.arc(s, i, o, t + xt, n - xt), e.closePath(), e.clip();
 }
-function kf(e) {
+function xf(e) {
   return ys(e, [
     "outerStart",
     "outerEnd",
@@ -5728,8 +5728,8 @@ function kf(e) {
     "innerEnd"
   ]);
 }
-function xf(e, a, t, n) {
-  const o = kf(e.options.borderRadius), s = (t - a) / 2, i = Math.min(s, n * a / 2), l = (r) => {
+function _f(e, a, t, n) {
+  const o = xf(e.options.borderRadius), s = (t - a) / 2, i = Math.min(s, n * a / 2), l = (r) => {
     const d = (t - Math.min(s, r)) * n / 2;
     return Tt(r, 0, Math.min(s, d));
   };
@@ -5748,13 +5748,13 @@ function Wa(e, a, t, n) {
 }
 function fo(e, a, t, n, o, s) {
   const { x: i, y: l, startAngle: r, pixelMargin: d, innerRadius: u } = a, m = Math.max(a.outerRadius + n + t - d, 0), f = u > 0 ? u + n + t + d : 0;
-  let p = 0;
-  const g = o - r;
+  let g = 0;
+  const p = o - r;
   if (n) {
-    const F = u > 0 ? u - n : 0, N = m > 0 ? m - n : 0, G = (F + N) / 2, U = G !== 0 ? g * G / (G + n) : g;
-    p = (g - U) / 2;
+    const F = u > 0 ? u - n : 0, N = m > 0 ? m - n : 0, G = (F + N) / 2, U = G !== 0 ? p * G / (G + n) : p;
+    g = (p - U) / 2;
   }
-  const y = Math.max(1e-3, g * m - t / qe) / m, k = (g - y) / 2, v = r + k + p, _ = o - k - p, { outerStart: w, outerEnd: b, innerStart: $, innerEnd: S } = xf(a, f, m, _ - v), M = m - w, D = m - b, B = v + w / M, P = _ - b / D, A = f + $, O = f + S, j = v + $ / A, H = _ - S / O;
+  const y = Math.max(1e-3, p * m - t / qe) / m, k = (p - y) / 2, v = r + k + g, _ = o - k - g, { outerStart: w, outerEnd: b, innerStart: $, innerEnd: S } = _f(a, f, m, _ - v), M = m - w, D = m - b, B = v + w / M, P = _ - b / D, A = f + $, O = f + S, j = v + $ / A, H = _ - S / O;
   if (e.beginPath(), s) {
     const F = (B + P) / 2;
     if (e.arc(i, l, m, B, F), e.arc(i, l, m, F, P), b > 0) {
@@ -5785,32 +5785,32 @@ function fo(e, a, t, n, o, s) {
   }
   e.closePath();
 }
-function _f(e, a, t, n, o) {
+function wf(e, a, t, n, o) {
   const { fullCircles: s, startAngle: i, circumference: l } = a;
   let r = a.endAngle;
   if (s) {
     fo(e, a, t, n, r, o);
     for (let d = 0; d < s; ++d)
       e.fill();
-    isNaN(l) || (r = i + (l % ot || ot));
+    isNaN(l) || (r = i + (l % st || st));
   }
   return fo(e, a, t, n, r, o), e.fill(), r;
 }
-function wf(e, a, t, n, o) {
-  const { fullCircles: s, startAngle: i, circumference: l, options: r } = a, { borderWidth: d, borderJoinStyle: u, borderDash: m, borderDashOffset: f, borderRadius: p } = r, g = r.borderAlign === "inner";
+function Cf(e, a, t, n, o) {
+  const { fullCircles: s, startAngle: i, circumference: l, options: r } = a, { borderWidth: d, borderJoinStyle: u, borderDash: m, borderDashOffset: f, borderRadius: g } = r, p = r.borderAlign === "inner";
   if (!d)
     return;
-  e.setLineDash(m || []), e.lineDashOffset = f, g ? (e.lineWidth = d * 2, e.lineJoin = u || "round") : (e.lineWidth = d, e.lineJoin = u || "bevel");
+  e.setLineDash(m || []), e.lineDashOffset = f, p ? (e.lineWidth = d * 2, e.lineJoin = u || "round") : (e.lineWidth = d, e.lineJoin = u || "bevel");
   let y = a.endAngle;
   if (s) {
     fo(e, a, t, n, y, o);
     for (let k = 0; k < s; ++k)
       e.stroke();
-    isNaN(l) || (y = i + (l % ot || ot));
+    isNaN(l) || (y = i + (l % st || st));
   }
-  g && yf(e, a, y), r.selfJoin && y - i >= qe && p === 0 && u !== "miter" && bf(e, a, y), s || (fo(e, a, t, n, y, o), e.stroke());
+  p && kf(e, a, y), r.selfJoin && y - i >= qe && g === 0 && u !== "miter" && yf(e, a, y), s || (fo(e, a, t, n, y, o), e.stroke());
 }
-class Cf extends va {
+class $f extends va {
   static id = "arc";
   static defaults = {
     borderAlign: "center",
@@ -5856,7 +5856,7 @@ class Cf extends va {
       "innerRadius",
       "outerRadius",
       "circumference"
-    ], n), f = (this.options.spacing + this.options.borderWidth) / 2, p = Oe(m, r - l), g = Cn(s, l, r) && l !== r, y = p >= ot || g, k = ma(i, d + f, u + f);
+    ], n), f = (this.options.spacing + this.options.borderWidth) / 2, g = Oe(m, r - l), p = Cn(s, l, r) && l !== r, y = g >= st || p, k = ma(i, d + f, u + f);
     return y && k;
   }
   getCenterPoint(a) {
@@ -5878,23 +5878,23 @@ class Cf extends va {
   }
   draw(a) {
     const { options: t, circumference: n } = this, o = (t.offset || 0) / 4, s = (t.spacing || 0) / 2, i = t.circular;
-    if (this.pixelMargin = t.borderAlign === "inner" ? 0.33 : 0, this.fullCircles = n > ot ? Math.floor(n / ot) : 0, n === 0 || this.innerRadius < 0 || this.outerRadius < 0)
+    if (this.pixelMargin = t.borderAlign === "inner" ? 0.33 : 0, this.fullCircles = n > st ? Math.floor(n / st) : 0, n === 0 || this.innerRadius < 0 || this.outerRadius < 0)
       return;
     a.save();
     const l = (this.startAngle + this.endAngle) / 2;
     a.translate(Math.cos(l) * o, Math.sin(l) * o);
     const r = 1 - Math.sin(Math.min(qe, n || 0)), d = o * r;
-    a.fillStyle = t.backgroundColor, a.strokeStyle = t.borderColor, _f(a, this, d, s, i), wf(a, this, d, s, i), a.restore();
+    a.fillStyle = t.backgroundColor, a.strokeStyle = t.borderColor, wf(a, this, d, s, i), Cf(a, this, d, s, i), a.restore();
   }
 }
 function $r(e, a, t = a) {
   e.lineCap = Oe(t.borderCapStyle, a.borderCapStyle), e.setLineDash(Oe(t.borderDash, a.borderDash)), e.lineDashOffset = Oe(t.borderDashOffset, a.borderDashOffset), e.lineJoin = Oe(t.borderJoinStyle, a.borderJoinStyle), e.lineWidth = Oe(t.borderWidth, a.borderWidth), e.strokeStyle = Oe(t.borderColor, a.borderColor);
 }
-function $f(e, a, t) {
+function Sf(e, a, t) {
   e.lineTo(t.x, t.y);
 }
-function Sf(e) {
-  return e.stepped ? Hd : e.tension || e.cubicInterpolationMode === "monotone" ? Wd : $f;
+function Mf(e) {
+  return e.stepped ? Wd : e.tension || e.cubicInterpolationMode === "monotone" ? Kd : Sf;
 }
 function Sr(e, a, t = {}) {
   const n = e.length, { start: o = 0, end: s = n - 1 } = t, { start: i, end: l } = a, r = Math.max(o, i), d = Math.min(s, l), u = o < i && s < i || o > l && s > l;
@@ -5905,39 +5905,39 @@ function Sr(e, a, t = {}) {
     ilen: d < r && !u ? n + d - r : d - r
   };
 }
-function Mf(e, a, t, n) {
-  const { points: o, options: s } = a, { count: i, start: l, loop: r, ilen: d } = Sr(o, t, n), u = Sf(s);
-  let { move: m = !0, reverse: f } = n || {}, p, g, y;
-  for (p = 0; p <= d; ++p)
-    g = o[(l + (f ? d - p : p)) % i], !g.skip && (m ? (e.moveTo(g.x, g.y), m = !1) : u(e, y, g, f, s.stepped), y = g);
-  return r && (g = o[(l + (f ? d : 0)) % i], u(e, y, g, f, s.stepped)), !!r;
-}
 function Tf(e, a, t, n) {
+  const { points: o, options: s } = a, { count: i, start: l, loop: r, ilen: d } = Sr(o, t, n), u = Mf(s);
+  let { move: m = !0, reverse: f } = n || {}, g, p, y;
+  for (g = 0; g <= d; ++g)
+    p = o[(l + (f ? d - g : g)) % i], !p.skip && (m ? (e.moveTo(p.x, p.y), m = !1) : u(e, y, p, f, s.stepped), y = p);
+  return r && (p = o[(l + (f ? d : 0)) % i], u(e, y, p, f, s.stepped)), !!r;
+}
+function Df(e, a, t, n) {
   const o = a.points, { count: s, start: i, ilen: l } = Sr(o, t, n), { move: r = !0, reverse: d } = n || {};
-  let u = 0, m = 0, f, p, g, y, k, v;
+  let u = 0, m = 0, f, g, p, y, k, v;
   const _ = (b) => (i + (d ? l - b : b)) % s, w = () => {
     y !== k && (e.lineTo(u, k), e.lineTo(u, y), e.lineTo(u, v));
   };
-  for (r && (p = o[_(0)], e.moveTo(p.x, p.y)), f = 0; f <= l; ++f) {
-    if (p = o[_(f)], p.skip)
+  for (r && (g = o[_(0)], e.moveTo(g.x, g.y)), f = 0; f <= l; ++f) {
+    if (g = o[_(f)], g.skip)
       continue;
-    const b = p.x, $ = p.y, S = b | 0;
-    S === g ? ($ < y ? y = $ : $ > k && (k = $), u = (m * u + b) / ++m) : (w(), e.lineTo(b, $), g = S, m = 0, y = k = $), v = $;
+    const b = g.x, $ = g.y, S = b | 0;
+    S === p ? ($ < y ? y = $ : $ > k && (k = $), u = (m * u + b) / ++m) : (w(), e.lineTo(b, $), p = S, m = 0, y = k = $), v = $;
   }
   w();
 }
 function ls(e) {
   const a = e.options, t = a.borderDash && a.borderDash.length;
-  return !e._decimated && !e._loop && !a.tension && a.cubicInterpolationMode !== "monotone" && !a.stepped && !t ? Tf : Mf;
+  return !e._decimated && !e._loop && !a.tension && a.cubicInterpolationMode !== "monotone" && !a.stepped && !t ? Df : Tf;
 }
-function Df(e) {
-  return e.stepped ? _u : e.tension || e.cubicInterpolationMode === "monotone" ? wu : Ra;
+function Af(e) {
+  return e.stepped ? wu : e.tension || e.cubicInterpolationMode === "monotone" ? Cu : Ra;
 }
-function Af(e, a, t, n) {
+function Bf(e, a, t, n) {
   let o = a._path;
   o || (o = a._path = new Path2D(), a.path(o, t, n) && o.closePath()), $r(e, a.options), e.stroke(o);
 }
-function Bf(e, a, t, n) {
+function Lf(e, a, t, n) {
   const { segments: o, options: s } = a, i = ls(a);
   for (const l of o)
     $r(e, s, l.style), e.beginPath(), i(e, a, l, {
@@ -5945,9 +5945,9 @@ function Bf(e, a, t, n) {
       end: t + n - 1
     }) && e.closePath(), e.stroke();
 }
-const Lf = typeof Path2D == "function";
-function Rf(e, a, t, n) {
-  Lf && !a.options.segment ? Af(e, a, t, n) : Bf(e, a, t, n);
+const Rf = typeof Path2D == "function";
+function If(e, a, t, n) {
+  Rf && !a.options.segment ? Bf(e, a, t, n) : Lf(e, a, t, n);
 }
 class _o extends va {
   static id = "line";
@@ -5979,7 +5979,7 @@ class _o extends va {
     const n = this.options;
     if ((n.tension || n.cubicInterpolationMode === "monotone") && !n.stepped && !this._pointsUpdated) {
       const o = n.spanGaps ? this._loop : this._fullLoop;
-      mu(this._points, n, a, o, t), this._pointsUpdated = !0;
+      pu(this._points, n, a, o, t), this._pointsUpdated = !0;
     }
   }
   set points(a) {
@@ -5989,7 +5989,7 @@ class _o extends va {
     return this._points;
   }
   get segments() {
-    return this._segments || (this._segments = Du(this, this.options.segment));
+    return this._segments || (this._segments = Au(this, this.options.segment));
   }
   first() {
     const a = this.segments, t = this.points;
@@ -6007,15 +6007,15 @@ class _o extends va {
     });
     if (!i.length)
       return;
-    const l = [], r = Df(n);
+    const l = [], r = Af(n);
     let d, u;
     for (d = 0, u = i.length; d < u; ++d) {
-      const { start: m, end: f } = i[d], p = s[m], g = s[f];
-      if (p === g) {
-        l.push(p);
+      const { start: m, end: f } = i[d], g = s[m], p = s[f];
+      if (g === p) {
+        l.push(g);
         continue;
       }
-      const y = Math.abs((o - p[t]) / (g[t] - p[t])), k = r(p, g, y, n.stepped);
+      const y = Math.abs((o - g[t]) / (p[t] - g[t])), k = r(g, p, y, n.stepped);
       k[t] = a[t], l.push(k);
     }
     return l.length === 1 ? l[0] : l;
@@ -6036,7 +6036,7 @@ class _o extends va {
   }
   draw(a, t, n, o) {
     const s = this.options || {};
-    (this.points || []).length && s.borderWidth && (a.save(), Rf(a, this, n, o), a.restore()), this.animated && (this._pointsUpdated = !1, this._path = void 0);
+    (this.points || []).length && s.borderWidth && (a.save(), If(a, this, n, o), a.restore()), this.animated && (this._pointsUpdated = !1, this._path = void 0);
   }
 }
 function Fi(e, a, t, n) {
@@ -6045,7 +6045,7 @@ function Fi(e, a, t, n) {
   ], n);
   return Math.abs(a - s) < o.radius + o.hitRadius;
 }
-class If extends va {
+class Ef extends va {
   static id = "point";
   parsed;
   skip;
@@ -6130,7 +6130,7 @@ function Mr(e, a) {
 function Ca(e, a, t, n) {
   return e ? 0 : Tt(a, t, n);
 }
-function Ef(e, a, t) {
+function Pf(e, a, t) {
   const n = e.options.borderWidth, o = e.borderSkipped, s = tr(n);
   return {
     t: Ca(o.top, s.top, 0, t),
@@ -6139,7 +6139,7 @@ function Ef(e, a, t) {
     l: Ca(o.left, s.left, 0, a)
   };
 }
-function Pf(e, a, t) {
+function Ff(e, a, t) {
   const { enableBorderRadius: n } = e.getProps([
     "enableBorderRadius"
   ]), o = e.options.borderRadius, s = Qa(o), i = Math.min(a, t), l = e.borderSkipped, r = n || ze(o);
@@ -6150,8 +6150,8 @@ function Pf(e, a, t) {
     bottomRight: Ca(!r || l.bottom || l.right, s.bottomRight, 0, i)
   };
 }
-function Ff(e) {
-  const a = Mr(e), t = a.right - a.left, n = a.bottom - a.top, o = Ef(e, t / 2, n / 2), s = Pf(e, t / 2, n / 2);
+function Of(e) {
+  const a = Mr(e), t = a.right - a.left, n = a.bottom - a.top, o = Pf(e, t / 2, n / 2), s = Ff(e, t / 2, n / 2);
   return {
     outer: {
       x: a.left,
@@ -6178,10 +6178,10 @@ function Vo(e, a, t, n) {
   const o = a === null, s = t === null, l = e && !(o && s) && Mr(e, n);
   return l && (o || ma(a, l.left, l.right)) && (s || ma(t, l.top, l.bottom));
 }
-function Of(e) {
+function Vf(e) {
   return e.topLeft || e.topRight || e.bottomLeft || e.bottomRight;
 }
-function Vf(e, a) {
+function Nf(e, a) {
   e.rect(a.x, a.y, a.w, a.h);
 }
 function No(e, a, t = {}) {
@@ -6194,7 +6194,7 @@ function No(e, a, t = {}) {
     radius: e.radius
   };
 }
-class Nf extends va {
+class zf extends va {
   static id = "bar";
   static defaults = {
     borderSkipped: "start",
@@ -6211,7 +6211,7 @@ class Nf extends va {
     super(), this.options = void 0, this.horizontal = void 0, this.base = void 0, this.width = void 0, this.height = void 0, this.inflateAmount = void 0, a && Object.assign(this, a);
   }
   draw(a) {
-    const { inflateAmount: t, options: { borderColor: n, backgroundColor: o } } = this, { inner: s, outer: i } = Ff(this), l = Of(i.radius) ? co : Vf;
+    const { inflateAmount: t, options: { borderColor: n, backgroundColor: o } } = this, { inner: s, outer: i } = Of(this), l = Vf(i.radius) ? co : Nf;
     a.save(), (i.w !== s.w || i.h !== s.h) && (a.beginPath(), l(a, No(i, t, s)), a.clip(), l(a, No(s, -t, i)), a.fillStyle = n, a.fill("evenodd")), a.beginPath(), l(a, No(s, t)), a.fillStyle = o, a.fill(), a.restore();
   }
   inRange(a, t, n) {
@@ -6239,7 +6239,7 @@ class Nf extends va {
     return a === "x" ? this.width / 2 : this.height / 2;
   }
 }
-function zf(e, a, t) {
+function jf(e, a, t) {
   const n = e.segments, o = e.points, s = a.points, i = [];
   for (const l of n) {
     let { start: r, end: d } = l;
@@ -6256,16 +6256,16 @@ function zf(e, a, t) {
     }
     const m = ur(a, u);
     for (const f of m) {
-      const p = rs(t, s[f.start], s[f.end], f.loop), g = dr(l, o, p);
-      for (const y of g)
+      const g = rs(t, s[f.start], s[f.end], f.loop), p = dr(l, o, g);
+      for (const y of p)
         i.push({
           source: y,
           target: f,
           start: {
-            [t]: Oi(u, p, "start", Math.max)
+            [t]: Oi(u, g, "start", Math.max)
           },
           end: {
-            [t]: Oi(u, p, "end", Math.min)
+            [t]: Oi(u, g, "end", Math.min)
           }
         });
     }
@@ -6282,7 +6282,7 @@ function rs(e, a, t, n) {
     end: s
   };
 }
-function jf(e, a) {
+function Hf(e, a) {
   const { x: t = null, y: n = null } = e || {}, o = a.points, s = [];
   return a.segments.forEach(({ start: i, end: l }) => {
     l = wo(i, l, o);
@@ -6315,7 +6315,7 @@ function Oi(e, a, t, n) {
 }
 function Tr(e, a) {
   let t = [], n = !1;
-  return pt(e) ? (n = !0, t = e) : t = jf(e, a), t.length ? new _o({
+  return gt(e) ? (n = !0, t = e) : t = Hf(e, a), t.length ? new _o({
     points: t,
     options: {
       tension: 0
@@ -6327,7 +6327,7 @@ function Tr(e, a) {
 function Vi(e) {
   return e && e.fill !== !1;
 }
-function Hf(e, a, t) {
+function Wf(e, a, t) {
   let o = e[a].fill;
   const s = [
     a
@@ -6346,12 +6346,12 @@ function Hf(e, a, t) {
   }
   return !1;
 }
-function Wf(e, a, t) {
-  const n = qf(e);
+function Kf(e, a, t) {
+  const n = Gf(e);
   if (ze(n))
     return isNaN(n.value) ? !1 : n;
   let o = parseFloat(n);
-  return At(o) && Math.floor(o) === o ? Kf(n[0], a, o, t) : [
+  return At(o) && Math.floor(o) === o ? Uf(n[0], a, o, t) : [
     "origin",
     "start",
     "end",
@@ -6359,24 +6359,24 @@ function Wf(e, a, t) {
     "shape"
   ].indexOf(n) >= 0 && n;
 }
-function Kf(e, a, t, n) {
+function Uf(e, a, t, n) {
   return (e === "-" || e === "+") && (t = a + t), t === a || t < 0 || t >= n ? !1 : t;
 }
-function Uf(e, a) {
+function Yf(e, a) {
   let t = null;
   return e === "start" ? t = a.bottom : e === "end" ? t = a.top : ze(e) ? t = a.getPixelForValue(e.value) : a.getBasePixel && (t = a.getBasePixel()), t;
 }
-function Yf(e, a, t) {
+function qf(e, a, t) {
   let n;
   return e === "start" ? n = t : e === "end" ? n = a.options.reverse ? a.min : a.max : ze(e) ? n = e.value : n = a.getBaseValue(), n;
 }
-function qf(e) {
+function Gf(e) {
   const a = e.options, t = a.fill;
   let n = Oe(t && t.target, t);
   return n === void 0 && (n = !!a.backgroundColor), n === !1 || n === null ? !1 : n === !0 ? "origin" : n;
 }
-function Gf(e) {
-  const { scale: a, index: t, line: n } = e, o = [], s = n.segments, i = n.points, l = Xf(a, t);
+function Xf(e) {
+  const { scale: a, index: t, line: n } = e, o = [], s = n.segments, i = n.points, l = Zf(a, t);
   l.push(Tr({
     x: null,
     y: a.bottom
@@ -6384,14 +6384,14 @@ function Gf(e) {
   for (let r = 0; r < s.length; r++) {
     const d = s[r];
     for (let u = d.start; u <= d.end; u++)
-      Zf(o, i[u], l);
+      Qf(o, i[u], l);
   }
   return new _o({
     points: o,
     options: {}
   });
 }
-function Xf(e, a) {
+function Zf(e, a) {
   const t = [], n = e.getMatchingVisibleMetas("line");
   for (let o = 0; o < n.length; o++) {
     const s = n[o];
@@ -6401,10 +6401,10 @@ function Xf(e, a) {
   }
   return t;
 }
-function Zf(e, a, t) {
+function Qf(e, a, t) {
   const n = [];
   for (let o = 0; o < t.length; o++) {
-    const s = t[o], { first: i, last: l, point: r } = Qf(s, a, "x");
+    const s = t[o], { first: i, last: l, point: r } = Jf(s, a, "x");
     if (!(!r || i && l)) {
       if (i)
         n.unshift(r);
@@ -6414,7 +6414,7 @@ function Zf(e, a, t) {
   }
   e.push(...n);
 }
-function Qf(e, a, t) {
+function Jf(e, a, t) {
   const n = e.interpolate(a, t);
   if (!n)
     return {};
@@ -6441,7 +6441,7 @@ class Dr {
     const { x: o, y: s, radius: i } = this;
     return t = t || {
       start: 0,
-      end: ot
+      end: st
     }, a.arc(o, s, i, t.end, t.start, !0), !n.bounds;
   }
   interpolate(a) {
@@ -6453,26 +6453,26 @@ class Dr {
     };
   }
 }
-function Jf(e) {
+function em(e) {
   const { chart: a, fill: t, line: n } = e;
   if (At(t))
-    return em(a, t);
+    return tm(a, t);
   if (t === "stack")
-    return Gf(e);
+    return Xf(e);
   if (t === "shape")
     return !0;
-  const o = tm(e);
+  const o = am(e);
   return o instanceof Dr ? o : Tr(o, n);
 }
-function em(e, a) {
+function tm(e, a) {
   const t = e.getDatasetMeta(a);
   return t && e.isDatasetVisible(a) ? t.dataset : null;
 }
-function tm(e) {
-  return (e.scale || {}).getPointPositionForValue ? nm(e) : am(e);
-}
 function am(e) {
-  const { scale: a = {}, fill: t } = e, n = Uf(t, a);
+  return (e.scale || {}).getPointPositionForValue ? om(e) : nm(e);
+}
+function nm(e) {
+  const { scale: a = {}, fill: t } = e, n = Yf(t, a);
   if (At(n)) {
     const o = a.isHorizontal();
     return {
@@ -6482,8 +6482,8 @@ function am(e) {
   }
   return null;
 }
-function nm(e) {
-  const { scale: a, fill: t } = e, n = a.options, o = a.getLabels().length, s = n.reverse ? a.max : a.min, i = Yf(t, a, s), l = [];
+function om(e) {
+  const { scale: a, fill: t } = e, n = a.options, o = a.getLabels().length, s = n.reverse ? a.max : a.min, i = qf(t, a, s), l = [];
   if (n.grid.circular) {
     const r = a.getPointPositionForValue(0, s);
     return new Dr({
@@ -6497,19 +6497,19 @@ function nm(e) {
   return l;
 }
 function zo(e, a, t) {
-  const n = Jf(a), { chart: o, index: s, line: i, scale: l, axis: r } = a, d = i.options, u = d.fill, m = d.backgroundColor, { above: f = m, below: p = m } = u || {}, g = o.getDatasetMeta(s), y = hr(o, g);
-  n && i.points.length && (vo(e, t), om(e, {
+  const n = em(a), { chart: o, index: s, line: i, scale: l, axis: r } = a, d = i.options, u = d.fill, m = d.backgroundColor, { above: f = m, below: g = m } = u || {}, p = o.getDatasetMeta(s), y = hr(o, p);
+  n && i.points.length && (vo(e, t), sm(e, {
     line: i,
     target: n,
     above: f,
-    below: p,
+    below: g,
     area: t,
     scale: l,
     axis: r,
     clip: y
   }), bo(e));
 }
-function om(e, a) {
+function sm(e, a) {
   const { line: t, target: n, above: o, below: s, area: i, scale: l, clip: r } = a, d = t._loop ? "angle" : a.axis;
   e.save();
   let u = s;
@@ -6561,13 +6561,13 @@ function zi(e, a, t) {
   e.lineTo(t, a.first().y), e.closePath(), e.clip();
 }
 function jo(e, a) {
-  const { line: t, target: n, property: o, color: s, scale: i, clip: l } = a, r = zf(t, n, o);
+  const { line: t, target: n, property: o, color: s, scale: i, clip: l } = a, r = jf(t, n, o);
   for (const { source: d, target: u, start: m, end: f } of r) {
-    const { style: { backgroundColor: p = s } = {} } = d, g = n !== !0;
-    e.save(), e.fillStyle = p, sm(e, i, l, g && rs(o, m, f)), e.beginPath();
+    const { style: { backgroundColor: g = s } = {} } = d, p = n !== !0;
+    e.save(), e.fillStyle = g, im(e, i, l, p && rs(o, m, f)), e.beginPath();
     const y = !!t.pathSegment(e, d);
     let k;
-    if (g) {
+    if (p) {
       y ? e.closePath() : ji(e, n, f, o);
       const v = !!n.pathSegment(e, u, {
         move: y,
@@ -6578,7 +6578,7 @@ function jo(e, a) {
     e.closePath(), e.fill(k ? "evenodd" : "nonzero"), e.restore();
   }
 }
-function sm(e, a, t, n) {
+function im(e, a, t, n) {
   const o = a.chart.chartArea, { property: s, start: i, end: l } = n || {};
   if (s === "x" || s === "y") {
     let r, d, u, m;
@@ -6589,7 +6589,7 @@ function ji(e, a, t, n) {
   const o = a.interpolate(t, n);
   o && e.lineTo(o.x, o.y);
 }
-var im = {
+var lm = {
   id: "filler",
   afterDatasetsUpdate(e, a, t) {
     const n = (e.data.datasets || []).length, o = [];
@@ -6598,14 +6598,14 @@ var im = {
       s = e.getDatasetMeta(i), l = s.dataset, r = null, l && l.options && l instanceof _o && (r = {
         visible: e.isDatasetVisible(i),
         index: i,
-        fill: Wf(l, i, n),
+        fill: Kf(l, i, n),
         chart: e,
         axis: s.controller.options.indexAxis,
         scale: s.vScale,
         line: l
       }), s.$filler = r, o.push(r);
     for (i = 0; i < n; ++i)
-      r = o[i], !(!r || r.fill === !1) && (r.fill = Hf(o, i, t.propagate));
+      r = o[i], !(!r || r.fill === !1) && (r.fill = Wf(o, i, t.propagate));
   },
   beforeDraw(e, a, t) {
     const n = t.drawTime === "beforeDraw", o = e.getSortedVisibleDatasetMetas(), s = e.chartArea;
@@ -6639,7 +6639,7 @@ const Hi = (e, a) => {
     boxHeight: t,
     itemHeight: Math.max(a, t)
   };
-}, lm = (e, a) => e !== null && a !== null && e.datasetIndex === a.datasetIndex && e.index === a.index;
+}, rm = (e, a) => e !== null && a !== null && e.datasetIndex === a.datasetIndex && e.index === a.index;
 class Wi extends va {
   constructor(a) {
     super(), this._added = !1, this.legendHitBoxes = [], this._hoveredItem = null, this.doughnutMode = !1, this.chart = a.chart, this.options = a.options, this.ctx = a.ctx, this.legendItems = void 0, this.columnSizes = void 0, this.lineWidths = void 0, this.maxHeight = void 0, this.maxWidth = void 0, this.top = void 0, this.bottom = void 0, this.left = void 0, this.right = void 0, this.height = void 0, this.width = void 0, this._margins = void 0, this.position = void 0, this.weight = void 0, this.fullSize = void 0;
@@ -6652,7 +6652,7 @@ class Wi extends va {
   }
   buildLabels() {
     const a = this.options.labels || {};
-    let t = tt(a.generateLabels, [
+    let t = at(a.generateLabels, [
       this.chart
     ], this) || [];
     a.filter && (t = t.filter((n) => a.filter(n, this.chart.data))), a.sort && (t = t.sort((n, o) => a.sort(n, o, this.chart.data))), this.options.reverse && t.reverse(), this.legendItems = t;
@@ -6673,12 +6673,12 @@ class Wi extends va {
     ], u = o + l;
     let m = a;
     s.textAlign = "left", s.textBaseline = "middle";
-    let f = -1, p = -u;
-    return this.legendItems.forEach((g, y) => {
-      const k = n + t / 2 + s.measureText(g.text).width;
-      (y === 0 || d[d.length - 1] + k + 2 * l > i) && (m += u, d[d.length - (y > 0 ? 0 : 1)] = 0, p += u, f++), r[y] = {
+    let f = -1, g = -u;
+    return this.legendItems.forEach((p, y) => {
+      const k = n + t / 2 + s.measureText(p.text).width;
+      (y === 0 || d[d.length - 1] + k + 2 * l > i) && (m += u, d[d.length - (y > 0 ? 0 : 1)] = 0, g += u, f++), r[y] = {
         left: 0,
-        top: p,
+        top: g,
         row: f,
         width: k,
         height: o
@@ -6687,22 +6687,22 @@ class Wi extends va {
   }
   _fitCols(a, t, n, o) {
     const { ctx: s, maxHeight: i, options: { labels: { padding: l } } } = this, r = this.legendHitBoxes = [], d = this.columnSizes = [], u = i - a;
-    let m = l, f = 0, p = 0, g = 0, y = 0;
+    let m = l, f = 0, g = 0, p = 0, y = 0;
     return this.legendItems.forEach((k, v) => {
-      const { itemWidth: _, itemHeight: w } = rm(n, t, s, k, o);
-      v > 0 && p + w + 2 * l > u && (m += f + l, d.push({
+      const { itemWidth: _, itemHeight: w } = cm(n, t, s, k, o);
+      v > 0 && g + w + 2 * l > u && (m += f + l, d.push({
         width: f,
-        height: p
-      }), g += f + l, y++, f = p = 0), r[v] = {
-        left: g,
-        top: p,
+        height: g
+      }), p += f + l, y++, f = g = 0), r[v] = {
+        left: p,
+        top: g,
         col: y,
         width: _,
         height: w
-      }, f = Math.max(f, _), p += w + l;
+      }, f = Math.max(f, _), g += w + l;
     }), m += f, d.push({
       width: f,
-      height: p
+      height: g
     }), m;
   }
   adjustHitBoxes() {
@@ -6730,10 +6730,10 @@ class Wi extends va {
   }
   _draw() {
     const { options: a, columnSizes: t, lineWidths: n, ctx: o } = this, { align: s, labels: i } = a, l = ft.color, r = Ja(a.rtl, this.left, this.width), d = Dt(i.font), { padding: u } = i, m = d.size, f = m / 2;
-    let p;
+    let g;
     this.drawTitle(), o.textAlign = r.textAlign("left"), o.textBaseline = "middle", o.lineWidth = 0.5, o.font = d.string;
-    const { boxWidth: g, boxHeight: y, itemHeight: k } = Hi(i, m), v = function(S, M, D) {
-      if (isNaN(g) || g <= 0 || isNaN(y) || y < 0)
+    const { boxWidth: p, boxHeight: y, itemHeight: k } = Hi(i, m), v = function(S, M, D) {
+      if (isNaN(p) || p <= 0 || isNaN(y) || y < 0)
         return;
       o.save();
       const B = Oe(D.lineWidth, 1);
@@ -6743,17 +6743,17 @@ class Wi extends va {
           pointStyle: D.pointStyle,
           rotation: D.rotation,
           borderWidth: B
-        }, A = r.xPlus(S, g / 2), O = M + f;
-        er(o, P, A, O, i.pointStyleWidth && g);
+        }, A = r.xPlus(S, p / 2), O = M + f;
+        er(o, P, A, O, i.pointStyleWidth && p);
       } else {
-        const P = M + Math.max((m - y) / 2, 0), A = r.leftForLtr(S, g), O = Qa(D.borderRadius);
+        const P = M + Math.max((m - y) / 2, 0), A = r.leftForLtr(S, p), O = Qa(D.borderRadius);
         o.beginPath(), Object.values(O).some((j) => j !== 0) ? co(o, {
           x: A,
           y: P,
-          w: g,
+          w: p,
           h: y,
           radius: O
-        }) : o.rect(A, P, g, y), o.fill(), B !== 0 && o.stroke();
+        }) : o.rect(A, P, p, y), o.fill(), B !== 0 && o.stroke();
       }
       o.restore();
     }, _ = function(S, M, D) {
@@ -6762,11 +6762,11 @@ class Wi extends va {
         textAlign: r.textAlign(D.textAlign)
       });
     }, w = this.isHorizontal(), b = this._computeTitleHeight();
-    w ? p = {
+    w ? g = {
       x: Mt(s, this.left + u, this.right - n[0]),
       y: this.top + u + b,
       line: 0
-    } : p = {
+    } : g = {
       x: this.left + u,
       y: Mt(s, this.top + b + u, this.bottom - t[0].height),
       line: 0
@@ -6774,17 +6774,17 @@ class Wi extends va {
     const $ = k + u;
     this.legendItems.forEach((S, M) => {
       o.strokeStyle = S.fontColor, o.fillStyle = S.fontColor;
-      const D = o.measureText(S.text).width, B = r.textAlign(S.textAlign || (S.textAlign = i.textAlign)), P = g + f + D;
-      let A = p.x, O = p.y;
-      r.setWidth(this.width), w ? M > 0 && A + P + u > this.right && (O = p.y += $, p.line++, A = p.x = Mt(s, this.left + u, this.right - n[p.line])) : M > 0 && O + $ > this.bottom && (A = p.x = A + t[p.line].width + u, p.line++, O = p.y = Mt(s, this.top + b + u, this.bottom - t[p.line].height));
+      const D = o.measureText(S.text).width, B = r.textAlign(S.textAlign || (S.textAlign = i.textAlign)), P = p + f + D;
+      let A = g.x, O = g.y;
+      r.setWidth(this.width), w ? M > 0 && A + P + u > this.right && (O = g.y += $, g.line++, A = g.x = Mt(s, this.left + u, this.right - n[g.line])) : M > 0 && O + $ > this.bottom && (A = g.x = A + t[g.line].width + u, g.line++, O = g.y = Mt(s, this.top + b + u, this.bottom - t[g.line].height));
       const j = r.x(A);
-      if (v(j, O, S), A = Ad(B, A + g + f, w ? A + P : this.right, a.rtl), _(r.x(A), O, S), w)
-        p.x += P + u;
+      if (v(j, O, S), A = Bd(B, A + p + f, w ? A + P : this.right, a.rtl), _(r.x(A), O, S), w)
+        g.x += P + u;
       else if (typeof S.text != "string") {
         const H = d.lineHeight;
-        p.y += Ar(S, H) + u;
+        g.y += Ar(S, H) + u;
       } else
-        p.y += $;
+        g.y += $;
     }), rr(this.ctx, a.textDirection);
   }
   drawTitle() {
@@ -6796,11 +6796,11 @@ class Wi extends va {
     if (this.isHorizontal())
       f = Math.max(...this.lineWidths), u = this.top + d, m = Mt(a.align, m, this.right - f);
     else {
-      const g = this.columnSizes.reduce((y, k) => Math.max(y, k.height), 0);
-      u = d + Mt(a.align, this.top, this.bottom - g - a.labels.padding - this._computeTitleHeight());
+      const p = this.columnSizes.reduce((y, k) => Math.max(y, k.height), 0);
+      u = d + Mt(a.align, this.top, this.bottom - p - a.labels.padding - this._computeTitleHeight());
     }
-    const p = Mt(l, m, m + f);
-    i.textAlign = s.textAlign(ps(l)), i.textBaseline = "middle", i.strokeStyle = t.color, i.fillStyle = t.color, i.font = n.string, Sn(i, t.text, p, u, n);
+    const g = Mt(l, m, m + f);
+    i.textAlign = s.textAlign(gs(l)), i.textBaseline = "middle", i.strokeStyle = t.color, i.fillStyle = t.color, i.font = n.string, Sn(i, t.text, g, u, n);
   }
   _computeTitleHeight() {
     const a = this.options.title, t = Dt(a.font), n = Xt(a.padding);
@@ -6817,39 +6817,39 @@ class Wi extends va {
   }
   handleEvent(a) {
     const t = this.options;
-    if (!um(a.type, t))
+    if (!hm(a.type, t))
       return;
     const n = this._getLegendItemAt(a.x, a.y);
     if (a.type === "mousemove" || a.type === "mouseout") {
-      const o = this._hoveredItem, s = lm(o, n);
-      o && !s && tt(t.onLeave, [
+      const o = this._hoveredItem, s = rm(o, n);
+      o && !s && at(t.onLeave, [
         a,
         o,
         this
-      ], this), this._hoveredItem = n, n && !s && tt(t.onHover, [
+      ], this), this._hoveredItem = n, n && !s && at(t.onHover, [
         a,
         n,
         this
       ], this);
-    } else n && tt(t.onClick, [
+    } else n && at(t.onClick, [
       a,
       n,
       this
     ], this);
   }
 }
-function rm(e, a, t, n, o) {
-  const s = cm(n, e, a, t), i = dm(o, n, a.lineHeight);
+function cm(e, a, t, n, o) {
+  const s = dm(n, e, a, t), i = um(o, n, a.lineHeight);
   return {
     itemWidth: s,
     itemHeight: i
   };
 }
-function cm(e, a, t, n) {
+function dm(e, a, t, n) {
   let o = e.text;
   return o && typeof o != "string" && (o = o.reduce((s, i) => s.length > i.length ? s : i)), a + t.size / 2 + n.measureText(o).width;
 }
-function dm(e, a, t) {
+function um(e, a, t) {
   let n = e;
   return typeof a.text != "string" && (n = Ar(a, t)), n;
 }
@@ -6857,7 +6857,7 @@ function Ar(e, a) {
   const t = e.text ? e.text.length : 0;
   return a * t;
 }
-function um(e, a) {
+function hm(e, a) {
   return !!((e === "mousemove" || e === "mouseout") && (a.onHover || a.onLeave) || a.onClick && (e === "click" || e === "mouseup"));
 }
 var Ss = {
@@ -6955,7 +6955,7 @@ class Br extends va {
       return;
     }
     this.width = this.right = a, this.height = this.bottom = t;
-    const o = pt(n.text) ? n.text.length : 1;
+    const o = gt(n.text) ? n.text.length : 1;
     this._padding = Xt(n.padding);
     const s = o * Dt(n.font).lineHeight + this._padding.height;
     this.isHorizontal() ? this.height = s : this.width = s;
@@ -6983,7 +6983,7 @@ class Br extends va {
       color: t.color,
       maxWidth: r,
       rotation: d,
-      textAlign: ps(t.align),
+      textAlign: gs(t.align),
       textBaseline: "middle",
       translation: [
         i,
@@ -6992,7 +6992,7 @@ class Br extends va {
     });
   }
 }
-function hm(e, a) {
+function fm(e, a) {
   const t = new Br({
     ctx: e.ctx,
     options: a,
@@ -7004,7 +7004,7 @@ var Lr = {
   id: "title",
   _element: Br,
   start(e, a, t) {
-    hm(e, t);
+    fm(e, t);
   },
   stop(e) {
     const a = e.titleBlock;
@@ -7034,7 +7034,7 @@ var Lr = {
     _indexable: !1
   }
 };
-const gn = {
+const pn = {
   average(e) {
     if (!e.length)
       return !1;
@@ -7075,14 +7075,14 @@ const gn = {
   }
 };
 function ta(e, a) {
-  return a && (pt(a) ? Array.prototype.push.apply(e, a) : e.push(a)), e;
+  return a && (gt(a) ? Array.prototype.push.apply(e, a) : e.push(a)), e;
 }
 function ua(e) {
   return (typeof e == "string" || e instanceof String) && e.indexOf(`
 `) > -1 ? e.split(`
 `) : e;
 }
-function fm(e, a) {
+function mm(e, a) {
   const { element: t, datasetIndex: n, index: o } = a, s = e.getDatasetMeta(n).controller, { label: i, value: l } = s.getLabelAndValue(o);
   return {
     chart: e,
@@ -7097,11 +7097,11 @@ function fm(e, a) {
   };
 }
 function Ki(e, a) {
-  const t = e.chart.ctx, { body: n, footer: o, title: s } = e, { boxWidth: i, boxHeight: l } = a, r = Dt(a.bodyFont), d = Dt(a.titleFont), u = Dt(a.footerFont), m = s.length, f = o.length, p = n.length, g = Xt(a.padding);
-  let y = g.height, k = 0, v = n.reduce((b, $) => b + $.before.length + $.lines.length + $.after.length, 0);
+  const t = e.chart.ctx, { body: n, footer: o, title: s } = e, { boxWidth: i, boxHeight: l } = a, r = Dt(a.bodyFont), d = Dt(a.titleFont), u = Dt(a.footerFont), m = s.length, f = o.length, g = n.length, p = Xt(a.padding);
+  let y = p.height, k = 0, v = n.reduce((b, $) => b + $.before.length + $.lines.length + $.after.length, 0);
   if (v += e.beforeBody.length + e.afterBody.length, m && (y += m * d.lineHeight + (m - 1) * a.titleSpacing + a.titleMarginBottom), v) {
     const b = a.displayColors ? Math.max(l, r.lineHeight) : r.lineHeight;
-    y += p * b + (v - p) * r.lineHeight + (v - 1) * a.bodySpacing;
+    y += g * b + (v - g) * r.lineHeight + (v - 1) * a.bodySpacing;
   }
   f && (y += a.footerMarginTop + f * u.lineHeight + (f - 1) * a.footerSpacing);
   let _ = 0;
@@ -7110,12 +7110,12 @@ function Ki(e, a) {
   };
   return t.save(), t.font = d.string, Ye(e.title, w), t.font = r.string, Ye(e.beforeBody.concat(e.afterBody), w), _ = a.displayColors ? i + 2 + a.boxPadding : 0, Ye(n, (b) => {
     Ye(b.before, w), Ye(b.lines, w), Ye(b.after, w);
-  }), _ = 0, t.font = u.string, Ye(e.footer, w), t.restore(), k += g.width, {
+  }), _ = 0, t.font = u.string, Ye(e.footer, w), t.restore(), k += p.width, {
     width: k,
     height: y
   };
 }
-function mm(e, a) {
+function pm(e, a) {
   const { y: t, height: n } = a;
   return t < n / 2 ? "top" : t > e.height - n / 2 ? "bottom" : "center";
 }
@@ -7124,32 +7124,32 @@ function gm(e, a, t, n) {
   if (e === "left" && o + s + i > a.width || e === "right" && o - s - i < 0)
     return !0;
 }
-function pm(e, a, t, n) {
+function vm(e, a, t, n) {
   const { x: o, width: s } = t, { width: i, chartArea: { left: l, right: r } } = e;
   let d = "center";
   return n === "center" ? d = o <= (l + r) / 2 ? "left" : "right" : o <= s / 2 ? d = "left" : o >= i - s / 2 && (d = "right"), gm(d, e, a, t) && (d = "center"), d;
 }
 function Ui(e, a, t) {
-  const n = t.yAlign || a.yAlign || mm(e, t);
+  const n = t.yAlign || a.yAlign || pm(e, t);
   return {
-    xAlign: t.xAlign || a.xAlign || pm(e, a, t, n),
+    xAlign: t.xAlign || a.xAlign || vm(e, a, t, n),
     yAlign: n
   };
 }
-function vm(e, a) {
+function bm(e, a) {
   let { x: t, width: n } = e;
   return a === "right" ? t -= n : a === "center" && (t -= n / 2), t;
 }
-function bm(e, a, t) {
+function ym(e, a, t) {
   let { y: n, height: o } = e;
   return a === "top" ? n += t : a === "bottom" ? n -= o + t : n -= o / 2, n;
 }
 function Yi(e, a, t, n) {
-  const { caretSize: o, caretPadding: s, cornerRadius: i } = e, { xAlign: l, yAlign: r } = t, d = o + s, { topLeft: u, topRight: m, bottomLeft: f, bottomRight: p } = Qa(i);
-  let g = vm(a, l);
-  const y = bm(a, r, d);
-  return r === "center" ? l === "left" ? g += d : l === "right" && (g -= d) : l === "left" ? g -= Math.max(u, f) + o : l === "right" && (g += Math.max(m, p) + o), {
-    x: Tt(g, 0, n.width - a.width),
+  const { caretSize: o, caretPadding: s, cornerRadius: i } = e, { xAlign: l, yAlign: r } = t, d = o + s, { topLeft: u, topRight: m, bottomLeft: f, bottomRight: g } = Qa(i);
+  let p = bm(a, l);
+  const y = ym(a, r, d);
+  return r === "center" ? l === "left" ? p += d : l === "right" && (p -= d) : l === "left" ? p -= Math.max(u, f) + o : l === "right" && (p += Math.max(m, g) + o), {
+    x: Tt(p, 0, n.width - a.width),
     y: Tt(y, 0, n.height - a.height)
   };
 }
@@ -7160,7 +7160,7 @@ function qn(e, a, t) {
 function qi(e) {
   return ta([], ua(e));
 }
-function ym(e, a, t) {
+function km(e, a, t) {
   return za(e, {
     tooltip: a,
     tooltipItems: t,
@@ -7228,7 +7228,7 @@ function Pt(e, a, t, n) {
   return typeof o > "u" ? Rr[a].call(t, n) : o;
 }
 class Xi extends va {
-  static positioners = gn;
+  static positioners = pn;
   constructor(a) {
     super(), this.opacity = 0, this._active = [], this._eventPosition = void 0, this._size = void 0, this._cachedAnimations = void 0, this._tooltipItems = [], this.$animations = void 0, this.$context = void 0, this.chart = a.chart, this.options = a.options, this.dataPoints = void 0, this.title = void 0, this.beforeBody = void 0, this.body = void 0, this.afterBody = void 0, this.footer = void 0, this.xAlign = void 0, this.yAlign = void 0, this.x = void 0, this.y = void 0, this.height = void 0, this.width = void 0, this.caretX = void 0, this.caretY = void 0, this.labelColors = void 0, this.labelPointStyles = void 0, this.labelTextColors = void 0;
   }
@@ -7243,7 +7243,7 @@ class Xi extends va {
     return o._cacheable && (this._cachedAnimations = Object.freeze(s)), s;
   }
   getContext() {
-    return this.$context || (this.$context = ym(this.chart.getContext(), this, this._tooltipItems));
+    return this.$context || (this.$context = km(this.chart.getContext(), this, this._tooltipItems));
   }
   getTitle(a, t) {
     const { callbacks: n } = t, o = Pt(n, "beforeTitle", this, a), s = Pt(n, "title", this, a), i = Pt(n, "afterTitle", this, a);
@@ -7276,7 +7276,7 @@ class Xi extends va {
     const t = this._active, n = this.chart.data, o = [], s = [], i = [];
     let l = [], r, d;
     for (r = 0, d = t.length; r < d; ++r)
-      l.push(fm(this.chart, t[r]));
+      l.push(mm(this.chart, t[r]));
     return a.filter && (l = l.filter((u, m, f) => a.filter(u, m, f, n))), a.itemSort && (l = l.sort((u, m) => a.itemSort(u, m, n))), Ye(l, (u) => {
       const m = Gi(a.callbacks, u);
       o.push(Pt(m, "labelColor", this, u)), s.push(Pt(m, "labelPointStyle", this, u)), i.push(Pt(m, "labelTextColor", this, u));
@@ -7290,7 +7290,7 @@ class Xi extends va {
         opacity: 0
       });
     else {
-      const l = gn[n.position].call(this, o, this._eventPosition);
+      const l = pn[n.position].call(this, o, this._eventPosition);
       i = this._createItems(n), this.title = this.getTitle(i, n), this.beforeBody = this.getBeforeBody(i, n), this.body = this.getBody(i, n), this.afterBody = this.getAfterBody(i, n), this.footer = this.getFooter(i, n);
       const r = this._size = Ki(this, n), d = Object.assign({}, l, r), u = Ui(this.chart, n, d), m = Yi(n, d, u, this.chart);
       this.xAlign = u.xAlign, this.yAlign = u.yAlign, s = {
@@ -7314,9 +7314,9 @@ class Xi extends va {
     t.lineTo(s.x1, s.y1), t.lineTo(s.x2, s.y2), t.lineTo(s.x3, s.y3);
   }
   getCaretPosition(a, t, n) {
-    const { xAlign: o, yAlign: s } = this, { caretSize: i, cornerRadius: l } = n, { topLeft: r, topRight: d, bottomLeft: u, bottomRight: m } = Qa(l), { x: f, y: p } = a, { width: g, height: y } = t;
+    const { xAlign: o, yAlign: s } = this, { caretSize: i, cornerRadius: l } = n, { topLeft: r, topRight: d, bottomLeft: u, bottomRight: m } = Qa(l), { x: f, y: g } = a, { width: p, height: y } = t;
     let k, v, _, w, b, $;
-    return s === "center" ? (b = p + y / 2, o === "left" ? (k = f, v = k - i, w = b + i, $ = b - i) : (k = f + g, v = k + i, w = b - i, $ = b + i), _ = k) : (o === "left" ? v = f + Math.max(r, u) + i : o === "right" ? v = f + g - Math.max(d, m) - i : v = this.caretX, s === "top" ? (w = p, b = w - i, k = v - i, _ = v + i) : (w = p + y, b = w + i, k = v + i, _ = v - i), $ = w), {
+    return s === "center" ? (b = g + y / 2, o === "left" ? (k = f, v = k - i, w = b + i, $ = b - i) : (k = f + p, v = k + i, w = b - i, $ = b + i), _ = k) : (o === "left" ? v = f + Math.max(r, u) + i : o === "right" ? v = f + p - Math.max(d, m) - i : v = this.caretX, s === "top" ? (w = g, b = w - i, k = v - i, _ = v + i) : (w = g + y, b = w + i, k = v + i, _ = v - i), $ = w), {
       x1: k,
       x2: v,
       x3: _,
@@ -7335,47 +7335,47 @@ class Xi extends va {
     }
   }
   _drawColorBox(a, t, n, o, s) {
-    const i = this.labelColors[n], l = this.labelPointStyles[n], { boxHeight: r, boxWidth: d } = s, u = Dt(s.bodyFont), m = qn(this, "left", s), f = o.x(m), p = r < u.lineHeight ? (u.lineHeight - r) / 2 : 0, g = t.y + p;
+    const i = this.labelColors[n], l = this.labelPointStyles[n], { boxHeight: r, boxWidth: d } = s, u = Dt(s.bodyFont), m = qn(this, "left", s), f = o.x(m), g = r < u.lineHeight ? (u.lineHeight - r) / 2 : 0, p = t.y + g;
     if (s.usePointStyle) {
       const y = {
         radius: Math.min(d, r) / 2,
         pointStyle: l.pointStyle,
         rotation: l.rotation,
         borderWidth: 1
-      }, k = o.leftForLtr(f, d) + d / 2, v = g + r / 2;
+      }, k = o.leftForLtr(f, d) + d / 2, v = p + r / 2;
       a.strokeStyle = s.multiKeyBackground, a.fillStyle = s.multiKeyBackground, os(a, y, k, v), a.strokeStyle = i.borderColor, a.fillStyle = i.backgroundColor, os(a, y, k, v);
     } else {
       a.lineWidth = ze(i.borderWidth) ? Math.max(...Object.values(i.borderWidth)) : i.borderWidth || 1, a.strokeStyle = i.borderColor, a.setLineDash(i.borderDash || []), a.lineDashOffset = i.borderDashOffset || 0;
       const y = o.leftForLtr(f, d), k = o.leftForLtr(o.xPlus(f, 1), d - 2), v = Qa(i.borderRadius);
       Object.values(v).some((_) => _ !== 0) ? (a.beginPath(), a.fillStyle = s.multiKeyBackground, co(a, {
         x: y,
-        y: g,
+        y: p,
         w: d,
         h: r,
         radius: v
       }), a.fill(), a.stroke(), a.fillStyle = i.backgroundColor, a.beginPath(), co(a, {
         x: k,
-        y: g + 1,
+        y: p + 1,
         w: d - 2,
         h: r - 2,
         radius: v
-      }), a.fill()) : (a.fillStyle = s.multiKeyBackground, a.fillRect(y, g, d, r), a.strokeRect(y, g, d, r), a.fillStyle = i.backgroundColor, a.fillRect(k, g + 1, d - 2, r - 2));
+      }), a.fill()) : (a.fillStyle = s.multiKeyBackground, a.fillRect(y, p, d, r), a.strokeRect(y, p, d, r), a.fillStyle = i.backgroundColor, a.fillRect(k, p + 1, d - 2, r - 2));
     }
     a.fillStyle = this.labelTextColors[n];
   }
   drawBody(a, t, n) {
     const { body: o } = this, { bodySpacing: s, bodyAlign: i, displayColors: l, boxHeight: r, boxWidth: d, boxPadding: u } = n, m = Dt(n.bodyFont);
-    let f = m.lineHeight, p = 0;
-    const g = Ja(n.rtl, this.x, this.width), y = function(D) {
-      t.fillText(D, g.x(a.x + p), a.y + f / 2), a.y += f + s;
-    }, k = g.textAlign(i);
+    let f = m.lineHeight, g = 0;
+    const p = Ja(n.rtl, this.x, this.width), y = function(D) {
+      t.fillText(D, p.x(a.x + g), a.y + f / 2), a.y += f + s;
+    }, k = p.textAlign(i);
     let v, _, w, b, $, S, M;
-    for (t.textAlign = i, t.textBaseline = "middle", t.font = m.string, a.x = qn(this, k, n), t.fillStyle = n.bodyColor, Ye(this.beforeBody, y), p = l && k !== "right" ? i === "center" ? d / 2 + u : d + 2 + u : 0, b = 0, S = o.length; b < S; ++b) {
-      for (v = o[b], _ = this.labelTextColors[b], t.fillStyle = _, Ye(v.before, y), w = v.lines, l && w.length && (this._drawColorBox(t, a, b, g, n), f = Math.max(m.lineHeight, r)), $ = 0, M = w.length; $ < M; ++$)
+    for (t.textAlign = i, t.textBaseline = "middle", t.font = m.string, a.x = qn(this, k, n), t.fillStyle = n.bodyColor, Ye(this.beforeBody, y), g = l && k !== "right" ? i === "center" ? d / 2 + u : d + 2 + u : 0, b = 0, S = o.length; b < S; ++b) {
+      for (v = o[b], _ = this.labelTextColors[b], t.fillStyle = _, Ye(v.before, y), w = v.lines, l && w.length && (this._drawColorBox(t, a, b, p, n), f = Math.max(m.lineHeight, r)), $ = 0, M = w.length; $ < M; ++$)
         y(w[$]), f = m.lineHeight;
       Ye(v.after, y);
     }
-    p = 0, f = m.lineHeight, Ye(this.afterBody, y), a.y -= s;
+    g = 0, f = m.lineHeight, Ye(this.afterBody, y), a.y -= s;
   }
   drawFooter(a, t, n) {
     const o = this.footer, s = o.length;
@@ -7387,13 +7387,13 @@ class Xi extends va {
     }
   }
   drawBackground(a, t, n, o) {
-    const { xAlign: s, yAlign: i } = this, { x: l, y: r } = a, { width: d, height: u } = n, { topLeft: m, topRight: f, bottomLeft: p, bottomRight: g } = Qa(o.cornerRadius);
-    t.fillStyle = o.backgroundColor, t.strokeStyle = o.borderColor, t.lineWidth = o.borderWidth, t.beginPath(), t.moveTo(l + m, r), i === "top" && this.drawCaret(a, t, n, o), t.lineTo(l + d - f, r), t.quadraticCurveTo(l + d, r, l + d, r + f), i === "center" && s === "right" && this.drawCaret(a, t, n, o), t.lineTo(l + d, r + u - g), t.quadraticCurveTo(l + d, r + u, l + d - g, r + u), i === "bottom" && this.drawCaret(a, t, n, o), t.lineTo(l + p, r + u), t.quadraticCurveTo(l, r + u, l, r + u - p), i === "center" && s === "left" && this.drawCaret(a, t, n, o), t.lineTo(l, r + m), t.quadraticCurveTo(l, r, l + m, r), t.closePath(), t.fill(), o.borderWidth > 0 && t.stroke();
+    const { xAlign: s, yAlign: i } = this, { x: l, y: r } = a, { width: d, height: u } = n, { topLeft: m, topRight: f, bottomLeft: g, bottomRight: p } = Qa(o.cornerRadius);
+    t.fillStyle = o.backgroundColor, t.strokeStyle = o.borderColor, t.lineWidth = o.borderWidth, t.beginPath(), t.moveTo(l + m, r), i === "top" && this.drawCaret(a, t, n, o), t.lineTo(l + d - f, r), t.quadraticCurveTo(l + d, r, l + d, r + f), i === "center" && s === "right" && this.drawCaret(a, t, n, o), t.lineTo(l + d, r + u - p), t.quadraticCurveTo(l + d, r + u, l + d - p, r + u), i === "bottom" && this.drawCaret(a, t, n, o), t.lineTo(l + g, r + u), t.quadraticCurveTo(l, r + u, l, r + u - g), i === "center" && s === "left" && this.drawCaret(a, t, n, o), t.lineTo(l, r + m), t.quadraticCurveTo(l, r, l + m, r), t.closePath(), t.fill(), o.borderWidth > 0 && t.stroke();
   }
   _updateAnimationTarget(a) {
     const t = this.chart, n = this.$animations, o = n && n.x, s = n && n.y;
     if (o || s) {
-      const i = gn[a.position].call(this, this._active, this._eventPosition);
+      const i = pn[a.position].call(this, this._active, this._eventPosition);
       if (!i)
         return;
       const l = this._size = Ki(this, a), r = Object.assign({}, i, this._size), d = Ui(t, a, r), u = Yi(a, r, d, t);
@@ -7456,14 +7456,14 @@ class Xi extends va {
     return s.reverse && i.reverse(), i;
   }
   _positionChanged(a, t) {
-    const { caretX: n, caretY: o, options: s } = this, i = gn[s.position].call(this, a, t);
+    const { caretX: n, caretY: o, options: s } = this, i = pn[s.position].call(this, a, t);
     return i !== !1 && (n !== i.x || o !== i.y);
   }
 }
 var Ms = {
   id: "tooltip",
   _element: Xi,
-  positioners: gn,
+  positioners: pn,
   afterInit(e, a, t) {
     t && (e.tooltip = new Xi({
       chart: e,
@@ -7576,18 +7576,18 @@ var Ms = {
     "interaction"
   ]
 };
-const km = (e, a, t, n) => (typeof a == "string" ? (t = e.push(a) - 1, n.unshift({
+const xm = (e, a, t, n) => (typeof a == "string" ? (t = e.push(a) - 1, n.unshift({
   index: t,
   label: a
 })) : isNaN(a) && (t = null), t);
-function xm(e, a, t, n) {
+function _m(e, a, t, n) {
   const o = e.indexOf(a);
   if (o === -1)
-    return km(e, a, t, n);
+    return xm(e, a, t, n);
   const s = e.lastIndexOf(a);
   return o !== s ? t : o;
 }
-const _m = (e, a) => e === null ? null : Tt(Math.round(e), 0, a);
+const wm = (e, a) => e === null ? null : Tt(Math.round(e), 0, a);
 function Zi(e) {
   const a = this.getLabels();
   return e >= 0 && e < a.length ? a[e] : e;
@@ -7616,7 +7616,7 @@ class Ir extends nn {
     if (Ue(a))
       return null;
     const n = this.getLabels();
-    return t = isFinite(t) && n[t] === a ? t : xm(n, a, Oe(t, a), this._addedLabels), _m(t, n.length - 1);
+    return t = isFinite(t) && n[t] === a ? t : _m(n, a, Oe(t, a), this._addedLabels), wm(t, n.length - 1);
   }
   determineDataLimits() {
     const { minDefined: a, maxDefined: t } = this.getUserBounds();
@@ -7653,9 +7653,9 @@ class Ir extends nn {
     return this.bottom;
   }
 }
-function wm(e, a) {
-  const t = [], { bounds: o, step: s, min: i, max: l, precision: r, count: d, maxTicks: u, maxDigits: m, includeBounds: f } = e, p = s || 1, g = u - 1, { min: y, max: k } = a, v = !Ue(i), _ = !Ue(l), w = !Ue(d), b = (k - y) / (m + 1);
-  let $ = Ys((k - y) / g / p) * p, S, M, D, B;
+function Cm(e, a) {
+  const t = [], { bounds: o, step: s, min: i, max: l, precision: r, count: d, maxTicks: u, maxDigits: m, includeBounds: f } = e, g = s || 1, p = u - 1, { min: y, max: k } = a, v = !Ue(i), _ = !Ue(l), w = !Ue(d), b = (k - y) / (m + 1);
+  let $ = Ys((k - y) / p / g) * g, S, M, D, B;
   if ($ < 1e-14 && !v && !_)
     return [
       {
@@ -7665,7 +7665,7 @@ function wm(e, a) {
         value: k
       }
     ];
-  B = Math.ceil(k / $) - Math.floor(y / $), B > g && ($ = Ys(B * $ / g / p) * p), Ue(r) || (S = Math.pow(10, r), $ = Math.ceil($ * S) / S), o === "ticks" ? (M = Math.floor(y / $) * $, D = Math.ceil(k / $) * $) : (M = y, D = k), v && _ && s && xd((l - i) / s, $ / 1e3) ? (B = Math.round(Math.min((l - i) / $, u)), $ = (l - i) / B, M = i, D = l) : w ? (M = v ? i : M, D = _ ? l : D, B = d - 1, $ = (D - M) / B) : (B = (D - M) / $, vn(B, Math.round(B), $ / 1e3) ? B = Math.round(B) : B = Math.ceil(B));
+  B = Math.ceil(k / $) - Math.floor(y / $), B > p && ($ = Ys(B * $ / p / g) * g), Ue(r) || (S = Math.pow(10, r), $ = Math.ceil($ * S) / S), o === "ticks" ? (M = Math.floor(y / $) * $, D = Math.ceil(k / $) * $) : (M = y, D = k), v && _ && s && _d((l - i) / s, $ / 1e3) ? (B = Math.round(Math.min((l - i) / $, u)), $ = (l - i) / B, M = i, D = l) : w ? (M = v ? i : M, D = _ ? l : D, B = d - 1, $ = (D - M) / B) : (B = (D - M) / $, vn(B, Math.round(B), $ / 1e3) ? B = Math.round(B) : B = Math.ceil(B));
   const P = Math.max(qs($), qs(M));
   S = Math.pow(10, Ue(r) ? P : r), M = Math.round(M * S) / S, D = Math.round(D * S) / S;
   let A = 0;
@@ -7689,7 +7689,7 @@ function Qi(e, a, { horizontal: t, minRotation: n }) {
   const o = fa(n), s = (t ? Math.sin(o) : Math.cos(o)) || 1e-3, i = 0.75 * a * ("" + e).length;
   return Math.min(a / s, i);
 }
-class Cm extends nn {
+class $m extends nn {
   constructor(a) {
     super(a), this.start = void 0, this.end = void 0, this._startValue = void 0, this._endValue = void 0, this._valueRange = 0;
   }
@@ -7734,8 +7734,8 @@ class Cm extends nn {
       horizontal: this.isHorizontal(),
       minRotation: t.minRotation || 0,
       includeBounds: t.includeBounds !== !1
-    }, s = this._range || this, i = wm(o, s);
-    return a.bounds === "ticks" && _d(i, this, "value"), a.reverse ? (i.reverse(), this.start = this.max, this.end = this.min) : (this.start = this.min, this.end = this.max), i;
+    }, s = this._range || this, i = Cm(o, s);
+    return a.bounds === "ticks" && wd(i, this, "value"), a.reverse ? (i.reverse(), this.start = this.max, this.end = this.min) : (this.start = this.min, this.end = this.max), i;
   }
   configure() {
     const a = this.ticks;
@@ -7750,7 +7750,7 @@ class Cm extends nn {
     return bs(a, this.chart.options.locale, this.options.ticks.format);
   }
 }
-class Er extends Cm {
+class Er extends $m {
   static id = "linear";
   static defaults = {
     ticks: {
@@ -7837,7 +7837,7 @@ function tl(e, a, t, n) {
   }
   return Ft[o - 1];
 }
-function $m(e, a, t, n, o) {
+function Sm(e, a, t, n, o) {
   for (let s = Ft.length - 1; s >= Ft.indexOf(t); s--) {
     const i = Ft[s];
     if (Co[i].common && e._adapter.diff(o, n, i) >= a - 1)
@@ -7845,7 +7845,7 @@ function $m(e, a, t, n, o) {
   }
   return Ft[t ? Ft.indexOf(t) : 0];
 }
-function Sm(e) {
+function Mm(e) {
   for (let a = Ft.indexOf(e) + 1, t = Ft.length; a < t; ++a)
     if (Co[Ft[a]].common)
       return Ft[a];
@@ -7854,11 +7854,11 @@ function al(e, a, t) {
   if (!t)
     e[a] = !0;
   else if (t.length) {
-    const { lo: n, hi: o } = gs(t, a), s = t[n] >= a ? t[n] : t[o];
+    const { lo: n, hi: o } = ps(t, a), s = t[n] >= a ? t[n] : t[o];
     e[s] = !0;
   }
 }
-function Mm(e, a, t, n) {
+function Tm(e, a, t, n) {
   const o = e._adapter, s = +o.startOf(a[0].value, n), i = a[a.length - 1].value;
   let l, r;
   for (l = s; l <= i; l = +o.add(l, 1, n))
@@ -7873,7 +7873,7 @@ function nl(e, a, t) {
       value: l,
       major: !1
     });
-  return s === 0 || !t ? n : Mm(e, n, o, t);
+  return s === 0 || !t ? n : Tm(e, n, o, t);
 }
 class ol extends nn {
   static id = "time";
@@ -7904,8 +7904,8 @@ class ol extends nn {
     }, this._unit = "day", this._majorUnit = void 0, this._offsets = {}, this._normalized = !1, this._parseOpts = void 0;
   }
   init(a, t = {}) {
-    const n = a.time || (a.time = {}), o = this._adapter = new rh._date(a.adapters.date);
-    o.init(t), pn(n.displayFormats, o.formats()), this._parseOpts = {
+    const n = a.time || (a.time = {}), o = this._adapter = new ch._date(a.adapters.date);
+    o.init(t), gn(n.displayFormats, o.formats()), this._parseOpts = {
       parser: n.parser,
       round: n.round,
       isoWeekday: n.isoWeekday
@@ -7940,8 +7940,8 @@ class ol extends nn {
   buildTicks() {
     const a = this.options, t = a.time, n = a.ticks, o = n.source === "labels" ? this.getLabelTimestamps() : this._generate();
     a.bounds === "ticks" && o.length && (this.min = this._userMin || o[0], this.max = this._userMax || o[o.length - 1]);
-    const s = this.min, i = this.max, l = Md(o, s, i);
-    return this._unit = t.unit || (n.autoSkip ? tl(t.minUnit, this.min, this.max, this._getLabelCapacity(s)) : $m(this, l.length, t.minUnit, this.min, this.max)), this._majorUnit = !n.major.enabled || this._unit === "year" ? void 0 : Sm(this._unit), this.initOffsets(o), a.reverse && l.reverse(), nl(this, l, this._majorUnit);
+    const s = this.min, i = this.max, l = Td(o, s, i);
+    return this._unit = t.unit || (n.autoSkip ? tl(t.minUnit, this.min, this.max, this._getLabelCapacity(s)) : Sm(this, l.length, t.minUnit, this.min, this.max)), this._majorUnit = !n.major.enabled || this._unit === "year" ? void 0 : Mm(this._unit), this.initOffsets(o), a.reverse && l.reverse(), nl(this, l, this._majorUnit);
   }
   afterAutoSkip() {
     this.options.offsetAfterAutoskip && this.initOffsets(this.ticks.map((a) => +a.value));
@@ -7958,13 +7958,13 @@ class ol extends nn {
   }
   _generate() {
     const a = this._adapter, t = this.min, n = this.max, o = this.options, s = o.time, i = s.unit || tl(s.minUnit, t, n, this._getLabelCapacity(t)), l = Oe(o.ticks.stepSize, 1), r = i === "week" ? s.isoWeekday : !1, d = wn(r) || r === !0, u = {};
-    let m = t, f, p;
+    let m = t, f, g;
     if (d && (m = +a.startOf(m, "isoWeek", r)), m = +a.startOf(m, d ? "day" : i), a.diff(n, t, i) > 1e5 * l)
       throw new Error(t + " and " + n + " are too far apart with stepSize of " + l + " " + i);
-    const g = o.ticks.source === "data" && this.getDataTimestamps();
-    for (f = m, p = 0; f < n; f = +a.add(f, l, i), p++)
-      al(u, f, g);
-    return (f === n || o.bounds === "ticks" || p === 1) && al(u, f, g), Object.keys(u).sort(Ji).map((y) => +y);
+    const p = o.ticks.source === "data" && this.getDataTimestamps();
+    for (f = m, g = 0; f < n; f = +a.add(f, l, i), g++)
+      al(u, f, p);
+    return (f === n || o.bounds === "ticks" || g === 1) && al(u, f, p), Object.keys(u).sort(Ji).map((y) => +y);
   }
   getLabelForValue(a) {
     const t = this._adapter, n = this.options.time;
@@ -7977,13 +7977,13 @@ class ol extends nn {
   _tickFormatFunction(a, t, n, o) {
     const s = this.options, i = s.ticks.callback;
     if (i)
-      return tt(i, [
+      return at(i, [
         a,
         t,
         n
       ], this);
-    const l = s.time.displayFormats, r = this._unit, d = this._majorUnit, u = r && l[r], m = d && l[d], f = n[t], p = d && m && f && f.major;
-    return this._adapter.format(a, o || (p ? m : u));
+    const l = s.time.displayFormats, r = this._unit, d = this._majorUnit, u = r && l[r], m = d && l[d], f = n[t], g = d && m && f && f.major;
+    return this._adapter.format(a, o || (g ? m : u));
   }
   generateTickLabels(a) {
     let t, n, o;
@@ -8045,7 +8045,7 @@ function Gn(e, a, t) {
   const d = i - s;
   return d ? l + (r - l) * (a - s) / d : l;
 }
-class l7 extends ol {
+class c7 extends ol {
   static id = "timeseries";
   static defaults = ol.defaults;
   constructor(a) {
@@ -8119,14 +8119,14 @@ const Pr = {
     type: String,
     default: void 0
   }
-}, Tm = {
+}, Dm = {
   ariaLabel: {
     type: String
   },
   ariaDescribedby: {
     type: String
   }
-}, Dm = {
+}, Am = {
   type: {
     type: String,
     required: !0
@@ -8137,18 +8137,18 @@ const Pr = {
     // No delay by default
   },
   ...Pr,
-  ...Tm
-}, Am = Ec[0] === "2" ? (e, a) => Object.assign(e, {
+  ...Dm
+}, Bm = Pc[0] === "2" ? (e, a) => Object.assign(e, {
   attrs: a
 }) : (e, a) => Object.assign(e, a);
 function Ka(e) {
   return Vl(e) ? Jo(e) : e;
 }
-function Bm(e) {
+function Lm(e) {
   let a = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : e;
   return Vl(a) ? new Proxy(e, {}) : e;
 }
-function Lm(e, a) {
+function Rm(e, a) {
   const t = e.options;
   t && a && Object.assign(t, a);
 }
@@ -8164,15 +8164,15 @@ function Or(e, a, t) {
     } : (n.push(s), Object.assign(s, o), s);
   });
 }
-function Rm(e, a) {
+function Im(e, a) {
   const t = {
     labels: [],
     datasets: []
   };
   return Fr(t, e.labels), Or(t, e.datasets, a), t;
 }
-const Im = le({
-  props: Dm,
+const Em = le({
+  props: Am,
   setup(e, a) {
     let { expose: t, slots: n } = a;
     const o = X(null), s = Ol(null);
@@ -8181,7 +8181,7 @@ const Im = le({
     });
     const i = () => {
       if (!o.value) return;
-      const { type: d, data: u, options: m, plugins: f, datasetIdKey: p } = e, g = Rm(u, p), y = Bm(g, u);
+      const { type: d, data: u, options: m, plugins: f, datasetIdKey: g } = e, p = Im(u, g), y = Lm(p, u);
       s.value = new Ta(o.value, {
         type: d,
         data: y,
@@ -8198,35 +8198,35 @@ const Im = le({
     }, r = (d) => {
       d.update(e.updateMode);
     };
-    return lt(i), bt(l), Ee([
+    return rt(i), bt(l), Ee([
       () => e.options,
       () => e.data
     ], (d, u) => {
-      let [m, f] = d, [p, g] = u;
+      let [m, f] = d, [g, p] = u;
       const y = Jo(s.value);
       if (!y)
         return;
       let k = !1;
       if (m) {
-        const v = Ka(m), _ = Ka(p);
-        v && v !== _ && (Lm(y, v), k = !0);
+        const v = Ka(m), _ = Ka(g);
+        v && v !== _ && (Rm(y, v), k = !0);
       }
       if (f) {
-        const v = Ka(f.labels), _ = Ka(g.labels), w = Ka(f.datasets), b = Ka(g.datasets);
+        const v = Ka(f.labels), _ = Ka(p.labels), w = Ka(f.datasets), b = Ka(p.datasets);
         v !== _ && (Fr(y.config.data, v), k = !0), w && w !== b && (Or(y.config.data, w, e.datasetIdKey), k = !0);
       }
-      k && Qe(() => {
+      k && Je(() => {
         r(y);
       });
     }, {
       deep: !0
-    }), () => at("canvas", {
+    }), () => nt("canvas", {
       role: "img",
       "aria-label": e.ariaLabel,
       "aria-describedby": e.ariaDescribedby,
       ref: o
     }, [
-      at("p", {}, [
+      nt("p", {}, [
         n.default ? n.default() : ""
       ])
     ]);
@@ -8242,7 +8242,7 @@ function Ts(e, a) {
       };
       return o({
         chart: s
-      }), () => at(Im, Am({
+      }), () => nt(Em, Bm({
         ref: i
       }, {
         type: e,
@@ -8251,7 +8251,7 @@ function Ts(e, a) {
     }
   });
 }
-const Em = /* @__PURE__ */ Ts("bar", nh), Pm = /* @__PURE__ */ Ts("line", ih), Fm = /* @__PURE__ */ Ts("pie", lh);
+const Pm = /* @__PURE__ */ Ts("bar", oh), Fm = /* @__PURE__ */ Ts("line", lh), Om = /* @__PURE__ */ Ts("pie", rh);
 function De(e, a) {
   return typeof document > "u" ? a : getComputedStyle(document.documentElement).getPropertyValue(e).trim() || a;
 }
@@ -8325,7 +8325,7 @@ const sl = {
   primaryLight: "#c67dff",
   primaryDefault: "#5d4b93",
   primaryDark: "#4a3a75"
-}, Om = [
+}, Vm = [
   "#C67DFF",
   // Purple light
   "#5D4B93",
@@ -8363,7 +8363,7 @@ function Be(e) {
   }, r = () => {
     t && (t.disconnect(), t = null);
   };
-  return lt(() => {
+  return rt(() => {
     l();
   }), bt(() => {
     r();
@@ -8376,10 +8376,10 @@ function Be(e) {
     // Export color constants for direct access if needed
     lightColors: sl,
     darkColors: il,
-    chartSeriesColors: Om
+    chartSeriesColors: Vm
   };
 }
-const Tn = 5, Ds = 8, Vm = /^x\d*$/, Nm = /^y\d*$/;
+const Tn = 5, Ds = 8, Nm = /^x\d*$/, zm = /^y\d*$/;
 function Vr(e) {
   if (!e || typeof e != "object") return e;
   const a = { ...e }, t = a.scales;
@@ -8389,7 +8389,7 @@ function Vr(e) {
     const s = n[o];
     if (!s || typeof s != "object") continue;
     const i = { ...s }, l = i.ticks, r = l && typeof l == "object" ? { ...l } : {};
-    if (Vm.test(o) && (r.maxTicksLimit = Ds, r.autoSkip = !0, r.minRotation = 0, r.maxRotation = 0, r.autoSkipPadding = r.autoSkipPadding ?? 8), Nm.test(o)) {
+    if (Nm.test(o) && (r.maxTicksLimit = Ds, r.autoSkip = !0, r.minRotation = 0, r.maxRotation = 0, r.autoSkipPadding = r.autoSkipPadding ?? 8), zm.test(o)) {
       if (i.type === "category") {
         i.ticks = r, n[o] = i;
         continue;
@@ -8406,7 +8406,7 @@ function Vr(e) {
   }
   return a.scales = n, a;
 }
-const ll = "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", zm = ["titleFont", "bodyFont", "footerFont"];
+const ll = "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", jm = ["titleFont", "bodyFont", "footerFont"];
 function xe() {
   return typeof document > "u" ? ll : getComputedStyle(document.documentElement).getPropertyValue("--kiut-font-ui").trim() || ll;
 }
@@ -8445,7 +8445,7 @@ function Nr(e, a = xe()) {
     const i = o.tooltip;
     if (i && typeof i == "object") {
       const l = { ...i };
-      for (const r of zm) {
+      for (const r of jm) {
         const d = l[r];
         d && typeof d == "object" && (l[r] = { ...d, family: a });
       }
@@ -8455,7 +8455,7 @@ function Nr(e, a = xe()) {
   }
   return t;
 }
-const rl = 10, jm = /* @__PURE__ */ le({
+const rl = 10, Hm = /* @__PURE__ */ le({
   __name: "ChartBar",
   props: {
     data: {},
@@ -8468,17 +8468,17 @@ const rl = 10, jm = /* @__PURE__ */ le({
   },
   setup(e, { expose: a }) {
     const t = e;
-    Ta.register(Ir, Er, Nf, Lr, Ms, Ss), Ta.defaults.font.family = xe();
-    const { isDark: n, colors: o } = Be(Te(t, "theme")), s = C(() => t.data), i = (f) => typeof f == "string" ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : f, l = (f) => typeof f != "string" ? f : t.uppercaseLegendLabels ? f.toUpperCase() : i(f), r = (f, p) => f.length <= p ? f : `${f.slice(0, Math.max(1, p - 1))}…`;
-    function d(f, p) {
-      if (p == null) return f;
-      if (Array.isArray(p) || typeof p != "object" || f == null || Array.isArray(f) || typeof f != "object") return p;
-      const g = { ...f };
-      for (const y of Object.keys(p)) {
-        const k = p[y];
-        k !== void 0 && (g[y] = d(f[y], k));
+    Ta.register(Ir, Er, zf, Lr, Ms, Ss), Ta.defaults.font.family = xe();
+    const { isDark: n, colors: o } = Be(Te(t, "theme")), s = C(() => t.data), i = (f) => typeof f == "string" ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : f, l = (f) => typeof f != "string" ? f : t.uppercaseLegendLabels ? f.toUpperCase() : i(f), r = (f, g) => f.length <= g ? f : `${f.slice(0, Math.max(1, g - 1))}…`;
+    function d(f, g) {
+      if (g == null) return f;
+      if (Array.isArray(g) || typeof g != "object" || f == null || Array.isArray(f) || typeof f != "object") return g;
+      const p = { ...f };
+      for (const y of Object.keys(g)) {
+        const k = g[y];
+        k !== void 0 && (p[y] = d(f[y], k));
       }
-      return g;
+      return p;
     }
     const u = C(() => {
       const f = {
@@ -8506,8 +8506,8 @@ const rl = 10, jm = /* @__PURE__ */ le({
               boxWidth: rl,
               boxHeight: rl,
               usePointStyle: !1,
-              generateLabels: function(g) {
-                return g.data.datasets.map((k, v) => {
+              generateLabels: function(p) {
+                return p.data.datasets.map((k, v) => {
                   const _ = Array.isArray(k.backgroundColor) ? k.backgroundColor[0] : k.backgroundColor, w = Array.isArray(k.borderColor) ? k.borderColor[0] : k.borderColor, b = typeof w == "string" && w.length > 0 ? w : typeof _ == "string" && _.length > 0 ? _ : o.value.textSecondary;
                   return {
                     text: l(k.label || ""),
@@ -8515,7 +8515,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
                     strokeStyle: b,
                     lineWidth: 0,
                     fontColor: b,
-                    hidden: !g.isDatasetVisible(v),
+                    hidden: !p.isDatasetVisible(v),
                     index: v,
                     datasetIndex: v
                   };
@@ -8545,13 +8545,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             },
             boxPadding: 6,
             callbacks: {
-              title: function(g) {
-                return g.length > 0 ? String(i(g[0].label)) : "";
+              title: function(p) {
+                return p.length > 0 ? String(i(p[0].label)) : "";
               },
-              label: function(g) {
-                let y = String(i(g.dataset.label || ""));
+              label: function(p) {
+                let y = String(i(p.dataset.label || ""));
                 y && (y += ": ");
-                const v = (g.chart?.options?.indexAxis ?? "x") === "y" ? g.parsed.x : g.parsed.y;
+                const v = (p.chart?.options?.indexAxis ?? "x") === "y" ? p.parsed.x : p.parsed.y;
                 return v != null && (y += v), y;
               }
             }
@@ -8576,8 +8576,8 @@ const rl = 10, jm = /* @__PURE__ */ le({
               },
               color: o.value.textSecondary,
               padding: 8,
-              callback: function(g) {
-                return i(g);
+              callback: function(p) {
+                return i(p);
               }
             }
           },
@@ -8603,8 +8603,8 @@ const rl = 10, jm = /* @__PURE__ */ le({
               },
               color: o.value.textSecondary,
               padding: 8,
-              callback: function(g) {
-                const y = this.getLabelForValue(g);
+              callback: function(p) {
+                const y = this.getLabelForValue(p);
                 return i(y);
               }
             }
@@ -8623,15 +8623,15 @@ const rl = 10, jm = /* @__PURE__ */ le({
             barPercentage: 0.82
           }
         }
-      }, p = t.options ? d(f, t.options) : f;
-      if (p.indexAxis === "y") {
-        p.scales = p.scales ?? {}, p.scales.x = {
+      }, g = t.options ? d(f, t.options) : f;
+      if (g.indexAxis === "y") {
+        g.scales = g.scales ?? {}, g.scales.x = {
           type: "linear",
           beginAtZero: !0,
-          ...p.scales.x
+          ...g.scales.x
         };
-        const { beginAtZero: g, ticks: y, type: k, ...v } = p.scales.y ?? {}, _ = t.data.labels?.length ?? 0, w = t.categoryLabelMaxLength ?? 20;
-        p.scales.y = {
+        const { beginAtZero: p, ticks: y, type: k, ...v } = g.scales.y ?? {}, _ = t.data.labels?.length ?? 0, w = t.categoryLabelMaxLength ?? 20;
+        g.scales.y = {
           ...v,
           type: "category",
           ticks: {
@@ -8646,14 +8646,14 @@ const rl = 10, jm = /* @__PURE__ */ le({
         };
       }
       return Nr(
-        Vr(p)
+        Vr(g)
       );
     }), m = C(() => t.heightPx ?? 230);
-    return a({ isDark: n }), (f, p) => (h(), x("div", {
+    return a({ isDark: n }), (f, g) => (h(), x("div", {
       class: "relative w-full shrink-0 bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]",
       style: Ie({ height: `${m.value}px` })
     }, [
-      V(L(Em), {
+      V(L(Pm), {
         data: s.value,
         options: u.value
       }, null, 8, ["data", "options"])
@@ -8664,14 +8664,14 @@ const rl = 10, jm = /* @__PURE__ */ le({
   for (const [n, o] of a)
     t[n] = o;
   return t;
-}, Kt = /* @__PURE__ */ be(jm, [["__scopeId", "data-v-e2d5ccb0"]]), Hm = { class: "chart-line-root flex h-full min-h-[230px] w-full shrink-0 flex-col bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] min-w-0" }, Wm = { class: "chart-line-canvas-host relative min-h-0 w-full flex-1" }, Km = {
+}, Kt = /* @__PURE__ */ be(Hm, [["__scopeId", "data-v-e2d5ccb0"]]), Wm = { class: "chart-line-root flex h-full min-h-[230px] w-full shrink-0 flex-col bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] min-w-0" }, Km = { class: "chart-line-canvas-host relative min-h-0 w-full flex-1" }, Um = {
   key: 0,
   class: "chart-line-indicators mt-0 flex shrink-0 list-none flex-nowrap items-center justify-center gap-x-4 overflow-x-auto overflow-y-hidden px-1 pb-0.5 pt-0.5",
   role: "list"
-}, Um = ["aria-pressed", "aria-label", "onClick"], Ym = {
+}, Ym = ["aria-pressed", "aria-label", "onClick"], qm = {
   class: "inline-flex shrink-0 items-center",
   "aria-hidden": "true"
-}, qm = /* @__PURE__ */ le({
+}, Gm = /* @__PURE__ */ le({
   __name: "ChartLine",
   props: {
     data: {},
@@ -8685,9 +8685,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
     Ta.register(
       Ir,
       Er,
-      If,
+      Ef,
       _o,
-      im,
+      lm,
       Lr,
       Ms,
       Ss
@@ -8737,18 +8737,18 @@ const rl = 10, jm = /* @__PURE__ */ le({
       const b = w.borderColor, $ = Array.isArray(b) ? b[0] : b;
       return typeof $ == "string" && $.length > 0 ? $ : s.value.textSecondary;
     }
-    const p = C(
+    const g = C(
       () => d.value.datasets.map((w, b) => ({
         key: `${w.label ?? "dataset"}-${b}`,
         label: m(w.label || ""),
         color: f(w)
       }))
-    ), g = X([]);
+    ), p = X([]);
     Ee(
       () => d.value.datasets.length,
       (w) => {
-        const b = Array.from({ length: w }, ($, S) => g.value[S] ?? !0);
-        g.value = b;
+        const b = Array.from({ length: w }, ($, S) => p.value[S] ?? !0);
+        p.value = b;
       },
       { immediate: !0 }
     );
@@ -8756,7 +8756,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
       const $ = n.value?.chart;
       if (!$ || w < 0 || w >= $.data.datasets.length) return;
       const S = !$.isDatasetVisible(w);
-      $.setDatasetVisibility(w, S), g.value[w] = S, $.update();
+      $.setDatasetVisibility(w, S), p.value[w] = S, $.update();
     }
     function k(w, b) {
       if (b == null) return w;
@@ -8905,9 +8905,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
         }
       ];
     });
-    return a({ isDark: o }), (w, b) => (h(), x("div", Hm, [
-      c("div", Wm, [
-        V(L(Pm), {
+    return a({ isDark: o }), (w, b) => (h(), x("div", Wm, [
+      c("div", Km, [
+        V(L(Fm), {
           ref_key: "lineChartRef",
           ref: n,
           data: d.value,
@@ -8915,20 +8915,20 @@ const rl = 10, jm = /* @__PURE__ */ le({
           plugins: _.value
         }, null, 8, ["data", "options", "plugins"])
       ]),
-      p.value.length > 0 ? (h(), x("ul", Km, [
-        (h(!0), x(re, null, ge(p.value, ($, S) => (h(), x("li", {
+      g.value.length > 0 ? (h(), x("ul", Um, [
+        (h(!0), x(re, null, pe(g.value, ($, S) => (h(), x("li", {
           key: $.key,
           role: "listitem"
         }, [
           c("button", {
             type: "button",
-            class: K(["inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[11px] font-medium leading-snug transition-opacity outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--kiut-bg-secondary)] dark:focus-visible:ring-offset-[#1a1a1d]", g.value[S] !== !1 ? "opacity-100" : "opacity-45 line-through"]),
+            class: K(["inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[11px] font-medium leading-snug transition-opacity outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--kiut-bg-secondary)] dark:focus-visible:ring-offset-[#1a1a1d]", p.value[S] !== !1 ? "opacity-100" : "opacity-45 line-through"]),
             style: Ie({ color: $.color }),
-            "aria-pressed": g.value[S] !== !1,
-            "aria-label": `${$.label}. ${g.value[S] !== !1 ? "Visible" : "Oculta"}. Pulsa para alternar.`,
+            "aria-pressed": p.value[S] !== !1,
+            "aria-label": `${$.label}. ${p.value[S] !== !1 ? "Visible" : "Oculta"}. Pulsa para alternar.`,
             onClick: (M) => y(S)
           }, [
-            c("span", Ym, [
+            c("span", qm, [
               b[0] || (b[0] = c("span", { class: "h-0.5 w-2 shrink-0 rounded-full bg-current" }, null, -1)),
               c("span", {
                 class: "relative z-[1] box-border size-2 shrink-0 rounded-full border-2 bg-transparent",
@@ -8937,12 +8937,12 @@ const rl = 10, jm = /* @__PURE__ */ le({
               b[1] || (b[1] = c("span", { class: "h-0.5 w-2 shrink-0 rounded-full bg-current" }, null, -1))
             ]),
             c("span", null, T($.label), 1)
-          ], 14, Um)
+          ], 14, Ym)
         ]))), 128))
       ])) : E("", !0)
     ]));
   }
-}), mt = /* @__PURE__ */ be(qm, [["__scopeId", "data-v-f2e397a7"]]), Gm = { class: "chart-container" }, Xm = /* @__PURE__ */ le({
+}), mt = /* @__PURE__ */ be(Gm, [["__scopeId", "data-v-f2e397a7"]]), Xm = { class: "chart-container" }, Zm = /* @__PURE__ */ le({
   __name: "PieChart",
   props: {
     data: {},
@@ -8952,7 +8952,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
   },
   setup(e, { expose: a }) {
     const t = e;
-    Ta.register(Cf, Ms, Ss);
+    Ta.register($f, Ms, Ss);
     const { isDark: n, colors: o } = Be(Te(t, "theme")), s = t.data, i = (r) => typeof r == "string" ? r.charAt(0).toUpperCase() + r.slice(1).toLowerCase() : r, l = C(() => t.options ? t.options : {
       responsive: !0,
       maintainAspectRatio: !1,
@@ -8977,15 +8977,15 @@ const rl = 10, jm = /* @__PURE__ */ le({
             generateLabels: function(r) {
               const d = r.data;
               return d.labels.length && d.datasets.length ? d.labels.map((u, m) => {
-                const p = r.getDatasetMeta(0).controller.getStyle(m), y = d.datasets[0].data[m], k = typeof p.backgroundColor == "string" && p.backgroundColor.length > 0 ? p.backgroundColor : o.value.textSecondary;
+                const g = r.getDatasetMeta(0).controller.getStyle(m), y = d.datasets[0].data[m], k = typeof g.backgroundColor == "string" && g.backgroundColor.length > 0 ? g.backgroundColor : o.value.textSecondary;
                 return {
                   text: `${i(u)}: ${y}`,
-                  fillStyle: p.backgroundColor,
-                  strokeStyle: p.borderColor,
-                  lineWidth: p.borderWidth,
-                  lineDash: p.borderDash,
-                  lineDashOffset: p.borderDashOffset,
-                  lineJoin: p.borderJoinStyle,
+                  fillStyle: g.backgroundColor,
+                  strokeStyle: g.borderColor,
+                  lineWidth: g.borderWidth,
+                  lineDash: g.borderDash,
+                  lineDashOffset: g.borderDashOffset,
+                  lineJoin: g.borderJoinStyle,
                   fontColor: k,
                   hidden: !r.getDataVisibility(m),
                   index: m
@@ -9020,7 +9020,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               return r.length > 0 ? String(i(r[0].label)) : "";
             },
             label: function(r) {
-              const d = r.label || "", u = r.parsed || 0, m = r.dataset.data.reduce((p, g) => p + g, 0), f = (u / m * 100).toFixed(1);
+              const d = r.label || "", u = r.parsed || 0, m = r.dataset.data.reduce((g, p) => g + p, 0), f = (u / m * 100).toFixed(1);
               return `${i(d)}: ${u} (${f}%)`;
             }
           }
@@ -9038,14 +9038,14 @@ const rl = 10, jm = /* @__PURE__ */ le({
         animateScale: !0
       }
     });
-    return a({ isDark: n }), (r, d) => (h(), x("div", Gm, [
-      V(L(Fm), {
+    return a({ isDark: n }), (r, d) => (h(), x("div", Xm, [
+      V(L(Om), {
         data: L(s),
         options: l.value
       }, null, 8, ["data", "options"])
     ]));
   }
-}), $o = /* @__PURE__ */ be(Xm, [["__scopeId", "data-v-8721c997"]]), Zm = { class: "chart-container" }, Qm = ["viewBox"], Jm = ["transform"], eg = ["x", "width", "fill", "stroke"], tg = ["fill"], ag = ["x1", "y1", "x2", "y2", "stroke"], ng = ["points", "fill"], og = ["x1", "y1", "x2", "y2", "stroke"], sg = ["x", "y", "fill"], ig = ["x1", "y1", "x2", "y2", "stroke"], lg = ["points", "fill"], rg = ["transform"], cg = ["y1", "y2"], dg = ["y1", "y2"], ug = ["y1", "y2"], hg = ["y1", "y2"], fg = ["y", "height"], mg = ["y1", "y2"], gg = ["y1", "y2"], pg = ["y1", "y2"], vg = ["y1", "y2"], bg = ["y", "height"], yg = ["cy", "stroke", "onMouseenter"], kg = ["cy", "stroke", "onMouseenter"], xg = ["cy", "stroke", "onMouseenter"], _g = ["cy", "stroke", "onMouseenter"], wg = ["y1", "y2", "onMouseenter"], Cg = ["y1", "y2", "onMouseenter"], $g = ["x", "y", "fill"], Sg = ["x", "y", "fill"], Mg = ["transform"], Tg = { transform: "translate(-200, 0)" }, Dg = ["stroke"], Ag = ["fill"], Bg = { transform: "translate(-130, 0)" }, Lg = ["stroke"], Rg = ["fill"], Ig = { transform: "translate(-60, 0)" }, Eg = ["stroke"], Pg = ["fill"], Fg = { transform: "translate(10, 0)" }, Og = ["stroke"], Vg = ["fill"], Ng = { transform: "translate(80, 0)" }, zg = ["fill"], jg = { transform: "translate(150, 0)" }, Hg = ["fill"], Wg = /* @__PURE__ */ le({
+}), $o = /* @__PURE__ */ be(Zm, [["__scopeId", "data-v-8721c997"]]), Qm = { class: "chart-container" }, Jm = ["viewBox"], ep = ["transform"], tp = ["x", "width", "fill", "stroke"], ap = ["fill"], np = ["x1", "y1", "x2", "y2", "stroke"], op = ["points", "fill"], sp = ["x1", "y1", "x2", "y2", "stroke"], ip = ["x", "y", "fill"], lp = ["x1", "y1", "x2", "y2", "stroke"], rp = ["points", "fill"], cp = ["transform"], dp = ["y1", "y2"], up = ["y1", "y2"], hp = ["y1", "y2"], fp = ["y1", "y2"], mp = ["y", "height"], pp = ["y1", "y2"], gp = ["y1", "y2"], vp = ["y1", "y2"], bp = ["y1", "y2"], yp = ["y", "height"], kp = ["cy", "stroke", "onMouseenter"], xp = ["cy", "stroke", "onMouseenter"], _p = ["cy", "stroke", "onMouseenter"], wp = ["cy", "stroke", "onMouseenter"], Cp = ["y1", "y2", "onMouseenter"], $p = ["y1", "y2", "onMouseenter"], Sp = ["x", "y", "fill"], Mp = ["x", "y", "fill"], Tp = ["transform"], Dp = { transform: "translate(-200, 0)" }, Ap = ["stroke"], Bp = ["fill"], Lp = { transform: "translate(-130, 0)" }, Rp = ["stroke"], Ip = ["fill"], Ep = { transform: "translate(-60, 0)" }, Pp = ["stroke"], Fp = ["fill"], Op = { transform: "translate(10, 0)" }, Vp = ["stroke"], Np = ["fill"], zp = { transform: "translate(80, 0)" }, jp = ["fill"], Hp = { transform: "translate(150, 0)" }, Wp = ["fill"], Kp = /* @__PURE__ */ le({
   __name: "BoxplotChart",
   props: {
     boxplotData: {},
@@ -9077,34 +9077,34 @@ const rl = 10, jm = /* @__PURE__ */ le({
       x: 0,
       y: 0,
       text: ""
-    }), i = (f) => typeof f == "string" ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : f, l = (f, p) => {
-      const g = f.currentTarget.closest("svg");
-      if (!g) return;
-      const y = g.getBoundingClientRect(), k = g.createSVGPoint();
+    }), i = (f) => typeof f == "string" ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : f, l = (f, g) => {
+      const p = f.currentTarget.closest("svg");
+      if (!p) return;
+      const y = p.getBoundingClientRect(), k = p.createSVGPoint();
       k.x = f.clientX - y.left, k.y = f.clientY - y.top, s.value = {
         visible: !0,
         x: k.x,
         y: k.y - 20,
-        text: p
+        text: g
       };
     }, r = (f) => {
       if (s.value.visible) {
-        const p = f.currentTarget, g = p.getBoundingClientRect(), y = p.createSVGPoint();
-        y.x = f.clientX - g.left, y.y = f.clientY - g.top, s.value.x = y.x, s.value.y = y.y - 20;
+        const g = f.currentTarget, p = g.getBoundingClientRect(), y = g.createSVGPoint();
+        y.x = f.clientX - p.left, y.y = f.clientY - p.top, s.value.x = y.x, s.value.y = y.y - 20;
       }
     }, d = () => {
       s.value.visible = !1;
     }, u = () => {
       s.value.visible = !1;
     }, m = C(() => {
-      const f = [], g = t.chartHeight - t.chartMargin - t.chartBottomMargin;
+      const f = [], p = t.chartHeight - t.chartMargin - t.chartBottomMargin;
       for (let y = 1; y <= 10; y++) {
-        const k = y, v = (k - 1) / 9, _ = t.chartMargin + g - v * g;
+        const k = y, v = (k - 1) / 9, _ = t.chartMargin + p - v * p;
         f.push({ value: k, y: _ });
       }
       return f;
     });
-    return a({ isDark: n }), (f, p) => (h(), x("div", Zm, [
+    return a({ isDark: n }), (f, g) => (h(), x("div", Qm, [
       (h(), x("svg", {
         viewBox: `0 0 ${e.chartWidth} ${e.chartHeight}`,
         class: "w-full boxplot-svg",
@@ -9125,7 +9125,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             rx: "6",
             stroke: o.value.tooltipBorder,
             "stroke-width": "1"
-          }, null, 8, eg),
+          }, null, 8, tp),
           c("text", {
             x: "0",
             y: "0",
@@ -9135,8 +9135,8 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
             "dominant-baseline": "middle"
-          }, T(s.value.text), 9, tg)
-        ], 8, Jm)) : E("", !0),
+          }, T(s.value.text), 9, ap)
+        ], 8, ep)) : E("", !0),
         c("line", {
           x1: e.chartMargin,
           y1: e.chartMargin,
@@ -9144,29 +9144,29 @@ const rl = 10, jm = /* @__PURE__ */ le({
           y2: e.chartHeight - e.chartBottomMargin,
           stroke: o.value.axis,
           "stroke-width": "2"
-        }, null, 8, ag),
+        }, null, 8, np),
         c("polygon", {
           points: `${e.chartMargin - 4},${e.chartMargin} ${e.chartMargin + 4},${e.chartMargin} ${e.chartMargin},${e.chartMargin - 10}`,
           fill: o.value.axis
-        }, null, 8, ng),
-        (h(!0), x(re, null, ge(m.value, (g, y) => (h(), x(re, { key: y }, [
+        }, null, 8, op),
+        (h(!0), x(re, null, pe(m.value, (p, y) => (h(), x(re, { key: y }, [
           c("line", {
             x1: e.chartMargin - 6,
-            y1: g.y,
+            y1: p.y,
             x2: e.chartMargin,
-            y2: g.y,
+            y2: p.y,
             stroke: o.value.tickLine,
             "stroke-width": "1"
-          }, null, 8, og),
+          }, null, 8, sp),
           c("text", {
             x: e.chartMargin - 12,
-            y: g.y + 4,
+            y: p.y + 4,
             "text-anchor": "end",
             fill: o.value.tickText,
             "font-size": "12",
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, T(g.value), 9, sg)
+          }, T(p.value), 9, ip)
         ], 64))), 128)),
         c("line", {
           x1: e.chartMargin,
@@ -9175,204 +9175,204 @@ const rl = 10, jm = /* @__PURE__ */ le({
           y2: e.chartHeight - e.chartBottomMargin,
           stroke: o.value.axis,
           "stroke-width": "2"
-        }, null, 8, ig),
+        }, null, 8, lp),
         c("polygon", {
           points: `${e.chartWidth - e.chartMargin},${e.chartHeight - e.chartBottomMargin - 4} ${e.chartWidth - e.chartMargin},${e.chartHeight - e.chartBottomMargin + 4} ${e.chartWidth - e.chartMargin + 10},${e.chartHeight - e.chartBottomMargin}`,
           fill: o.value.axis
-        }, null, 8, lg),
-        (h(!0), x(re, null, ge(e.boxplotData, (g, y) => (h(), x(re, { key: y }, [
+        }, null, 8, rp),
+        (h(!0), x(re, null, pe(e.boxplotData, (p, y) => (h(), x(re, { key: y }, [
           c("g", {
-            transform: `translate(${g.centerX}, 0)`
+            transform: `translate(${p.centerX}, 0)`
           }, [
-            g.isTotal ? (h(), x(re, { key: 0 }, [
+            p.isTotal ? (h(), x(re, { key: 0 }, [
               c("line", {
                 x1: 0,
-                y1: g.minY,
+                y1: p.minY,
                 x2: 0,
-                y2: g.q1Y,
+                y2: p.q1Y,
                 stroke: "var(--kiut-primary)",
                 "stroke-width": "2.5"
-              }, null, 8, cg),
+              }, null, 8, dp),
               c("line", {
                 x1: 0,
-                y1: g.q3Y,
+                y1: p.q3Y,
                 x2: 0,
-                y2: g.maxY,
+                y2: p.maxY,
                 stroke: "var(--kiut-primary)",
                 "stroke-width": "2.5"
-              }, null, 8, dg),
+              }, null, 8, up),
               c("line", {
                 x1: -18,
-                y1: g.minY,
+                y1: p.minY,
                 x2: 18,
-                y2: g.minY,
+                y2: p.minY,
                 stroke: "var(--kiut-primary)",
                 "stroke-width": "2.5"
-              }, null, 8, ug),
+              }, null, 8, hp),
               c("line", {
                 x1: -18,
-                y1: g.maxY,
+                y1: p.maxY,
                 x2: 18,
-                y2: g.maxY,
+                y2: p.maxY,
                 stroke: "var(--kiut-primary)",
                 "stroke-width": "2.5"
-              }, null, 8, hg),
+              }, null, 8, fp),
               c("rect", {
                 x: -24,
-                y: g.q3Y,
+                y: p.q3Y,
                 width: "48",
-                height: g.q1Y - g.q3Y,
+                height: p.q1Y - p.q3Y,
                 fill: "var(--kiut-primary)",
                 "fill-opacity": "0.15",
                 stroke: "var(--kiut-primary)",
                 "stroke-width": "2.5",
                 rx: "4"
-              }, null, 8, fg)
+              }, null, 8, mp)
             ], 64)) : (h(), x(re, { key: 1 }, [
               c("line", {
                 x1: 0,
-                y1: g.minY,
+                y1: p.minY,
                 x2: 0,
-                y2: g.q1Y,
+                y2: p.q1Y,
                 stroke: "var(--kiut-primary-light)",
                 "stroke-width": "2.5"
-              }, null, 8, mg),
+              }, null, 8, pp),
               c("line", {
                 x1: 0,
-                y1: g.q3Y,
+                y1: p.q3Y,
                 x2: 0,
-                y2: g.maxY,
+                y2: p.maxY,
                 stroke: "var(--kiut-primary-light)",
                 "stroke-width": "2.5"
-              }, null, 8, gg),
+              }, null, 8, gp),
               c("line", {
                 x1: -18,
-                y1: g.minY,
+                y1: p.minY,
                 x2: 18,
-                y2: g.minY,
+                y2: p.minY,
                 stroke: "var(--kiut-primary-light)",
                 "stroke-width": "2.5"
-              }, null, 8, pg),
+              }, null, 8, vp),
               c("line", {
                 x1: -18,
-                y1: g.maxY,
+                y1: p.maxY,
                 x2: 18,
-                y2: g.maxY,
+                y2: p.maxY,
                 stroke: "var(--kiut-primary-light)",
                 "stroke-width": "2.5"
-              }, null, 8, vg),
+              }, null, 8, bp),
               c("rect", {
                 x: -24,
-                y: g.q3Y,
+                y: p.q3Y,
                 width: "48",
-                height: g.q1Y - g.q3Y,
+                height: p.q1Y - p.q3Y,
                 fill: "var(--kiut-primary-light)",
                 "fill-opacity": "0.15",
                 stroke: "var(--kiut-primary-light)",
                 "stroke-width": "2.5",
                 rx: "4"
-              }, null, 8, bg)
+              }, null, 8, yp)
             ], 64)),
             c("circle", {
               cx: 0,
-              cy: g.minY,
+              cy: p.minY,
               r: "6",
               fill: "var(--kiut-primary-default)",
               stroke: o.value.dotStroke,
               "stroke-width": "2",
               class: "hover-circle",
-              onMouseenter: (k) => l(k, `Min: ${g.min.toFixed(1)}`),
+              onMouseenter: (k) => l(k, `Min: ${p.min.toFixed(1)}`),
               onMouseleave: u,
               style: { cursor: "pointer" }
-            }, null, 40, yg),
+            }, null, 40, kp),
             c("circle", {
               cx: 0,
-              cy: g.q1Y,
+              cy: p.q1Y,
               r: "6",
               fill: "var(--kiut-primary-light)",
               stroke: o.value.dotStroke,
               "stroke-width": "2",
               class: "hover-circle",
-              onMouseenter: (k) => l(k, `Q1: ${g.q1.toFixed(1)}`),
+              onMouseenter: (k) => l(k, `Q1: ${p.q1.toFixed(1)}`),
               onMouseleave: u,
               style: { cursor: "pointer" }
-            }, null, 40, kg),
+            }, null, 40, xp),
             c("circle", {
               cx: 0,
-              cy: g.q3Y,
+              cy: p.q3Y,
               r: "6",
               fill: "var(--kiut-primary-hover)",
               stroke: o.value.dotStroke,
               "stroke-width": "2",
               class: "hover-circle",
-              onMouseenter: (k) => l(k, `Q3: ${g.q3.toFixed(1)}`),
+              onMouseenter: (k) => l(k, `Q3: ${p.q3.toFixed(1)}`),
               onMouseleave: u,
               style: { cursor: "pointer" }
-            }, null, 40, xg),
+            }, null, 40, _p),
             c("circle", {
               cx: 0,
-              cy: g.maxY,
+              cy: p.maxY,
               r: "6",
               fill: "var(--kiut-primary-light)",
               stroke: o.value.dotStroke,
               "stroke-width": "2",
               class: "hover-circle",
-              onMouseenter: (k) => l(k, `Max: ${g.max.toFixed(1)}`),
+              onMouseenter: (k) => l(k, `Max: ${p.max.toFixed(1)}`),
               onMouseleave: u,
               style: { cursor: "pointer" }
-            }, null, 40, _g),
+            }, null, 40, wp),
             c("line", {
               x1: -24,
-              y1: g.medianY,
+              y1: p.medianY,
               x2: 24,
-              y2: g.medianY,
+              y2: p.medianY,
               stroke: "var(--kiut-primary)",
               "stroke-width": "3.5",
               class: "hover-line",
-              onMouseenter: (k) => l(k, `Median: ${g.median.toFixed(1)}`),
+              onMouseenter: (k) => l(k, `Median: ${p.median.toFixed(1)}`),
               onMouseleave: u,
               style: { cursor: "pointer" }
-            }, null, 40, wg),
-            g.averageY ? (h(), x("line", {
+            }, null, 40, Cp),
+            p.averageY ? (h(), x("line", {
               key: 2,
               x1: -24,
-              y1: g.averageY,
+              y1: p.averageY,
               x2: 24,
-              y2: g.averageY,
+              y2: p.averageY,
               stroke: "#f97316",
               "stroke-width": "3",
               "stroke-dasharray": "6,4",
               class: "hover-line",
-              onMouseenter: (k) => l(k, `Avg: ${g.average.toFixed(1)}`),
+              onMouseenter: (k) => l(k, `Avg: ${p.average.toFixed(1)}`),
               onMouseleave: u,
               style: { cursor: "pointer" }
-            }, null, 40, Cg)) : E("", !0)
-          ], 8, rg),
+            }, null, 40, $p)) : E("", !0)
+          ], 8, cp),
           c("text", {
-            x: g.centerX,
+            x: p.centerX,
             y: e.chartHeight - e.chartBottomMargin + 22,
             "text-anchor": "middle",
             fill: o.value.labelText,
             "font-size": "13",
             "font-weight": "600",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, T(i(g.label)), 9, $g),
-          g.responseCount ? (h(), x("text", {
+          }, T(i(p.label)), 9, Sp),
+          p.responseCount ? (h(), x("text", {
             key: 0,
-            x: g.centerX,
+            x: p.centerX,
             y: e.chartHeight - e.chartBottomMargin + 38,
             "text-anchor": "middle",
             fill: o.value.tickText,
             "font-size": "11",
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, " n=" + T(g.responseCount), 9, Sg)) : E("", !0)
+          }, " n=" + T(p.responseCount), 9, Mp)) : E("", !0)
         ], 64))), 128)),
         e.showLegend ? (h(), x("g", {
           key: 1,
           transform: `translate(${e.chartWidth / 2}, ${e.chartMargin - 35})`
         }, [
-          c("g", Tg, [
+          c("g", Dp, [
             c("circle", {
               cx: "0",
               cy: "0",
@@ -9380,7 +9380,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               fill: "var(--kiut-primary-default)",
               stroke: o.value.dotStroke,
               "stroke-width": "1.5"
-            }, null, 8, Dg),
+            }, null, 8, Ap),
             c("text", {
               x: "10",
               y: "4",
@@ -9388,9 +9388,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Min ", 8, Ag)
+            }, " Min ", 8, Bp)
           ]),
-          c("g", Bg, [
+          c("g", Lp, [
             c("circle", {
               cx: "0",
               cy: "0",
@@ -9398,7 +9398,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               fill: "var(--kiut-primary-light)",
               stroke: o.value.dotStroke,
               "stroke-width": "1.5"
-            }, null, 8, Lg),
+            }, null, 8, Rp),
             c("text", {
               x: "10",
               y: "4",
@@ -9406,9 +9406,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Q1 ", 8, Rg)
+            }, " Q1 ", 8, Ip)
           ]),
-          c("g", Ig, [
+          c("g", Ep, [
             c("circle", {
               cx: "0",
               cy: "0",
@@ -9416,7 +9416,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               fill: "var(--kiut-primary-hover)",
               stroke: o.value.dotStroke,
               "stroke-width": "1.5"
-            }, null, 8, Eg),
+            }, null, 8, Pp),
             c("text", {
               x: "10",
               y: "4",
@@ -9424,9 +9424,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Q3 ", 8, Pg)
+            }, " Q3 ", 8, Fp)
           ]),
-          c("g", Fg, [
+          c("g", Op, [
             c("circle", {
               cx: "0",
               cy: "0",
@@ -9434,7 +9434,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               fill: "var(--kiut-primary-light)",
               stroke: o.value.dotStroke,
               "stroke-width": "1.5"
-            }, null, 8, Og),
+            }, null, 8, Vp),
             c("text", {
               x: "10",
               y: "4",
@@ -9442,10 +9442,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Max ", 8, Vg)
+            }, " Max ", 8, Np)
           ]),
-          c("g", Ng, [
-            p[0] || (p[0] = c("line", {
+          c("g", zp, [
+            g[0] || (g[0] = c("line", {
               x1: "0",
               y1: "0",
               x2: "14",
@@ -9461,10 +9461,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Avg ", 8, zg)
+            }, " Avg ", 8, jp)
           ]),
-          c("g", jg, [
-            p[1] || (p[1] = c("line", {
+          c("g", Hp, [
+            g[1] || (g[1] = c("line", {
               x1: "0",
               y1: "0",
               x2: "14",
@@ -9479,13 +9479,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Median ", 8, Hg)
+            }, " Median ", 8, Wp)
           ])
-        ], 8, Mg)) : E("", !0)
-      ], 44, Qm))
+        ], 8, Tp)) : E("", !0)
+      ], 44, Jm))
     ]));
   }
-}), Kg = /* @__PURE__ */ be(Wg, [["__scopeId", "data-v-52127f56"]]), Ug = { class: "chart-container" }, Yg = ["viewBox"], qg = ["x1", "y1", "x2", "y2", "stroke"], Gg = ["points", "fill"], Xg = ["x1", "y1", "x2", "y2", "stroke"], Zg = ["x1", "y1", "x2", "y2", "stroke"], Qg = ["x", "y", "fill"], Jg = ["x", "y", "fill", "transform"], ep = ["x1", "y1", "x2", "y2", "stroke"], tp = ["points", "fill"], ap = ["transform"], np = ["y1", "y2", "stroke", "onMouseenter"], op = ["x", "y", "width", "height", "fill", "stroke", "onMouseenter"], sp = ["x1", "y1", "x2", "y2", "onMouseenter"], ip = ["x1", "y1", "x2", "y2", "onMouseenter"], lp = ["cy", "stroke", "onMouseenter"], rp = ["cy", "stroke", "onMouseenter"], cp = ["x", "y", "fill"], dp = ["x", "y", "fill"], up = ["transform"], hp = { transform: "translate(-180, 0)" }, fp = ["stroke"], mp = ["fill"], gp = { transform: "translate(-120, 0)" }, pp = ["fill"], vp = { transform: "translate(-60, 0)" }, bp = ["fill"], yp = { transform: "translate(0, 0)" }, kp = ["stroke"], xp = ["fill"], _p = { transform: "translate(60, 0)" }, wp = ["fill"], Cp = { transform: "translate(130, 0)" }, $p = ["fill"], Sp = ["transform"], Mp = ["x", "y", "width", "height", "fill", "stroke"], Tp = ["y", "fill"], Dp = ["y", "fill"], Xn = 10, Ap = 14, Ho = 13, cl = 4, dl = 12, Bp = /* @__PURE__ */ le({
+}), Up = /* @__PURE__ */ be(Kp, [["__scopeId", "data-v-52127f56"]]), Yp = { class: "chart-container" }, qp = ["viewBox"], Gp = ["x1", "y1", "x2", "y2", "stroke"], Xp = ["points", "fill"], Zp = ["x1", "y1", "x2", "y2", "stroke"], Qp = ["x1", "y1", "x2", "y2", "stroke"], Jp = ["x", "y", "fill"], eg = ["x", "y", "fill", "transform"], tg = ["x1", "y1", "x2", "y2", "stroke"], ag = ["points", "fill"], ng = ["transform"], og = ["y1", "y2", "stroke", "onMouseenter"], sg = ["x", "y", "width", "height", "fill", "stroke", "onMouseenter"], ig = ["x1", "y1", "x2", "y2", "onMouseenter"], lg = ["x1", "y1", "x2", "y2", "onMouseenter"], rg = ["cy", "stroke", "onMouseenter"], cg = ["cy", "stroke", "onMouseenter"], dg = ["x", "y", "fill"], ug = ["x", "y", "fill"], hg = ["transform"], fg = { transform: "translate(-180, 0)" }, mg = ["stroke"], pg = ["fill"], gg = { transform: "translate(-120, 0)" }, vg = ["fill"], bg = { transform: "translate(-60, 0)" }, yg = ["fill"], kg = { transform: "translate(0, 0)" }, xg = ["stroke"], _g = ["fill"], wg = { transform: "translate(60, 0)" }, Cg = ["fill"], $g = { transform: "translate(130, 0)" }, Sg = ["fill"], Mg = ["transform"], Tg = ["x", "y", "width", "height", "fill", "stroke"], Dg = ["y", "fill"], Ag = ["y", "fill"], Xn = 10, Bg = 14, Ho = 13, cl = 4, dl = 12, Lg = /* @__PURE__ */ le({
   __name: "CandlestickChart",
   props: {
     candlestickData: {},
@@ -9514,7 +9514,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
         l(_.length, Ho, !0),
         l(w.length, dl, !1),
         52
-      ) + Ap * 2;
+      ) + Bg * 2;
     }
     function d(_, w, b, $) {
       const S = b / 2, M = 6, D = Math.min(
@@ -9544,7 +9544,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
       text: "",
       width: 0,
       height: 0
-    }), f = (_) => typeof _ == "string" ? _.charAt(0).toUpperCase() + _.slice(1).toLowerCase() : _, p = (_, w, b) => {
+    }), f = (_) => typeof _ == "string" ? _.charAt(0).toUpperCase() + _.slice(1).toLowerCase() : _, g = (_, w, b) => {
       const $ = _.currentTarget.closest("svg");
       if (!$) return;
       const S = $.getBoundingClientRect(), M = $.createSVGPoint();
@@ -9582,7 +9582,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
         width: P,
         height: A
       };
-    }, g = (_) => {
+    }, p = (_) => {
       if (m.value.visible) {
         const w = _.currentTarget, b = w.getBoundingClientRect(), $ = w.createSVGPoint();
         $.x = _.clientX - b.left, $.y = _.clientY - b.top;
@@ -9602,12 +9602,12 @@ const rl = 10, jm = /* @__PURE__ */ le({
       }
       return _;
     });
-    return a({ isDark: n }), (_, w) => (h(), x("div", Ug, [
+    return a({ isDark: n }), (_, w) => (h(), x("div", Yp, [
       (h(), x("svg", {
         viewBox: `0 0 ${e.chartWidth} ${e.chartHeight}`,
         class: "candlestick-svg",
         style: Ie(`min-height: ${e.chartHeight}px; min-width: ${e.chartWidth}px;`),
-        onMousemove: g,
+        onMousemove: p,
         onMouseleave: y
       }, [
         w[4] || (w[4] = c("defs", null, [
@@ -9634,12 +9634,12 @@ const rl = 10, jm = /* @__PURE__ */ le({
           y2: e.chartHeight - e.chartBottomMargin,
           stroke: u.value.axis,
           "stroke-width": "2"
-        }, null, 8, qg),
+        }, null, 8, Gp),
         c("polygon", {
           points: `${e.chartMargin - 4},${e.chartMargin} ${e.chartMargin + 4},${e.chartMargin} ${e.chartMargin},${e.chartMargin - 10}`,
           fill: u.value.axis
-        }, null, 8, Gg),
-        (h(!0), x(re, null, ge(v.value, (b, $) => (h(), x("line", {
+        }, null, 8, Xp),
+        (h(!0), x(re, null, pe(v.value, (b, $) => (h(), x("line", {
           key: `grid-${$}`,
           x1: e.chartMargin,
           y1: b.y,
@@ -9649,8 +9649,8 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "1",
           "stroke-dasharray": "4,4",
           opacity: "0.6"
-        }, null, 8, Xg))), 128)),
-        (h(!0), x(re, null, ge(v.value, (b, $) => (h(), x(re, { key: $ }, [
+        }, null, 8, Zp))), 128)),
+        (h(!0), x(re, null, pe(v.value, (b, $) => (h(), x(re, { key: $ }, [
           c("line", {
             x1: e.chartMargin - 6,
             y1: b.y,
@@ -9658,7 +9658,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             y2: b.y,
             stroke: u.value.tickLine,
             "stroke-width": "1"
-          }, null, 8, Zg),
+          }, null, 8, Qp),
           c("text", {
             x: e.chartMargin - 12,
             y: b.y + 4,
@@ -9667,7 +9667,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-size": "12",
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, T(b.value), 9, Qg)
+          }, T(b.value), 9, Jp)
         ], 64))), 128)),
         c("text", {
           x: e.chartMargin - 35,
@@ -9678,7 +9678,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
           transform: `rotate(-90, ${e.chartMargin - 35}, ${e.chartHeight / 2})`
-        }, T(f(e.yAxisLabel)), 9, Jg),
+        }, T(f(e.yAxisLabel)), 9, eg),
         c("line", {
           x1: e.chartMargin,
           y1: e.chartHeight - e.chartBottomMargin,
@@ -9686,12 +9686,12 @@ const rl = 10, jm = /* @__PURE__ */ le({
           y2: e.chartHeight - e.chartBottomMargin,
           stroke: u.value.axis,
           "stroke-width": "2"
-        }, null, 8, ep),
+        }, null, 8, tg),
         c("polygon", {
           points: `${e.chartWidth - e.chartMargin},${e.chartHeight - e.chartBottomMargin - 4} ${e.chartWidth - e.chartMargin},${e.chartHeight - e.chartBottomMargin + 4} ${e.chartWidth - e.chartMargin + 10},${e.chartHeight - e.chartBottomMargin}`,
           fill: u.value.axis
-        }, null, 8, tp),
-        (h(!0), x(re, null, ge(e.candlestickData, (b, $) => (h(), x(re, { key: $ }, [
+        }, null, 8, ag),
+        (h(!0), x(re, null, pe(e.candlestickData, (b, $) => (h(), x(re, { key: $ }, [
           c("g", {
             transform: `translate(${b.centerX}, 0)`
           }, [
@@ -9703,10 +9703,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               stroke: b.isTotal ? "var(--kiut-primary)" : "var(--kiut-primary-light)",
               "stroke-width": "2.5",
               class: "hover-line",
-              onMouseenter: (S) => p(S, b, "wick"),
+              onMouseenter: (S) => g(S, b, "wick"),
               onMouseleave: k,
               style: { cursor: "pointer" }
-            }, null, 40, np),
+            }, null, 40, og),
             c("rect", {
               x: -e.candleWidth / 2,
               y: Math.min(b.q1Y, b.q3Y) - (Math.abs(b.q3Y - b.q1Y) < 4 ? 4 : 0),
@@ -9717,10 +9717,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "stroke-width": "2.5",
               rx: "4",
               class: "hover-rect",
-              onMouseenter: (S) => p(S, b, "body"),
+              onMouseenter: (S) => g(S, b, "body"),
               onMouseleave: k,
               style: { cursor: "pointer" }
-            }, null, 40, op),
+            }, null, 40, sg),
             b.medianY ? (h(), x("line", {
               key: 0,
               x1: -e.candleWidth / 2,
@@ -9730,10 +9730,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               stroke: "var(--kiut-primary)",
               "stroke-width": "3",
               class: "hover-line",
-              onMouseenter: (S) => p(S, b, "median"),
+              onMouseenter: (S) => g(S, b, "median"),
               onMouseleave: k,
               style: { cursor: "pointer" }
-            }, null, 40, sp)) : E("", !0),
+            }, null, 40, ig)) : E("", !0),
             b.averageY ? (h(), x("line", {
               key: 1,
               x1: -e.candleWidth / 2,
@@ -9744,10 +9744,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "stroke-width": "3",
               "stroke-dasharray": "6,4",
               class: "hover-line",
-              onMouseenter: (S) => p(S, b, "average"),
+              onMouseenter: (S) => g(S, b, "average"),
               onMouseleave: k,
               style: { cursor: "pointer" }
-            }, null, 40, ip)) : E("", !0),
+            }, null, 40, lg)) : E("", !0),
             c("circle", {
               cx: 0,
               cy: b.lowY,
@@ -9756,10 +9756,10 @@ const rl = 10, jm = /* @__PURE__ */ le({
               stroke: u.value.dotStroke,
               "stroke-width": "2",
               class: "hover-circle",
-              onMouseenter: (S) => p(S, b, "min"),
+              onMouseenter: (S) => g(S, b, "min"),
               onMouseleave: k,
               style: { cursor: "pointer" }
-            }, null, 40, lp),
+            }, null, 40, rg),
             c("circle", {
               cx: 0,
               cy: b.highY,
@@ -9768,11 +9768,11 @@ const rl = 10, jm = /* @__PURE__ */ le({
               stroke: u.value.dotStroke,
               "stroke-width": "2",
               class: "hover-circle",
-              onMouseenter: (S) => p(S, b, "max"),
+              onMouseenter: (S) => g(S, b, "max"),
               onMouseleave: k,
               style: { cursor: "pointer" }
-            }, null, 40, rp)
-          ], 8, ap),
+            }, null, 40, cg)
+          ], 8, ng),
           c("text", {
             x: b.centerX,
             y: e.chartHeight - e.chartBottomMargin + 22,
@@ -9781,7 +9781,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-size": "13",
             "font-weight": "600",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, T(f(b.label)), 9, cp),
+          }, T(f(b.label)), 9, dg),
           b.responseCount ? (h(), x("text", {
             key: 0,
             x: b.centerX,
@@ -9791,13 +9791,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-size": "11",
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, " n=" + T(b.responseCount), 9, dp)) : E("", !0)
+          }, " n=" + T(b.responseCount), 9, ug)) : E("", !0)
         ], 64))), 128)),
         e.showLegend ? (h(), x("g", {
           key: 0,
           transform: `translate(${e.chartWidth / 2}, ${e.chartMargin - 35})`
         }, [
-          c("g", hp, [
+          c("g", fg, [
             c("circle", {
               cx: "0",
               cy: "0",
@@ -9805,7 +9805,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               fill: "var(--kiut-primary-default)",
               stroke: u.value.dotStroke,
               "stroke-width": "1.5"
-            }, null, 8, fp),
+            }, null, 8, mg),
             c("text", {
               x: "10",
               y: "4",
@@ -9813,9 +9813,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Min ", 8, mp)
+            }, " Min ", 8, pg)
           ]),
-          c("g", gp, [
+          c("g", gg, [
             w[0] || (w[0] = c("rect", {
               x: "-6",
               y: "-6",
@@ -9833,9 +9833,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Q1 ", 8, pp)
+            }, " Q1 ", 8, vg)
           ]),
-          c("g", vp, [
+          c("g", bg, [
             w[1] || (w[1] = c("rect", {
               x: "-6",
               y: "-6",
@@ -9853,9 +9853,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Q3 ", 8, bp)
+            }, " Q3 ", 8, yg)
           ]),
-          c("g", yp, [
+          c("g", kg, [
             c("circle", {
               cx: "0",
               cy: "0",
@@ -9863,7 +9863,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
               fill: "var(--kiut-primary-light)",
               stroke: u.value.dotStroke,
               "stroke-width": "1.5"
-            }, null, 8, kp),
+            }, null, 8, xg),
             c("text", {
               x: "10",
               y: "4",
@@ -9871,9 +9871,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Max ", 8, xp)
+            }, " Max ", 8, _g)
           ]),
-          c("g", _p, [
+          c("g", wg, [
             w[2] || (w[2] = c("line", {
               x1: "0",
               y1: "0",
@@ -9890,9 +9890,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Avg ", 8, wp)
+            }, " Avg ", 8, Cg)
           ]),
-          c("g", Cp, [
+          c("g", $g, [
             w[3] || (w[3] = c("line", {
               x1: "0",
               y1: "0",
@@ -9908,9 +9908,9 @@ const rl = 10, jm = /* @__PURE__ */ le({
               "font-size": "12",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Median ", 8, $p)
+            }, " Median ", 8, Sg)
           ])
-        ], 8, up)) : E("", !0),
+        ], 8, hg)) : E("", !0),
         m.value.visible ? (h(), x("g", {
           key: 1,
           "pointer-events": "none",
@@ -9926,7 +9926,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             rx: "8",
             stroke: i.value.border,
             "stroke-width": "1"
-          }, null, 8, Mp),
+          }, null, 8, Tg),
           c("text", {
             x: "0",
             y: -m.value.height - 10 + Xn,
@@ -9936,7 +9936,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-weight": "600",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
             "dominant-baseline": "hanging"
-          }, T(m.value.title), 9, Tp),
+          }, T(m.value.title), 9, Dg),
           c("text", {
             x: "0",
             y: -m.value.height - 10 + Xn + Ho + cl,
@@ -9946,12 +9946,12 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
             "dominant-baseline": "hanging"
-          }, T(m.value.text), 9, Dp)
-        ], 8, Sp)) : E("", !0)
-      ], 44, Yg))
+          }, T(m.value.text), 9, Ag)
+        ], 8, Mg)) : E("", !0)
+      ], 44, qp))
     ]));
   }
-}), Lp = /* @__PURE__ */ be(Bp, [["__scopeId", "data-v-bfe07754"]]), Rp = ["viewBox"], Ip = ["x1", "y1", "x2", "y2", "stroke"], Ep = ["x1", "y1", "x2", "y2", "stroke"], Pp = ["points", "fill"], Fp = ["x1", "y1", "x2", "y2", "stroke"], Op = ["x", "y", "fill"], Vp = ["x", "y", "fill", "transform"], Np = ["x1", "y1", "x2", "y2", "stroke"], zp = ["points", "fill"], jp = ["x1", "y1", "x2", "y2", "stroke"], Hp = ["x", "y", "fill"], Wp = ["x", "y", "fill"], Kp = ["d", "stroke"], Up = ["x", "y", "width", "height", "fill", "stroke", "onMouseenter"], Yp = ["x1", "y1", "x2", "y2"], qp = ["x", "y"], Gp = ["x1", "y1", "x2", "y2"], Xp = ["x", "y"], Zp = ["x1", "y1", "x2", "y2"], Qp = ["x", "y"], Jp = ["x1", "y1", "x2", "y2"], e0 = ["x", "y"], t0 = ["x1", "y1", "x2", "y2"], a0 = ["x", "y"], n0 = ["x1", "y1", "x2", "y2"], o0 = ["x", "y"], s0 = ["transform"], i0 = { transform: "translate(-220, 0)" }, l0 = ["fill"], r0 = { transform: "translate(-140, 0)" }, c0 = ["fill"], d0 = { transform: "translate(-80, 0)" }, u0 = ["fill"], h0 = { transform: "translate(-20, 0)" }, f0 = ["fill"], m0 = { transform: "translate(60, 0)" }, g0 = ["fill"], p0 = { transform: "translate(130, 0)" }, v0 = ["fill"], b0 = { transform: "translate(180, 0)" }, y0 = ["fill"], k0 = ["transform"], x0 = ["x", "y", "width", "height", "fill", "stroke"], _0 = ["y", "fill"], w0 = ["y", "fill"], Zn = 10, C0 = 14, Wo = 13, ul = 12, hl = 4, $0 = /* @__PURE__ */ le({
+}), Rg = /* @__PURE__ */ be(Lg, [["__scopeId", "data-v-bfe07754"]]), Ig = ["viewBox"], Eg = ["x1", "y1", "x2", "y2", "stroke"], Pg = ["x1", "y1", "x2", "y2", "stroke"], Fg = ["points", "fill"], Og = ["x1", "y1", "x2", "y2", "stroke"], Vg = ["x", "y", "fill"], Ng = ["x", "y", "fill", "transform"], zg = ["x1", "y1", "x2", "y2", "stroke"], jg = ["points", "fill"], Hg = ["x1", "y1", "x2", "y2", "stroke"], Wg = ["x", "y", "fill"], Kg = ["x", "y", "fill"], Ug = ["d", "stroke"], Yg = ["x", "y", "width", "height", "fill", "stroke", "onMouseenter"], qg = ["x1", "y1", "x2", "y2"], Gg = ["x", "y"], Xg = ["x1", "y1", "x2", "y2"], Zg = ["x", "y"], Qg = ["x1", "y1", "x2", "y2"], Jg = ["x", "y"], e0 = ["x1", "y1", "x2", "y2"], t0 = ["x", "y"], a0 = ["x1", "y1", "x2", "y2"], n0 = ["x", "y"], o0 = ["x1", "y1", "x2", "y2"], s0 = ["x", "y"], i0 = ["transform"], l0 = { transform: "translate(-220, 0)" }, r0 = ["fill"], c0 = { transform: "translate(-140, 0)" }, d0 = ["fill"], u0 = { transform: "translate(-80, 0)" }, h0 = ["fill"], f0 = { transform: "translate(-20, 0)" }, m0 = ["fill"], p0 = { transform: "translate(60, 0)" }, g0 = ["fill"], v0 = { transform: "translate(130, 0)" }, b0 = ["fill"], y0 = { transform: "translate(180, 0)" }, k0 = ["fill"], x0 = ["transform"], _0 = ["x", "y", "width", "height", "fill", "stroke"], w0 = ["y", "fill"], C0 = ["y", "fill"], Zn = 10, $0 = 14, Wo = 13, ul = 12, hl = 4, S0 = /* @__PURE__ */ le({
   __name: "HistogramChart",
   props: {
     histogram: { default: () => [] },
@@ -9998,16 +9998,16 @@ const rl = 10, jm = /* @__PURE__ */ le({
         m(_e.length, Wo, !0),
         m(W.length, ul, !1),
         52
-      ) + C0 * 2;
+      ) + $0 * 2;
     }
-    function p(_e, W, Z, ue) {
+    function g(_e, W, Z, ue) {
       const ve = Z / 2, Le = 6, J = Math.min(
         Math.max(_e, ve + Le),
         t.chartWidth - ve - Le
       ), de = Le + ue + 10, z = t.chartHeight - Le + 10, ne = Math.min(Math.max(W, de), z);
       return { x: J, y: ne };
     }
-    const g = C(() => ({
+    const p = C(() => ({
       // Axis
       axis: l.value ? "#9ca3af" : "#475569",
       // Grid
@@ -10178,15 +10178,15 @@ const rl = 10, jm = /* @__PURE__ */ le({
       return { x: Le.x, y: Le.y };
     }
     const Me = (_e, W) => {
-      t.interactive && rt(_e, W);
+      t.interactive && ct(_e, W);
     }, He = () => {
       t.interactive && zt();
-    }, rt = (_e, W) => {
+    }, ct = (_e, W) => {
       const Z = _e.currentTarget.closest("svg");
       if (!Z) return;
       const { x: ue, y: ve } = me(Z, _e.clientX, _e.clientY), Le = `Score: ${W.score}`, J = `Count: ${Number(W.count ?? 0).toLocaleString()}`, de = f(Le, J), z = d, ne = typeof W?.x == "number" ? W.x : ue;
       let te = ve - 20;
-      const se = p(ne, te, de, z);
+      const se = g(ne, te, de, z);
       y.value = {
         visible: !0,
         x: se.x,
@@ -10201,7 +10201,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
       if (t.interactive && y.value.visible) {
         const W = _e.currentTarget, { x: Z, y: ue } = me(W, _e.clientX, _e.clientY), ve = y.value.anchorX, Le = ve != null && Number.isFinite(ve) ? ve : Z;
         let J = ue - 20;
-        const de = p(Le, J, y.value.width, y.value.height);
+        const de = g(Le, J, y.value.width, y.value.height);
         y.value.x = de.x, y.value.y = de.y;
       }
     }, ra = () => {
@@ -10236,30 +10236,30 @@ const rl = 10, jm = /* @__PURE__ */ le({
             })
           ])
         ], -1)),
-        (h(!0), x(re, null, ge(Ce.value, (Z, ue) => (h(), x("line", {
+        (h(!0), x(re, null, pe(Ce.value, (Z, ue) => (h(), x("line", {
           key: `grid-${ue}`,
           x1: v.value,
           y1: Z.y,
           x2: _.value,
           y2: Z.y,
-          stroke: g.value.gridLine,
+          stroke: p.value.gridLine,
           "stroke-width": "1",
           "stroke-dasharray": "4,4",
           opacity: "0.6"
-        }, null, 8, Ip))), 128)),
+        }, null, 8, Eg))), 128)),
         c("line", {
           x1: e.chartMargin,
           y1: e.chartMargin,
           x2: e.chartMargin,
           y2: e.chartHeight - e.chartBottomMargin,
-          stroke: g.value.axis,
+          stroke: p.value.axis,
           "stroke-width": "2"
-        }, null, 8, Ep),
+        }, null, 8, Pg),
         c("polygon", {
           points: `${e.chartMargin - 4},${e.chartMargin} ${e.chartMargin + 4},${e.chartMargin} ${e.chartMargin},${e.chartMargin - 10}`,
-          fill: g.value.axis
-        }, null, 8, Pp),
-        (h(!0), x(re, null, ge(Ce.value, (Z, ue) => (h(), x(re, {
+          fill: p.value.axis
+        }, null, 8, Fg),
+        (h(!0), x(re, null, pe(Ce.value, (Z, ue) => (h(), x(re, {
           key: `y-tick-${ue}`
         }, [
           c("line", {
@@ -10267,42 +10267,42 @@ const rl = 10, jm = /* @__PURE__ */ le({
             y1: Z.y,
             x2: e.chartMargin,
             y2: Z.y,
-            stroke: g.value.tickLine,
+            stroke: p.value.tickLine,
             "stroke-width": "1"
-          }, null, 8, Fp),
+          }, null, 8, Og),
           c("text", {
             x: e.chartMargin - 12,
             y: Z.y + 4,
             "text-anchor": "end",
-            fill: g.value.tickText,
+            fill: p.value.tickText,
             "font-size": "12",
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, T(Z.value), 9, Op)
+          }, T(Z.value), 9, Vg)
         ], 64))), 128)),
         c("text", {
           x: e.chartMargin - 35,
           y: e.chartHeight / 2,
           "text-anchor": "middle",
-          fill: g.value.labelText,
+          fill: p.value.labelText,
           "font-size": "14",
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
           transform: `rotate(-90, ${e.chartMargin - 35}, ${e.chartHeight / 2})`
-        }, " Count ", 8, Vp),
+        }, " Count ", 8, Ng),
         c("line", {
           x1: v.value,
           y1: e.chartHeight - e.chartBottomMargin,
           x2: _.value,
           y2: e.chartHeight - e.chartBottomMargin,
-          stroke: g.value.axis,
+          stroke: p.value.axis,
           "stroke-width": "2"
-        }, null, 8, Np),
+        }, null, 8, zg),
         c("polygon", {
           points: `${_.value - 4},${e.chartHeight - e.chartBottomMargin - 4} ${_.value - 4},${e.chartHeight - e.chartBottomMargin + 4} ${_.value},${e.chartHeight - e.chartBottomMargin}`,
-          fill: g.value.axis
-        }, null, 8, zp),
-        (h(!0), x(re, null, ge(M.value, (Z) => (h(), x(re, {
+          fill: p.value.axis
+        }, null, 8, jg),
+        (h(!0), x(re, null, pe(M.value, (Z) => (h(), x(re, {
           key: `tick-${Z.score}`
         }, [
           c("line", {
@@ -10310,28 +10310,28 @@ const rl = 10, jm = /* @__PURE__ */ le({
             y1: e.chartHeight - e.chartBottomMargin,
             x2: Z.x,
             y2: e.chartHeight - e.chartBottomMargin + 5,
-            stroke: g.value.tickLine,
+            stroke: p.value.tickLine,
             "stroke-width": "1"
-          }, null, 8, jp),
+          }, null, 8, Hg),
           c("text", {
             x: Z.x,
             y: e.chartHeight - e.chartBottomMargin + 20,
             "text-anchor": "middle",
-            fill: g.value.labelText,
+            fill: p.value.labelText,
             "font-size": "13",
             "font-weight": "600",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-          }, T(Z.score), 9, Hp)
+          }, T(Z.score), 9, Wg)
         ], 64))), 128)),
         c("text", {
           x: e.chartWidth / 2,
           y: e.chartHeight - e.chartBottomMargin + 40,
           "text-anchor": "middle",
-          fill: g.value.labelText,
+          fill: p.value.labelText,
           "font-size": "14",
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Score ", 8, Wp),
+        }, " Score ", 8, Kg),
         A.value ? (h(), x("path", {
           key: 0,
           d: A.value,
@@ -10340,8 +10340,8 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "2.5",
           opacity: "0.7",
           class: "gaussian-curve"
-        }, null, 8, Kp)) : E("", !0),
-        (h(!0), x(re, null, ge(O.value, (Z, ue) => (h(), x("rect", {
+        }, null, 8, Ug)) : E("", !0),
+        (h(!0), x(re, null, pe(O.value, (Z, ue) => (h(), x("rect", {
           key: `bar-${ue}`,
           x: Z.x - $.value / 2,
           y: Z.y,
@@ -10355,7 +10355,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           onMouseenter: (ve) => Me(ve, Z),
           onMouseleave: He,
           style: Ie({ cursor: e.interactive ? "pointer" : "default" })
-        }, null, 44, Up))), 128)),
+        }, null, 44, Yg))), 128)),
         e.showStatLabels && j.value ? (h(), x("line", {
           key: 1,
           x1: j.value,
@@ -10366,7 +10366,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "2.5",
           "stroke-dasharray": "6,4",
           opacity: "0.8"
-        }, null, 8, Yp)) : E("", !0),
+        }, null, 8, qg)) : E("", !0),
         e.showStatLabels && j.value ? (h(), x("text", {
           key: 2,
           x: j.value,
@@ -10376,7 +10376,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-size": "12",
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Min: " + T(ie.value.toFixed(1)), 9, qp)) : E("", !0),
+        }, " Min: " + T(ie.value.toFixed(1)), 9, Gg)) : E("", !0),
         e.showStatLabels && F.value ? (h(), x("line", {
           key: 3,
           x1: F.value,
@@ -10387,7 +10387,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "2.5",
           "stroke-dasharray": "6,4",
           opacity: "0.8"
-        }, null, 8, Gp)) : E("", !0),
+        }, null, 8, Xg)) : E("", !0),
         e.showStatLabels && F.value ? (h(), x("text", {
           key: 4,
           x: F.value,
@@ -10397,7 +10397,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-size": "12",
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Q1: " + T(fe.value.toFixed(1)), 9, Xp)) : E("", !0),
+        }, " Q1: " + T(fe.value.toFixed(1)), 9, Zg)) : E("", !0),
         e.showStatLabels && N.value ? (h(), x("line", {
           key: 5,
           x1: N.value,
@@ -10408,7 +10408,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "3",
           "stroke-dasharray": "6,4",
           opacity: "0.9"
-        }, null, 8, Zp)) : E("", !0),
+        }, null, 8, Qg)) : E("", !0),
         e.showStatLabels && N.value ? (h(), x("text", {
           key: 6,
           x: N.value,
@@ -10418,7 +10418,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-size": "13",
           "font-weight": "700",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Median: " + T(q.value.toFixed(1)), 9, Qp)) : E("", !0),
+        }, " Median: " + T(q.value.toFixed(1)), 9, Jg)) : E("", !0),
         e.showStatLabels && U.value ? (h(), x("line", {
           key: 7,
           x1: U.value,
@@ -10429,7 +10429,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "3",
           "stroke-dasharray": "6,4",
           opacity: "0.9"
-        }, null, 8, Jp)) : E("", !0),
+        }, null, 8, e0)) : E("", !0),
         e.showStatLabels && U.value ? (h(), x("text", {
           key: 8,
           x: U.value,
@@ -10439,7 +10439,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-size": "13",
           "font-weight": "700",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Avg: " + T(R.value.toFixed(1)), 9, e0)) : E("", !0),
+        }, " Avg: " + T(R.value.toFixed(1)), 9, t0)) : E("", !0),
         e.showStatLabels && G.value ? (h(), x("line", {
           key: 9,
           x1: G.value,
@@ -10450,7 +10450,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "2.5",
           "stroke-dasharray": "6,4",
           opacity: "0.8"
-        }, null, 8, t0)) : E("", !0),
+        }, null, 8, a0)) : E("", !0),
         e.showStatLabels && G.value ? (h(), x("text", {
           key: 10,
           x: G.value,
@@ -10460,7 +10460,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-size": "12",
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Q3: " + T(ee.value.toFixed(1)), 9, a0)) : E("", !0),
+        }, " Q3: " + T(ee.value.toFixed(1)), 9, n0)) : E("", !0),
         e.showStatLabels && H.value ? (h(), x("line", {
           key: 11,
           x1: H.value,
@@ -10471,7 +10471,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "stroke-width": "2.5",
           "stroke-dasharray": "6,4",
           opacity: "0.8"
-        }, null, 8, n0)) : E("", !0),
+        }, null, 8, o0)) : E("", !0),
         e.showStatLabels && H.value ? (h(), x("text", {
           key: 12,
           x: H.value,
@@ -10481,12 +10481,12 @@ const rl = 10, jm = /* @__PURE__ */ le({
           "font-size": "12",
           "font-weight": "600",
           "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)"
-        }, " Max: " + T(oe.value.toFixed(1)), 9, o0)) : E("", !0),
+        }, " Max: " + T(oe.value.toFixed(1)), 9, s0)) : E("", !0),
         e.showLegend ? (h(), x("g", {
           key: 13,
           transform: `translate(${e.chartWidth / 2}, ${e.chartMargin - 50})`
         }, [
-          c("g", i0, [
+          c("g", l0, [
             W[0] || (W[0] = c("line", {
               x1: "0",
               y1: "0",
@@ -10498,13 +10498,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Gaussian ", 8, l0)
+            }, " Gaussian ", 8, r0)
           ]),
-          c("g", r0, [
+          c("g", c0, [
             W[1] || (W[1] = c("line", {
               x1: "0",
               y1: "0",
@@ -10517,13 +10517,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Min ", 8, c0)
+            }, " Min ", 8, d0)
           ]),
-          c("g", d0, [
+          c("g", u0, [
             W[2] || (W[2] = c("line", {
               x1: "0",
               y1: "0",
@@ -10536,13 +10536,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Q1 ", 8, u0)
+            }, " Q1 ", 8, h0)
           ]),
-          c("g", h0, [
+          c("g", f0, [
             W[3] || (W[3] = c("line", {
               x1: "0",
               y1: "0",
@@ -10555,13 +10555,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Median ", 8, f0)
+            }, " Median ", 8, m0)
           ]),
-          c("g", m0, [
+          c("g", p0, [
             W[4] || (W[4] = c("line", {
               x1: "0",
               y1: "0",
@@ -10574,13 +10574,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
             }, " Avg ", 8, g0)
           ]),
-          c("g", p0, [
+          c("g", v0, [
             W[5] || (W[5] = c("line", {
               x1: "0",
               y1: "0",
@@ -10593,13 +10593,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Q3 ", 8, v0)
+            }, " Q3 ", 8, b0)
           ]),
-          c("g", b0, [
+          c("g", y0, [
             W[6] || (W[6] = c("line", {
               x1: "0",
               y1: "0",
@@ -10612,13 +10612,13 @@ const rl = 10, jm = /* @__PURE__ */ le({
             c("text", {
               x: "24",
               y: "4",
-              fill: g.value.legendText,
+              fill: p.value.legendText,
               "font-size": "11",
               "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
               "font-weight": "500"
-            }, " Max ", 8, y0)
+            }, " Max ", 8, k0)
           ])
-        ], 8, s0)) : E("", !0),
+        ], 8, i0)) : E("", !0),
         e.interactive && y.value.visible ? (h(), x("g", {
           key: 14,
           "pointer-events": "none",
@@ -10634,7 +10634,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             rx: "8",
             stroke: u.value.border,
             "stroke-width": "1"
-          }, null, 8, x0),
+          }, null, 8, _0),
           c("text", {
             x: "0",
             y: -y.value.height - 10 + Zn,
@@ -10644,7 +10644,7 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-weight": "600",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
             "dominant-baseline": "hanging"
-          }, T(y.value.title), 9, _0),
+          }, T(y.value.title), 9, w0),
           c("text", {
             x: "0",
             y: -y.value.height - 10 + Zn + Wo + hl,
@@ -10654,24 +10654,24 @@ const rl = 10, jm = /* @__PURE__ */ le({
             "font-weight": "500",
             "font-family": "var(--kiut-font-ui, 'Inter', ui-sans-serif, system-ui, sans-serif)",
             "dominant-baseline": "hanging"
-          }, T(y.value.text), 9, w0)
-        ], 8, k0)) : E("", !0)
-      ], 44, Rp))
+          }, T(y.value.text), 9, C0)
+        ], 8, x0)) : E("", !0)
+      ], 44, Ig))
     ], 2));
   }
-}), zr = /* @__PURE__ */ be($0, [["__scopeId", "data-v-afa9fa59"]]), S0 = 639, jr = 1024;
+}), zr = /* @__PURE__ */ be(S0, [["__scopeId", "data-v-afa9fa59"]]), M0 = 639, jr = 1024;
 function fl(e) {
   return e < 640 ? "mobile" : e <= jr ? "tablet" : "desktop";
 }
-function M0() {
+function T0() {
   const e = X(
     typeof window > "u" ? "desktop" : fl(window.innerWidth)
   ), a = () => {
     typeof window > "u" || (e.value = fl(window.innerWidth));
   };
   let t = null, n = null, o = null, s = null;
-  lt(() => {
-    typeof window > "u" || (a(), t = window.matchMedia(`(max-width: ${S0}px)`), n = window.matchMedia(`(min-width: 640px) and (max-width: ${jr}px)`), o = window.matchMedia("(min-width: 1025px)"), s = () => {
+  rt(() => {
+    typeof window > "u" || (a(), t = window.matchMedia(`(max-width: ${M0}px)`), n = window.matchMedia(`(min-width: 640px) and (max-width: ${jr}px)`), o = window.matchMedia("(min-width: 1025px)"), s = () => {
       a();
     }, t.addEventListener("change", s), n.addEventListener("change", s), o.addEventListener("change", s));
   }), bt(() => {
@@ -10685,10 +10685,10 @@ function M0() {
     isDesktop: r
   };
 }
-const la = (e, a) => a ? `${(e / a * 100).toFixed(1)}%` : "0.0%", $e = (e, a) => `${e.toLocaleString()} (${la(e, a)})`, T0 = { class: "chart-container" }, D0 = {
+const la = (e, a) => a ? `${(e / a * 100).toFixed(1)}%` : "0.0%", $e = (e, a) => `${e.toLocaleString()} (${la(e, a)})`, D0 = { class: "chart-container" }, A0 = {
   key: 0,
   class: "loading-state loading-overlay"
-}, ka = 6, Ua = 2, A0 = 4, ml = 0.65, xa = "…", B0 = /* @__PURE__ */ le({
+}, ka = 6, Ua = 2, B0 = 4, ml = 0.65, xa = "…", L0 = /* @__PURE__ */ le({
   __name: "SankeyChart",
   props: {
     data: { default: () => ({ nodes: [], links: [] }) },
@@ -10700,10 +10700,10 @@ const la = (e, a) => a ? `${(e / a * 100).toFixed(1)}%` : "0.0%", $e = (e, a) =>
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
-    Vs.use([Oc, Vc, Nc, zc]);
-    const t = e, { isDark: n, colors: o } = Be(Te(t, "theme")), { breakpoint: s } = M0(), i = X(null), l = X(!0), r = X(!1);
+    Vs.use([Vc, Nc, zc, jc]);
+    const t = e, { isDark: n, colors: o } = Be(Te(t, "theme")), { breakpoint: s } = T0(), i = X(null), l = X(!0), r = X(!1);
     let d = 0, u = "", m = null, f = null;
-    const p = {
+    const g = {
       animation: { duration: 1e3, easing: "cubicOut" },
       margins: { left: "3%", right: "8%", top: "2%", bottom: "2%" },
       node: { width: 88, gap: 24, align: "left", iterations: 0 },
@@ -10711,7 +10711,7 @@ const la = (e, a) => a ? `${(e / a * 100).toFixed(1)}%` : "0.0%", $e = (e, a) =>
         shadowBlur: 0,
         shadowColor: "transparent"
       }
-    }, g = {
+    }, p = {
       success: "#66BB6A",
       ineligible: "#FBC02D",
       abandon: "#FFA726",
@@ -10750,10 +10750,10 @@ const la = (e, a) => a ? `${(e / a * 100).toFixed(1)}%` : "0.0%", $e = (e, a) =>
         labelLineHeight: 14,
         labelTextWidth: 0,
         labelDistance: 0,
-        contentMargins: { ...p.margins }
+        contentMargins: { ...g.margins }
       } : {
         orient: "horizontal",
-        nodeWidth: p.node.width,
+        nodeWidth: g.node.width,
         nodeGap: t.nodeGap,
         labelPosition: "inside",
         labelFontSize: 11,
@@ -10764,7 +10764,7 @@ const la = (e, a) => a ? `${(e / a * 100).toFixed(1)}%` : "0.0%", $e = (e, a) =>
         labelLineHeight: 15,
         labelTextWidth: 0,
         labelDistance: 0,
-        contentMargins: { ...p.margins }
+        contentMargins: { ...g.margins }
       };
     }), b = (z) => {
       const ne = z.replace(/_/g, " ").replace(/\s+/g, " ").trim(), te = ne.match(/^Failed:\s*(.+)$/i);
@@ -10882,8 +10882,8 @@ ${te[1].trim()}` : ne;
         if (Se !== Ge) return Se - Ge;
         const We = G(ce, ne, se), Xe = G(he, ne, se);
         if (We !== Xe) return We - Xe;
-        const et = typeof ce.order == "number" ? ce.order : Number.MAX_SAFE_INTEGER, st = typeof he.order == "number" ? he.order : Number.MAX_SAFE_INTEGER;
-        return et !== st ? et - st : ce.name.localeCompare(he.name);
+        const tt = typeof ce.order == "number" ? ce.order : Number.MAX_SAFE_INTEGER, it = typeof he.order == "number" ? he.order : Number.MAX_SAFE_INTEGER;
+        return tt !== it ? tt - it : ce.name.localeCompare(he.name);
       });
     }, ie = (z, ne, te, se) => {
       const he = S(z, se).split(`
@@ -10926,39 +10926,39 @@ ${te[1].trim()}` : ne;
         Se.value *= ye;
       }), !0;
     }, Ce = (z, ne, te, se, ce) => {
-      const he = te.labelLineHeight || Math.round(te.labelFontSize * 1.25), ke = Math.max(4, te.labelCharsPerLine), ye = F(z, ne), Se = typeof te.contentMargins.top == "number" ? te.contentMargins.top : se * 0.02, Ge = typeof te.contentMargins.bottom == "number" ? te.contentMargins.bottom : se * 0.02, We = typeof te.contentMargins.left == "number" ? te.contentMargins.left : ce * 0.03, Xe = typeof te.contentMargins.right == "number" ? te.contentMargins.right : ce * 0.08, et = Math.max(se - Se - Ge, 220), st = Math.max(ce - We - Xe, 280), Ze = /* @__PURE__ */ new Map();
+      const he = te.labelLineHeight || Math.round(te.labelFontSize * 1.25), ke = Math.max(4, te.labelCharsPerLine), ye = F(z, ne), Se = typeof te.contentMargins.top == "number" ? te.contentMargins.top : se * 0.02, Ge = typeof te.contentMargins.bottom == "number" ? te.contentMargins.bottom : se * 0.02, We = typeof te.contentMargins.left == "number" ? te.contentMargins.left : ce * 0.03, Xe = typeof te.contentMargins.right == "number" ? te.contentMargins.right : ce * 0.08, tt = Math.max(se - Se - Ge, 220), it = Math.max(ce - We - Xe, 280), Ze = /* @__PURE__ */ new Map();
       z.forEach((Bt) => {
-        const gt = ye.get(Bt.name) ?? 0, Lt = Ze.get(gt) ?? [];
-        Lt.push(Bt.name), Ze.set(gt, Lt);
+        const pt = ye.get(Bt.name) ?? 0, Lt = Ze.get(pt) ?? [];
+        Lt.push(Bt.name), Ze.set(pt, Lt);
       });
-      const ct = (Bt) => {
-        const gt = z.find((sn) => sn.name === Bt), Lt = gt?.fullDisplayLabel || gt?.displayLabel || Bt, ya = ie(Lt, te.labelFontSize, he, ke);
-        return te.orient === "vertical" ? ya.nodeWidth : ya.height + Ua * 2 + A0;
+      const dt = (Bt) => {
+        const pt = z.find((sn) => sn.name === Bt), Lt = pt?.fullDisplayLabel || pt?.displayLabel || Bt, ya = ie(Lt, te.labelFontSize, he, ke);
+        return te.orient === "vertical" ? ya.nodeWidth : ya.height + Ua * 2 + B0;
       }, Et = (Bt) => {
-        const gt = Ze.get(Bt)?.length ?? 1, Lt = Math.max(gt - 1, 0) * te.nodeGap, ya = te.orient === "vertical" ? st : et;
+        const pt = Ze.get(Bt)?.length ?? 1, Lt = Math.max(pt - 1, 0) * te.nodeGap, ya = te.orient === "vertical" ? it : tt;
         return Math.max(ya - Lt, 80);
       }, _t = (Bt) => {
-        const gt = /* @__PURE__ */ new Map();
+        const pt = /* @__PURE__ */ new Map();
         return z.forEach((Lt) => {
-          gt.set(Lt.name, ae(Lt.name, Bt));
-        }), gt;
-      }, jt = (Bt, gt) => (Ze.get(Bt) ?? []).reduce((ya, sn) => ya + Math.max(gt.get(sn) ?? 0, 0), 0);
+          pt.set(Lt.name, ae(Lt.name, Bt));
+        }), pt;
+      }, jt = (Bt, pt) => (Ze.get(Bt) ?? []).reduce((ya, sn) => ya + Math.max(pt.get(sn) ?? 0, 0), 0);
       return {
         lineHeight: he,
         maxCharsPerLine: ke,
-        getMinNodePx: ct,
+        getMinNodePx: dt,
         getColumnAvailablePx: Et,
         nodesByDepth: Ze,
         collectFlows: _t,
         computeKy: (Bt) => {
-          let gt = Number.POSITIVE_INFINITY;
+          let pt = Number.POSITIVE_INFINITY;
           for (const Lt of Ze.keys()) {
             const ya = Et(Lt), sn = Math.max(jt(Lt, Bt), 1e-6);
-            gt = Math.min(gt, ya / sn);
+            pt = Math.min(pt, ya / sn);
           }
-          return Number.isFinite(gt) && gt > 0 ? gt : 1e-6;
+          return Number.isFinite(pt) && pt > 0 ? pt : 1e-6;
         },
-        getNodePx: (Bt, gt, Lt) => Math.max((gt.get(Bt) ?? 0) * Lt, 0)
+        getNodePx: (Bt, pt, Lt) => Math.max((pt.get(Bt) ?? 0) * Lt, 0)
       };
     }, me = (z, ne, te, se, ce) => {
       if (!ne.length || !z.length) return z;
@@ -10969,16 +10969,16 @@ ${te[1].trim()}` : ne;
         se,
         ce
       ), ye = (Se, Ge) => {
-        const We = Se.map((et) => ke.getMinNodePx(et)), Xe = We.reduce((et, st) => et + st, 0);
-        return Xe <= Ge ? We.map((et) => Math.max(et, 8)) : We.map((et) => Math.max(et / Xe * Ge * 0.96, 8));
+        const We = Se.map((tt) => ke.getMinNodePx(tt)), Xe = We.reduce((tt, it) => tt + it, 0);
+        return Xe <= Ge ? We.map((tt) => Math.max(tt, 8)) : We.map((tt) => Math.max(tt / Xe * Ge * 0.96, 8));
       };
       for (let Se = 0; Se < 32; Se += 1) {
         let Ge = !1;
-        const We = ke.collectFlows(he), Xe = ke.computeKy(We), et = [...ke.nodesByDepth.keys()].sort((st, Ze) => st - Ze);
-        for (const st of et) {
-          const Ze = ke.nodesByDepth.get(st) ?? [];
+        const We = ke.collectFlows(he), Xe = ke.computeKy(We), tt = [...ke.nodesByDepth.keys()].sort((it, Ze) => it - Ze);
+        for (const it of tt) {
+          const Ze = ke.nodesByDepth.get(it) ?? [];
           if (Ze.length === 0) continue;
-          const ct = ke.getColumnAvailablePx(st), Et = ye(Ze, ct);
+          const dt = ke.getColumnAvailablePx(it), Et = ye(Ze, dt);
           Ze.forEach((_t, jt) => {
             const on = Et[jt] / Xe, Os = ae(_t, he);
             on <= Os + 1e-4 || Q(_t, on, he) && (Ge = !0);
@@ -10998,8 +10998,8 @@ ${te[1].trim()}` : ne;
         const ke = ne.get(he.name);
         if (ke == null) return;
         const ye = se?.get(he.name), Se = ye ? Math.max(4, Math.floor((ye - ka * 2) / (te.labelFontSize * ml))) : Math.max(4, te.labelCharsPerLine), We = (he.fullDisplayLabel || he.displayLabel || he.name).split(`
-`).map((ct) => ct.trim()).filter(Boolean), Xe = We.find(B), et = We.filter((ct) => !B(ct)).join(" "), st = S(Xe ? `${et}
-${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
+`).map((dt) => dt.trim()).filter(Boolean), Xe = We.find(B), tt = We.filter((dt) => !B(dt)).join(" "), it = S(Xe ? `${tt}
+${Xe}` : tt, Se), Ze = A(it, ke, ce, Se);
         he.displayLabel = Ze, he.label = {
           ...typeof he.label == "object" && he.label ? he.label : {},
           width: Math.max(Math.floor((ye ?? 0) - ka * 2), 24),
@@ -11011,7 +11011,7 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
           fontSize: te.labelFontSize
         };
       });
-    }, rt = (z, ne = []) => {
+    }, ct = (z, ne = []) => {
       try {
         const se = z.getModel?.()?.getSeriesByIndex?.(0)?.getData?.();
         if (!se?.count?.()) return [];
@@ -11034,7 +11034,7 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
       }
     }, yt = (z, ne) => {
       if (!m || ne.labelPosition !== "inside") return !1;
-      const te = rt(m, z);
+      const te = ct(m, z);
       if (!te.length) return !1;
       const se = ne.labelLineHeight || Math.round(ne.labelFontSize * 1.25), ce = /* @__PURE__ */ new Map(), he = /* @__PURE__ */ new Map();
       te.forEach((ye) => {
@@ -11075,17 +11075,17 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
     }, ra = (z, ne, te) => {
       const se = H(z, ne), ce = U(z, ne), he = te.labelLineHeight || Math.round(te.labelFontSize * 1.25), ke = Math.max(4, te.labelCharsPerLine);
       let ye = te.nodeWidth;
-      const Se = [], Ge = ce.map((Xe, et) => {
-        const st = O(Xe), Ze = oe(
+      const Se = [], Ge = ce.map((Xe, tt) => {
+        const it = O(Xe), Ze = oe(
           Xe,
           ke,
           fe(Xe, ne),
           se
         );
         Se.push(Ze);
-        const ct = ie(Ze, te.labelFontSize, he, ke);
-        te.orient === "vertical" ? ye = Math.max(ye, ct.height + Ua * 2) : ye = Math.max(ye, ct.nodeWidth);
-        const Et = t.nodeColors[Xe.name] || g[st] || zt[et % zt.length], _t = Math.max(Math.ceil(ct.nodeWidth - ka * 2), 48);
+        const dt = ie(Ze, te.labelFontSize, he, ke);
+        te.orient === "vertical" ? ye = Math.max(ye, dt.height + Ua * 2) : ye = Math.max(ye, dt.nodeWidth);
+        const Et = t.nodeColors[Xe.name] || p[it] || zt[tt % zt.length], _t = Math.max(Math.ceil(dt.nodeWidth - ka * 2), 48);
         return {
           ...Xe,
           displayLabel: Ze,
@@ -11111,13 +11111,13 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
       if (te.orient === "vertical") {
         const Xe = Math.max(
           ...Se.map(
-            (st) => ie(st, te.labelFontSize, he, ke).width
+            (it) => ie(it, te.labelFontSize, he, ke).width
           ),
           0
-        ), et = typeof We.right == "number" ? We.right : 10;
+        ), tt = typeof We.right == "number" ? We.right : 10;
         We = {
           ...We,
-          right: Math.max(et, Xe + ka + te.labelDistance)
+          right: Math.max(tt, Xe + ka + te.labelDistance)
         };
       }
       return { nodes: Ge, maxNodeWidth: ye, contentMargins: We, originTotal: se };
@@ -11149,8 +11149,8 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
     }, W = (z, ne, te) => (se) => {
       const ce = se.dataType === "node", he = o.value.tooltipText, ke = n.value ? "#d1d5db" : "#e2e8f0";
       if (ce) {
-        const Xe = ne.filter((ct) => ct.target === se.name), et = ne.filter((ct) => ct.source === se.name), st = Xe.length > 0 ? Xe.reduce((ct, Et) => ct + (Et.originalValue || Et.value), 0) : et.reduce((ct, Et) => ct + (Et.originalValue || Et.value), 0), Ze = la(st, te);
-        return `<div style="font-weight: 600; margin-bottom: 4px; color: ${he};">${se.name} (${Ze})</div><div style="color: ${ke}; font-size: 12px;">Count: ${st.toLocaleString()}</div>`;
+        const Xe = ne.filter((dt) => dt.target === se.name), tt = ne.filter((dt) => dt.source === se.name), it = Xe.length > 0 ? Xe.reduce((dt, Et) => dt + (Et.originalValue || Et.value), 0) : tt.reduce((dt, Et) => dt + (Et.originalValue || Et.value), 0), Ze = la(it, te);
+        return `<div style="font-weight: 600; margin-bottom: 4px; color: ${he};">${se.name} (${Ze})</div><div style="color: ${ke}; font-size: 12px;">Count: ${it.toLocaleString()}</div>`;
       }
       const ye = se.data?.source || se.source || "Unknown", Se = se.data?.target || se.target || "Unknown", Ge = Number(se.data?.originalValue ?? se.data?.value ?? se.value ?? 0), We = ee(ye, Ge, z, ne);
       return `<div style="font-weight: 600; margin-bottom: 4px; color: ${he};">${ye} → ${Se}</div><div style="color: ${ke}; font-size: 12px;">Flow: ${We}</div>`;
@@ -11163,7 +11163,7 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
           he,
           ke,
           z
-        ), Xe = R(t.height, i.value?.clientHeight ?? 0), et = i.value?.clientWidth ?? 800, st = {
+        ), Xe = R(t.height, i.value?.clientHeight ?? 0), tt = i.value?.clientWidth ?? 800, it = {
           orient: z.orient,
           labelFontSize: z.labelFontSize,
           labelLineHeight: z.labelLineHeight || Math.round(z.labelFontSize * 1.25),
@@ -11173,12 +11173,12 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
         }, Ze = me(
           ke,
           ye,
-          st,
+          it,
           Xe,
-          et
+          tt
         );
         Me(ye, Ze), u = "";
-        const ct = {
+        const dt = {
           orient: z.orient,
           labelPosition: z.labelPosition,
           labelFontSize: z.labelFontSize,
@@ -11222,7 +11222,7 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
                 opacity: 1
               },
               itemStyle: {
-                ...p.style,
+                ...g.style,
                 borderWidth: 0
               },
               label: {
@@ -11265,10 +11265,10 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
                   return ee(on, jt, he, Ze);
                 }
               } : { show: !1 },
-              nodeAlign: p.node.align,
+              nodeAlign: g.node.align,
               nodeGap: z.nodeGap,
               nodeWidth: Se,
-              layoutIterations: p.node.iterations,
+              layoutIterations: g.node.iterations,
               orient: z.orient,
               draggable: !1,
               ...Ge
@@ -11276,12 +11276,12 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
           ],
           backgroundColor: "transparent",
           animation: !0,
-          animationDuration: p.animation.duration,
-          animationEasing: p.animation.easing
+          animationDuration: g.animation.duration,
+          animationEasing: g.animation.easing
         };
         if (m.setOption(Et), m.resize(), z.labelPosition === "inside") {
           const _t = ++d, jt = () => {
-            !m || _t !== d || yt(ye, ct);
+            !m || _t !== d || yt(ye, dt);
           };
           m.off("finished"), m.on("finished", jt), jt(), requestAnimationFrame(jt);
         } else
@@ -11302,7 +11302,7 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
       const z = i.value;
       return !!(z && z.clientWidth > 0 && z.clientHeight > 0);
     }, Le = async () => {
-      if (await Qe(), ve()) return ue();
+      if (await Je(), ve()) return ue();
       await new Promise((z) => {
         const ne = i.value;
         if (!ne) {
@@ -11318,7 +11318,7 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
     }, de = () => {
       window.removeEventListener("resize", J), f?.disconnect(), f = null, u = "", d += 1, m && (m.off("finished"), m.dispose(), m = null);
     };
-    return lt(() => Le()), Nl(de), Ee(() => t.data, Z, { deep: !0 }), Ee(n, Z), Ee(s, Z), a({ isDark: n }), (z, ne) => (h(), x("div", T0, [
+    return rt(() => Le()), Nl(de), Ee(() => t.data, Z, { deep: !0 }), Ee(n, Z), Ee(s, Z), a({ isDark: n }), (z, ne) => (h(), x("div", D0, [
       r.value ? (h(), x("div", {
         key: 0,
         class: "error-state",
@@ -11335,13 +11335,13 @@ ${Xe}` : et, Se), Ze = A(st, ke, ce, Se);
           ref: i,
           class: "chart-content"
         }, null, 512),
-        l.value ? (h(), x("div", D0, [...ne[1] || (ne[1] = [
+        l.value ? (h(), x("div", A0, [...ne[1] || (ne[1] = [
           es('<div class="loading-container" data-v-4af35a4d><div class="sankey-loader" data-v-4af35a4d><div class="flow flow-1" data-v-4af35a4d></div><div class="flow flow-2" data-v-4af35a4d></div><div class="flow flow-3" data-v-4af35a4d></div><div class="flow flow-4" data-v-4af35a4d></div></div><p class="loading-text" data-v-4af35a4d>Loading Sankey diagram...</p></div>', 1)
         ])])) : E("", !0)
       ], 4))
     ]));
   }
-}), ba = /* @__PURE__ */ be(B0, [["__scopeId", "data-v-4af35a4d"]]);
+}), ba = /* @__PURE__ */ be(L0, [["__scopeId", "data-v-4af35a4d"]]);
 function Hr(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
@@ -11393,7 +11393,7 @@ function cs(e, a) {
     })
   ]);
 }
-function L0(e, a) {
+function R0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11444,7 +11444,7 @@ function It(e, a) {
     })
   ]);
 }
-function R0(e, a) {
+function I0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11483,7 +11483,7 @@ function Wr(e, a) {
     })
   ]);
 }
-function I0(e, a) {
+function E0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11517,7 +11517,7 @@ function Kr(e, a) {
     })
   ]);
 }
-function E0(e, a) {
+function P0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11534,7 +11534,7 @@ function E0(e, a) {
     })
   ]);
 }
-function pa(e, a) {
+function ga(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11602,7 +11602,7 @@ function ja(e, a) {
     })
   ]);
 }
-function P0(e, a) {
+function F0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11619,7 +11619,7 @@ function P0(e, a) {
     })
   ]);
 }
-function F0(e, a) {
+function O0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11636,7 +11636,7 @@ function F0(e, a) {
     })
   ]);
 }
-function gl(e, a) {
+function pl(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11653,7 +11653,7 @@ function gl(e, a) {
     })
   ]);
 }
-function O0(e, a) {
+function V0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11670,7 +11670,7 @@ function O0(e, a) {
     })
   ]);
 }
-function V0(e, a) {
+function N0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11687,7 +11687,7 @@ function V0(e, a) {
     })
   ]);
 }
-function N0(e, a) {
+function z0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11721,7 +11721,7 @@ function Ur(e, a) {
     })
   ]);
 }
-function pl(e, a) {
+function gl(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11743,7 +11743,7 @@ function pl(e, a) {
     })
   ]);
 }
-function z0(e, a) {
+function j0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11777,7 +11777,7 @@ function Bs(e, a) {
     })
   ]);
 }
-function j0(e, a) {
+function H0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11811,7 +11811,7 @@ function Yr(e, a) {
     })
   ]);
 }
-function H0(e, a) {
+function W0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11828,7 +11828,7 @@ function H0(e, a) {
     })
   ]);
 }
-function W0(e, a) {
+function K0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11845,7 +11845,7 @@ function W0(e, a) {
     })
   ]);
 }
-function K0(e, a) {
+function U0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11862,7 +11862,7 @@ function K0(e, a) {
     })
   ]);
 }
-function U0(e, a) {
+function Y0(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",
@@ -11913,50 +11913,50 @@ function Dn(e, a) {
     })
   ]);
 }
-const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, G0 = { class: "header-content metric-header-content" }, X0 = { class: "metric-header-content__main" }, Z0 = { class: "metric-header-content__text" }, Q0 = { class: "metric-header-content__loaded" }, J0 = {
+const q0 = ["open"], G0 = { class: "card-header metric-collapsible__summary" }, X0 = { class: "header-content metric-header-content" }, Z0 = { class: "metric-header-content__main" }, Q0 = { class: "metric-header-content__text" }, J0 = { class: "metric-header-content__loaded" }, ev = {
   key: 0,
   class: "card-title"
-}, ev = {
-  key: 0,
-  class: "card-subtitle"
 }, tv = {
   key: 0,
-  class: "metric-header-content__export"
+  class: "card-subtitle"
 }, av = {
   key: 0,
-  class: "cmc-header-aside"
+  class: "metric-header-content__export"
 }, nv = {
   key: 0,
-  class: "chart-metric-container__body"
+  class: "cmc-header-aside"
 }, ov = {
+  key: 0,
+  class: "chart-metric-container__body"
+}, sv = {
   key: "body-loading",
   class: "cmc-body-loading",
   "aria-busy": "true",
   "aria-label": "Loading chart"
-}, sv = { key: "body-content" }, iv = {
+}, iv = { key: "body-content" }, lv = {
   key: 1,
   class: "chart-metric-container chart-metric-container--static"
-}, lv = { class: "card-header" }, rv = { class: "header-content metric-header-content" }, cv = { class: "metric-header-content__main" }, dv = { class: "metric-header-content__text" }, uv = { class: "metric-header-content__loaded" }, hv = { class: "cmc-title-row" }, fv = {
+}, rv = { class: "card-header" }, cv = { class: "header-content metric-header-content" }, dv = { class: "metric-header-content__main" }, uv = { class: "metric-header-content__text" }, hv = { class: "metric-header-content__loaded" }, fv = { class: "cmc-title-row" }, mv = {
   key: 0,
   class: "card-title"
-}, mv = ["disabled", "aria-label"], gv = {
+}, pv = ["disabled", "aria-label"], gv = {
   key: 0,
   class: "card-subtitle"
-}, pv = {
-  key: 0,
-  class: "metric-header-content__export"
 }, vv = {
   key: 0,
-  class: "cmc-header-aside"
+  class: "metric-header-content__export"
 }, bv = {
   key: 0,
-  class: "chart-metric-container__body"
+  class: "cmc-header-aside"
 }, yv = {
+  key: 0,
+  class: "chart-metric-container__body"
+}, kv = {
   key: "body-loading",
   class: "cmc-body-loading",
   "aria-busy": "true",
   "aria-label": "Loading chart"
-}, kv = { key: "body-content" }, xv = "kiut-chart-refresh", _v = /* @__PURE__ */ le({
+}, xv = { key: "body-content" }, _v = "kiut-chart-refresh", wv = /* @__PURE__ */ le({
   __name: "ChartMetricContainer",
   props: {
     title: { default: "" },
@@ -11976,7 +11976,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
       n("refresh");
       const k = y.currentTarget;
       k instanceof HTMLElement && k.dispatchEvent(
-        new CustomEvent(xv, { bubbles: !0, composed: !0 })
+        new CustomEvent(_v, { bubbles: !0, composed: !0 })
       );
     }
     function s(y) {
@@ -11985,7 +11985,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
     const i = X(null), l = X(s(t.defaultOpen)), r = X(s(t.defaultOpen)), d = Rn();
     function u(y) {
       return y.some((k) => {
-        if (k.type === Pc) return !1;
+        if (k.type === Fc) return !1;
         if (k.type === Text) {
           const v = k.children;
           return typeof v == "string" && v.trim().length > 0;
@@ -11993,7 +11993,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
         return !!k.type;
       });
     }
-    const m = C(() => t.collapsible ? t.lazyMount ? r.value : l.value : !0), f = C(() => t.loading && m.value), p = C(() => {
+    const m = C(() => t.collapsible ? t.lazyMount ? r.value : l.value : !0), f = C(() => t.loading && m.value), g = C(() => {
       if (t.collapsible && !l.value) return !1;
       const y = d.headerExport;
       return y ? u(y()) : !1;
@@ -12005,10 +12005,10 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
         const k = s(y);
         l.value = k, k && (r.value = !0), i.value && i.value.open !== k && (i.value.open = k);
       }
-    ), lt(() => {
+    ), rt(() => {
       !t.collapsible || !i.value || (i.value.open = l.value);
     });
-    function g(y) {
+    function p(y) {
       const k = y.currentTarget;
       if (k?.tagName !== "DETAILS") return;
       const v = l.value, _ = k.open;
@@ -12024,25 +12024,25 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
       ref: i,
       class: "chart-metric-container metric-collapsible",
       open: l.value ? !0 : void 0,
-      onToggle: g
+      onToggle: p
     }, [
-      c("summary", q0, [
-        c("div", G0, [
-          c("div", X0, [
-            c("div", Z0, [
-              c("div", Q0, [
+      c("summary", G0, [
+        c("div", X0, [
+          c("div", Z0, [
+            c("div", Q0, [
+              c("div", J0, [
                 we(y.$slots, "title", {}, () => [
-                  e.title ? (h(), x("h3", J0, T(e.title), 1)) : E("", !0)
+                  e.title ? (h(), x("h3", ev, T(e.title), 1)) : E("", !0)
                 ], !0),
-                e.subtitle ? (h(), x("p", ev, T(e.subtitle), 1)) : E("", !0),
+                e.subtitle ? (h(), x("p", tv, T(e.subtitle), 1)) : E("", !0),
                 we(y.$slots, "headerAppend", {}, void 0, !0)
               ])
             ]),
-            p.value ? (h(), x("div", tv, [
+            g.value ? (h(), x("div", av, [
               we(y.$slots, "headerExport", {}, void 0, !0)
             ])) : E("", !0)
           ]),
-          y.$slots.headerAside ? (h(), x("div", av, [
+          y.$slots.headerAside ? (h(), x("div", nv, [
             we(y.$slots, "headerAside", {}, void 0, !0)
           ])) : E("", !0)
         ]),
@@ -12063,35 +12063,35 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
           ])
         ], -1))
       ]),
-      m.value ? (h(), x("div", nv, [
+      m.value ? (h(), x("div", ov, [
         V(Ct, {
           name: "chart-metric-fade",
           mode: "out-in"
         }, {
           default: I(() => [
-            f.value ? (h(), x("div", ov, [
+            f.value ? (h(), x("div", sv, [
               we(y.$slots, "loading", {}, () => [
                 k[1] || (k[1] = c("div", {
                   class: "cmc-body-loading__skeleton ut-skeleton-blink",
                   "aria-hidden": "true"
                 }, null, -1))
               ], !0)
-            ])) : (h(), x("div", sv, [
+            ])) : (h(), x("div", iv, [
               we(y.$slots, "default", {}, void 0, !0)
             ]))
           ]),
           _: 3
         })
       ])) : E("", !0)
-    ], 40, Y0)) : (h(), x("div", iv, [
-      c("div", lv, [
-        c("div", rv, [
-          c("div", cv, [
-            c("div", dv, [
-              c("div", uv, [
-                c("div", hv, [
+    ], 40, q0)) : (h(), x("div", lv, [
+      c("div", rv, [
+        c("div", cv, [
+          c("div", dv, [
+            c("div", uv, [
+              c("div", hv, [
+                c("div", fv, [
                   we(y.$slots, "title", {}, () => [
-                    e.title ? (h(), x("h3", fv, T(e.title), 1)) : E("", !0)
+                    e.title ? (h(), x("h3", mv, T(e.title), 1)) : E("", !0)
                   ], !0),
                   e.showRefresh ? (h(), x("button", {
                     key: 0,
@@ -12103,35 +12103,35 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
                     onClick: o
                   }, [
                     V(L(As), { class: "cmc-refresh__icon" })
-                  ], 8, mv)) : E("", !0)
+                  ], 8, pv)) : E("", !0)
                 ]),
                 e.subtitle ? (h(), x("p", gv, T(e.subtitle), 1)) : E("", !0),
                 we(y.$slots, "headerAppend", {}, void 0, !0)
               ])
             ]),
-            p.value ? (h(), x("div", pv, [
+            g.value ? (h(), x("div", vv, [
               we(y.$slots, "headerExport", {}, void 0, !0)
             ])) : E("", !0)
           ]),
-          y.$slots.headerAside ? (h(), x("div", vv, [
+          y.$slots.headerAside ? (h(), x("div", bv, [
             we(y.$slots, "headerAside", {}, void 0, !0)
           ])) : E("", !0)
         ])
       ]),
-      m.value ? (h(), x("div", bv, [
+      m.value ? (h(), x("div", yv, [
         V(Ct, {
           name: "chart-metric-fade",
           mode: "out-in"
         }, {
           default: I(() => [
-            f.value ? (h(), x("div", yv, [
+            f.value ? (h(), x("div", kv, [
               we(y.$slots, "loading", {}, () => [
                 k[2] || (k[2] = c("div", {
                   class: "cmc-body-loading__skeleton ut-skeleton-blink",
                   "aria-hidden": "true"
                 }, null, -1))
               ], !0)
-            ])) : (h(), x("div", kv, [
+            ])) : (h(), x("div", xv, [
               we(y.$slots, "default", {}, void 0, !0)
             ]))
           ]),
@@ -12140,13 +12140,13 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
       ])) : E("", !0)
     ]));
   }
-}), Ae = /* @__PURE__ */ be(_v, [["__scopeId", "data-v-0b2124f8"]]), wv = {
+}), Ae = /* @__PURE__ */ be(wv, [["__scopeId", "data-v-0b2124f8"]]), Cv = {
   key: 0,
   class: "footer-divider"
-}, Cv = {
+}, $v = {
   key: 0,
   class: "export-label"
-}, $v = { class: "export-buttons" }, Sv = ["disabled"], Mv = {
+}, Sv = { class: "export-buttons" }, Mv = ["disabled"], Tv = {
   key: 0,
   class: "spinner",
   width: "14",
@@ -12156,7 +12156,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
   stroke: "currentColor",
   "stroke-width": "2.5",
   "stroke-linecap": "round"
-}, Tv = {
+}, Dv = {
   key: 1,
   width: "14",
   height: "14",
@@ -12166,7 +12166,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
   "stroke-width": "2",
   "stroke-linecap": "round",
   "stroke-linejoin": "round"
-}, Dv = ["disabled"], Av = {
+}, Av = ["disabled"], Bv = {
   key: 0,
   class: "spinner",
   width: "14",
@@ -12176,7 +12176,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
   stroke: "currentColor",
   "stroke-width": "2.5",
   "stroke-linecap": "round"
-}, Bv = {
+}, Lv = {
   key: 1,
   width: "14",
   height: "14",
@@ -12186,7 +12186,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
   "stroke-width": "2",
   "stroke-linecap": "round",
   "stroke-linejoin": "round"
-}, Lv = /* @__PURE__ */ le({
+}, Rv = /* @__PURE__ */ le({
   __name: "FooterExport",
   props: {
     formats: { default: () => ["pdf", "csv"] },
@@ -12200,16 +12200,16 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
     ), i = (r) => t.formats.includes(r), l = (r) => {
       t.loading || n("export", r);
     };
-    return (r, d) => (h(), Y(nt(o.value), {
+    return (r, d) => (h(), Y(ot(o.value), {
       class: K(s.value)
     }, {
       default: I(() => [
-        e.variant === "footer" ? (h(), x("div", wv)) : E("", !0),
+        e.variant === "footer" ? (h(), x("div", Cv)) : E("", !0),
         c("div", {
           class: K(["export-actions", { "export-actions--inline": e.variant === "inline" }])
         }, [
-          e.variant === "footer" ? (h(), x("span", Cv, "Export")) : E("", !0),
-          c("div", $v, [
+          e.variant === "footer" ? (h(), x("span", $v, "Export")) : E("", !0),
+          c("div", Sv, [
             i("pdf") ? (h(), x("button", {
               key: 0,
               type: "button",
@@ -12218,7 +12218,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
               title: "Download PDF",
               onClick: d[0] || (d[0] = (u) => l("pdf"))
             }, [
-              e.loading ? (h(), x("svg", Mv, [...d[2] || (d[2] = [
+              e.loading ? (h(), x("svg", Tv, [...d[2] || (d[2] = [
                 c("circle", {
                   cx: "12",
                   cy: "12",
@@ -12226,7 +12226,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
                   "stroke-opacity": "0.25"
                 }, null, -1),
                 c("path", { d: "M12 2a10 10 0 0 1 10 10" }, null, -1)
-              ])])) : (h(), x("svg", Tv, [...d[3] || (d[3] = [
+              ])])) : (h(), x("svg", Dv, [...d[3] || (d[3] = [
                 c("path", { d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" }, null, -1),
                 c("polyline", { points: "14 2 14 8 20 8" }, null, -1),
                 c("line", {
@@ -12244,7 +12244,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
                 c("polyline", { points: "10 9 9 9 8 9" }, null, -1)
               ])])),
               d[4] || (d[4] = c("span", null, "PDF", -1))
-            ], 10, Sv)) : E("", !0),
+            ], 10, Mv)) : E("", !0),
             i("csv") ? (h(), x("button", {
               key: 1,
               type: "button",
@@ -12253,7 +12253,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
               title: "Download CSV",
               onClick: d[1] || (d[1] = (u) => l("csv"))
             }, [
-              e.loading ? (h(), x("svg", Av, [...d[5] || (d[5] = [
+              e.loading ? (h(), x("svg", Bv, [...d[5] || (d[5] = [
                 c("circle", {
                   cx: "12",
                   cy: "12",
@@ -12261,7 +12261,7 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
                   "stroke-opacity": "0.25"
                 }, null, -1),
                 c("path", { d: "M12 2a10 10 0 0 1 10 10" }, null, -1)
-              ])])) : (h(), x("svg", Bv, [...d[6] || (d[6] = [
+              ])])) : (h(), x("svg", Lv, [...d[6] || (d[6] = [
                 c("path", { d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" }, null, -1),
                 c("polyline", { points: "14 2 14 8 20 8" }, null, -1),
                 c("line", {
@@ -12278,20 +12278,20 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
                 }, null, -1)
               ])])),
               d[7] || (d[7] = c("span", null, "CSV", -1))
-            ], 10, Dv)) : E("", !0)
+            ], 10, Av)) : E("", !0)
           ])
         ], 2)
       ]),
       _: 1
     }, 8, ["class"]));
   }
-}), je = /* @__PURE__ */ be(Lv, [["__scopeId", "data-v-5743a5c6"]]), Rv = { class: "flex w-full shrink-0 flex-col min-h-0 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Iv = {
+}), je = /* @__PURE__ */ be(Rv, [["__scopeId", "data-v-5743a5c6"]]), Iv = { class: "flex w-full shrink-0 flex-col min-h-0 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Ev = {
   key: "chart",
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, Ev = { class: "w-full shrink-0 sm:pr-2" }, Pv = {
+}, Pv = { class: "w-full shrink-0 sm:pr-2" }, Fv = {
   key: "empty",
   class: "flex min-h-[280px] w-full items-center justify-center"
-}, Fv = { class: "max-w-[360px] text-center" }, Ov = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, Vv = /* @__PURE__ */ le({
+}, Ov = { class: "max-w-[360px] text-center" }, Vv = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, Nv = /* @__PURE__ */ le({
   __name: "AgentsPerDay",
   props: {
     data: { default: () => ({}) },
@@ -12316,29 +12316,29 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
     }, o = e, s = t, i = (f) => {
       s("export", f);
     }, l = Te(o, "theme"), r = Te(o, "options"), { isDark: d } = Be(l), u = (f) => {
-      const p = new Date(f), g = String(p.getDate()).padStart(2, "0"), y = String(p.getMonth() + 1).padStart(2, "0");
-      return `${g}-${y}`;
+      const g = new Date(f), p = String(g.getDate()).padStart(2, "0"), y = String(g.getMonth() + 1).padStart(2, "0");
+      return `${p}-${y}`;
     }, m = C(() => {
-      const f = o.data?.agents_by_day || {}, p = Object.keys(f).sort();
-      if (p.length === 0)
+      const f = o.data?.agents_by_day || {}, g = Object.keys(f).sort();
+      if (g.length === 0)
         return { labels: [], datasets: [] };
-      const g = p.map((w) => u(w)), y = /* @__PURE__ */ new Set();
+      const p = g.map((w) => u(w)), y = /* @__PURE__ */ new Set();
       for (const w of Object.values(f))
         for (const b of Object.keys(w))
           y.add(b);
       const k = Array.from(y), v = (w) => w, _ = k.map((w) => ({
         label: w,
-        data: p.map((b) => f[b]?.[w] || 0),
+        data: g.map((b) => f[b]?.[w] || 0),
         backgroundColor: `${n[w] || "#94a3b8"}80`,
         borderColor: v(n[w] || "#94a3b8"),
         borderWidth: 1
       }));
       return {
-        labels: g,
+        labels: p,
         datasets: _
       };
     });
-    return a({ isDark: d }), (f, p) => (h(), Y(Ae, {
+    return a({ isDark: d }), (f, g) => (h(), Y(Ae, {
       title: "Agents Total Messages per Day",
       subtitle: "Daily agent interactions (stacked)",
       collapsible: !1,
@@ -12353,14 +12353,14 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", Rv, [
+        c("div", Iv, [
           V(Ct, {
             name: "bm-fade",
             mode: "out-in"
           }, {
             default: I(() => [
-              m.value.labels && m.value.labels.length ? (h(), x("section", Iv, [
-                c("div", Ev, [
+              m.value.labels && m.value.labels.length ? (h(), x("section", Ev, [
+                c("div", Pv, [
                   V(Kt, {
                     data: m.value,
                     stacked: !0,
@@ -12368,13 +12368,13 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
                     options: r.value
                   }, null, 8, ["data", "theme", "options"])
                 ])
-              ])) : (h(), x("section", Pv, [
-                c("div", Fv, [
-                  c("div", Ov, [
+              ])) : (h(), x("section", Fv, [
+                c("div", Ov, [
+                  c("div", Vv, [
                     V(L(It), { class: "h-10 w-10 text-[var(--kiut-primary,var(--kiut-primary))]" })
                   ]),
-                  p[0] || (p[0] = c("p", { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, " No agents data per day ", -1)),
-                  p[1] || (p[1] = c("p", { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, " Try adjusting the date range or check your filters to see daily agent interactions. ", -1))
+                  g[0] || (g[0] = c("p", { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, " No agents data per day ", -1)),
+                  g[1] || (g[1] = c("p", { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, " Try adjusting the date range or check your filters to see daily agent interactions. ", -1))
                 ])
               ]))
             ]),
@@ -12385,10 +12385,10 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
       _: 1
     }, 8, ["loading"]));
   }
-}), Nv = /* @__PURE__ */ be(Vv, [["__scopeId", "data-v-812d5b7e"]]), zv = { class: "flex w-full min-w-0 justify-center" }, jv = { class: "flex max-w-full min-w-0 items-center gap-2" }, Hv = { class: "min-w-0 truncate text-[12px] leading-normal capitalize" }, Wv = { class: "text-[14px] font-bold leading-tight text-[color:var(--kiut-text-primary,#1e293b)]" }, Kv = {
+}), zv = /* @__PURE__ */ be(Nv, [["__scopeId", "data-v-812d5b7e"]]), jv = { class: "flex w-full min-w-0 justify-center" }, Hv = { class: "flex max-w-full min-w-0 items-center gap-2" }, Wv = { class: "min-w-0 truncate text-[12px] leading-normal capitalize" }, Kv = { class: "text-[14px] font-bold leading-tight text-[color:var(--kiut-text-primary,#1e293b)]" }, Uv = {
   key: 0,
   class: "min-w-0 w-full truncate text-[10px] leading-normal"
-}, Uv = /* @__PURE__ */ le({
+}, Yv = /* @__PURE__ */ le({
   __name: "CardInfo",
   props: {
     color: {},
@@ -12400,22 +12400,22 @@ const Y0 = ["open"], q0 = { class: "card-header metric-collapsible__summary" }, 
     return (a, t) => (h(), x("div", {
       class: K(["card-info box-border flex w-full min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl px-3 py-2 text-center font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[color:var(--kiut-text-secondary,#64748b)]", e.subvalue ? "h-[75px]" : "h-[58px]"])
     }, [
-      c("div", zv, [
-        c("div", jv, [
+      c("div", jv, [
+        c("div", Hv, [
           e.color ? (h(), x("span", {
             key: 0,
             class: "inline-block h-2.5 w-2.5 shrink-0 rounded-full align-middle",
             style: Ie({ backgroundColor: e.color }),
             "aria-hidden": "true"
           }, null, 4)) : E("", !0),
-          c("span", Hv, T(e.title), 1)
+          c("span", Wv, T(e.title), 1)
         ])
       ]),
-      c("p", Wv, T(e.value), 1),
-      e.subvalue ? (h(), x("p", Kv, T(e.subvalue), 1)) : E("", !0)
+      c("p", Kv, T(e.value), 1),
+      e.subvalue ? (h(), x("p", Uv, T(e.subvalue), 1)) : E("", !0)
     ], 2));
   }
-}), Re = /* @__PURE__ */ be(Uv, [["__scopeId", "data-v-9fdf1f6e"]]), Gr = "inline-flex w-min max-w-full min-h-[22px] items-center justify-center whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] font-semibold leading-snug tracking-tight";
+}), Re = /* @__PURE__ */ be(Yv, [["__scopeId", "data-v-9fdf1f6e"]]), Gr = "inline-flex w-min max-w-full min-h-[22px] items-center justify-center whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] font-semibold leading-snug tracking-tight";
 function Xr(e, a) {
   switch (e) {
     case "purple":
@@ -12432,7 +12432,7 @@ function Xr(e, a) {
       return a ? "border border-slate-400 bg-slate-400/10 text-[color:var(--kiut-text-primary)] dark:border-slate-500 dark:bg-slate-800/90 dark:text-slate-200" : "border border-slate-200 bg-slate-100 text-[color:var(--kiut-text-primary)] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200";
   }
 }
-const Yv = {
+const qv = {
   key: 0,
   class: "relative flex h-2 w-2 shrink-0 items-center justify-center",
   "aria-hidden": "true"
@@ -12465,7 +12465,7 @@ const Yv = {
       role: "status",
       class: K(["inline-flex w-min max-w-full min-h-[22px] items-center gap-2 whitespace-nowrap rounded-full px-3 py-1 text-center text-xs font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] leading-snug", o.value])
     }, [
-      e.statusLive === !0 ? (h(), x("span", Yv, [...r[0] || (r[0] = [
+      e.statusLive === !0 ? (h(), x("span", qv, [...r[0] || (r[0] = [
         c("span", { class: "absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/50 dark:bg-emerald-400/45" }, null, -1),
         c("span", { class: "relative inline-flex h-2 w-2 rounded-full bg-[color:var(--kiut-success)]" }, null, -1)
       ])])) : E("", !0),
@@ -12481,12 +12481,24 @@ const Yv = {
       ])
     ], 2));
   }
-}), pe = (e) => e == null ? "0" : new Intl.NumberFormat("en-US").format(e), ut = (e, a = "USD") => e == null ? "$0.00" : new Intl.NumberFormat("en-US", {
+}), ge = (e) => e == null ? "0" : new Intl.NumberFormat("en-US").format(e), Zr = (e, a = "USD") => e == null ? "$0.00" : new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: a,
   minimumFractionDigits: 2,
   maximumFractionDigits: 2
-}).format(e), qv = (e) => {
+}).format(e), Gv = (e, a) => !Number.isFinite(e) || e === 0 || Math.abs(e) >= 1 ? { minimumFractionDigits: a, maximumFractionDigits: a } : {
+  minimumFractionDigits: a,
+  maximumFractionDigits: Math.max(a + 2, 4)
+}, Qe = (e, a = 2, t = "USD") => {
+  if (e == null || Number.isNaN(Number(e)))
+    return "$0.00";
+  const n = Number(e);
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: t,
+    ...Gv(n, a)
+  }).format(n);
+}, Xv = (e) => {
   if (e == null) return "0";
   const a = Math.abs(e), t = e < 0 ? "-" : "";
   if (a >= 1e6) {
@@ -12502,7 +12514,7 @@ const Yv = {
   if (e == null) return "0";
   const a = Math.abs(e), t = e < 0 ? "-" : "";
   return a >= 1e6 ? `${t}${(a / 1e6).toFixed(2)}M` : a > 99999 ? `${t}${(a / 1e3).toFixed(1)}K` : `${t}${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(a)}`;
-}, Gv = ["aria-label", "aria-expanded"], Qn = 8, Ya = 12, ds = /* @__PURE__ */ le({
+}, Zv = ["aria-label", "aria-expanded"], Qn = 8, Ya = 12, ds = /* @__PURE__ */ le({
   __name: "CardMetricInfo",
   props: {
     title: {},
@@ -12520,15 +12532,15 @@ const Yv = {
       t.value = !1;
     }
     function r() {
-      const f = o.value, p = s.value;
-      if (!f || !p) return;
-      const g = f.getBoundingClientRect(), y = p.getBoundingClientRect(), k = g.top - Ya, v = window.innerHeight - g.bottom - Ya, _ = k >= y.height + Qn;
-      let $ = v >= y.height + Qn || !_ && v >= k ? g.bottom + Qn : g.top - y.height - Qn;
+      const f = o.value, g = s.value;
+      if (!f || !g) return;
+      const p = f.getBoundingClientRect(), y = g.getBoundingClientRect(), k = p.top - Ya, v = window.innerHeight - p.bottom - Ya, _ = k >= y.height + Qn;
+      let $ = v >= y.height + Qn || !_ && v >= k ? p.bottom + Qn : p.top - y.height - Qn;
       $ = Math.max(
         Ya,
         Math.min($, window.innerHeight - y.height - Ya)
       );
-      let S = g.right + g.width / 2 - y.width / 2;
+      let S = p.right + p.width / 2 - y.width / 2;
       S = Math.max(
         Ya,
         Math.min(S, window.innerWidth - y.width - Ya)
@@ -12539,7 +12551,7 @@ const Yv = {
     }
     async function d() {
       if (!a.text.trim()) return;
-      t.value = !0, await Qe();
+      t.value = !0, await Je();
       const f = s.value;
       f && (f.style.visibility = "hidden", r(), f.style.visibility = "visible");
     }
@@ -12551,7 +12563,7 @@ const Yv = {
     }
     return window.addEventListener("scroll", u, !0), window.addEventListener("resize", u), window.addEventListener("keydown", m), bt(() => {
       window.removeEventListener("scroll", u, !0), window.removeEventListener("resize", u), window.removeEventListener("keydown", m);
-    }), (f, p) => (h(), x(re, null, [
+    }), (f, g) => (h(), x(re, null, [
       c("button", {
         ref_key: "triggerRef",
         ref: o,
@@ -12564,9 +12576,9 @@ const Yv = {
         onFocus: d,
         onBlur: l
       }, [
-        V(L(N0), { class: "w-2.5 h-2.5 text-gray-600 dark:text-gray-200 hover:var(--kiut-primary-default)" })
-      ], 42, Gv),
-      (h(), Y(ga, { to: "body" }, [
+        V(L(z0), { class: "w-2.5 h-2.5 text-gray-600 dark:text-gray-200 hover:var(--kiut-primary-default)" })
+      ], 42, Zv),
+      (h(), Y(pa, { to: "body" }, [
         t.value ? (h(), x("div", {
           key: 0,
           ref_key: "tooltipRef",
@@ -12593,19 +12605,19 @@ const Yv = {
       ]))
     ], 64));
   }
-}), Xv = {
+}), Qv = {
   class: "kiut-table-root table-section flex w-full min-w-0 flex-col rounded-xl font-sans antialiased text-[color:var(--kiut-text-primary,#1e293b)]",
   "data-component": "kiut-table"
-}, Zv = { class: "overflow-x-auto" }, Qv = { class: "w-full table-auto border-collapse text-left text-[14px] leading-normal" }, Jv = ["aria-sort", "onClick"], eb = {
+}, Jv = { class: "overflow-x-auto" }, eb = { class: "w-full table-auto border-collapse text-left text-[14px] leading-normal" }, tb = ["aria-sort", "onClick"], ab = {
   class: "kiut-table-sort-icons inline-flex items-center",
   "aria-hidden": "true"
-}, tb = {
+}, nb = {
   key: 0,
   class: "kiut-table-sort-arrow kiut-table-sort-arrow--active"
-}, ab = {
+}, ob = {
   key: 1,
   class: "kiut-table-sort-arrow kiut-table-sort-arrow--active"
-}, nb = /* @__PURE__ */ le({
+}, sb = /* @__PURE__ */ le({
   __name: "Table",
   props: {
     columns: {},
@@ -12645,24 +12657,24 @@ const Yv = {
     function f($, S) {
       return m($, S);
     }
-    function p($) {
+    function g($) {
       return t.sortKey === $ && t.sortDirection != null;
     }
-    function g($) {
+    function p($) {
       n("sort", $);
     }
     function y($) {
-      return p($) ? t.sortDirection === "asc" ? "ascending" : "descending" : "none";
+      return g($) ? t.sortDirection === "asc" ? "ascending" : "descending" : "none";
     }
     const k = C(() => t.rows?.length ?? 0), v = C(() => k.value > t.maxVisibleRows), _ = C(() => Math.max(0, k.value - t.maxVisibleRows)), w = C(() => t.rows?.length ? o.value || !v.value ? t.rows : t.rows.slice(0, t.maxVisibleRows) : []), b = C(
       () => t.viewMoreLabel.replace(/\{count\}/g, String(_.value))
     );
-    return ($, S) => (h(), x("div", Xv, [
-      c("div", Zv, [
-        c("table", Qv, [
+    return ($, S) => (h(), x("div", Qv, [
+      c("div", Jv, [
+        c("table", eb, [
           c("thead", null, [
             c("tr", null, [
-              (h(!0), x(re, null, ge(e.columns, (M) => (h(), x("th", {
+              (h(!0), x(re, null, pe(e.columns, (M) => (h(), x("th", {
                 key: M.key,
                 scope: "col",
                 class: K(["kiut-table-th whitespace-nowrap px-3 py-2 text-[#9191a1]", [l(M.align), M.headerClass]])
@@ -12672,18 +12684,18 @@ const Yv = {
                   type: "button",
                   class: K(["kiut-table-sort-btn inline-flex items-center gap-1", l(M.align)]),
                   "aria-sort": y(M.key),
-                  onClick: (D) => g(M.key)
+                  onClick: (D) => p(M.key)
                 }, [
                   c("span", null, T(M.label), 1),
-                  c("span", eb, [
-                    p(M.key) ? (h(), x(re, { key: 0 }, [
-                      e.sortDirection === "asc" ? (h(), x("span", tb, "↑")) : e.sortDirection === "desc" ? (h(), x("span", ab, "↓")) : E("", !0)
+                  c("span", ab, [
+                    g(M.key) ? (h(), x(re, { key: 0 }, [
+                      e.sortDirection === "asc" ? (h(), x("span", nb, "↑")) : e.sortDirection === "desc" ? (h(), x("span", ob, "↓")) : E("", !0)
                     ], 64)) : (h(), x(re, { key: 1 }, [
                       S[1] || (S[1] = c("span", { class: "kiut-table-sort-arrow kiut-table-sort-arrow--muted" }, "↑", -1)),
                       S[2] || (S[2] = c("span", { class: "kiut-table-sort-arrow kiut-table-sort-arrow--muted" }, "↓", -1))
                     ], 64))
                   ])
-                ], 10, Jv)) : (h(), x("span", {
+                ], 10, tb)) : (h(), x("span", {
                   key: 1,
                   class: K(["inline-flex items-center gap-1", r(M.align)])
                 }, [
@@ -12699,10 +12711,10 @@ const Yv = {
             ])
           ]),
           c("tbody", null, [
-            (h(!0), x(re, null, ge(w.value, (M, D) => (h(), x("tr", {
+            (h(!0), x(re, null, pe(w.value, (M, D) => (h(), x("tr", {
               key: f(M, D)
             }, [
-              (h(!0), x(re, null, ge(e.columns, (B) => (h(), x("td", {
+              (h(!0), x(re, null, pe(e.columns, (B) => (h(), x("td", {
                 key: `${D}-${B.key}`,
                 class: K(["kiut-table-td px-3 py-2 text-[color:var(--kiut-text-primary,#1e293b)]", [l(B.align), B.cellClass]])
               }, [
@@ -12742,25 +12754,25 @@ const Yv = {
       ])) : E("", !0)
     ]));
   }
-}), Nt = /* @__PURE__ */ be(nb, [["__scopeId", "data-v-45e5d796"]]), ob = {
+}), Nt = /* @__PURE__ */ be(sb, [["__scopeId", "data-v-45e5d796"]]), ib = {
   key: "error",
   class: "error-state"
-}, sb = { class: "error-content" }, ib = { class: "error-description" }, lb = {
+}, lb = { class: "error-content" }, rb = { class: "error-description" }, cb = {
   key: "content",
   class: "card-body"
-}, rb = { class: "chart-section" }, cb = { class: "chart-wrapper" }, db = { class: "payment-success-summary" }, ub = {
+}, db = { class: "chart-section" }, ub = { class: "chart-wrapper" }, hb = { class: "payment-success-summary" }, fb = {
   key: 0,
   class: "booking-daily-section"
-}, hb = { class: "w-full min-w-0" }, fb = { class: "font-medium" }, mb = { class: "percentage-text" }, gb = { class: "badges-container" }, pb = {
+}, mb = { class: "w-full min-w-0" }, pb = { class: "font-medium" }, gb = { class: "percentage-text" }, vb = { class: "badges-container" }, bb = {
   key: 0,
   class: "badges-container"
-}, vb = {
+}, yb = {
   key: 1,
   class: "percentage-text"
-}, bb = { class: "badges-container" }, yb = {
+}, kb = { class: "badges-container" }, xb = {
   key: 1,
   class: "empty-state"
-}, kb = /* @__PURE__ */ le({
+}, _b = /* @__PURE__ */ le({
   __name: "BookingManager",
   props: {
     data: { default: () => ({
@@ -12805,18 +12817,18 @@ const Yv = {
       }))
     ), d = C(() => n.data?.total_payment_success_value || []), u = C(() => {
       const k = d.value;
-      return k.length === 0 ? p(0) : k.map(
-        (v) => `${v.currency} ${p(v.total_value)}`
+      return k.length === 0 ? g(0) : k.map(
+        (v) => `${v.currency} ${g(v.total_value)}`
       ).join(" · ");
     }), m = (k) => k.payment_success_value || [], f = (k) => typeof k.payment_success_count == "number" ? k.payment_success_count : (k.payment_success_value || []).reduce(
       (v, _) => v + (_.count || 0),
       0
-    ), p = (k) => k == null ? "0" : na(k);
+    ), g = (k) => k == null ? "0" : na(k);
     C(() => (n.data?.total_payment_success_value || []).reduce(
       (k, v) => k + (v.total_value || 0),
       0
     ));
-    const g = C(() => {
+    const p = C(() => {
       const k = n.data, v = k.total_booking_initiated || 0, _ = k.total_booking_started || 0, w = k.total_payment_initiated || 0, b = k.total_not_found || 0, $ = k.total_cancelled || 0, S = k.total_no_pending_balance || 0, M = k.total_errors || 0, D = typeof k.total_payment_success == "number" ? k.total_payment_success : (k.total_payment_success_value || []).reduce(
         (F, N) => F + (N.count || 0),
         0
@@ -12910,8 +12922,8 @@ const Yv = {
           mode: "out-in"
         }, {
           default: I(() => [
-            n.error ? (h(), x("div", ob, [
-              c("div", sb, [
+            n.error ? (h(), x("div", ib, [
+              c("div", lb, [
                 v[1] || (v[1] = c("div", { class: "error-icon-wrapper" }, [
                   c("svg", {
                     class: "error-icon",
@@ -12928,31 +12940,31 @@ const Yv = {
                   ])
                 ], -1)),
                 v[2] || (v[2] = c("p", { class: "error-title" }, "Error loading data", -1)),
-                c("p", ib, T(n.error), 1)
+                c("p", rb, T(n.error), 1)
               ])
-            ])) : (h(), x("div", lb, [
-              c("section", rb, [
-                c("div", cb, [
+            ])) : (h(), x("div", cb, [
+              c("section", db, [
+                c("div", ub, [
                   V(ba, {
-                    data: g.value,
+                    data: p.value,
                     height: "400px",
                     "use-gradient": !1,
                     "node-gap": 16
                   }, null, 8, ["data"])
                 ])
               ]),
-              c("section", db, [
+              c("section", hb, [
                 V(Re, {
                   color: "#22c55e",
                   title: "Booking Success Value",
                   value: u.value
                 }, null, 8, ["value"])
               ]),
-              i.value.length > 0 ? (h(), x("section", ub, [
+              i.value.length > 0 ? (h(), x("section", fb, [
                 v[3] || (v[3] = c("div", { class: "section-header" }, [
                   c("h4", { class: "section-title" }, "Daily Overview")
                 ], -1)),
-                c("div", hb, [
+                c("div", mb, [
                   V(Nt, {
                     columns: l,
                     rows: r.value,
@@ -12960,28 +12972,28 @@ const Yv = {
                     "row-key": "id"
                   }, {
                     "cell-date": I(({ row: _ }) => [
-                      c("span", fb, T(L(Ne)(String(_.date)).format("MMM DD")), 1)
+                      c("span", pb, T(L(Ne)(String(_.date)).format("MMM DD")), 1)
                     ]),
                     "cell-initiated": I(({ row: _ }) => [
-                      c("span", null, T(L(pe)(Number(_.booking_initiated_count))), 1)
+                      c("span", null, T(L(ge)(Number(_.booking_initiated_count))), 1)
                     ]),
                     "cell-started": I(({ row: _ }) => [
                       c("span", null, [
-                        Pe(T(L(pe)(Number(_.booking_started_count))) + " ", 1),
-                        c("span", mb, " (" + T(y(
+                        Pe(T(L(ge)(Number(_.booking_started_count))) + " ", 1),
+                        c("span", gb, " (" + T(y(
                           Number(_.booking_started_count),
                           Number(_.booking_initiated_count)
                         )) + ") ", 1)
                       ])
                     ]),
                     "cell-paymentInitiated": I(({ row: _ }) => [
-                      c("span", null, T(L(pe)(Number(_.payment_initiated_count))), 1)
+                      c("span", null, T(L(ge)(Number(_.payment_initiated_count))), 1)
                     ]),
                     "cell-paymentResults": I(({ row: _ }) => [
-                      c("div", gb, [
+                      c("div", vb, [
                         V(kt, { color: "success" }, {
                           default: I(() => [
-                            Pe(" Booking Success: " + T(L(pe)(
+                            Pe(" Booking Success: " + T(L(ge)(
                               f(_)
                             )), 1)
                           ]),
@@ -12989,45 +13001,45 @@ const Yv = {
                         }, 1024),
                         V(kt, { color: "danger" }, {
                           default: I(() => [
-                            Pe(" Payment Failed: " + T(L(pe)(Number(_.payment_failed_count) || 0)), 1)
+                            Pe(" Payment Failed: " + T(L(ge)(Number(_.payment_failed_count) || 0)), 1)
                           ]),
                           _: 2
                         }, 1024)
                       ])
                     ]),
                     "cell-paymentValue": I(({ row: _ }) => [
-                      m(_).length > 0 ? (h(), x("div", pb, [
-                        (h(!0), x(re, null, ge(m(
+                      m(_).length > 0 ? (h(), x("div", bb, [
+                        (h(!0), x(re, null, pe(m(
                           _
                         ), (w) => (h(), x("span", {
                           key: `${_.date}-${w.currency}`,
                           class: "badge badge-currency"
-                        }, T(w.currency) + " " + T(p(w.total_value)), 1))), 128))
-                      ])) : (h(), x("span", vb, "N/A"))
+                        }, T(w.currency) + " " + T(g(w.total_value)), 1))), 128))
+                      ])) : (h(), x("span", yb, "N/A"))
                     ]),
                     "cell-outcomes": I(({ row: _ }) => [
-                      c("div", bb, [
+                      c("div", kb, [
                         V(kt, { color: "danger" }, {
                           default: I(() => [
-                            Pe(" Not Found: " + T(_.not_found_count ? L(pe)(Number(_.not_found_count)) : "N/A"), 1)
+                            Pe(" Not Found: " + T(_.not_found_count ? L(ge)(Number(_.not_found_count)) : "N/A"), 1)
                           ]),
                           _: 2
                         }, 1024),
                         V(kt, { color: "warning" }, {
                           default: I(() => [
-                            Pe(" Cancelled: " + T(_.cancelled_count ? L(pe)(Number(_.cancelled_count)) : "N/A"), 1)
+                            Pe(" Cancelled: " + T(_.cancelled_count ? L(ge)(Number(_.cancelled_count)) : "N/A"), 1)
                           ]),
                           _: 2
                         }, 1024),
                         V(kt, { color: "orange" }, {
                           default: I(() => [
-                            Pe(" No Balance: " + T(_.no_pending_balance_count ? L(pe)(Number(_.no_pending_balance_count)) : "N/A"), 1)
+                            Pe(" No Balance: " + T(_.no_pending_balance_count ? L(ge)(Number(_.no_pending_balance_count)) : "N/A"), 1)
                           ]),
                           _: 2
                         }, 1024),
                         V(kt, { color: "danger" }, {
                           default: I(() => [
-                            Pe(" Errors: " + T(_.error_count ? L(pe)(Number(_.error_count)) : "N/A"), 1)
+                            Pe(" Errors: " + T(_.error_count ? L(ge)(Number(_.error_count)) : "N/A"), 1)
                           ]),
                           _: 2
                         }, 1024)
@@ -13036,7 +13048,7 @@ const Yv = {
                     _: 1
                   }, 8, ["rows"])
                 ])
-              ])) : (h(), x("section", yb, [...v[4] || (v[4] = [
+              ])) : (h(), x("section", xb, [...v[4] || (v[4] = [
                 c("div", { class: "empty-state-content" }, [
                   c("div", { class: "empty-icon-wrapper" }, [
                     c("svg", {
@@ -13065,22 +13077,22 @@ const Yv = {
       _: 1
     }, 8, ["loading"]));
   }
-}), xb = /* @__PURE__ */ be(kb, [["__scopeId", "data-v-4a6d74a7"]]), _b = { class: "card-body" }, wb = {
+}), wb = /* @__PURE__ */ be(_b, [["__scopeId", "data-v-4a6d74a7"]]), Cb = { class: "card-body" }, $b = {
   key: 0,
   class: "chart-section"
-}, Cb = { class: "chart-wrapper" }, $b = {
+}, Sb = { class: "chart-wrapper" }, Mb = {
   key: 1,
   class: "checkin-daily-section"
-}, Sb = { class: "w-full min-w-0" }, Mb = { class: "font-medium" }, Tb = { class: "cell-success" }, Db = { class: "cell-danger" }, Ab = {
+}, Tb = { class: "w-full min-w-0" }, Db = { class: "font-medium" }, Ab = { class: "cell-success" }, Bb = { class: "cell-danger" }, Lb = {
   key: 0,
   class: "reasons-list"
-}, Bb = { class: "reason-name" }, Lb = { class: "reason-count" }, Rb = {
+}, Rb = { class: "reason-name" }, Ib = { class: "reason-count" }, Eb = {
   key: 1,
   class: "no-reasons"
-}, Ib = {
+}, Pb = {
   key: 2,
   class: "empty-state"
-}, Eb = {
+}, Fb = {
   __name: "Checkin",
   props: {
     /** Si es false, el bloque no usa <details> ni chevron (p. ej. anidado en CheckinContainer). */
@@ -13185,7 +13197,7 @@ const Yv = {
     ), f = C(() => {
       const b = o.data;
       return b && (Array.isArray(b.checkin_by_day) && b.checkin_by_day.length > 0 || (b.total_checkin_initiated ?? 0) > 0) ? { ...s, ...b } : o.checkinData ?? s;
-    }), p = C(() => {
+    }), g = C(() => {
       const b = o.data;
       return b && (Array.isArray(b.failed_by_step_by_day) && b.failed_by_step_by_day.length > 0 || Array.isArray(b.unrecovered_by_step) && b.unrecovered_by_step.length > 0) ? {
         ...i,
@@ -13195,18 +13207,18 @@ const Yv = {
         unrecovered_by_step: b.unrecovered_by_step ?? [],
         unrecovered_by_day: b.unrecovered_by_day ?? []
       } : o.failedData ?? i;
-    }), g = (b, $) => !$ || $ === 0 ? "0.0%" : la(b, $), y = (b, $) => {
-      const S = pe(b), M = g(b, $);
+    }), p = (b, $) => !$ || $ === 0 ? "0.0%" : la(b, $), y = (b, $) => {
+      const S = ge(b), M = p(b, $);
       return `${S} (${M})`;
     }, k = (b) => b.reduce(($, S) => $ + S.failed_count, 0), v = C(() => {
-      const b = [], $ = [], S = /* @__PURE__ */ new Set(), M = (rt, yt = {}) => {
-        S.has(rt) || (b.push({ name: rt, ...yt }), S.add(rt));
+      const b = [], $ = [], S = /* @__PURE__ */ new Set(), M = (ct, yt = {}) => {
+        S.has(ct) || (b.push({ name: ct, ...yt }), S.add(ct));
       };
       if (!f.value.total_checkin_initiated)
         return { nodes: b, links: $ };
       M("Checkin Init", { value: f.value.total_checkin_initiated }), M("Booking retrive"), M("Booking retrive success"), M("Number of Passengers"), M("Completed"), M("Closed with BP");
-      const D = f.value.total_checkin_initiated, B = f.value.total_checkin_init, P = f.value.total_checkin_init_abandoned || 0, A = f.value.total_checkin_pre_init_abandoned_error, O = f.value.total_checkin_pre_init_abandoned_voluntary, j = A != null || O != null, H = j ? Math.max(Number(A) || 0, 0) : 0, F = j ? Math.max(Number(O) || 0, 0) : 0, N = f.value.total_checkin_init_abandoned_error, G = f.value.total_checkin_init_abandoned_voluntary, U = N != null || G != null, ie = U ? Math.max(Number(N) || 0, 0) : 0, oe = U ? Math.max(Number(G) || 0, 0) : 0, fe = U ? Math.max(P - ie - oe, 0) : P, q = B - P, ee = f.value.total_checkin_started, R = f.value.total_checkin_completed, ae = f.value.total_checkin_closed, Q = p.value.unrecovered_by_step || [], Ce = Q.reduce(
-        (rt, yt) => rt + yt.count,
+      const D = f.value.total_checkin_initiated, B = f.value.total_checkin_init, P = f.value.total_checkin_init_abandoned || 0, A = f.value.total_checkin_pre_init_abandoned_error, O = f.value.total_checkin_pre_init_abandoned_voluntary, j = A != null || O != null, H = j ? Math.max(Number(A) || 0, 0) : 0, F = j ? Math.max(Number(O) || 0, 0) : 0, N = f.value.total_checkin_init_abandoned_error, G = f.value.total_checkin_init_abandoned_voluntary, U = N != null || G != null, ie = U ? Math.max(Number(N) || 0, 0) : 0, oe = U ? Math.max(Number(G) || 0, 0) : 0, fe = U ? Math.max(P - ie - oe, 0) : P, q = B - P, ee = f.value.total_checkin_started, R = f.value.total_checkin_completed, ae = f.value.total_checkin_closed, Q = g.value.unrecovered_by_step || [], Ce = Q.reduce(
+        (ct, yt) => ct + yt.count,
         0
       );
       B > 0 && $.push({
@@ -13271,13 +13283,13 @@ const Yv = {
         target: "Unrecovered",
         value: Ce,
         label: $e(Ce, D)
-      }), Q.forEach((rt, yt) => {
-        const zt = rt.step_name.replace(/_/g, " ").split(" ").map((_e) => _e.charAt(0).toUpperCase() + _e.slice(1)).join(" ");
+      }), Q.forEach((ct, yt) => {
+        const zt = ct.step_name.replace(/_/g, " ").split(" ").map((_e) => _e.charAt(0).toUpperCase() + _e.slice(1)).join(" ");
         M(zt, { status: "error", order: yt + 1 }), $.push({
           source: "Unrecovered",
           target: zt,
-          value: rt.count,
-          label: $e(rt.count, D)
+          value: ct.count,
+          label: $e(ct.count, D)
         });
       }));
       const Me = ee - (R + Ce);
@@ -13305,7 +13317,7 @@ const Yv = {
       const $ = o.checkinData?.record_locator_by_day;
       return Array.isArray($) && $.length > 0 ? $ : [];
     }, w = () => {
-      const b = f.value.checkin_by_day || [], $ = p.value.failed_by_step_by_day || [], S = _();
+      const b = f.value.checkin_by_day || [], $ = g.value.failed_by_step_by_day || [], S = _();
       if (b.length === 0) {
         l.value = [];
         return;
@@ -13346,9 +13358,9 @@ const Yv = {
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", _b, [
-          v.value.nodes.length > 0 ? (h(), x("section", wb, [
-            c("div", Cb, [
+        c("div", Cb, [
+          v.value.nodes.length > 0 ? (h(), x("section", $b, [
+            c("div", Sb, [
               V(ba, {
                 data: v.value,
                 height: "400px",
@@ -13357,8 +13369,8 @@ const Yv = {
               }, null, 8, ["data"])
             ])
           ])) : E("", !0),
-          l.value && l.value.length > 0 ? (h(), x("section", $b, [
-            c("div", Sb, [
+          l.value && l.value.length > 0 ? (h(), x("section", Mb, [
+            c("div", Tb, [
               V(Nt, {
                 columns: u.value,
                 rows: m.value,
@@ -13366,10 +13378,10 @@ const Yv = {
                 "row-key": "id"
               }, {
                 "cell-date": I(({ row: S }) => [
-                  c("span", Mb, T(L(Ne)(String(S.date)).format("MMM DD")), 1)
+                  c("span", Db, T(L(Ne)(String(S.date)).format("MMM DD")), 1)
                 ]),
                 "cell-checkinInit": I(({ row: S }) => [
-                  c("span", null, T(L(pe)(S.checkin_initiated_count)), 1)
+                  c("span", null, T(L(ge)(S.checkin_initiated_count)), 1)
                 ]),
                 "cell-bookingRetrieve": I(({ row: S }) => [
                   c("span", null, T(y(
@@ -13378,7 +13390,7 @@ const Yv = {
                   )), 1)
                 ]),
                 "cell-passengers": I(({ row: S }) => [
-                  c("span", null, T(L(pe)(S.checkin_started_count)), 1)
+                  c("span", null, T(L(ge)(S.checkin_started_count)), 1)
                 ]),
                 "cell-completed": I(({ row: S }) => [
                   c("span", null, T(y(
@@ -13387,35 +13399,35 @@ const Yv = {
                   )), 1)
                 ]),
                 "cell-closed": I(({ row: S }) => [
-                  c("span", Tb, T(y(
+                  c("span", Ab, T(y(
                     S.checkin_closed_count,
                     S.checkin_initiated_count
                   )), 1)
                 ]),
                 "cell-failed": I(({ row: S }) => [
-                  c("span", Db, T(y(
+                  c("span", Bb, T(y(
                     k(S.failed_steps),
                     S.checkin_initiated_count
                   )), 1)
                 ]),
                 "cell-reasons": I(({ row: S }) => [
-                  S.failed_steps && S.failed_steps.length > 0 ? (h(), x("div", Ab, [
-                    (h(!0), x(re, null, ge(S.failed_steps, (M) => (h(), x("div", {
+                  S.failed_steps && S.failed_steps.length > 0 ? (h(), x("div", Lb, [
+                    (h(!0), x(re, null, pe(S.failed_steps, (M) => (h(), x("div", {
                       key: M.step_name,
                       class: "reason-item"
                     }, [
-                      c("span", Bb, T(M.step_name.replace(/_/g, " ")) + ":", 1),
-                      c("span", Lb, T(M.failed_count), 1)
+                      c("span", Rb, T(M.step_name.replace(/_/g, " ")) + ":", 1),
+                      c("span", Ib, T(M.failed_count), 1)
                     ]))), 128))
-                  ])) : (h(), x("div", Rb, "-"))
+                  ])) : (h(), x("div", Eb, "-"))
                 ]),
                 "cell-createPayment": I(({ row: S }) => [
-                  c("span", null, T(L(pe)(S.record_locator_create_payment_count ?? 0)), 1)
+                  c("span", null, T(L(ge)(S.record_locator_create_payment_count ?? 0)), 1)
                 ]),
                 _: 1
               }, 8, ["columns", "rows"])
             ])
-          ])) : (h(), x("section", Ib, [...$[0] || ($[0] = [
+          ])) : (h(), x("section", Pb, [...$[0] || ($[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -13441,30 +13453,30 @@ const Yv = {
       _: 1
     }, 8, ["collapsible", "default-open", "loading"]));
   }
-}, Pb = /* @__PURE__ */ be(Eb, [["__scopeId", "data-v-539a91e0"]]), Fb = /* @__PURE__ */ new Set([
+}, Ob = /* @__PURE__ */ be(Fb, [["__scopeId", "data-v-539a91e0"]]), Vb = /* @__PURE__ */ new Set([
   "choose_boardingpass",
   "boarding_pass",
   "generate_boarding_pass"
 ]);
-function Zr(e) {
+function Qr(e) {
   if (!e) return !1;
   const a = e.toLowerCase().trim();
-  return Fb.has(a) || a.includes("boarding_pass");
+  return Vb.has(a) || a.includes("boarding_pass");
 }
-function Qr(e) {
-  return e?.steps?.length ? e.steps.reduce((a, t) => Zr(t.step_name) ? a + (t.failed_count || 0) : a, 0) : 0;
+function Jr(e) {
+  return e?.steps?.length ? e.steps.reduce((a, t) => Qr(t.step_name) ? a + (t.failed_count || 0) : a, 0) : 0;
 }
-function Ob(e) {
+function Nb(e) {
   const a = e?.failed_by_step_by_day || [];
   let t = 0;
   for (const n of a)
-    t += Qr(n);
+    t += Jr(n);
   if (t > 0) return t;
   for (const n of e?.unrecovered_by_step || [])
-    Zr(n.step_name) && (t += n.count || 0);
+    Qr(n.step_name) && (t += n.count || 0);
   return t;
 }
-const Vb = "not_eligible", Nb = "escalation", zb = /* @__PURE__ */ new Set(["2W"]);
+const zb = "not_eligible", jb = "escalation", Hb = /* @__PURE__ */ new Set(["2W"]);
 function vl(e, a) {
   return (e?.unrecovered_by_step || []).reduce(
     (t, n) => n.step_name?.toLowerCase().trim() === a ? t + (n.count || 0) : t,
@@ -13495,15 +13507,15 @@ function qa(e, a) {
 function Ls(e, a) {
   const t = e?.total_checkin_initiated || 0;
   if (!t) return null;
-  const n = e?.total_record_locator_init || 0, o = e?.total_record_locator_init_abandoned || 0, s = e?.total_checkin_pre_init_abandoned_error, i = e?.total_checkin_pre_init_abandoned_voluntary, l = s != null || i != null, r = l ? Math.max(Number(s) || 0, 0) : 0, d = l ? Math.max(Number(i) || 0, 0) : 0, u = e?.total_record_locator_init_abandoned_error, m = e?.total_record_locator_init_abandoned_voluntary, f = u != null || m != null, p = f ? Math.max(Number(u) || 0, 0) : 0, g = f ? Math.max(Number(m) || 0, 0) : 0, y = f ? Math.max(o - p - g, 0) : o, k = Math.max(n - o, 0), v = e?.total_record_locator_started || 0, _ = e?.total_record_locator_completed || 0, w = e?.total_record_locator_closed || 0, b = e?.total_record_locator_unrecovered || 0, $ = Math.min(
-    vl(a, Vb),
+  const n = e?.total_record_locator_init || 0, o = e?.total_record_locator_init_abandoned || 0, s = e?.total_checkin_pre_init_abandoned_error, i = e?.total_checkin_pre_init_abandoned_voluntary, l = s != null || i != null, r = l ? Math.max(Number(s) || 0, 0) : 0, d = l ? Math.max(Number(i) || 0, 0) : 0, u = e?.total_record_locator_init_abandoned_error, m = e?.total_record_locator_init_abandoned_voluntary, f = u != null || m != null, g = f ? Math.max(Number(u) || 0, 0) : 0, p = f ? Math.max(Number(m) || 0, 0) : 0, y = f ? Math.max(o - g - p, 0) : o, k = Math.max(n - o, 0), v = e?.total_record_locator_started || 0, _ = e?.total_record_locator_completed || 0, w = e?.total_record_locator_closed || 0, b = e?.total_record_locator_unrecovered || 0, $ = Math.min(
+    vl(a, zb),
     b
   ), S = Math.min(
-    vl(a, Nb),
+    vl(a, jb),
     b - $
-  ), M = b - $ - S, D = zb.has(
+  ), M = b - $ - S, D = Hb.has(
     (e?.airline_name || "").toUpperCase()
-  ) ? Math.max(_ - w, 0) : 0, B = Math.max(t - n, 0), P = r + p, A = l ? d + (f ? g + y : o) : B + (f ? g + y : o), O = Math.max(A - D, 0), j = Math.max(
+  ) ? Math.max(_ - w, 0) : 0, B = Math.max(t - n, 0), P = r + g, A = l ? d + (f ? p + y : o) : B + (f ? p + y : o), O = Math.max(A - D, 0), j = Math.max(
     Number(e?.total_checkin_retrieval_user_error) || 0,
     0
   ), H = Math.max(
@@ -13515,7 +13527,7 @@ function Ls(e, a) {
   ), N = Math.max(
     Number(e?.total_checkin_retrieval_unknown_error) || 0,
     0
-  ), G = e?.total_checkin_retrieval_user_error != null || e?.total_checkin_retrieval_business_rule != null || e?.total_checkin_retrieval_tech_error != null || e?.total_checkin_retrieval_unknown_error != null, U = G ? j + F + N : P, ie = Ob(a), oe = Math.min(ie, Math.max(w - _, 0)), fe = Math.max(w - _ - oe, 0), q = Math.max(v - w - b, 0), ee = O + q + fe + $ + S, R = U + M;
+  ), G = e?.total_checkin_retrieval_user_error != null || e?.total_checkin_retrieval_business_rule != null || e?.total_checkin_retrieval_tech_error != null || e?.total_checkin_retrieval_unknown_error != null, U = G ? j + F + N : P, ie = Nb(a), oe = Math.min(ie, Math.max(w - _, 0)), fe = Math.max(w - _ - oe, 0), q = Math.max(v - w - b, 0), ee = O + q + fe + $ + S, R = U + M;
   return {
     initiated: t,
     init: n,
@@ -13532,8 +13544,8 @@ function Ls(e, a) {
     preInitAbandonedError: r,
     preInitAbandonedVoluntary: d,
     hasPreInitAbandonedSplit: l,
-    abandonedError: p,
-    abandonedVoluntary: g,
+    abandonedError: g,
+    abandonedVoluntary: p,
     hasAbandonedSplit: f,
     abandonedStartedFallback: y,
     abandonedBeforeInit: B,
@@ -13557,7 +13569,7 @@ function Ls(e, a) {
 function Ga(e, a) {
   return e.some((t) => t > 0) ? e : a;
 }
-function jb(e, a) {
+function Wb(e, a) {
   const t = e?.record_locator_by_day ?? [];
   if (!t.length) return [];
   const n = Ls(e, a);
@@ -13573,7 +13585,7 @@ function jb(e, a) {
   }), d = t.map((v, _) => {
     const w = v.record_locator_completed_count || 0, b = i[_], $ = a?.failed_by_step_by_day?.find(
       (D) => D.date === v.date
-    ), S = Qr($), M = Math.min(S, Math.max(b - w, 0));
+    ), S = Jr($), M = Math.min(S, Math.max(b - w, 0));
     return Math.max(b - w - M, 0);
   }), u = t.map(
     (v) => bl(v.date, a)
@@ -13583,10 +13595,10 @@ function jb(e, a) {
   ), f = qa(
     n.preRetrievalErrors,
     Ga(l, o)
-  ), p = qa(
+  ), g = qa(
     n.abandonedBeforeClosed,
     Ga(r, s)
-  ), g = qa(
+  ), p = qa(
     n.abandonedAfterClosed,
     Ga(d, i)
   ), y = qa(
@@ -13600,17 +13612,17 @@ function jb(e, a) {
     date: v.date,
     initiated: o[_],
     success: i[_],
-    abandoned: m[_] + p[_] + g[_] + k[_],
+    abandoned: m[_] + g[_] + p[_] + k[_],
     errors: f[_] + y[_]
   })).sort((v, _) => new Date(v.date).getTime() - new Date(_.date).getTime());
 }
-const Hb = { class: "card-body" }, Wb = {
+const Kb = { class: "card-body" }, Ub = {
   key: 0,
   class: "sankey-section"
-}, Kb = {
+}, Yb = {
   key: 1,
   class: "empty-state"
-}, Ub = { class: "empty-state-content" }, Yb = { class: "empty-icon-wrapper" }, qb = /* @__PURE__ */ le({
+}, qb = { class: "empty-state-content" }, Gb = { class: "empty-icon-wrapper" }, Xb = /* @__PURE__ */ le({
   __name: "CheckinMetrics",
   props: {
     initiallyOpen: { type: Boolean, default: !1 },
@@ -13654,8 +13666,8 @@ const Hb = { class: "card-body" }, Wb = {
       if (!f)
         return { nodes: r, links: d };
       const {
-        initiated: p,
-        bookingSuccess: g,
+        initiated: g,
+        bookingSuccess: p,
         preRetrievedAbandon: y,
         hasRetrievalErrorSplit: k,
         retrievalUserError: v,
@@ -13673,23 +13685,23 @@ const Hb = { class: "card-body" }, Wb = {
         processErrors: j,
         abandonedBeforeClosed: H
       } = f;
-      m("Initiated by agent", { value: p }), m("Check In Started"), S > 0 && m("Check In Success"), M > 0 && m("Boarding Pass Issued"), g > 0 && d.push({
+      m("Initiated by agent", { value: g }), m("Check In Started"), S > 0 && m("Check In Success"), M > 0 && m("Boarding Pass Issued"), p > 0 && d.push({
         source: "Initiated by agent",
         target: "Check In Started",
-        value: g,
-        label: $e(g, p)
+        value: p,
+        label: $e(p, g)
       }), y > 0 && (m("Abandoned: No booking provided", { status: "abandon" }), d.push({
         source: "Initiated by agent",
         target: "Abandoned: No booking provided",
         value: y,
-        label: $e(y, p)
+        label: $e(y, g)
       }));
       const F = (U, ie, oe = "error") => {
         ie > 0 && (m(U, { status: oe }), d.push({
           source: "Initiated by agent",
           target: U,
           value: ie,
-          label: $e(ie, p)
+          label: $e(ie, g)
         }));
       };
       k ? (F("Error: User error", v), F(
@@ -13700,12 +13712,12 @@ const Hb = { class: "card-body" }, Wb = {
         source: "Initiated by agent",
         target: "Error: On Retrieval",
         value: $,
-        label: $e($, p)
+        label: $e($, g)
       })), S > 0 && d.push({
         source: "Check In Started",
         target: "Check In Success",
         value: S,
-        label: $e(S, p)
+        label: $e(S, g)
       });
       const N = M - D;
       if (N > 0 && d.push({
@@ -13713,45 +13725,45 @@ const Hb = { class: "card-body" }, Wb = {
         source: S > 0 ? "Check In Success" : "Check In Started",
         target: "Boarding Pass Issued",
         value: N,
-        label: $e(N, p)
+        label: $e(N, g)
       }), D > 0 && d.push({
         source: "Initiated by agent",
         target: "Boarding Pass Issued",
         value: D,
-        label: $e(D, p)
+        label: $e(D, g)
       }), B > 0 && (m("Error: BP Not Issued", { status: "error" }), d.push({
         source: "Check In Success",
         target: "Error: BP Not Issued",
         value: B,
-        label: $e(B, p)
+        label: $e(B, g)
       })), P > 0) {
         const U = n.isAvianca ? "Abandoned after Closed" : "Abandoned: Check In Incomplete";
         m(U, { status: "abandon" }), d.push({
           source: "Check In Success",
           target: U,
           value: P,
-          label: $e(P, p)
+          label: $e(P, g)
         });
       }
       j > 0 && (m("Error: On Check In Process", { status: "error" }), d.push({
         source: "Check In Started",
         target: "Error: On Check In Process",
         value: j,
-        label: $e(j, p)
+        label: $e(j, g)
       }));
       const G = (U, ie) => {
         ie > 0 && (m(U, { status: "abandon" }), d.push({
           source: "Check In Started",
           target: U,
           value: ie,
-          label: $e(ie, p)
+          label: $e(ie, g)
         }));
       };
       return G("Not Eligible", A), G("Handed Off to Human", O), H > 0 && (m("Abandoned: Check In Incomplete", { status: "abandon" }), d.push({
         source: "Check In Started",
         target: "Abandoned: Check In Incomplete",
         value: H,
-        label: $e(H, p)
+        label: $e(H, g)
       })), { nodes: r, links: d };
     });
     return a({ isDark: i }), (r, d) => (h(), Y(Ae, {
@@ -13771,17 +13783,17 @@ const Hb = { class: "card-body" }, Wb = {
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", Hb, [
-          l.value.nodes.length > 0 ? (h(), x("div", Wb, [
+        c("div", Kb, [
+          l.value.nodes.length > 0 ? (h(), x("div", Ub, [
             V(ba, {
               data: l.value,
               height: "480px",
               "use-gradient": !1,
               "node-gap": 16
             }, null, 8, ["data"])
-          ])) : (h(), x("div", Kb, [
-            c("div", Ub, [
-              c("div", Yb, [
+          ])) : (h(), x("div", Yb, [
+            c("div", qb, [
+              c("div", Gb, [
                 V(L(It), { class: "empty-icon" })
               ]),
               d[0] || (d[0] = c("p", { class: "empty-title" }, "No check-in data available", -1)),
@@ -13793,7 +13805,7 @@ const Hb = { class: "card-body" }, Wb = {
       _: 1
     }, 8, ["collapsible", "default-open", "loading"]));
   }
-}), Jr = /* @__PURE__ */ be(qb, [["__scopeId", "data-v-4384e540"]]);
+}), ec = /* @__PURE__ */ be(Xb, [["__scopeId", "data-v-4384e540"]]);
 function mo(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
@@ -13809,7 +13821,7 @@ function mo(e, a) {
     })
   ]);
 }
-function Gb(e, a) {
+function Zb(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 24 24",
@@ -13824,35 +13836,35 @@ function Gb(e, a) {
     })
   ]);
 }
-function Je() {
+function et() {
   const e = new Uint8Array(8);
   return globalThis.crypto.getRandomValues(e), Array.from(e, (a) => a.toString(16).padStart(2, "0")).join("");
 }
-const St = "mb-1.5 block text-sm font-medium text-[color:var(--kiut-text-primary)] dark:text-slate-100", vt = "min-h-[2.75rem] w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-sans text-[color:var(--kiut-text-primary)] shadow-sm outline-none transition placeholder:text-[color:var(--kiut-text-muted)] focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)] dark:text-slate-100 dark:placeholder:text-slate-500", Xb = "min-h-[5.5rem] w-full resize-y rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-sans leading-normal text-[color:var(--kiut-text-primary)] shadow-sm outline-none transition placeholder:text-[color:var(--kiut-text-muted)] focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)] dark:text-slate-100 dark:placeholder:text-slate-500", Qt = "border-red-500 focus:border-red-500 focus:ring-red-500/25 dark:border-red-400", Jt = "mt-1 text-xs font-medium text-red-600 dark:text-red-400", Zb = "kiut-select-option-badge shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[0.6875rem] font-medium leading-4";
+const St = "mb-1.5 block text-sm font-medium text-[color:var(--kiut-text-primary)] dark:text-slate-100", vt = "min-h-[2.75rem] w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-sans text-[color:var(--kiut-text-primary)] shadow-sm outline-none transition placeholder:text-[color:var(--kiut-text-muted)] focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)] dark:text-slate-100 dark:placeholder:text-slate-500", Qb = "min-h-[5.5rem] w-full resize-y rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-sans leading-normal text-[color:var(--kiut-text-primary)] shadow-sm outline-none transition placeholder:text-[color:var(--kiut-text-muted)] focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)] dark:text-slate-100 dark:placeholder:text-slate-500", Qt = "border-red-500 focus:border-red-500 focus:ring-red-500/25 dark:border-red-400", Jt = "mt-1 text-xs font-medium text-red-600 dark:text-red-400", Jb = "kiut-select-option-badge shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[0.6875rem] font-medium leading-4";
 function yl(e = "neutral") {
-  return `${Zb} kiut-select-option-badge--${e}`;
+  return `${Jb} kiut-select-option-badge--${e}`;
 }
-const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
+const ey = { class: "flex flex-row gap-3 items-center" }, ty = {
   key: 0,
   class: "mb-1.5 inline-flex shrink-0 text-[color:var(--kiut-text-muted)] [&>svg]:h-4 [&>svg]:w-4",
   "aria-hidden": "true"
-}, ey = ["disabled", "aria-expanded", "aria-labelledby", "aria-label", "aria-invalid", "aria-describedby"], ty = { class: "flex min-w-0 flex-1 items-center gap-2.5 truncate" }, ay = {
+}, ay = ["disabled", "aria-expanded", "aria-labelledby", "aria-label", "aria-invalid", "aria-describedby"], ny = { class: "flex min-w-0 flex-1 items-center gap-2.5 truncate" }, oy = {
   key: 0,
   class: "border-b border-gray-200 bg-[color:var(--kiut-bg-secondary)] p-3 dark:border-[color:var(--kiut-border-light)]"
-}, ny = { class: "relative" }, oy = {
+}, sy = { class: "relative" }, iy = {
   class: "pointer-events-none absolute inset-y-0 left-0 flex w-9 items-center justify-center",
   "aria-hidden": "true"
-}, sy = ["placeholder", "aria-label"], iy = {
+}, ly = ["placeholder", "aria-label"], ry = {
   key: 1,
   class: "px-3 pb-1 pt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, ly = {
+}, cy = {
   key: 0,
   class: "px-3 py-2 text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, ry = ["aria-selected", "onClick", "onMouseenter"], cy = {
+}, dy = ["aria-selected", "onClick", "onMouseenter"], uy = {
   key: 1,
   class: "flex w-5 shrink-0 justify-center",
   "aria-hidden": "true"
-}, dy = { class: "min-w-0 flex-1 truncate" }, $t = /* @__PURE__ */ le({
+}, hy = { class: "min-w-0 flex-1 truncate" }, $t = /* @__PURE__ */ le({
   name: "Select",
   __name: "Select",
   props: {
@@ -13872,7 +13884,7 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-select-${Je()}`, s = `${o}-label`, i = `${o}-btn`, l = `${o}-listbox`, r = `${o}-err`, d = C(() => t.invalid ?? !1), u = X(null), m = X(null), f = X(null), p = X(null), g = X(null), y = X(!1), k = X(0), v = X(""), _ = X({});
+    const t = e, n = a, o = `kiut-select-${et()}`, s = `${o}-label`, i = `${o}-btn`, l = `${o}-listbox`, r = `${o}-err`, d = C(() => t.invalid ?? !1), u = X(null), m = X(null), f = X(null), g = X(null), p = X(null), y = X(!1), k = X(0), v = X(""), _ = X({});
     function w() {
       const R = m.value;
       if (!R) return;
@@ -13917,13 +13929,13 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
     }
     function H() {
       if (t.searchable) {
-        g.value?.focus();
+        p.value?.focus();
         return;
       }
-      p.value?.focus();
+      g.value?.focus();
     }
     function F() {
-      w(), v.value = "", j(), Qe(() => H());
+      w(), v.value = "", j(), Je(() => H());
     }
     function N() {
       y.value = !1, v.value = "";
@@ -13959,12 +13971,12 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
       }
       if (R.key === "ArrowDown") {
         if (R.preventDefault(), ae.length === 0) return;
-        k.value = 0, p.value?.focus();
+        k.value = 0, g.value?.focus();
         return;
       }
       if (R.key === "ArrowUp") {
         if (R.preventDefault(), ae.length === 0) return;
-        k.value = ae.length - 1, p.value?.focus();
+        k.value = ae.length - 1, g.value?.focus();
         return;
       }
       if (R.key === "Enter") {
@@ -13986,7 +13998,7 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
         }
         if (R.key === "ArrowUp") {
           if (R.preventDefault(), k.value === 0 && t.searchable) {
-            g.value?.focus();
+            p.value?.focus();
             return;
           }
           k.value = Math.max(k.value - 1, 0);
@@ -14001,7 +14013,7 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
     }
     return Ee(v, () => {
       k.value = 0;
-    }), lt(() => {
+    }), rt(() => {
       document.addEventListener("click", oe);
     }), bt(() => {
       document.removeEventListener("click", oe);
@@ -14010,8 +14022,8 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
       ref: u,
       class: "relative font-sans"
     }, [
-      c("div", Qb, [
-        R.$slots.icon ? (h(), x("span", Jb, [
+      c("div", ey, [
+        R.$slots.icon ? (h(), x("span", ty, [
           we(R.$slots, "icon")
         ])) : E("", !0),
         e.label ? (h(), x("label", {
@@ -14042,7 +14054,7 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
         onClick: ie,
         onKeydown: fe
       }, [
-        c("span", ty, [
+        c("span", ny, [
           B.value ? (h(), x("span", {
             key: 0,
             class: K([B.value, "shrink-0"]),
@@ -14055,7 +14067,7 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
               M.value.leadingIconWrapperClass
             ])
           }, [
-            (h(), Y(nt(M.value.leadingIcon), {
+            (h(), Y(ot(M.value.leadingIcon), {
               class: K(["h-4 w-4", M.value.leadingIconClass])
             }, null, 8, ["class"]))
           ], 2)) : E("", !0),
@@ -14070,32 +14082,32 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
             class: K(L(yl)(M.value.badge.variant))
           }, T(M.value.badge.label), 3)) : E("", !0)
         ]),
-        V(L(pa), {
+        V(L(ga), {
           class: K(["h-5 w-5 shrink-0 text-gray-400 transition-transform dark:text-slate-500", y.value ? "rotate-180" : ""]),
           "aria-hidden": "true"
         }, null, 8, ["class"])
-      ], 42, ey),
+      ], 42, ay),
       e.errorText ? (h(), x("p", {
         key: 0,
         id: r,
         class: K(L(Jt)),
         role: "alert"
       }, T(e.errorText), 3)) : E("", !0),
-      (h(), Y(ga, { to: "body" }, [
-        it(c("div", {
+      (h(), Y(pa, { to: "body" }, [
+        lt(c("div", {
           ref_key: "panelRef",
           ref: f,
           style: Ie(_.value),
           class: "fixed z-[300] overflow-hidden rounded-xl border border-gray-300 bg-[color:var(--kiut-bg-secondary)] shadow-lg dark:border-[color:var(--kiut-border-light)]"
         }, [
-          e.searchable ? (h(), x("div", ay, [
-            c("div", ny, [
-              c("span", oy, [
+          e.searchable ? (h(), x("div", oy, [
+            c("div", sy, [
+              c("span", iy, [
                 V(L(Bs), { class: "h-4 w-4 text-[color:var(--kiut-text-muted)] dark:text-slate-500" })
               ]),
-              it(c("input", {
+              lt(c("input", {
                 ref_key: "searchInputRef",
-                ref: g,
+                ref: p,
                 "onUpdate:modelValue": ae[0] || (ae[0] = (Q) => v.value = Q),
                 type: "search",
                 class: K([L(vt), "min-h-0 py-2 pl-9 pr-3 text-sm"]),
@@ -14104,16 +14116,16 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
                 onClick: ae[1] || (ae[1] = Fe(() => {
                 }, ["stop"])),
                 onKeydown: Fe(q, ["stop"])
-              }, null, 42, sy), [
+              }, null, 42, ly), [
                 [sa, v.value]
               ])
             ])
           ])) : E("", !0),
-          e.listSectionLabel ? (h(), x("p", iy, T(e.listSectionLabel), 1)) : E("", !0),
+          e.listSectionLabel ? (h(), x("p", ry, T(e.listSectionLabel), 1)) : E("", !0),
           c("ul", {
             id: l,
             ref_key: "listRef",
-            ref: p,
+            ref: g,
             role: "listbox",
             tabindex: "-1",
             class: K(
@@ -14121,8 +14133,8 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
             ),
             onKeydown: Fe(ee, ["stop"])
           }, [
-            $.value.length === 0 ? (h(), x("li", ly, T(e.noResultsText), 1)) : E("", !0),
-            (h(!0), x(re, null, ge($.value, (Q, Ce) => (h(), x("li", {
+            $.value.length === 0 ? (h(), x("li", cy, T(e.noResultsText), 1)) : E("", !0),
+            (h(!0), x(re, null, pe($.value, (Q, Ce) => (h(), x("li", {
               key: P(Q),
               role: "option",
               "aria-selected": A(Q),
@@ -14135,7 +14147,7 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
                 class: K([Q.leadingClass, "shrink-0"]),
                 "aria-hidden": "true"
               }, null, 2)) : E("", !0),
-              e.showOptionCheck ? (h(), x("span", cy, [
+              e.showOptionCheck ? (h(), x("span", uy, [
                 A(Q) ? (h(), Y(L(mo), {
                   key: 0,
                   class: "h-4 w-4 text-white"
@@ -14148,16 +14160,16 @@ const Qb = { class: "flex flex-row gap-3 items-center" }, Jb = {
                   Q.leadingIconWrapperClass
                 ])
               }, [
-                (h(), Y(nt(Q.leadingIcon), {
+                (h(), Y(ot(Q.leadingIcon), {
                   class: K(["h-4 w-4", Q.leadingIconClass])
                 }, null, 8, ["class"]))
               ], 2)) : E("", !0),
-              c("span", dy, T(Q.label), 1),
+              c("span", hy, T(Q.label), 1),
               Q.badge ? (h(), x("span", {
                 key: 3,
                 class: K(L(yl)(Q.badge.variant))
               }, T(Q.badge.label), 3)) : E("", !0)
-            ], 42, ry))), 128))
+            ], 42, dy))), 128))
           ], 34)
         ], 4), [
           [Gt, y.value]
@@ -14172,66 +14184,66 @@ function Rs(e, a) {
     (n) => n !== null && typeof n == "object" && !Array.isArray(n)
   ) : [];
 }
-function ec(e, a) {
+function tc(e, a) {
   const { childrenKey: t, sortKey: n, sortDirection: o, compare: s } = a;
   return [...e].sort((i, l) => s(i, l, n, o)).map((i) => {
     const l = Rs(i, t);
     return l.length === 0 ? i : {
       ...i,
-      [t]: ec(l, a)
+      [t]: tc(l, a)
     };
   });
 }
-function tc(e, a, t = 0, n = null, o = 0) {
+function ac(e, a, t = 0, n = null, o = 0) {
   const { childrenKey: s, expandedKeys: i, resolveRowKey: l, maxDepth: r } = a, d = [];
   return e.forEach((u, m) => {
-    const f = l(u, o + m), p = Rs(u, s), g = p.length > 0, y = i.has(f);
+    const f = l(u, o + m), g = Rs(u, s), p = g.length > 0, y = i.has(f);
     d.push({
       row: u,
       key: f,
       depth: t,
-      hasChildren: g,
+      hasChildren: p,
       isExpanded: y,
       parentKey: n
-    }), g && y && (r === void 0 || t < r) && d.push(
-      ...tc(p, a, t + 1, f, 0)
+    }), p && y && (r === void 0 || t < r) && d.push(
+      ...ac(g, a, t + 1, f, 0)
     );
   }), d;
 }
-function ac(e, a, t = 0, n = 0) {
+function nc(e, a, t = 0, n = 0) {
   const { childrenKey: o, resolveRowKey: s, isRowSelectable: i } = a, l = [];
   return e.forEach((r, d) => {
-    const u = s(r, n + d), m = Rs(r, o), f = m.length > 0, p = {
+    const u = s(r, n + d), m = Rs(r, o), f = m.length > 0, g = {
       depth: t,
       isChild: t > 0,
       hasChildren: f
     };
-    (i?.(r, p) ?? !0) && l.push(u), m.length > 0 && l.push(
-      ...ac(m, a, t + 1, 0)
+    (i?.(r, g) ?? !0) && l.push(u), m.length > 0 && l.push(
+      ...nc(m, a, t + 1, 0)
     );
   }), l;
 }
-const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] shadow-sm dark:border-[color:var(--kiut-border-light)]" }, hy = { class: "container-table kiut-table-scroll w-full overflow-x-auto overflow-y-auto md:overflow-y-hidden" }, fy = { class: "table-header h-12" }, my = {
+const fy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] shadow-sm dark:border-[color:var(--kiut-border-light)]" }, my = { class: "container-table kiut-table-scroll w-full overflow-x-auto overflow-y-auto md:overflow-y-hidden" }, py = { class: "table-header h-12" }, gy = {
   key: 0,
   scope: "col",
   class: "kiut-table-head-cell w-14 px-4 py-3 text-center align-middle"
-}, gy = ["checked", "aria-label"], py = ["aria-sort", "onClick"], vy = {
+}, vy = ["checked", "aria-label"], by = ["aria-sort", "onClick"], yy = {
   class: "kiut-table-sort-icons inline-flex items-center",
   "aria-hidden": "true"
-}, by = {
-  key: 0,
-  class: "kiut-table-sort-arrow kiut-table-sort-arrow--active"
-}, yy = {
-  key: 1,
-  class: "kiut-table-sort-arrow kiut-table-sort-arrow--active"
 }, ky = {
   key: 0,
+  class: "kiut-table-sort-arrow kiut-table-sort-arrow--active"
+}, xy = {
+  key: 1,
+  class: "kiut-table-sort-arrow kiut-table-sort-arrow--active"
+}, _y = {
+  key: 0,
   class: "kiut-table-body-cell w-12 pl-4 pr-0 py-3 text-center align-middle"
-}, xy = ["checked", "aria-label", "onChange"], _y = ["aria-expanded", "aria-label", "onClick"], wy = ["aria-expanded", "aria-label", "onClick"], Cy = {
+}, wy = ["checked", "aria-label", "onChange"], Cy = ["aria-expanded", "aria-label", "onClick"], $y = ["aria-expanded", "aria-label", "onClick"], Sy = {
   key: 1,
   class: "inline-block w-4 shrink-0",
   "aria-hidden": "true"
-}, $y = { class: "min-w-0 flex-1" }, Sy = /* @__PURE__ */ le({
+}, My = { class: "min-w-0 flex-1" }, Ty = /* @__PURE__ */ le({
   name: "Table",
   __name: "Table",
   props: {
@@ -14276,13 +14288,13 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       maxDepth: t.maxDepth
     })), u = C(() => {
       const { sortKey: q, sortDirection: ee, sortCompare: R, rows: ae } = t;
-      return !q || !ee || !R ? ae : t.expandable ? ec(ae, {
+      return !q || !ee || !R ? ae : t.expandable ? tc(ae, {
         childrenKey: t.childrenKey,
         sortKey: q,
         sortDirection: ee,
         compare: R
       }) : [...ae].sort((Q, Ce) => R(Q, Ce, q, ee));
-    }), m = C(() => t.expandable ? tc(u.value, d.value) : u.value.map((q, ee) => ({
+    }), m = C(() => t.expandable ? ac(u.value, d.value) : u.value.map((q, ee) => ({
       row: q,
       key: y(q, ee),
       depth: 0,
@@ -14293,10 +14305,10 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
     function f(q) {
       return `cell-${q}`;
     }
-    function p(q) {
+    function g(q) {
       return q === "center" ? "text-center" : q === "right" ? "text-right" : "text-left";
     }
-    function g(q) {
+    function p(q) {
       return t.columns[t.columns.length - 1]?.key === q.key;
     }
     function y(q, ee) {
@@ -14357,7 +14369,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
     }
     const O = C(() => {
       const { isRowSelectable: q } = t;
-      return t.expandable ? ac(u.value, {
+      return t.expandable ? nc(u.value, {
         childrenKey: t.childrenKey,
         resolveRowKey: y,
         isRowSelectable: q
@@ -14387,7 +14399,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
     Ee(
       [F, H, () => t.selectable],
       async () => {
-        await Qe();
+        await Je();
         const q = o.value;
         q && (q.indeterminate = F.value && !H.value);
       },
@@ -14429,8 +14441,8 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
     function fe(q) {
       return oe(q) ? t.sortDirection === "asc" ? "ascending" : "descending" : "none";
     }
-    return (q, ee) => (h(), x("div", uy, [
-      c("div", hy, [
+    return (q, ee) => (h(), x("div", fy, [
+      c("div", my, [
         c("table", {
           class: K([
             "kiut-table w-full min-w-[640px] text-left text-sm",
@@ -14438,8 +14450,8 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
           ])
         }, [
           c("thead", null, [
-            c("tr", fy, [
-              e.selectable ? (h(), x("th", my, [
+            c("tr", py, [
+              e.selectable ? (h(), x("th", gy, [
                 c("input", {
                   ref_key: "selectAllRef",
                   ref: o,
@@ -14448,50 +14460,50 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                   checked: H.value,
                   "aria-label": e.ariaLabelSelectAll,
                   onChange: N
-                }, null, 40, gy)
+                }, null, 40, vy)
               ])) : E("", !0),
-              (h(!0), x(re, null, ge(e.columns, (R) => (h(), x("th", {
+              (h(!0), x(re, null, pe(e.columns, (R) => (h(), x("th", {
                 key: R.key,
                 scope: "col",
                 class: K([
                   "kiut-table-head-cell px-2 py-3 font-semibold tracking-tight text-[color:var(--kiut-text-table-header)]",
                   _(R.key) && e.selectable ? "pl-2" : "",
-                  p(R.align),
-                  g(R) ? "kiut-table-col--fill" : "",
+                  g(R.align),
+                  p(R) ? "kiut-table-col--fill" : "",
                   R.headerClass ?? ""
                 ])
               }, [
                 R.sortable ? (h(), x("button", {
                   key: 0,
                   type: "button",
-                  class: K(["kiut-table-sort-btn inline-flex items-center gap-1", p(R.align)]),
+                  class: K(["kiut-table-sort-btn inline-flex items-center gap-1", g(R.align)]),
                   "aria-sort": fe(R.key),
                   onClick: (ae) => ie(R.key)
                 }, [
                   c("span", null, T(R.label), 1),
-                  c("span", vy, [
+                  c("span", yy, [
                     oe(R.key) ? (h(), x(re, { key: 0 }, [
-                      e.sortDirection === "asc" ? (h(), x("span", by, "↑")) : e.sortDirection === "desc" ? (h(), x("span", yy, "↓")) : E("", !0)
+                      e.sortDirection === "asc" ? (h(), x("span", ky, "↑")) : e.sortDirection === "desc" ? (h(), x("span", xy, "↓")) : E("", !0)
                     ], 64)) : (h(), x(re, { key: 1 }, [
                       ee[0] || (ee[0] = c("span", { class: "kiut-table-sort-arrow kiut-table-sort-arrow--muted" }, "↑", -1)),
                       ee[1] || (ee[1] = c("span", { class: "kiut-table-sort-arrow kiut-table-sort-arrow--muted" }, "↓", -1))
                     ], 64))
                   ])
-                ], 10, py)) : (h(), x(re, { key: 1 }, [
+                ], 10, by)) : (h(), x(re, { key: 1 }, [
                   Pe(T(R.label), 1)
                 ], 64))
               ], 2))), 128))
             ])
           ]),
           c("tbody", null, [
-            (h(!0), x(re, null, ge(m.value, (R) => (h(), x("tr", {
+            (h(!0), x(re, null, pe(m.value, (R) => (h(), x("tr", {
               key: R.key,
               class: K([
                 "kiut-table-body-row border-b border-[#e5e7eb] last:border-b-0 bg-transparent transition-colors hover:[background-color:var(--kiut-bg-table-hover)] dark:border-[color:var(--kiut-border-light)] dark:bg-[#141419]",
                 R.depth > 0 ? "kiut-table-row--child dark:bg-[#1a1a22]" : ""
               ])
             }, [
-              e.selectable ? (h(), x("td", ky, [
+              e.selectable ? (h(), x("td", _y, [
                 D(R) ? (h(), x("input", {
                   key: 0,
                   type: "checkbox",
@@ -14499,7 +14511,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                   checked: j(R.key),
                   "aria-label": U(R.key),
                   onChange: (ae) => G(R.key)
-                }, null, 40, xy)) : B(R) ? (h(), x("button", {
+                }, null, 40, wy)) : B(R) ? (h(), x("button", {
                   key: 1,
                   type: "button",
                   class: "kiut-table-expand-btn shrink-0",
@@ -14507,19 +14519,19 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                   "aria-label": R.isExpanded ? e.ariaLabelCollapseRow : e.ariaLabelExpandRow,
                   onClick: Fe((ae) => $(R), ["stop"])
                 }, [
-                  V(L(pa), {
+                  V(L(ga), {
                     class: K(["icon_chevron h-5 w-5 text-[color:var(--kiut-text-muted)] transition-transform duration-200", { "-rotate-90": !R.isExpanded }]),
                     "aria-hidden": "true"
                   }, null, 8, ["class"])
-                ], 8, _y)) : E("", !0)
+                ], 8, Cy)) : E("", !0)
               ])) : E("", !0),
-              (h(!0), x(re, null, ge(e.columns, (ae) => (h(), x("td", {
+              (h(!0), x(re, null, pe(e.columns, (ae) => (h(), x("td", {
                 key: ae.key,
                 class: K([
                   "kiut-table-body-cell py-3 align-middle text-[color:var(--kiut-text-secondary)]",
                   _(ae.key) ? (e.selectable, "pl-2 pr-2") : "px-2",
-                  p(ae.align),
-                  g(ae) ? "kiut-table-col--fill" : "",
+                  g(ae.align),
+                  p(ae) ? "kiut-table-col--fill" : "",
                   ae.cellClass ?? ""
                 ])
               }, [
@@ -14543,13 +14555,13 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                       "aria-label": R.isExpanded ? e.ariaLabelCollapseRow : e.ariaLabelExpandRow,
                       onClick: Fe((Q) => $(R), ["stop"])
                     }, [
-                      V(L(pa), {
+                      V(L(ga), {
                         class: K(["icon_chevron h-5 w-5 text-[color:var(--kiut-text-muted)] transition-transform duration-200", { "-rotate-90": !R.isExpanded }]),
                         "aria-hidden": "true"
                       }, null, 8, ["class"])
-                    ], 8, wy)) : A(R) ? (h(), x("span", Cy)) : E("", !0)
+                    ], 8, $y)) : A(R) ? (h(), x("span", Sy)) : E("", !0)
                   ], !0),
-                  c("div", $y, [
+                  c("div", My, [
                     we(q.$slots, f(ae.key), ht({ ref_for: !0 }, b(R, ae)), () => [
                       Pe(T(v(k(R.row, ae.key))), 1)
                     ], !0)
@@ -14567,7 +14579,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       ])
     ]));
   }
-}), nc = /* @__PURE__ */ be(Sy, [["__scopeId", "data-v-5e83e8e1"]]), My = { class: "error-reasons-table-wrap table-section" }, Ty = { class: "metric-cell" }, Dy = { class: "metric-cell" }, Ko = 5, Ay = /* @__PURE__ */ le({
+}), oc = /* @__PURE__ */ be(Ty, [["__scopeId", "data-v-5e83e8e1"]]), Dy = { class: "error-reasons-table-wrap table-section" }, Ay = { class: "metric-cell" }, By = { class: "metric-cell" }, Ko = 5, Ly = /* @__PURE__ */ le({
   __name: "ErrorReasonsTable",
   props: {
     rows: {}
@@ -14603,8 +14615,8 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       }
     );
     const s = C(() => a.rows.length), i = C(() => s.value > Ko), l = C(() => Math.max(0, s.value - Ko)), r = C(() => n.value || !i.value ? a.rows : a.rows.slice(0, Ko)), d = (m) => m.toLocaleString(), u = (m) => `${m.toFixed(1)}%`;
-    return (m, f) => (h(), x("div", My, [
-      V(nc, {
+    return (m, f) => (h(), x("div", Dy, [
+      V(oc, {
         columns: t,
         rows: r.value,
         "row-key": "id",
@@ -14612,21 +14624,21 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
         "expand-column-key": "category_label",
         "fixed-layout": "",
         "expanded-keys": o.value,
-        "onUpdate:expandedKeys": f[0] || (f[0] = (p) => o.value = p)
+        "onUpdate:expandedKeys": f[0] || (f[0] = (g) => o.value = g)
       }, {
-        "cell-category_label": I(({ row: p, depth: g }) => [
+        "cell-category_label": I(({ row: g, depth: p }) => [
           c("span", {
             class: K([
               "category-cell",
-              g === 0 ? "category-cell--parent" : "category-cell--child"
+              p === 0 ? "category-cell--parent" : "category-cell--child"
             ])
-          }, T(p.category_label), 3)
+          }, T(g.category_label), 3)
         ]),
-        "cell-error_count": I(({ row: p }) => [
-          c("span", Ty, T(d(Number(p.error_count))), 1)
+        "cell-error_count": I(({ row: g }) => [
+          c("span", Ay, T(d(Number(g.error_count))), 1)
         ]),
-        "cell-percentage": I(({ row: p }) => [
-          c("span", Dy, T(u(Number(p.percentage))), 1)
+        "cell-percentage": I(({ row: g }) => [
+          c("span", By, T(u(Number(g.percentage))), 1)
         ]),
         _: 1
       }, 8, ["rows", "expanded-keys"]),
@@ -14634,7 +14646,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
         key: 0,
         type: "button",
         class: "view-more-btn",
-        onClick: f[1] || (f[1] = (p) => n.value = !n.value)
+        onClick: f[1] || (f[1] = (g) => n.value = !n.value)
       }, [
         Pe(T(n.value ? "View less" : `View more (${l.value} rows)`) + " ", 1),
         (h(), x("svg", {
@@ -14654,22 +14666,22 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       ])) : E("", !0)
     ]));
   }
-}), kl = /* @__PURE__ */ be(Ay, [["__scopeId", "data-v-131a2f3e"]]), By = { class: "stage-select flex items-center justify-end gap-3" }, Ly = { class: "w-44" }, Ry = { class: "card-body" }, Iy = {
+}), kl = /* @__PURE__ */ be(Ly, [["__scopeId", "data-v-131a2f3e"]]), Ry = { class: "stage-select flex items-center justify-end gap-3" }, Iy = { class: "w-44" }, Ey = { class: "card-body" }, Py = {
   key: 0,
   class: "error-reasons-content"
-}, Ey = { class: "total-summary" }, Py = { class: "total-summary__value" }, Fy = { class: "total-summary__value" }, Oy = { class: "total-summary__value" }, Vy = { class: "section-title" }, Ny = {
+}, Fy = { class: "total-summary" }, Oy = { class: "total-summary__value" }, Vy = { class: "total-summary__value" }, Ny = { class: "total-summary__value" }, zy = { class: "section-title" }, jy = {
   key: 0,
   class: "section-subtitle"
-}, zy = {
+}, Hy = {
   key: 2,
   class: "section-empty"
-}, jy = {
+}, Wy = {
   key: 1,
   class: "table-section"
-}, Hy = {
+}, Ky = {
   key: 1,
   class: "empty-state"
-}, Wy = { class: "empty-state-content" }, Ky = { class: "empty-icon-wrapper" }, Uy = /* @__PURE__ */ le({
+}, Uy = { class: "empty-state-content" }, Yy = { class: "empty-icon-wrapper" }, qy = /* @__PURE__ */ le({
   __name: "CheckinErrorReasons",
   props: {
     initiallyOpen: { type: Boolean, default: !1 },
@@ -14696,7 +14708,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       () => r.value?.total_unrecovered ?? 0
     ), f = C(
       () => r.value?.total_bp_not_issued ?? 0
-    ), p = (v, _) => ({
+    ), g = (v, _) => ({
       id: `${_}-${v.category_key}`,
       category_label: v.category_label,
       error_count: v.error_count,
@@ -14708,7 +14720,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
         percentage: w.percentage_of_total,
         children: []
       }))
-    }), g = C(() => (r.value?.categories ?? []).map((_) => p(_, "retrieve"))), y = C(() => {
+    }), p = C(() => (r.value?.categories ?? []).map((_) => g(_, "retrieve"))), y = C(() => {
       const v = r.value?.categories ?? [], _ = v.filter(
         (b) => b.outcome_group === "unrecovered"
       ), w = v.filter(
@@ -14720,7 +14732,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
           title: "Error: On Check In Process",
           subtitle: "Reservations that failed before PSS close (unrecovered)",
           rows: _.map(
-            (b) => p(b, "unrecovered")
+            (b) => g(b, "unrecovered")
           )
         },
         {
@@ -14728,7 +14740,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
           title: "Error: BP Not Issued",
           subtitle: "Closed reservations where boarding pass was not issued",
           rows: w.map(
-            (b) => p(b, "bp-not-issued")
+            (b) => g(b, "bp-not-issued")
           )
         }
       ];
@@ -14742,8 +14754,8 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       loading: e.loading
     }, {
       headerAside: I(() => [
-        c("div", By, [
-          c("div", Ly, [
+        c("div", Ry, [
+          c("div", Iy, [
             V($t, {
               "model-value": e.stage,
               options: s,
@@ -14761,39 +14773,39 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
         ])
       ]),
       default: I(() => [
-        c("div", Ry, [
-          k.value ? (h(), x("div", Iy, [
-            c("p", Ey, [
+        c("div", Ey, [
+          k.value ? (h(), x("div", Py, [
+            c("p", Fy, [
               _[4] || (_[4] = Pe(" Total errors: ", -1)),
-              c("span", Py, T(i(u.value)), 1),
+              c("span", Oy, T(i(u.value)), 1),
               d.value ? (h(), x(re, { key: 0 }, [
                 _[0] || (_[0] = c("span", { class: "total-summary__divider" }, "·", -1)),
                 _[1] || (_[1] = Pe(" Unrecovered: ", -1)),
-                c("span", Fy, T(i(m.value)), 1),
+                c("span", Vy, T(i(m.value)), 1),
                 _[2] || (_[2] = c("span", { class: "total-summary__divider" }, "·", -1)),
                 _[3] || (_[3] = Pe(" BP not issued: ", -1)),
-                c("span", Oy, T(i(f.value)), 1)
+                c("span", Ny, T(i(f.value)), 1)
               ], 64)) : E("", !0)
             ]),
-            d.value ? (h(!0), x(re, { key: 0 }, ge(y.value, (w) => (h(), x("section", {
+            d.value ? (h(!0), x(re, { key: 0 }, pe(y.value, (w) => (h(), x("section", {
               key: w.key,
               class: "table-section error-reasons-section"
             }, [
-              c("h4", Vy, T(w.title), 1),
-              w.subtitle ? (h(), x("p", Ny, T(w.subtitle), 1)) : E("", !0),
+              c("h4", zy, T(w.title), 1),
+              w.subtitle ? (h(), x("p", jy, T(w.subtitle), 1)) : E("", !0),
               w.rows.length > 0 ? (h(), Y(kl, {
                 key: 1,
                 rows: w.rows
-              }, null, 8, ["rows"])) : (h(), x("p", zy, "No errors in this cohort."))
-            ]))), 128)) : (h(), x("section", jy, [
-              g.value.length > 0 ? (h(), Y(kl, {
+              }, null, 8, ["rows"])) : (h(), x("p", Hy, "No errors in this cohort."))
+            ]))), 128)) : (h(), x("section", Wy, [
+              p.value.length > 0 ? (h(), Y(kl, {
                 key: 0,
-                rows: g.value
+                rows: p.value
               }, null, 8, ["rows"])) : E("", !0)
             ]))
-          ])) : (h(), x("div", Hy, [
-            c("div", Wy, [
-              c("div", Ky, [
+          ])) : (h(), x("div", Ky, [
+            c("div", Uy, [
+              c("div", Yy, [
                 V(L(Ur), { class: "empty-icon" })
               ]),
               _[5] || (_[5] = c("p", { class: "empty-title" }, "No error reasons for this stage", -1)),
@@ -14805,44 +14817,44 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       _: 1
     }, 8, ["collapsible", "default-open", "loading"]));
   }
-}), oc = /* @__PURE__ */ be(Uy, [["__scopeId", "data-v-fe7c0de9"]]), Yy = {
+}), sc = /* @__PURE__ */ be(qy, [["__scopeId", "data-v-fe7c0de9"]]), Gy = {
   key: "title-skeleton",
   class: "header-title-group",
   "aria-hidden": "true"
-}, qy = {
-  key: 0,
-  class: "ut-skeleton-blink skeleton-header-label"
-}, Gy = {
-  key: "title-content",
-  class: "header-title-group"
 }, Xy = {
   key: 0,
+  class: "ut-skeleton-blink skeleton-header-label"
+}, Zy = {
+  key: "title-content",
+  class: "header-title-group"
+}, Qy = {
+  key: 0,
   class: "metric-label metric-label--header"
-}, Zy = { class: "metric-label-text" }, Qy = {
+}, Jy = { class: "metric-label-text" }, e1 = {
   key: "aside-skeleton",
   class: "ut-skeleton-blink skeleton-badge",
   "aria-hidden": "true"
-}, Jy = { key: "aside-content" }, e1 = {
+}, t1 = { key: "aside-content" }, a1 = {
   key: "body-skeleton",
   class: "skeleton-body",
   "aria-busy": "true",
   "aria-label": "Loading metric"
-}, t1 = {
+}, n1 = {
   key: 0,
   class: "ut-skeleton-blink skeleton-label"
-}, a1 = {
+}, o1 = {
   key: "body-content",
   class: "highlight-inner"
-}, n1 = { class: "card_body_container" }, o1 = { class: "card-body" }, s1 = { class: "metric-row" }, i1 = {
+}, s1 = { class: "card_body_container" }, i1 = { class: "card-body" }, l1 = { class: "metric-row" }, r1 = {
   key: 0,
   class: "metric-prefix"
-}, l1 = {
+}, c1 = {
   key: 0,
   class: "metric-label-row"
-}, r1 = { class: "metric-label metric-label--row" }, c1 = { class: "metric-info" }, d1 = { class: "metric-label-text" }, u1 = ["aria-expanded", "aria-label"], h1 = {
+}, d1 = { class: "metric-label metric-label--row" }, u1 = { class: "metric-info" }, h1 = { class: "metric-label-text" }, f1 = ["aria-expanded", "aria-label"], m1 = {
   key: 1,
   class: "metric-details"
-}, f1 = { class: "metric-details__label" }, m1 = { class: "metric-details__value" }, g1 = ["disabled", "aria-label"], p1 = "kiut-chart-refresh", v1 = /* @__PURE__ */ le({
+}, p1 = { class: "metric-details__label" }, g1 = { class: "metric-details__value" }, v1 = ["disabled", "aria-label"], b1 = "kiut-chart-refresh", y1 = /* @__PURE__ */ le({
   __name: "CardMetric",
   props: {
     label: {},
@@ -14864,7 +14876,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
   },
   emits: ["refresh"],
   setup(e, { expose: a, emit: t }) {
-    Fc((b) => ({
+    Oc((b) => ({
       effe33d6: b.iconColor || "var(--kiut-primary-hover)",
       v5ac2dea6: b.iconColor || "var(--kiut-primary)"
     }));
@@ -14874,7 +14886,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       o("refresh");
       const $ = b.currentTarget;
       $ instanceof HTMLElement && $.dispatchEvent(
-        new CustomEvent(p1, { bubbles: !0, composed: !0 })
+        new CustomEvent(b1, { bubbles: !0, composed: !0 })
       );
     }
     const i = Rn(), l = X(n.detailsDefaultOpen), { isDark: r } = Be(Te(n, "theme")), d = C(() => (n.details?.length ?? 0) > 0), u = C(() => !!i.details), m = C(() => d.value || u.value);
@@ -14887,7 +14899,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
     function f() {
       l.value = !l.value;
     }
-    const p = C(() => n.labelPosition === "header"), g = C(() => n.tooltip?.trim() || ""), y = C(
+    const g = C(() => n.labelPosition === "header"), p = C(() => n.tooltip?.trim() || ""), y = C(
       () => n.tooltipTitle?.trim() || n.label
     ), k = C(
       () => n.previousValue !== null && n.previousValue !== void 0
@@ -14908,7 +14920,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
         "w-full",
         {
           "card-metric--dark": L(r),
-          "card-metric--label-header": p.value,
+          "card-metric--label-header": g.value,
           "card-metric--with-details": m.value
         }
       ]),
@@ -14920,10 +14932,10 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
           mode: "out-in"
         }, {
           default: I(() => [
-            e.loading ? (h(), x("div", Yy, [
+            e.loading ? (h(), x("div", Gy, [
               $[0] || ($[0] = c("div", { class: "ut-skeleton-blink skeleton-icon" }, null, -1)),
-              p.value ? (h(), x("div", qy)) : E("", !0)
-            ])) : (h(), x("div", Gy, [
+              g.value ? (h(), x("div", Xy)) : E("", !0)
+            ])) : (h(), x("div", Zy, [
               c("div", {
                 class: "icon-wrapper",
                 style: Ie(e.iconColor ? { "--card-metric-icon": e.iconColor } : void 0),
@@ -14931,12 +14943,12 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
               }, [
                 we(b.$slots, "icon", {}, void 0, !0)
               ], 4),
-              p.value ? (h(), x("span", Xy, [
-                c("span", Zy, T(e.label), 1),
-                g.value ? (h(), Y(ds, {
+              g.value ? (h(), x("span", Qy, [
+                c("span", Jy, T(e.label), 1),
+                p.value ? (h(), Y(ds, {
                   key: 0,
                   title: y.value,
-                  text: g.value,
+                  text: p.value,
                   dark: L(r)
                 }, null, 8, ["title", "text", "dark"])) : E("", !0)
               ])) : E("", !0)
@@ -14951,7 +14963,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
           mode: "out-in"
         }, {
           default: I(() => [
-            e.loading ? (h(), x("div", Qy)) : (h(), x("div", Jy, [
+            e.loading ? (h(), x("div", e1)) : (h(), x("div", t1, [
               we(b.$slots, "headerAside", {}, () => [
                 k.value ? (h(), x("div", {
                   key: 0,
@@ -14969,15 +14981,15 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
           mode: "out-in"
         }, {
           default: I(() => [
-            e.loading ? (h(), x("div", e1, [
+            e.loading ? (h(), x("div", a1, [
               $[1] || ($[1] = c("div", { class: "ut-skeleton-blink skeleton-value" }, null, -1)),
-              p.value ? E("", !0) : (h(), x("div", t1))
-            ])) : (h(), x("div", a1, [
-              c("div", n1, [
-                c("div", o1, [
+              g.value ? E("", !0) : (h(), x("div", n1))
+            ])) : (h(), x("div", o1, [
+              c("div", s1, [
+                c("div", i1, [
                   we(b.$slots, "value", {}, () => [
-                    c("div", s1, [
-                      e.prefix ? (h(), x("span", i1, T(e.prefix), 1)) : E("", !0),
+                    c("div", l1, [
+                      e.prefix ? (h(), x("span", r1, T(e.prefix), 1)) : E("", !0),
                       c("span", {
                         class: K([
                           "metric-value",
@@ -14986,14 +14998,14 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                       }, T(e.value), 3)
                     ])
                   ], !0),
-                  p.value ? E("", !0) : (h(), x("div", l1, [
-                    c("div", r1, [
-                      c("div", c1, [
-                        c("span", d1, T(e.label), 1),
-                        g.value ? (h(), Y(ds, {
+                  g.value ? E("", !0) : (h(), x("div", c1, [
+                    c("div", d1, [
+                      c("div", u1, [
+                        c("span", h1, T(e.label), 1),
+                        p.value ? (h(), Y(ds, {
                           key: 0,
                           title: y.value,
-                          text: g.value,
+                          text: p.value,
                           dark: L(r)
                         }, null, 8, ["title", "text", "dark"])) : E("", !0)
                       ]),
@@ -15019,17 +15031,17 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                             d: "M19 9l-7 7-7-7"
                           })
                         ], -1)
-                      ])], 10, u1)) : E("", !0)
+                      ])], 10, f1)) : E("", !0)
                     ])
                   ])),
-                  m.value && l.value ? (h(), x("div", h1, [
+                  m.value && l.value ? (h(), x("div", m1, [
                     we(b.$slots, "details", {}, () => [
-                      (h(!0), x(re, null, ge(e.details, (S, M) => (h(), x("div", {
+                      (h(!0), x(re, null, pe(e.details, (S, M) => (h(), x("div", {
                         key: `${S.label}-${M}`,
                         class: "metric-details__row"
                       }, [
-                        c("span", f1, T(S.label), 1),
-                        c("span", m1, T(S.value), 1)
+                        c("span", p1, T(S.label), 1),
+                        c("span", g1, T(S.value), 1)
                       ]))), 128))
                     ], !0)
                   ])) : E("", !0)
@@ -15044,7 +15056,7 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
                   onClick: s
                 }, [
                   V(L(As), { class: "cmc-refresh__icon" })
-                ], 8, g1)) : E("", !0)
+                ], 8, v1)) : E("", !0)
               ])
             ]))
           ]),
@@ -15054,29 +15066,29 @@ const uy = { class: "kiut-table-wrap overflow-hidden rounded-xl border border-[#
       _: 3
     }, 8, ["class"]));
   }
-}), Ve = /* @__PURE__ */ be(v1, [["__scopeId", "data-v-853ea477"]]);
-function b1(e, a) {
+}), Ve = /* @__PURE__ */ be(y1, [["__scopeId", "data-v-853ea477"]]);
+function k1(e, a) {
   return a == null ? null : a === 0 ? e > 0 ? 100 : 0 : (e - a) / a * 100;
 }
-function y1(e) {
+function x1(e) {
   const a = e.toFixed(1);
   return e > 0 ? `+${a}%` : `${a}%`;
 }
-function k1(e, a = !1) {
+function _1(e, a = !1) {
   const t = a ? -e : e;
   return t > 0 ? "change-badge--up" : t < 0 ? "change-badge--down" : "change-badge--neutral";
 }
 function Ea(e, a, t = !1) {
-  const n = b1(e, a);
+  const n = k1(e, a);
   return n === null ? null : {
-    label: y1(n),
-    class: k1(n, t)
+    label: x1(n),
+    class: _1(n, t)
   };
 }
 function Pa(e) {
   return `${Number(e || 0).toFixed(1)}%`;
 }
-const x1 = {
+const w1 = {
   initiated: "Check-in Initiated",
   success: "% Check-in Success",
   errors: "% Errors",
@@ -15084,19 +15096,19 @@ const x1 = {
   abandon: "% Abandon",
   avgCompletionTime: "Avg completion time",
   avgInteractionsToComplete: "Interactions to complete"
-}, _1 = { class: "grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7" }, w1 = { class: "kpi-value-with-count" }, C1 = { class: "kpi-value-with-count__main" }, $1 = {
+}, C1 = { class: "grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7" }, $1 = { class: "kpi-value-with-count" }, S1 = { class: "kpi-value-with-count__main" }, M1 = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, S1 = { class: "kpi-value-with-count" }, M1 = { class: "kpi-value-with-count__main" }, T1 = {
+}, T1 = { class: "kpi-value-with-count" }, D1 = { class: "kpi-value-with-count__main" }, A1 = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, D1 = { class: "kpi-value-with-count" }, A1 = { class: "kpi-value-with-count__main" }, B1 = {
+}, B1 = { class: "kpi-value-with-count" }, L1 = { class: "kpi-value-with-count__main" }, R1 = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, L1 = { class: "kpi-value-with-count" }, R1 = { class: "kpi-value-with-count__main" }, I1 = {
+}, I1 = { class: "kpi-value-with-count" }, E1 = { class: "kpi-value-with-count__main" }, P1 = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, E1 = /* @__PURE__ */ le({
+}, F1 = /* @__PURE__ */ le({
   __name: "CheckinKPI",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -15126,11 +15138,11 @@ const x1 = {
   },
   setup(e, { expose: a }) {
     const t = e, { isDark: n } = Be(Te(t, "theme")), o = C(() => ({
-      ...x1,
+      ...w1,
       ...t.labels
     }));
     function s($) {
-      return pe($);
+      return ge($);
     }
     function i($) {
       return $ ? `(${s($)})` : null;
@@ -15139,9 +15151,9 @@ const x1 = {
       () => Ea(t.errorRatePct, t.previousErrorRatePct, !0)
     ), f = C(
       () => Pa(t.notEligibleRatePct)
-    ), p = C(
-      () => i(t.notEligibleCount)
     ), g = C(
+      () => i(t.notEligibleCount)
+    ), p = C(
       () => Ea(
         t.notEligibleRatePct,
         t.previousNotEligibleRatePct,
@@ -15162,7 +15174,7 @@ const x1 = {
       class: K(["checkin-kpi w-full", { "checkin-kpi--dark": L(n) }]),
       "data-testid": "checkin-kpi"
     }, [
-      c("div", _1, [
+      c("div", C1, [
         V(Ve, {
           label: o.value.initiated,
           "label-position": "header",
@@ -15192,9 +15204,9 @@ const x1 = {
             V(L(Kr), { class: "w-2 h-2" })
           ]),
           value: I(() => [
-            c("div", w1, [
-              c("span", C1, T(l.value), 1),
-              r.value ? (h(), x("span", $1, T(r.value), 1)) : E("", !0)
+            c("div", $1, [
+              c("span", S1, T(l.value), 1),
+              r.value ? (h(), x("span", M1, T(r.value), 1)) : E("", !0)
             ])
           ]),
           _: 1
@@ -15213,9 +15225,9 @@ const x1 = {
             V(L(qr), { class: "w-1 h-1" })
           ]),
           value: I(() => [
-            c("div", S1, [
-              c("span", M1, T(d.value), 1),
-              u.value ? (h(), x("span", T1, T(u.value), 1)) : E("", !0)
+            c("div", T1, [
+              c("span", D1, T(d.value), 1),
+              u.value ? (h(), x("span", A1, T(u.value), 1)) : E("", !0)
             ])
           ]),
           _: 2
@@ -15242,22 +15254,22 @@ const x1 = {
           "data-testid": "checkin-kpi-not-eligible"
         }, Rt({
           icon: I(() => [
-            V(L(j0), { class: "w-1 h-1" })
+            V(L(H0), { class: "w-1 h-1" })
           ]),
           value: I(() => [
-            c("div", D1, [
-              c("span", A1, T(f.value), 1),
-              p.value ? (h(), x("span", B1, T(p.value), 1)) : E("", !0)
+            c("div", B1, [
+              c("span", L1, T(f.value), 1),
+              g.value ? (h(), x("span", R1, T(g.value), 1)) : E("", !0)
             ])
           ]),
           _: 2
         }, [
-          g.value ? {
+          p.value ? {
             name: "headerAside",
             fn: I(() => [
               c("div", {
-                class: K(["percent-trend-badge", g.value.class])
-              }, T(g.value.label), 3)
+                class: K(["percent-trend-badge", p.value.class])
+              }, T(p.value.label), 3)
             ]),
             key: "0"
           } : void 0
@@ -15276,9 +15288,9 @@ const x1 = {
             V(L(Hr), { class: "w-1 h-1" })
           ]),
           value: I(() => [
-            c("div", L1, [
-              c("span", R1, T(y.value), 1),
-              k.value ? (h(), x("span", I1, T(k.value), 1)) : E("", !0)
+            c("div", I1, [
+              c("span", E1, T(y.value), 1),
+              k.value ? (h(), x("span", P1, T(k.value), 1)) : E("", !0)
             ])
           ]),
           _: 2
@@ -15336,13 +15348,13 @@ const x1 = {
       ])
     ], 2));
   }
-}), sc = /* @__PURE__ */ be(E1, [["__scopeId", "data-v-a2ef62f5"]]), P1 = { class: "card-body" }, F1 = {
+}), ic = /* @__PURE__ */ be(F1, [["__scopeId", "data-v-a2ef62f5"]]), O1 = { class: "card-body" }, V1 = {
   key: 0,
   class: "checkin-segments-daily-section"
-}, O1 = { class: "w-full min-w-0" }, V1 = { class: "segment-plain" }, N1 = { class: "segment-plain" }, z1 = { class: "segment-plain" }, j1 = { class: "percentage-value" }, H1 = { class: "percentage-value" }, W1 = { class: "percentage-value success" }, K1 = {
+}, N1 = { class: "w-full min-w-0" }, z1 = { class: "segment-plain" }, j1 = { class: "segment-plain" }, H1 = { class: "segment-plain" }, W1 = { class: "percentage-value" }, K1 = { class: "percentage-value" }, U1 = { class: "percentage-value success" }, Y1 = {
   key: 1,
   class: "empty-state"
-}, U1 = /* @__PURE__ */ le({
+}, q1 = /* @__PURE__ */ le({
   __name: "checkinSegments",
   props: {
     data: { default: () => [] },
@@ -15367,8 +15379,8 @@ const x1 = {
       { key: "closed", label: "Check-in Closed (%)", align: "center" },
       { key: "completed", label: "BP Issued (%)", align: "center" }
     ], r = C(
-      () => n.data.map((f, p) => ({
-        id: `segment-${p}-${f.departure_airport}-${f.arrival_airport}-${f.segment_init_count}-${f.segment_started_count}`,
+      () => n.data.map((f, g) => ({
+        id: `segment-${g}-${f.departure_airport}-${f.arrival_airport}-${f.segment_init_count}-${f.segment_started_count}`,
         departure_airport: f.departure_airport,
         conexion_airport: f.conexion_airport,
         arrival_airport: f.arrival_airport,
@@ -15377,11 +15389,11 @@ const x1 = {
         segment_completed_count: f.segment_completed_count,
         segment_closed_count: f.segment_closed_count
       }))
-    ), d = (f, p) => !p || p === 0 || !f ? "0%" : `${Math.round(f / p * 100)}%`, u = (f) => !f || f === "None" ? "-" : String(f).trim().replace(/_[0-9]+$/i, ""), m = (f) => {
-      const p = u(f?.departure_airport), g = u(f?.arrival_airport);
-      return p === "-" || g === "-" ? !1 : p === g;
+    ), d = (f, g) => !g || g === 0 || !f ? "0%" : `${Math.round(f / g * 100)}%`, u = (f) => !f || f === "None" ? "-" : String(f).trim().replace(/_[0-9]+$/i, ""), m = (f) => {
+      const g = u(f?.departure_airport), p = u(f?.arrival_airport);
+      return g === "-" || p === "-" ? !1 : g === p;
     };
-    return a({ isDark: i }), (f, p) => (h(), Y(Ae, {
+    return a({ isDark: i }), (f, g) => (h(), Y(Ae, {
       class: "checkin-segments-root h-full min-h-0",
       title: "Checkin Segments",
       subtitle: "Breakdown by flight segment with connection when applicable",
@@ -15398,56 +15410,56 @@ const x1 = {
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", P1, [
-          n.data.length > 0 ? (h(), x("section", F1, [
-            c("div", O1, [
+        c("div", O1, [
+          n.data.length > 0 ? (h(), x("section", V1, [
+            c("div", N1, [
               V(Nt, {
                 columns: l,
                 rows: r.value,
                 "max-visible-rows": 3,
                 "row-key": "id"
               }, {
-                "cell-departure": I(({ row: g }) => [
-                  c("span", V1, T(u(g.departure_airport)), 1)
+                "cell-departure": I(({ row: p }) => [
+                  c("span", z1, T(u(p.departure_airport)), 1)
                 ]),
-                "cell-connection": I(({ row: g }) => [
+                "cell-connection": I(({ row: p }) => [
                   c("span", {
                     class: K(["segment-plain", {
-                      "segment-plain--muted": u(g.conexion_airport) === "-"
+                      "segment-plain--muted": u(p.conexion_airport) === "-"
                     }])
-                  }, T(u(g.conexion_airport)), 3)
+                  }, T(u(p.conexion_airport)), 3)
                 ]),
-                "cell-arrival": I(({ row: g }) => [
-                  c("span", N1, T(u(g.arrival_airport)), 1)
+                "cell-arrival": I(({ row: p }) => [
+                  c("span", j1, T(u(p.arrival_airport)), 1)
                 ]),
-                "cell-trip": I(({ row: g }) => [
-                  c("span", z1, T(m(g) ? "Roundtrip" : "One way"), 1)
+                "cell-trip": I(({ row: p }) => [
+                  c("span", H1, T(m(p) ? "Roundtrip" : "One way"), 1)
                 ]),
-                "cell-init": I(({ row: g }) => [
-                  Pe(T(L(pe)(g.segment_init_count)), 1)
+                "cell-init": I(({ row: p }) => [
+                  Pe(T(L(ge)(p.segment_init_count)), 1)
                 ]),
-                "cell-started": I(({ row: g }) => [
-                  c("span", j1, T(d(
-                    g.segment_started_count,
-                    g.segment_init_count
-                  )), 1)
-                ]),
-                "cell-closed": I(({ row: g }) => [
-                  c("span", H1, T(d(
-                    g.segment_closed_count,
-                    g.segment_init_count
-                  )), 1)
-                ]),
-                "cell-completed": I(({ row: g }) => [
+                "cell-started": I(({ row: p }) => [
                   c("span", W1, T(d(
-                    g.segment_completed_count,
-                    g.segment_init_count
+                    p.segment_started_count,
+                    p.segment_init_count
+                  )), 1)
+                ]),
+                "cell-closed": I(({ row: p }) => [
+                  c("span", K1, T(d(
+                    p.segment_closed_count,
+                    p.segment_init_count
+                  )), 1)
+                ]),
+                "cell-completed": I(({ row: p }) => [
+                  c("span", U1, T(d(
+                    p.segment_completed_count,
+                    p.segment_init_count
                   )), 1)
                 ]),
                 _: 1
               }, 8, ["rows"])
             ])
-          ])) : (h(), x("section", K1, [...p[0] || (p[0] = [
+          ])) : (h(), x("section", Y1, [...g[0] || (g[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -15473,11 +15485,11 @@ const x1 = {
       _: 1
     }, 8, ["collapsible", "default-open", "loading"]));
   }
-}), ic = /* @__PURE__ */ be(U1, [["__scopeId", "data-v-9a9d7a34"]]);
+}), lc = /* @__PURE__ */ be(q1, [["__scopeId", "data-v-9a9d7a34"]]);
 function Jn(e, a) {
   return a ? e / a * 100 : 0;
 }
-function Y1(e) {
+function G1(e) {
   return e == null || Number.isNaN(Number(e)) ? null : Number(e).toFixed(1);
 }
 function xl(e, a) {
@@ -15495,10 +15507,10 @@ function xl(e, a) {
     avgCompletionTimeSeconds: e?.avg_checkin_completion_time_seconds ?? null,
     avgCompletionTimeFormatted: e?.avg_checkin_completion_time_formatted ?? null,
     avgInteractionsToComplete: n,
-    avgInteractionsToCompleteFormatted: Y1(n)
+    avgInteractionsToCompleteFormatted: G1(n)
   };
 }
-function q1(e, a) {
+function X1(e, a) {
   return a ? {
     ...e,
     previousCheckinInitiated: a.checkinInitiated ?? null,
@@ -15519,13 +15531,13 @@ function q1(e, a) {
     previousAvgInteractionsToComplete: null
   };
 }
-const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, X1 = {
+const Z1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Q1 = {
   key: 0,
   class: "flex w-full shrink-0 flex-col"
-}, Z1 = { class: "chart-line-area flex h-[280px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, Q1 = {
+}, J1 = { class: "chart-line-area flex h-[280px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, ek = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, J1 = { class: "max-w-[360px] px-4 text-center" }, ek = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, tk = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, lc = /* @__PURE__ */ le({
+}, tk = { class: "max-w-[360px] px-4 text-center" }, ak = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, nk = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, rc = /* @__PURE__ */ le({
   __name: "CheckinVolume",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -15554,7 +15566,7 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       return v && _ && w ? Ne([v, _ - 1, w]).format("MMM D") : Ne(k).format("MMM D");
     }
     function s(k, v) {
-      return jb(k, v);
+      return Wb(k, v);
     }
     const i = e, l = t, r = (k) => {
       l("export", k);
@@ -15565,7 +15577,7 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
         collapsible: !1,
         loading: i.loading
       }
-    ), f = C(() => i.checkinData?.record_locator_by_day?.length ? s(i.checkinData, i.failedData) : i.data?.by_day ?? []), p = C(() => {
+    ), f = C(() => i.checkinData?.record_locator_by_day?.length ? s(i.checkinData, i.failedData) : i.data?.by_day ?? []), g = C(() => {
       const k = f.value;
       return {
         labels: k.map((v) => o(v.date)),
@@ -15576,36 +15588,36 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
           tension: 0.4
         }))
       };
-    }), g = C(
+    }), p = C(
       () => f.value.map((k) => k.initiated || 0)
     ), y = C(() => ({
       plugins: {
         tooltip: {
           callbacks: {
             label: (k) => {
-              const v = k.dataset.label || "", _ = k.parsed.y ?? 0, w = g.value[k.dataIndex] ?? 0;
+              const v = k.dataset.label || "", _ = k.parsed.y ?? 0, w = p.value[k.dataIndex] ?? 0;
               return `${v}: ${$e(_, w)}`;
             }
           }
         }
       }
     }));
-    return a({ isDark: u }), (k, v) => (h(), Y(nt(e.embedded ? "div" : Ae), ht({
+    return a({ isDark: u }), (k, v) => (h(), Y(ot(e.embedded ? "div" : Ae), ht({
       class: e.embedded ? "w-full min-h-0" : "w-full min-h-0 self-start"
     }, m.value), Rt({
       default: I(() => [
-        c("div", G1, [
-          p.value.labels.length ? (h(), x("section", X1, [
-            c("div", Z1, [
+        c("div", Z1, [
+          g.value.labels.length ? (h(), x("section", Q1, [
+            c("div", J1, [
               V(mt, {
-                data: p.value,
+                data: g.value,
                 options: y.value,
                 theme: d.value,
                 "area-gradient": ""
               }, null, 8, ["data", "options", "theme"])
             ])
-          ])) : (h(), x("section", Q1, [
-            c("div", J1, [
+          ])) : (h(), x("section", ek, [
+            c("div", tk, [
               v[0] || (v[0] = c("div", { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(59,130,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(59,130,246,0.15))]" }, [
                 c("svg", {
                   class: "h-10 w-10 text-[var(--kiut-primary,#3b82f6)]",
@@ -15622,8 +15634,8 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
                   })
                 ])
               ], -1)),
-              c("p", ek, T(i.emptyTitle), 1),
-              c("p", tk, T(i.emptyDescription), 1)
+              c("p", ak, T(i.emptyTitle), 1),
+              c("p", nk, T(i.emptyDescription), 1)
             ])
           ]))
         ])
@@ -15644,13 +15656,13 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       }
     ]), 1040, ["class"]));
   }
-}), ak = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, nk = {
+}), ok = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, sk = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4"
-}, ok = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, sk = {
+}, ik = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, lk = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, ik = { class: "max-w-[360px] px-4 text-center" }, lk = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, rk = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, ck = /* @__PURE__ */ le({
+}, rk = { class: "max-w-[360px] px-4 text-center" }, ck = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, dk = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, uk = /* @__PURE__ */ le({
   __name: "CheckinInteractions",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -15678,9 +15690,9 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     ), u = X({
       labels: [],
       datasets: []
-    }), m = X([]), f = (k) => k == null ? "-" : k.toFixed(1), p = (k) => Object.values(k).some((v) => v != null), g = (k) => {
+    }), m = X([]), f = (k) => k == null ? "-" : k.toFixed(1), g = (k) => Object.values(k).some((v) => v != null), p = (k) => {
       const v = k?.avg_checkin_interactions_by_day ?? {}, _ = Object.keys(v).sort((w, b) => w.localeCompare(b));
-      if (!_.length || !p(v)) {
+      if (!_.length || !g(v)) {
         u.value = { labels: [], datasets: [] }, m.value = [];
         return;
       }
@@ -15721,26 +15733,26 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     return Ee(
       () => o.data,
       (k) => {
-        g(k ?? null);
+        p(k ?? null);
       },
       { deep: !0, immediate: !0 }
-    ), a({ isDark: r }), (k, v) => (h(), Y(nt(e.embedded ? "div" : Ae), ht({
+    ), a({ isDark: r }), (k, v) => (h(), Y(ot(e.embedded ? "div" : Ae), ht({
       class: e.embedded ? "w-full min-h-0" : "w-full min-h-0 self-start"
     }, d.value), Rt({
       default: I(() => [
-        c("div", ak, [
-          u.value.labels.length && u.value.datasets.length ? (h(), x("section", nk, [
-            c("div", ok, [
+        c("div", ok, [
+          u.value.labels.length && u.value.datasets.length ? (h(), x("section", sk, [
+            c("div", ik, [
               V(mt, {
                 data: u.value,
                 options: y.value,
                 theme: l.value
               }, null, 8, ["data", "options", "theme"])
             ])
-          ])) : (h(), x("section", sk, [
-            c("div", ik, [
-              c("p", lk, T(o.emptyTitle), 1),
-              c("p", rk, T(o.emptyDescription), 1)
+          ])) : (h(), x("section", lk, [
+            c("div", rk, [
+              c("p", ck, T(o.emptyTitle), 1),
+              c("p", dk, T(o.emptyDescription), 1)
             ])
           ]))
         ])
@@ -15761,19 +15773,19 @@ const G1 = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       }
     ]), 1040, ["class"]));
   }
-}), rc = /* @__PURE__ */ be(ck, [["__scopeId", "data-v-913298c3"]]);
+}), cc = /* @__PURE__ */ be(uk, [["__scopeId", "data-v-913298c3"]]);
 function An(e) {
   if (e == null || Number.isNaN(e)) return "-";
   const a = Math.max(0, Math.round(e)), t = Math.floor(a / 3600), n = Math.floor(a % 3600 / 60), o = a % 60;
   return t > 0 ? `${t}h ${n}m` : n > 0 ? `${n}m ${o}s` : `${o}s`;
 }
-const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, uk = {
+const hk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, fk = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4"
-}, hk = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, fk = {
+}, mk = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, pk = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, mk = { class: "max-w-[360px] px-4 text-center" }, gk = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, pk = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, vk = /* @__PURE__ */ le({
+}, gk = { class: "max-w-[360px] px-4 text-center" }, vk = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, bk = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, yk = /* @__PURE__ */ le({
   __name: "CheckinCompletionTime",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -15801,9 +15813,9 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     ), u = X({
       labels: [],
       datasets: []
-    }), m = X([]), f = (k) => k == null ? null : Number((k / 60).toFixed(2)), p = (k) => Object.values(k).some((v) => v != null), g = (k) => {
+    }), m = X([]), f = (k) => k == null ? null : Number((k / 60).toFixed(2)), g = (k) => Object.values(k).some((v) => v != null), p = (k) => {
       const v = k?.avg_checkin_completion_time_by_day ?? {}, _ = Object.keys(v).sort((w, b) => w.localeCompare(b));
-      if (!_.length || !p(v)) {
+      if (!_.length || !g(v)) {
         u.value = { labels: [], datasets: [] }, m.value = [];
         return;
       }
@@ -15844,26 +15856,26 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     return Ee(
       () => o.data,
       (k) => {
-        g(k ?? null);
+        p(k ?? null);
       },
       { deep: !0, immediate: !0 }
-    ), a({ isDark: r }), (k, v) => (h(), Y(nt(e.embedded ? "div" : Ae), ht({
+    ), a({ isDark: r }), (k, v) => (h(), Y(ot(e.embedded ? "div" : Ae), ht({
       class: e.embedded ? "w-full min-h-0" : "w-full min-h-0 self-start"
     }, d.value), Rt({
       default: I(() => [
-        c("div", dk, [
-          u.value.labels.length && u.value.datasets.length ? (h(), x("section", uk, [
-            c("div", hk, [
+        c("div", hk, [
+          u.value.labels.length && u.value.datasets.length ? (h(), x("section", fk, [
+            c("div", mk, [
               V(mt, {
                 data: u.value,
                 options: y.value,
                 theme: l.value
               }, null, 8, ["data", "options", "theme"])
             ])
-          ])) : (h(), x("section", fk, [
-            c("div", mk, [
-              c("p", gk, T(o.emptyTitle), 1),
-              c("p", pk, T(o.emptyDescription), 1)
+          ])) : (h(), x("section", pk, [
+            c("div", gk, [
+              c("p", vk, T(o.emptyTitle), 1),
+              c("p", bk, T(o.emptyDescription), 1)
             ])
           ]))
         ])
@@ -15884,10 +15896,10 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       }
     ]), 1040, ["class"]));
   }
-}), cc = /* @__PURE__ */ be(vk, [["__scopeId", "data-v-fffb43f8"]]), bk = { class: "checkin-container__body" }, yk = { class: "checkin-container__split-cell flex min-h-0 min-w-0 flex-col" }, kk = { class: "stage-select flex items-center justify-end gap-3" }, xk = { class: "w-56" }, _k = {
+}), dc = /* @__PURE__ */ be(yk, [["__scopeId", "data-v-fffb43f8"]]), kk = { class: "checkin-container__body" }, xk = { class: "checkin-container__split-cell flex min-h-0 min-w-0 flex-col" }, _k = { class: "stage-select flex items-center justify-end gap-3" }, wk = { class: "w-56" }, Ck = {
   key: 0,
   class: "checkin-container__split-cell flex min-h-0 min-w-0 flex-col"
-}, wk = /* @__PURE__ */ le({
+}, $k = /* @__PURE__ */ le({
   __name: "CheckinContainer",
   props: {
     containerInitiallyOpen: { type: Boolean, default: !1 },
@@ -15951,9 +15963,9 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     }
     const f = C(
       () => s.loading ? !1 : s.kpiLoading ?? s.checkinLoading
-    ), p = C(
-      () => s.loading ? !1 : s.checkinLoading
     ), g = C(
+      () => s.loading ? !1 : s.checkinLoading
+    ), p = C(
       () => s.loading ? !1 : s.segmentsLoading
     ), y = C(
       () => s.loading ? !1 : s.errorReasonsLoading
@@ -15966,7 +15978,7 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
         s.previousCheckinFailedData
       );
       return {
-        ...q1(b, $),
+        ...X1(b, $),
         ...s.kpiProps,
         ...s.iconColor ? { iconColor: s.iconColor } : {},
         labels: {
@@ -15998,17 +16010,17 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       onOpen: $[4] || ($[4] = (S) => i("open"))
     }, {
       default: I(() => [
-        c("div", bk, [
-          e.showKpi ? (h(), Y(sc, ht({ key: 0 }, k.value, {
+        c("div", kk, [
+          e.showKpi ? (h(), Y(ic, ht({ key: 0 }, k.value, {
             loading: f.value,
             theme: e.theme
           }), null, 16, ["loading", "theme"])) : E("", !0),
-          e.showCheckin ? (h(), Y(Jr, {
+          e.showCheckin ? (h(), Y(ec, {
             key: 1,
             class: "w-full min-h-0",
             collapsible: !1,
             "initially-open": e.childrenInitiallyOpen,
-            loading: p.value,
+            loading: g.value,
             "checkin-data": e.checkinData,
             "failed-data": e.checkinFailedData,
             "enable-export": e.enableExport,
@@ -16019,17 +16031,17 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
           c("div", {
             class: K(["checkin-container__split grid grid-cols-1 items-stretch gap-6", { "lg:grid-cols-2": e.showErrorReasons }])
           }, [
-            c("div", yk, [
+            c("div", xk, [
               V(Ae, {
                 class: "w-full min-h-0 self-start",
                 title: r.value,
                 subtitle: d.value,
                 collapsible: !1,
-                loading: p.value
+                loading: g.value
               }, {
                 headerAside: I(() => [
-                  c("div", kk, [
-                    c("div", xk, [
+                  c("div", _k, [
+                    c("div", wk, [
                       V($t, {
                         "model-value": l.value,
                         options: n,
@@ -16038,7 +16050,7 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
                         "onUpdate:modelValue": m
                       }, null, 8, ["model-value"])
                     ]),
-                    e.enableExport && !p.value ? (h(), Y(L(je), {
+                    e.enableExport && !g.value ? (h(), Y(L(je), {
                       key: 0,
                       variant: "inline",
                       loading: e.exportLoading,
@@ -16052,14 +16064,14 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
                     mode: "out-in"
                   }, {
                     default: I(() => [
-                      l.value === "volume" ? (h(), Y(lc, {
+                      l.value === "volume" ? (h(), Y(rc, {
                         key: "volume",
                         embedded: "",
                         class: "w-full min-h-0",
                         "checkin-data": e.checkinData,
                         "failed-data": e.checkinFailedData,
                         theme: e.theme
-                      }, null, 8, ["checkin-data", "failed-data", "theme"])) : l.value === "interactions" ? (h(), Y(rc, {
+                      }, null, 8, ["checkin-data", "failed-data", "theme"])) : l.value === "interactions" ? (h(), Y(cc, {
                         key: "interactions",
                         embedded: "",
                         class: "w-full min-h-0",
@@ -16067,7 +16079,7 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
                         theme: e.theme,
                         "empty-title": e.interactionsEmptyTitle,
                         "empty-description": e.interactionsEmptyDescription
-                      }, null, 8, ["data", "theme", "empty-title", "empty-description"])) : (h(), Y(cc, {
+                      }, null, 8, ["data", "theme", "empty-title", "empty-description"])) : (h(), Y(dc, {
                         key: "completionTime",
                         embedded: "",
                         class: "w-full min-h-0",
@@ -16083,8 +16095,8 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
                 _: 1
               }, 8, ["title", "subtitle", "loading"])
             ]),
-            e.showErrorReasons ? (h(), x("div", _k, [
-              V(oc, {
+            e.showErrorReasons ? (h(), x("div", Ck, [
+              V(sc, {
                 class: "h-full min-h-0 w-full",
                 collapsible: !1,
                 "initially-open": e.childrenInitiallyOpen,
@@ -16098,12 +16110,12 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
               }, null, 8, ["initially-open", "loading", "stage", "error-reasons", "enable-export", "export-loading"])
             ])) : E("", !0)
           ], 2),
-          e.showSegments ? (h(), Y(ic, {
+          e.showSegments ? (h(), Y(lc, {
             key: 2,
             class: "w-full min-h-0",
             collapsible: !1,
             "initially-open": e.childrenInitiallyOpen,
-            loading: g.value,
+            loading: p.value,
             data: e.segmentsData ?? [],
             theme: e.theme,
             "enable-export": e.enableExport,
@@ -16115,13 +16127,13 @@ const dk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       _: 1
     }, 8, ["default-open", "loading"]));
   }
-}), Ck = /* @__PURE__ */ be(wk, [["__scopeId", "data-v-7e977283"]]);
-function $k(e) {
+}), Sk = /* @__PURE__ */ be($k, [["__scopeId", "data-v-7e977283"]]);
+function Mk(e) {
   const a = e?.documentCounts?.items ?? [], t = e?.processingCounts?.items ?? [], n = a.reduce((s, i) => s + i.row_count_total, 0) || t.reduce((s, i) => s + i.processing_started, 0), o = t.reduce(
     (s, i) => s + i.dq_error_phone_not_found + i.dq_error_flight_not_found + i.dq_error_booking_not_found + i.dq_error_other,
     0
   );
-  return dc({
+  return uc({
     records: n,
     validReservations: t.reduce((s, i) => s + i.processing_success, 0),
     dataQualityIssues: o,
@@ -16130,11 +16142,11 @@ function $k(e) {
   });
 }
 const Uo = "Records Detected", eo = "Valid Reservations", _l = "Invalid Reservations", to = "Contactable", wl = "Data Quality Issues", Cl = "Notified", $l = "Not Notified";
-function dc(e) {
+function uc(e) {
   const a = Math.max(0, e.records), t = Math.max(0, e.validReservations), n = Math.max(0, e.dataQualityIssues), o = Math.max(0, e.notificationSent), s = Math.max(0, e.notificationFailed), i = Math.max(0, a - t), l = Math.max(
     Math.max(0, t - n),
     o + s
-  ), r = Math.max(0, l - o), d = (p, g) => $e(p, g), u = [];
+  ), r = Math.max(0, l - o), d = (g, p) => $e(g, p), u = [];
   (t > 0 || l > 0 || n > 0) && u.push({
     source: Uo,
     target: eo,
@@ -16174,25 +16186,25 @@ function dc(e) {
     { name: wl, status: "abandon" },
     { name: Cl, status: "success" },
     { name: $l, status: "abandon" }
-  ], f = new Set(u.flatMap((p) => [p.source, p.target]));
+  ], f = new Set(u.flatMap((g) => [g.source, g.target]));
   return {
-    nodes: m.filter((p) => f.has(p.name)),
+    nodes: m.filter((g) => f.has(g.name)),
     links: u
   };
 }
-const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class: "chart-wrapper" }, Dk = {
+const Tk = { class: "card-body" }, Dk = { class: "chart-section" }, Ak = { class: "chart-wrapper" }, Bk = {
   key: 1,
   class: "empty-chart"
-}, Ak = { class: "empty-chart-text" }, Bk = {
+}, Lk = { class: "empty-chart-text" }, Rk = {
   key: 0,
   class: "payment-success-summary"
-}, Lk = {
+}, Ik = {
   key: 1,
   class: "disruption-daily-section"
-}, Rk = { class: "w-full min-w-0" }, Ik = { class: "font-medium text-center" }, Ek = { class: "text-center" }, Pk = { class: "text-center" }, Fk = { class: "percentage-text" }, Ok = { class: "text-center" }, Vk = { class: "abandoned-value" }, Nk = { class: "badges-container badges-wrap" }, zk = { class: "badges-container badges-wrap" }, jk = {
+}, Ek = { class: "w-full min-w-0" }, Pk = { class: "font-medium text-center" }, Fk = { class: "text-center" }, Ok = { class: "text-center" }, Vk = { class: "percentage-text" }, Nk = { class: "text-center" }, zk = { class: "abandoned-value" }, jk = { class: "badges-container badges-wrap" }, Hk = { class: "badges-container badges-wrap" }, Wk = {
   key: 2,
   class: "empty-state"
-}, Hk = /* @__PURE__ */ le({
+}, Kk = /* @__PURE__ */ le({
   __name: "Disruption",
   props: {
     data: { default: () => ({
@@ -16255,9 +16267,9 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
     function f(A) {
       (A === "flow" || A === "notifications") && m(A);
     }
-    const p = (A) => {
+    const g = (A) => {
       u("export", A);
-    }, g = C(() => n.data?.disruption_by_day ? [...n.data.disruption_by_day].sort(
+    }, p = C(() => n.data?.disruption_by_day ? [...n.data.disruption_by_day].sort(
       (A, O) => new Date(A.date).getTime() - new Date(O.date).getTime()
     ) : []), y = [
       { key: "date", label: "Date", align: "center" },
@@ -16267,14 +16279,14 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       { key: "voluntary", label: "Voluntary", align: "center" },
       { key: "involuntary", label: "Involuntary", align: "center" }
     ], k = C(
-      () => g.value.map((A) => ({
+      () => p.value.map((A) => ({
         id: A.date,
         ...A
       }))
     ), v = C(() => n.data?.total_payment_success || []), _ = C(() => {
       const A = v.value;
       return A.length === 0 ? b(0) : A.map((O) => `${O.currency} ${b(O.total_value)}`).join(" · ");
-    }), w = (A, O) => la(A, O), b = (A) => ut(A), $ = (A) => (A ?? []).reduce((O, j) => O + (j.count ?? 0), 0), S = (A) => typeof A.sell_success_count == "number" ? A.sell_success_count : $(A.payment_success_total), M = C(() => {
+    }), w = (A, O) => la(A, O), b = (A) => Zr(A), $ = (A) => (A ?? []).reduce((O, j) => O + (j.count ?? 0), 0), S = (A) => typeof A.sell_success_count == "number" ? A.sell_success_count : $(A.payment_success_total), M = C(() => {
       const A = n.data, O = A.total_disruption_conversations || 0, j = A.total_disruption_initiated || 0, H = A.total_voluntary || 0, F = A.total_involuntary || 0, N = A.total_accepted || 0, G = A.total_confirmed || 0, U = typeof A.total_sell_success == "number" ? A.total_sell_success : $(A.total_payment_success), ie = A.total_sell_failed || 0, oe = Math.max(0, O - j), fe = Math.max(
         0,
         j - H - F
@@ -16355,7 +16367,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         label: Q(ae, O)
       }), { nodes: Ce, links: me };
     }), D = C(
-      () => $k(n.notifierData)
+      () => Mk(n.notifierData)
     ), B = C(
       () => i.value === "notifications" ? D.value : M.value
     ), P = C(
@@ -16390,14 +16402,14 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         e.enableExport && !n.loading ? (h(), Y(L(je), {
           key: 0,
           variant: "inline",
-          onExport: p,
+          onExport: g,
           loading: e.exportLoading
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", Sk, [
-          c("section", Mk, [
-            c("div", Tk, [
+        c("div", Tk, [
+          c("section", Dk, [
+            c("div", Ak, [
               B.value.nodes.length > 0 && B.value.links.length > 0 ? (h(), Y(ba, {
                 key: 0,
                 data: B.value,
@@ -16405,23 +16417,23 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                 height: "400px",
                 "use-gradient": !1,
                 "node-gap": 16
-              }, null, 8, ["data", "node-colors"])) : (h(), x("div", Dk, [
-                c("p", Ak, T(i.value === "notifications" ? e.notifierLoading ? "Loading notification flow…" : "No notification data available for visualization" : "No disruption data available for visualization"), 1)
+              }, null, 8, ["data", "node-colors"])) : (h(), x("div", Bk, [
+                c("p", Lk, T(i.value === "notifications" ? e.notifierLoading ? "Loading notification flow…" : "No notification data available for visualization" : "No disruption data available for visualization"), 1)
               ]))
             ])
           ]),
-          i.value === "flow" ? (h(), x("section", Bk, [
+          i.value === "flow" ? (h(), x("section", Rk, [
             V(Re, {
               color: "#22c55e",
               title: "Payment Success Value",
               value: _.value
             }, null, 8, ["value"])
           ])) : E("", !0),
-          i.value === "flow" && g.value && g.value.length > 0 ? (h(), x("section", Lk, [
+          i.value === "flow" && p.value && p.value.length > 0 ? (h(), x("section", Ik, [
             O[3] || (O[3] = c("div", { class: "section-header" }, [
               c("h4", { class: "section-title" }, "Daily Overview")
             ], -1)),
-            c("div", Rk, [
+            c("div", Ek, [
               V(Nt, {
                 columns: y,
                 rows: k.value,
@@ -16429,23 +16441,23 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                 "row-key": "id"
               }, {
                 "cell-date": I(({ row: j }) => [
-                  c("span", Ik, T(L(Ne)(String(j.date)).format("MMM DD")), 1)
+                  c("span", Pk, T(L(Ne)(String(j.date)).format("MMM DD")), 1)
                 ]),
                 "cell-initiated": I(({ row: j }) => [
-                  c("span", Ek, T(L(pe)(Number(j.disruption_conversations))), 1)
+                  c("span", Fk, T(L(ge)(Number(j.disruption_conversations))), 1)
                 ]),
                 "cell-started": I(({ row: j }) => [
-                  c("span", Pk, [
-                    Pe(T(L(pe)(Number(j.disruption_initiated_count))) + " ", 1),
-                    c("span", Fk, " (" + T(w(
+                  c("span", Ok, [
+                    Pe(T(L(ge)(Number(j.disruption_initiated_count))) + " ", 1),
+                    c("span", Vk, " (" + T(w(
                       Number(j.disruption_initiated_count),
                       Number(j.disruption_conversations)
                     )) + ") ", 1)
                   ])
                 ]),
                 "cell-abandoned": I(({ row: j }) => [
-                  c("span", Ok, [
-                    c("span", Vk, T(L(pe)(
+                  c("span", Nk, [
+                    c("span", zk, T(L(ge)(
                       Number(j.disruption_initiated_count) - Number(j.voluntary_count) - Number(j.involuntary_count)
                     )) + " (" + T(w(
                       Number(j.disruption_initiated_count) - Number(j.voluntary_count) - Number(j.involuntary_count),
@@ -16454,14 +16466,14 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                   ])
                 ]),
                 "cell-voluntary": I(({ row: j }) => [
-                  c("div", Nk, [
-                    (h(!0), x(re, null, ge([j], (H, F) => (h(), x(re, { key: F }, [
+                  c("div", jk, [
+                    (h(!0), x(re, null, pe([j], (H, F) => (h(), x(re, { key: F }, [
                       V(kt, {
                         color: "neutral",
                         outlined: !0
                       }, {
                         default: I(() => [
-                          Pe(" VOL " + T(L(pe)(H.voluntary_count)) + " (" + T(w(
+                          Pe(" VOL " + T(L(ge)(H.voluntary_count)) + " (" + T(w(
                             H.voluntary_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16470,7 +16482,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                       }, 1024),
                       V(kt, { color: "success" }, {
                         default: I(() => [
-                          Pe(" Selected " + T(L(pe)(H.confirmed_count)) + " (" + T(w(
+                          Pe(" Selected " + T(L(ge)(H.confirmed_count)) + " (" + T(w(
                             H.confirmed_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16479,7 +16491,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                       }, 1024),
                       V(kt, { color: "warning" }, {
                         default: I(() => [
-                          Pe(" Not Confirm " + T(L(pe)(H.voluntary_count - H.confirmed_count)) + " (" + T(w(
+                          Pe(" Not Confirm " + T(L(ge)(H.voluntary_count - H.confirmed_count)) + " (" + T(w(
                             H.voluntary_count - H.confirmed_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16488,7 +16500,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                       }, 1024),
                       V(kt, { color: "danger" }, {
                         default: I(() => [
-                          Pe(" Payment rejected " + T(L(pe)(H.sell_failed_count)) + " (" + T(w(
+                          Pe(" Payment rejected " + T(L(ge)(H.sell_failed_count)) + " (" + T(w(
                             H.sell_failed_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16497,7 +16509,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                       }, 1024),
                       V(kt, { color: "orange" }, {
                         default: I(() => [
-                          Pe(" Not Paid " + T(L(pe)(
+                          Pe(" Not Paid " + T(L(ge)(
                             Math.max(
                               0,
                               H.confirmed_count - S(H) - H.sell_failed_count
@@ -16517,14 +16529,14 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                         outlined: !0
                       }, {
                         default: I(() => [
-                          Pe(" Voluntary change success " + T(L(pe)(S(H))) + " (" + T(w(
+                          Pe(" Voluntary change success " + T(L(ge)(S(H))) + " (" + T(w(
                             S(H),
                             H.disruption_conversations
                           )) + ") ", 1)
                         ]),
                         _: 2
                       }, 1024),
-                      (h(!0), x(re, null, ge(H.payment_success_total || [], (N) => (h(), Y(kt, {
+                      (h(!0), x(re, null, pe(H.payment_success_total || [], (N) => (h(), Y(kt, {
                         key: `${H.date}-${N.currency}`,
                         color: "neutral"
                       }, {
@@ -16537,11 +16549,11 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                   ])
                 ]),
                 "cell-involuntary": I(({ row: j }) => [
-                  c("div", zk, [
-                    (h(!0), x(re, null, ge([j], (H, F) => (h(), x(re, { key: F }, [
+                  c("div", Hk, [
+                    (h(!0), x(re, null, pe([j], (H, F) => (h(), x(re, { key: F }, [
                       V(kt, { color: "purple" }, {
                         default: I(() => [
-                          Pe(" INV " + T(L(pe)(H.involuntary_count)) + " (" + T(w(
+                          Pe(" INV " + T(L(ge)(H.involuntary_count)) + " (" + T(w(
                             H.involuntary_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16550,7 +16562,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                       }, 1024),
                       V(kt, { color: "danger" }, {
                         default: I(() => [
-                          Pe(" Human " + T(L(pe)(H.involuntary_count - H.accepted_count)) + " (" + T(w(
+                          Pe(" Human " + T(L(ge)(H.involuntary_count - H.accepted_count)) + " (" + T(w(
                             H.involuntary_count - H.accepted_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16559,7 +16571,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                       }, 1024),
                       V(kt, { color: "success" }, {
                         default: I(() => [
-                          Pe(" Involuntary change accepted " + T(L(pe)(H.accepted_count)) + " (" + T(w(
+                          Pe(" Involuntary change accepted " + T(L(ge)(H.accepted_count)) + " (" + T(w(
                             H.accepted_count,
                             H.disruption_conversations
                           )) + ") ", 1)
@@ -16573,7 +16585,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
               }, 8, ["rows"])
             ])
           ])) : E("", !0),
-          i.value === "flow" && (!g.value || g.value.length === 0) ? (h(), x("section", jk, [...O[4] || (O[4] = [
+          i.value === "flow" && (!p.value || p.value.length === 0) ? (h(), x("section", Wk, [...O[4] || (O[4] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -16599,13 +16611,13 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), Wk = /* @__PURE__ */ be(Hk, [["__scopeId", "data-v-b232a9d4"]]), Kk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] card-body" }, Uk = { class: "w-full shrink-0 flex min-h-0 flex-col" }, Yk = {
+}), Uk = /* @__PURE__ */ be(Kk, [["__scopeId", "data-v-b232a9d4"]]), Yk = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] card-body" }, qk = { class: "w-full shrink-0 flex min-h-0 flex-col" }, Gk = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-3"
-}, qk = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, Gk = { class: "grid w-full xs:grid-cols-2 gap-3 grid-cols-4 md:gap-4" }, Xk = {
+}, Xk = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, Zk = { class: "grid w-full xs:grid-cols-2 gap-3 grid-cols-4 md:gap-4" }, Qk = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center w-full"
-}, Zk = /* @__PURE__ */ le({
+}, Jk = /* @__PURE__ */ le({
   __name: "FAQ",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -16616,8 +16628,8 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
   },
   emits: ["export"],
   setup(e, { expose: a, emit: t }) {
-    const n = e, o = t, s = (p) => {
-      o("export", p);
+    const n = e, o = t, s = (g) => {
+      o("export", g);
     }, i = Te(n, "theme"), { isDark: l } = Be(i), r = {
       airline_information: De("--kiut-primary", "#8b5cf6"),
       booking_info: "#f59e0b",
@@ -16635,51 +16647,51 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         faq_by_day: []
       }
     ), m = C(() => {
-      const p = u.value, g = p.total_airline_information_retrieved + p.total_booking_info_retrieved + p.total_flight_status_retrieved, y = (_) => g > 0 ? (_ / g * 100).toFixed(1) : "0.0", k = p.total_faq_events, v = k > 0 ? `${(p.total_documents_found / k * 100).toFixed(1)}% of FAQ events` : void 0;
+      const g = u.value, p = g.total_airline_information_retrieved + g.total_booking_info_retrieved + g.total_flight_status_retrieved, y = (_) => p > 0 ? (_ / p * 100).toFixed(1) : "0.0", k = g.total_faq_events, v = k > 0 ? `${(g.total_documents_found / k * 100).toFixed(1)}% of FAQ events` : void 0;
       return [
         {
           name: "airline_information",
           label: "Airline Info",
           color: r.airline_information,
-          value: `${y(p.total_airline_information_retrieved)}%`,
-          subvalue: `${pe(p.total_airline_information_retrieved)} consultas`
+          value: `${y(g.total_airline_information_retrieved)}%`,
+          subvalue: `${ge(g.total_airline_information_retrieved)} consultas`
         },
         {
           name: "booking_info",
           label: "Booking Info",
           color: r.booking_info,
-          value: `${y(p.total_booking_info_retrieved)}%`,
-          subvalue: `${pe(p.total_booking_info_retrieved)} consultas`
+          value: `${y(g.total_booking_info_retrieved)}%`,
+          subvalue: `${ge(g.total_booking_info_retrieved)} consultas`
         },
         {
           name: "flight_status",
           label: "Flight Status",
           color: r.flight_status,
-          value: `${y(p.total_flight_status_retrieved)}%`,
-          subvalue: `${pe(p.total_flight_status_retrieved)} consultas`
+          value: `${y(g.total_flight_status_retrieved)}%`,
+          subvalue: `${ge(g.total_flight_status_retrieved)} consultas`
         },
         {
           name: "documents_found",
           label: "Documents found",
           color: "#64748b",
-          value: pe(p.total_documents_found),
+          value: ge(g.total_documents_found),
           subvalue: v
         }
       ];
-    }), f = (p) => {
-      if (!p) {
+    }), f = (g) => {
+      if (!g) {
         d.value = { labels: [], datasets: [] };
         return;
       }
-      const g = p.faq_by_day || [];
-      if (g.length > 0) {
-        const y = g.map(
+      const p = g.faq_by_day || [];
+      if (p.length > 0) {
+        const y = p.map(
           (w) => Ne(w.date).format("MMM DD")
-        ), k = g.map(
+        ), k = p.map(
           (w) => w.airline_information_retrieved_count || 0
-        ), v = g.map(
+        ), v = p.map(
           (w) => w.flight_status_retrieved_count || 0
-        ), _ = g.map(
+        ), _ = p.map(
           (w) => w.booking_info_retrieved_count || 0
         );
         d.value = {
@@ -16713,11 +16725,11 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
     };
     return Ee(
       () => n.data,
-      (p) => {
-        f(p ?? null);
+      (g) => {
+        f(g ?? null);
       },
       { deep: !0, immediate: !0 }
-    ), a({ isDark: l }), (p, g) => (h(), Y(Ae, {
+    ), a({ isDark: l }), (g, p) => (h(), Y(Ae, {
       class: "w-full min-h-0",
       title: "FAQs",
       subtitle: "FAQ volume by category",
@@ -16733,17 +16745,17 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", Kk, [
-          c("div", Uk, [
-            d.value.labels && d.value.labels.length ? (h(), x("section", Yk, [
-              c("div", qk, [
+        c("div", Yk, [
+          c("div", qk, [
+            d.value.labels && d.value.labels.length ? (h(), x("section", Gk, [
+              c("div", Xk, [
                 V(mt, {
                   data: d.value,
                   theme: i.value
                 }, null, 8, ["data", "theme"])
               ]),
-              c("div", Gk, [
-                (h(!0), x(re, null, ge(m.value, (y) => (h(), Y(Re, {
+              c("div", Zk, [
+                (h(!0), x(re, null, pe(m.value, (y) => (h(), Y(Re, {
                   key: y.name,
                   class: "min-w-0",
                   color: y.color,
@@ -16752,7 +16764,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                   subvalue: y.subvalue
                 }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
               ])
-            ])) : (h(), x("section", Xk, [...g[0] || (g[0] = [
+            ])) : (h(), x("section", Qk, [...p[0] || (p[0] = [
               c("div", { class: "max-w-[360px] px-4 text-center" }, [
                 c("div", { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, [
                   c("svg", {
@@ -16780,19 +16792,19 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       _: 1
     }, 8, ["loading"]));
   }
-}), Qk = /* @__PURE__ */ be(Zk, [["__scopeId", "data-v-43989561"]]), Wt = (e) => e.replace(/\b(seller|checkin)_state\b/gi, "$1"), Jk = {
+}), ex = /* @__PURE__ */ be(Jk, [["__scopeId", "data-v-43989561"]]), Wt = (e) => e.replace(/\b(seller|checkin)_state\b/gi, "$1"), tx = {
   key: 0,
   class: "w-52"
-}, ex = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, tx = { class: "w-full shrink-0 flex min-h-0 flex-col" }, ax = {
+}, ax = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, nx = { class: "w-full shrink-0 flex min-h-0 flex-col" }, ox = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-3"
-}, nx = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, ox = {
+}, sx = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, ix = {
   key: 1,
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, sx = {
+}, lx = {
   key: 2,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, ix = { class: "max-w-[360px] px-4 text-center" }, lx = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, rx = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, cx = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, dx = /* @__PURE__ */ le({
+}, rx = { class: "max-w-[360px] px-4 text-center" }, cx = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, dx = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, ux = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, hx = /* @__PURE__ */ le({
   __name: "MessagesPerAgent",
   props: {
     data: { default: () => ({}) },
@@ -16844,18 +16856,18 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
     }, u = Te(s, "theme"), { isDark: m } = Be(u), f = (_) => {
       const w = Wt(_).replace(/_/g, " ");
       return w.charAt(0).toUpperCase() + w.slice(1);
-    }, p = C(() => {
+    }, g = C(() => {
       const _ = {};
       for (const w of Object.values(s.data?.agents_by_day || {}))
         for (const [b, $] of Object.entries(w))
           _[b] = (_[b] || 0) + $;
       return _;
-    }), g = C(() => {
+    }), p = C(() => {
       const _ = s.data?.agents_by_day || {}, w = Object.keys(_).sort();
       if (w.length === 0)
         return { labels: [], datasets: [] };
-      const $ = Object.keys(p.value).sort(
-        (S, M) => p.value[M] - p.value[S] || S.localeCompare(M)
+      const $ = Object.keys(g.value).sort(
+        (S, M) => g.value[M] - g.value[S] || S.localeCompare(M)
       ).slice(0, s.maxSeries).map((S) => ({
         label: f(S),
         data: w.map((M) => _[M]?.[S] || 0),
@@ -16866,8 +16878,8 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         datasets: $
       };
     }), y = C(() => {
-      const _ = Object.values(p.value).reduce((b, $) => b + $, 0), w = s.totalConversations ?? _;
-      return w === 0 ? [] : Object.entries(p.value).sort(([, b], [, $]) => $ - b).map(([b, $]) => ({
+      const _ = Object.values(g.value).reduce((b, $) => b + $, 0), w = s.totalConversations ?? _;
+      return w === 0 ? [] : Object.entries(g.value).sort(([, b], [, $]) => $ - b).map(([b, $]) => ({
         name: b,
         label: f(b),
         total: $,
@@ -16887,7 +16899,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       loading: s.loading
     }, {
       headerAside: I(() => [
-        s.breakdownOptions.length ? (h(), x("div", Jk, [
+        s.breakdownOptions.length ? (h(), x("div", tx, [
           V($t, {
             "model-value": s.breakdownBy,
             options: s.breakdownOptions,
@@ -16904,12 +16916,12 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", ex, [
-          c("div", tx, [
-            g.value.labels && g.value.labels.length ? (h(), x("section", ax, [
-              c("div", nx, [
+        c("div", ax, [
+          c("div", nx, [
+            p.value.labels && p.value.labels.length ? (h(), x("section", ox, [
+              c("div", sx, [
                 V(mt, {
-                  data: g.value,
+                  data: p.value,
                   options: e.options,
                   theme: u.value
                 }, null, 8, ["data", "options", "theme"])
@@ -16919,37 +16931,37 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                 class: "grid w-full gap-3 md:gap-4",
                 style: Ie(v.value)
               }, [
-                (h(!0), x(re, null, ge(k.value, (b) => (h(), Y(Re, {
+                (h(!0), x(re, null, pe(k.value, (b) => (h(), Y(Re, {
                   key: b.name,
                   class: "min-w-0",
                   color: b.color,
                   title: b.label,
                   value: `${b.percentage}%`,
-                  subvalue: `${L(pe)(b.total)} ${s.unit}`
+                  subvalue: `${L(ge)(b.total)} ${s.unit}`
                 }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
               ], 4)) : E("", !0)
-            ])) : s.showSummaryCards && y.value.length ? (h(), x("section", ox, [
+            ])) : s.showSummaryCards && y.value.length ? (h(), x("section", ix, [
               c("div", {
                 class: "grid w-full gap-3 md:gap-4",
                 style: Ie(v.value)
               }, [
-                (h(!0), x(re, null, ge(k.value, (b) => (h(), Y(Re, {
+                (h(!0), x(re, null, pe(k.value, (b) => (h(), Y(Re, {
                   key: b.name,
                   class: "min-w-0",
                   color: b.color,
                   title: b.label,
                   value: `${b.percentage}%`,
-                  subvalue: `${L(pe)(b.total)} ${s.unit}`
+                  subvalue: `${L(ge)(b.total)} ${s.unit}`
                 }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
               ], 4)
             ])) : E("", !0),
-            y.value.length ? E("", !0) : (h(), x("section", sx, [
-              c("div", ix, [
-                c("div", lx, [
+            y.value.length ? E("", !0) : (h(), x("section", lx, [
+              c("div", rx, [
+                c("div", cx, [
                   V(L(It), { class: "h-10 w-10 text-[var(--kiut-primary,var(--kiut-primary))]" })
                 ]),
-                c("p", rx, T(s.emptyTitle), 1),
-                c("p", cx, T(s.emptyDescription), 1)
+                c("p", dx, T(s.emptyTitle), 1),
+                c("p", ux, T(s.emptyDescription), 1)
               ])
             ]))
           ])
@@ -16958,16 +16970,16 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), uc = /* @__PURE__ */ be(dx, [["__scopeId", "data-v-dc4ff243"]]), ux = { class: "card-body" }, hx = {
+}), hc = /* @__PURE__ */ be(hx, [["__scopeId", "data-v-dc4ff243"]]), fx = { class: "card-body" }, mx = {
   key: 0,
   class: "chart-section"
-}, fx = { class: "chart-wrapper" }, mx = {
+}, px = { class: "chart-wrapper" }, gx = {
   key: 1,
   class: "record-locator-daily-section"
-}, gx = { class: "w-full min-w-0" }, px = { class: "cell-plain font-medium" }, vx = { class: "cell-plain text-center" }, bx = { class: "cell-plain text-center" }, yx = { class: "cell-plain text-center" }, kx = { class: "cell-plain text-center" }, xx = { class: "cell-plain text-center success-value" }, _x = { class: "cell-plain text-center failed-value" }, wx = { class: "cell-plain text-center warning-value" }, Cx = { class: "cell-plain text-center" }, $x = { class: "cell-plain text-center failed-value" }, Sx = {
+}, vx = { class: "w-full min-w-0" }, bx = { class: "cell-plain font-medium" }, yx = { class: "cell-plain text-center" }, kx = { class: "cell-plain text-center" }, xx = { class: "cell-plain text-center" }, _x = { class: "cell-plain text-center" }, wx = { class: "cell-plain text-center success-value" }, Cx = { class: "cell-plain text-center failed-value" }, $x = { class: "cell-plain text-center warning-value" }, Sx = { class: "cell-plain text-center" }, Mx = { class: "cell-plain text-center failed-value" }, Tx = {
   key: 2,
   class: "empty-state"
-}, Mx = /* @__PURE__ */ le({
+}, Dx = /* @__PURE__ */ le({
   __name: "RecordLocator",
   props: {
     data: { default: () => ({
@@ -17026,8 +17038,8 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         record_locator_create_payment_count: k.record_locator_create_payment_count,
         record_locator_create_payment_failed_count: k.record_locator_create_payment_failed_count
       }))
-    ), f = C(() => n.data), p = (k, v) => la(k, v), g = (k, v) => {
-      const _ = pe(k), w = p(k, v);
+    ), f = C(() => n.data), g = (k, v) => la(k, v), p = (k, v) => {
+      const _ = ge(k), w = g(k, v);
       return `${_} (${w})`;
     }, y = C(() => {
       const k = [], v = [], _ = /* @__PURE__ */ new Set(), w = (ee) => {
@@ -17117,9 +17129,9 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", ux, [
-          y.value.nodes.length > 0 ? (h(), x("section", hx, [
-            c("div", fx, [
+        c("div", fx, [
+          y.value.nodes.length > 0 ? (h(), x("section", mx, [
+            c("div", px, [
               V(ba, {
                 data: y.value,
                 height: "400px",
@@ -17128,8 +17140,8 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
               }, null, 8, ["data"])
             ])
           ])) : E("", !0),
-          l.value && l.value.length > 0 ? (h(), x("section", mx, [
-            c("div", gx, [
+          l.value && l.value.length > 0 ? (h(), x("section", gx, [
+            c("div", vx, [
               V(Nt, {
                 columns: u.value,
                 rows: m.value,
@@ -17137,58 +17149,58 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
                 "row-key": "id"
               }, {
                 "cell-date": I(({ row: _ }) => [
-                  c("span", px, T(L(Ne)(String(_.date)).format("MMM DD")), 1)
+                  c("span", bx, T(L(Ne)(String(_.date)).format("MMM DD")), 1)
                 ]),
                 "cell-checkinInit": I(({ row: _ }) => [
-                  c("span", vx, T(L(pe)(_.checkin_initiated)), 1)
+                  c("span", yx, T(L(ge)(_.checkin_initiated)), 1)
                 ]),
                 "cell-bookingRetrieve": I(({ row: _ }) => [
-                  c("span", bx, T(g(
+                  c("span", kx, T(p(
                     _.record_locator_init_count,
                     _.checkin_initiated
                   )), 1)
                 ]),
                 "cell-checkinStarted": I(({ row: _ }) => [
-                  c("span", yx, T(L(pe)(_.record_locator_started_count)), 1)
+                  c("span", xx, T(L(ge)(_.record_locator_started_count)), 1)
                 ]),
                 "cell-checkinCompleted": I(({ row: _ }) => [
-                  c("span", kx, T(g(
+                  c("span", _x, T(p(
                     _.record_locator_completed_count,
                     _.record_locator_started_count
                   )), 1)
                 ]),
                 "cell-checkinClosed": I(({ row: _ }) => [
-                  c("span", xx, T(g(
+                  c("span", wx, T(p(
                     _.record_locator_closed_count,
                     _.record_locator_started_count
                   )), 1)
                 ]),
                 "cell-checkinFailed": I(({ row: _ }) => [
-                  c("span", _x, T(g(
+                  c("span", Cx, T(p(
                     _.record_locator_failed_count,
                     _.record_locator_started_count
                   )), 1)
                 ]),
                 "cell-abandoned": I(({ row: _ }) => [
-                  c("span", wx, T(g(
+                  c("span", $x, T(p(
                     _.record_locator_abandoned_count,
                     _.record_locator_started_count
                   )), 1)
                 ]),
                 "cell-createPayment": I(({ row: _ }) => [
-                  c("span", Cx, T(L(pe)(
+                  c("span", Sx, T(L(ge)(
                     _.record_locator_create_payment_count ?? 0
                   )), 1)
                 ]),
                 "cell-failedPayment": I(({ row: _ }) => [
-                  c("span", $x, T(L(pe)(
+                  c("span", Mx, T(L(ge)(
                     _.record_locator_create_payment_failed_count ?? 0
                   )), 1)
                 ]),
                 _: 1
               }, 8, ["columns", "rows"])
             ])
-          ])) : (h(), x("section", Sx, [...v[0] || (v[0] = [
+          ])) : (h(), x("section", Tx, [...v[0] || (v[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -17214,16 +17226,16 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       _: 1
     }, 8, ["collapsible", "loading"]));
   }
-}), Tx = /* @__PURE__ */ be(Mx, [["__scopeId", "data-v-f904c66a"]]), Dx = { class: "card-body" }, Ax = {
+}), Ax = /* @__PURE__ */ be(Dx, [["__scopeId", "data-v-f904c66a"]]), Bx = { class: "card-body" }, Lx = {
   key: 0,
   class: "chart-section"
-}, Bx = {
+}, Rx = {
   key: 1,
   class: "empty-state"
-}, Lx = {
+}, Ix = {
   key: 2,
   class: "comparison-section"
-}, Rx = { class: "comparison-grid" }, Ix = /* @__PURE__ */ le({
+}, Ex = { class: "comparison-grid" }, Px = /* @__PURE__ */ le({
   __name: "SalesByChannel",
   props: {
     data: { default: () => ({
@@ -17259,37 +17271,37 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       "#8BE8B0",
       "#F2A07A",
       "#7BA3E8"
-    ], s = e, i = t, l = (g) => {
-      i("export", g);
+    ], s = e, i = t, l = (p) => {
+      i("export", p);
     }, { isDark: r } = Be(Te(s, "theme"));
     C(() => s.data?.total_sell_success ?? 0);
     const d = C(() => {
-      const g = /* @__PURE__ */ new Set();
+      const p = /* @__PURE__ */ new Set();
       for (const y of s.data?.sales_by_channel_by_day ?? [])
         for (const k of Object.keys(y.channels))
-          g.add(k);
-      return Array.from(g).sort();
-    }), u = (g, y) => n[g.toLowerCase()] ?? o[y % o.length];
-    function m(g) {
-      return g.replace(/_/g, " ").toUpperCase();
+          p.add(k);
+      return Array.from(p).sort();
+    }), u = (p, y) => n[p.toLowerCase()] ?? o[y % o.length];
+    function m(p) {
+      return p.replace(/_/g, " ").toUpperCase();
     }
-    function f(g) {
-      if (g.delta === null) return "No previous data";
-      const y = pe(g.previous), k = `${Math.abs(g.delta).toFixed(1)}%`;
-      return g.delta === 0 ? `0.0% vs prev. period (${y})` : `${g.delta > 0 ? "↑" : "↓"} ${k} vs prev. period (${y})`;
+    function f(p) {
+      if (p.delta === null) return "No previous data";
+      const y = ge(p.previous), k = `${Math.abs(p.delta).toFixed(1)}%`;
+      return p.delta === 0 ? `0.0% vs prev. period (${y})` : `${p.delta > 0 ? "↑" : "↓"} ${k} vs prev. period (${y})`;
     }
-    const p = C(() => {
-      const g = s.data?.sales_by_channel_by_day ?? [];
-      if (g.length === 0) return { labels: [], datasets: [] };
-      const y = g.map((v) => Ne(v.date).format("MMM-DD")), k = d.value.map((v, _) => ({
+    const g = C(() => {
+      const p = s.data?.sales_by_channel_by_day ?? [];
+      if (p.length === 0) return { labels: [], datasets: [] };
+      const y = p.map((v) => Ne(v.date).format("MMM-DD")), k = d.value.map((v, _) => ({
         label: v,
-        data: g.map((w) => w.channels[v] ?? 0),
+        data: p.map((w) => w.channels[v] ?? 0),
         backgroundColor: u(v, _),
         borderRadius: 4
       }));
       return { labels: y, datasets: k };
     });
-    return a({ isDark: r }), (g, y) => (h(), Y(Ae, {
+    return a({ isDark: r }), (p, y) => (h(), Y(Ae, {
       class: "sales-channel-root h-full min-h-0",
       title: "Sales by Channel",
       subtitle: "Successful sales breakdown by communication channel",
@@ -17305,13 +17317,13 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", Dx, [
-          p.value.labels.length > 0 ? (h(), x("section", Ax, [
+        c("div", Bx, [
+          g.value.labels.length > 0 ? (h(), x("section", Lx, [
             V(Kt, {
-              data: p.value,
+              data: g.value,
               stacked: !0
             }, null, 8, ["data"])
-          ])) : (h(), x("section", Bx, [...y[0] || (y[0] = [
+          ])) : (h(), x("section", Rx, [...y[0] || (y[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -17332,13 +17344,13 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
               c("p", { class: "empty-description" }, " No sales by channel data found for the selected period. Try adjusting the date range. ")
             ], -1)
           ])])),
-          e.channelComparison.length > 0 ? (h(), x("section", Lx, [
-            c("div", Rx, [
-              (h(!0), x(re, null, ge(e.channelComparison, (k, v) => (h(), Y(L(Re), {
+          e.channelComparison.length > 0 ? (h(), x("section", Ix, [
+            c("div", Ex, [
+              (h(!0), x(re, null, pe(e.channelComparison, (k, v) => (h(), Y(L(Re), {
                 key: k.channel,
                 color: u(k.channel, v),
                 title: m(k.channel),
-                value: L(pe)(k.current),
+                value: L(ge)(k.current),
                 subvalue: f(k)
               }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
             ])
@@ -17348,7 +17360,7 @@ const Sk = { class: "card-body" }, Mk = { class: "chart-section" }, Tk = { class
       _: 1
     }, 8, ["default-open", "loading"]));
   }
-}), Ex = /* @__PURE__ */ be(Ix, [["__scopeId", "data-v-4879d791"]]);
+}), Fx = /* @__PURE__ */ be(Px, [["__scopeId", "data-v-4879d791"]]);
 function Yo(e, a) {
   if (e <= 0 || a.length === 0)
     return a.map(() => 0);
@@ -17365,10 +17377,10 @@ function Yo(e, a) {
 function qo(e, a) {
   return e.some((t) => t > 0) ? e : a;
 }
-function Px(e) {
+function Ox(e) {
   return e.sell_success_count || 0;
 }
-function Fx(e) {
+function Vx(e) {
   const a = {};
   for (const t of e?.failed_by_reason_by_day ?? [])
     for (const n of t.reasons ?? []) {
@@ -17377,20 +17389,20 @@ function Fx(e) {
     }
   return a;
 }
-function go(e) {
+function po(e) {
   return Array.isArray(e) ? e : typeof e == "number" && Number.isFinite(e) ? [{ currency: "USD", total_value: e, count: 0 }] : [];
 }
-function hc(e) {
+function fc(e) {
   return (e ?? "USD").trim().toUpperCase() || "USD";
 }
 function Go(e, a) {
-  const t = hc(a);
-  return typeof e == "number" && Number.isFinite(e) ? t === "USD" ? e : 0 : go(e).filter((n) => n.currency.toUpperCase() === t).reduce((n, o) => n + (o.total_value || 0), 0);
+  const t = fc(a);
+  return typeof e == "number" && Number.isFinite(e) ? t === "USD" ? e : 0 : po(e).filter((n) => n.currency.toUpperCase() === t).reduce((n, o) => n + (o.total_value || 0), 0);
 }
-function Ox(...e) {
+function Nx(...e) {
   const a = /* @__PURE__ */ new Map();
   for (const t of e)
-    for (const n of go(t)) {
+    for (const n of po(t)) {
       const o = n.currency.toUpperCase(), s = a.get(o);
       s ? (s.total_value += n.total_value || 0, s.count = (s.count || 0) + (n.count || 0)) : a.set(o, {
         currency: n.currency,
@@ -17400,12 +17412,12 @@ function Ox(...e) {
     }
   return [...a.values()].sort((t, n) => n.total_value - t.total_value);
 }
-function fc(e) {
+function mc(e) {
   const a = e?.total_sell_success ?? 0, t = e?.total_sell_success_bank_transfer ?? 0, n = e?.total_sell_success_cash ?? 0, o = t + n;
   return o === 0 || a >= o ? a : a + o;
 }
-function Vx(e, a = "USD") {
-  const t = hc(a), n = t === "USD" && typeof e?.total_value_sell_success_usd == "number" ? e.total_value_sell_success_usd : null, o = Go(
+function zx(e, a = "USD") {
+  const t = fc(a), n = t === "USD" && typeof e?.total_value_sell_success_usd == "number" ? e.total_value_sell_success_usd : null, o = Go(
     e?.total_value_sell_success,
     t
   ), s = n ?? (o > 0 ? o : null), i = Go(
@@ -17415,14 +17427,14 @@ function Vx(e, a = "USD") {
     e?.total_value_sell_success_cash,
     t
   ), r = i + l;
-  if (!(go(e?.total_value_sell_success_bank_transfer).length > 0 || go(e?.total_value_sell_success_cash).length > 0))
+  if (!(po(e?.total_value_sell_success_bank_transfer).length > 0 || po(e?.total_value_sell_success_cash).length > 0))
     return s;
   if (n !== null && o === 0 && Math.abs(n - r) < 0.01)
     return n;
   const u = (s ?? o ?? 0) + r;
   return n !== null && u > n + 0.01 ? u : n !== null ? n : u > 0 ? u : null;
 }
-function mc(e, a) {
+function pc(e, a) {
   const t = [...e?.seller_by_day ?? []];
   for (const n of a?.failed_by_reason_by_day ?? []) {
     const o = t.findIndex((s) => s.date === n.date);
@@ -17442,7 +17454,7 @@ function mc(e, a) {
 function Is(e, a) {
   const t = e?.total_seller_conversations || 0;
   if (!t) return null;
-  const n = e?.total_sell_started || 0, o = e?.total_sell_booking_created || 0, s = e?.total_sell_success || 0, i = e?.total_sell_success_bank_transfer || 0, l = e?.total_sell_success_cash || 0, r = i + l, d = fc(e), u = r === 0 ? s : s >= r ? Math.max(s - r, 0) : s, m = Math.max(t - n, 0), f = Math.max(n - o, 0), p = Math.max(o - d, 0);
+  const n = e?.total_sell_started || 0, o = e?.total_sell_booking_created || 0, s = e?.total_sell_success || 0, i = e?.total_sell_success_bank_transfer || 0, l = e?.total_sell_success_cash || 0, r = i + l, d = mc(e), u = r === 0 ? s : s >= r ? Math.max(s - r, 0) : s, m = Math.max(t - n, 0), f = Math.max(n - o, 0), g = Math.max(o - d, 0);
   return {
     initiated: t,
     started: n,
@@ -17453,72 +17465,72 @@ function Is(e, a) {
     success: d,
     droppedBeforeSales: m,
     failedAtBooking: f,
-    failedAtCompletion: p,
+    failedAtCompletion: g,
     totalAbandoned: m,
-    totalErrors: f + p,
-    failedByReasons: Fx(a)
+    totalErrors: f + g,
+    failedByReasons: Vx(a)
   };
 }
-function Nx(e, a) {
-  const t = mc(e, a);
+function jx(e, a) {
+  const t = pc(e, a);
   if (!t.length) return [];
   const n = Is(e, a);
   if (!n) return [];
-  const o = t.map((g) => g.seller_conversations || 0), s = t.map((g) => g.sell_started_count || 0), i = t.map((g) => g.sell_booking_created_count || 0), l = t.map((g) => Px(g)), r = t.map(
-    (g, y) => Math.max(o[y] - s[y], 0)
+  const o = t.map((p) => p.seller_conversations || 0), s = t.map((p) => p.sell_started_count || 0), i = t.map((p) => p.sell_booking_created_count || 0), l = t.map((p) => Ox(p)), r = t.map(
+    (p, y) => Math.max(o[y] - s[y], 0)
   ), d = t.map(
-    (g, y) => Math.max(s[y] - i[y], 0)
+    (p, y) => Math.max(s[y] - i[y], 0)
   ), u = t.map(
-    (g, y) => Math.max(i[y] - l[y], 0)
+    (p, y) => Math.max(i[y] - l[y], 0)
   ), m = Yo(
     n.totalAbandoned,
     qo(r, o)
   ), f = Yo(
     n.failedAtBooking,
     qo(d, s)
-  ), p = Yo(
+  ), g = Yo(
     n.failedAtCompletion,
     qo(u, i)
   );
-  return [...t].map((g, y) => ({
-    date: g.date,
+  return [...t].map((p, y) => ({
+    date: p.date,
     initiated: o[y],
     success: l[y],
     abandoned: m[y],
-    errors: f[y] + p[y]
-  })).sort((g, y) => new Date(g.date).getTime() - new Date(y.date).getTime());
+    errors: f[y] + g[y]
+  })).sort((p, y) => new Date(p.date).getTime() - new Date(y.date).getTime());
 }
-const zx = { class: "card-body" }, jx = {
+const Hx = { class: "card-body" }, Wx = {
   key: 0,
   class: "chart-section"
-}, Hx = { class: "chart-wrapper" }, Wx = {
+}, Kx = { class: "chart-wrapper" }, Ux = {
   key: 1,
   class: "empty-state"
-}, Kx = {
+}, Yx = {
   key: 2,
   class: "seller-daily-section"
-}, Ux = { class: "w-full min-w-0" }, Yx = { class: "sl-cell font-medium" }, qx = { class: "sl-cell text-center" }, Gx = { class: "sl-cell text-center" }, Xx = { class: "sl-cell text-center" }, Zx = { class: "sl-cell text-center" }, Qx = { class: "sl-cell text-center success-value" }, Jx = {
+}, qx = { class: "w-full min-w-0" }, Gx = { class: "sl-cell font-medium" }, Xx = { class: "sl-cell text-center" }, Zx = { class: "sl-cell text-center" }, Qx = { class: "sl-cell text-center" }, Jx = { class: "sl-cell text-center" }, e_ = { class: "sl-cell text-center success-value" }, t_ = {
   key: 0,
   class: "currency-cell-list"
-}, e_ = {
+}, a_ = {
   key: 1,
   class: "empty-cell"
-}, t_ = { class: "sl-cell text-center success-value" }, a_ = { class: "sl-cell text-center success-value" }, n_ = {
+}, n_ = { class: "sl-cell text-center success-value" }, o_ = { class: "sl-cell text-center success-value" }, s_ = {
   key: 0,
   class: "currency-cell-list"
-}, o_ = {
+}, i_ = {
   key: 1,
   class: "empty-cell"
-}, s_ = { class: "sl-cell text-center success-value" }, i_ = { class: "sl-cell text-center" }, l_ = { class: "sl-cell text-center success-value" }, r_ = { key: 0 }, c_ = {
+}, l_ = { class: "sl-cell text-center success-value" }, r_ = { class: "sl-cell text-center" }, c_ = { class: "sl-cell text-center success-value" }, d_ = { key: 0 }, u_ = {
   key: 1,
   class: "currency-cell-list"
-}, d_ = { key: 2 }, u_ = {
+}, h_ = { key: 2 }, f_ = {
   key: 0,
   class: "failed-reasons"
-}, h_ = { class: "reason-name" }, f_ = { class: "reason-count" }, m_ = {
+}, m_ = { class: "reason-name" }, p_ = { class: "reason-count" }, g_ = {
   key: 1,
   class: "empty-cell"
-}, g_ = /* @__PURE__ */ le({
+}, v_ = /* @__PURE__ */ le({
   __name: "Seller",
   props: {
     sellerData: { default: () => ({
@@ -17562,7 +17574,7 @@ const zx = { class: "card-body" }, jx = {
     }
     const r = t, d = (D) => {
       r("export", D);
-    }, { isDark: u } = Be(Te(o, "theme")), m = C(() => o.sellerData?.seller_by_day ? mc(o.sellerData, o.failedData).sort(
+    }, { isDark: u } = Be(Te(o, "theme")), m = C(() => o.sellerData?.seller_by_day ? pc(o.sellerData, o.failedData).sort(
       (D, B) => new Date(D.date).getTime() - new Date(B.date).getTime()
     ) : []), f = C(() => {
       const D = [
@@ -17577,12 +17589,12 @@ const zx = { class: "card-body" }, jx = {
         { key: "totalSalesValue", label: "Total Sales Value", align: "center" },
         { key: "failed", label: "Failed", align: "center" }
       ), D;
-    }), p = C(
+    }), g = C(
       () => m.value.map((D) => ({
         id: D.date,
         ...D
       }))
-    ), g = C(
+    ), p = C(
       () => Array.isArray(o.sellerData.total_value_sell_success_bank_transfer) ? o.sellerData.total_value_sell_success_bank_transfer : []
     ), y = C(
       () => Array.isArray(o.sellerData.total_value_sell_success_cash) ? o.sellerData.total_value_sell_success_cash : []
@@ -17593,7 +17605,7 @@ const zx = { class: "card-body" }, jx = {
       ).join(" · ") : "—";
     }
     C(
-      () => k(g.value)
+      () => k(p.value)
     ), C(
       () => k(y.value)
     );
@@ -17717,7 +17729,7 @@ Without Reason`
         links: oe
       };
     }), b = (D, B) => la(D, B), $ = (D, B) => {
-      const P = pe(D), A = b(D, B);
+      const P = ge(D), A = b(D, B);
       return `${P} (${A})`;
     }, S = (D) => D == null ? 0 : typeof D == "number" ? D : Array.isArray(D) ? D.reduce((B, P) => B + (P.total_value || 0), 0) : 0, M = (D) => na(S(D));
     return a({ isDark: u }), (D, B) => (h(), Y(Ae, {
@@ -17736,16 +17748,16 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", zx, [
-          w.value.nodes.length > 0 ? (h(), x("section", jx, [
-            c("div", Hx, [
+        c("div", Hx, [
+          w.value.nodes.length > 0 ? (h(), x("section", Wx, [
+            c("div", Kx, [
               V(ba, {
                 data: w.value,
                 height: "420px",
                 "node-gap": 16
               }, null, 8, ["data"])
             ])
-          ])) : (h(), x("section", Wx, [...B[0] || (B[0] = [
+          ])) : (h(), x("section", Ux, [...B[0] || (B[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -17766,99 +17778,99 @@ Without Reason`
               c("p", { class: "empty-description" }, " No sales data found for the selected period. Try adjusting the date range. ")
             ], -1)
           ])])),
-          m.value && m.value.length > 0 ? (h(), x("section", Kx, [
-            c("div", Ux, [
+          m.value && m.value.length > 0 ? (h(), x("section", Yx, [
+            c("div", qx, [
               V(Nt, {
                 columns: f.value,
-                rows: p.value,
+                rows: g.value,
                 "max-visible-rows": 3,
                 "row-key": "id"
               }, {
                 "cell-date": I(({ row: P }) => [
-                  c("span", Yx, T(L(Ne)(String(P.date)).format("MMM DD")), 1)
+                  c("span", Gx, T(L(Ne)(String(P.date)).format("MMM DD")), 1)
                 ]),
                 "cell-sellInitiated": I(({ row: P }) => [
-                  c("span", qx, T(L(pe)(Number(P.seller_conversations) || 0)), 1)
+                  c("span", Xx, T(L(ge)(Number(P.seller_conversations) || 0)), 1)
                 ]),
                 "cell-sellStarted": I(({ row: P }) => [
-                  c("span", Gx, T($(
+                  c("span", Zx, T($(
                     P.sell_started_count,
                     P.seller_conversations || P.sell_started_count
                   )), 1)
                 ]),
                 "cell-getQuote": I(({ row: P }) => [
-                  c("span", Xx, T($(
+                  c("span", Qx, T($(
                     P.sell_get_quote_count,
                     P.seller_conversations || P.sell_started_count
                   )), 1)
                 ]),
                 "cell-bookingCreated": I(({ row: P }) => [
-                  c("span", Zx, T($(
+                  c("span", Jx, T($(
                     P.sell_booking_created_count,
                     P.seller_conversations || P.sell_started_count
                   )), 1)
                 ]),
                 "cell-btValue": I(({ row: P }) => [
-                  c("span", Qx, [
+                  c("span", e_, [
                     Array.isArray(
                       P.daily_value_sell_success_bank_transfer
-                    ) && P.daily_value_sell_success_bank_transfer.length > 0 ? (h(), x("div", Jx, [
-                      (h(!0), x(re, null, ge(P.daily_value_sell_success_bank_transfer, (A) => (h(), x("span", {
+                    ) && P.daily_value_sell_success_bank_transfer.length > 0 ? (h(), x("div", t_, [
+                      (h(!0), x(re, null, pe(P.daily_value_sell_success_bank_transfer, (A) => (h(), x("span", {
                         key: `${P.date}-bt-success-${A.currency}`
                       }, T(A.currency) + " " + T(L(na)(A.total_value)), 1))), 128))
-                    ])) : (h(), x("span", e_, "-"))
+                    ])) : (h(), x("span", a_, "-"))
                   ])
                 ]),
                 "cell-btSuccess": I(({ row: P }) => [
-                  c("span", t_, T(L(pe)(
+                  c("span", n_, T(L(ge)(
                     Number(
                       P.sell_success_bank_transfer_count
                     ) || 0
                   )), 1)
                 ]),
                 "cell-coValue": I(({ row: P }) => [
-                  c("span", a_, [
+                  c("span", o_, [
                     Array.isArray(
                       P.daily_value_sell_success_cash
-                    ) && P.daily_value_sell_success_cash.length > 0 ? (h(), x("div", n_, [
-                      (h(!0), x(re, null, ge(P.daily_value_sell_success_cash, (A) => (h(), x("span", {
+                    ) && P.daily_value_sell_success_cash.length > 0 ? (h(), x("div", s_, [
+                      (h(!0), x(re, null, pe(P.daily_value_sell_success_cash, (A) => (h(), x("span", {
                         key: `${P.date}-co-success-${A.currency}`
                       }, T(A.currency) + " " + T(L(na)(A.total_value)), 1))), 128))
-                    ])) : (h(), x("span", o_, "-"))
+                    ])) : (h(), x("span", i_, "-"))
                   ])
                 ]),
                 "cell-cashSuccess": I(({ row: P }) => [
-                  c("span", s_, T(L(pe)(
+                  c("span", l_, T(L(ge)(
                     Number(P.sell_success_cash_count) || 0
                   )), 1)
                 ]),
                 "cell-sellSuccess": I(({ row: P }) => [
-                  c("span", i_, T($(
+                  c("span", r_, T($(
                     P.sell_success_count,
                     P.seller_conversations || P.sell_started_count
                   )), 1)
                 ]),
                 "cell-totalSalesValue": I(({ row: P }) => [
-                  c("span", l_, [
-                    l(P) !== null ? (h(), x("span", r_, T(s.value) + " " + T(L(na)(l(P) ?? 0)), 1)) : Array.isArray(P.daily_value_sell_success) && P.daily_value_sell_success.length > 0 ? (h(), x("div", c_, [
-                      (h(!0), x(re, null, ge(P.daily_value_sell_success, (A) => (h(), x("span", {
+                  c("span", c_, [
+                    l(P) !== null ? (h(), x("span", d_, T(s.value) + " " + T(L(na)(l(P) ?? 0)), 1)) : Array.isArray(P.daily_value_sell_success) && P.daily_value_sell_success.length > 0 ? (h(), x("div", u_, [
+                      (h(!0), x(re, null, pe(P.daily_value_sell_success, (A) => (h(), x("span", {
                         key: `${P.date}-${A.currency}`
                       }, T(A.currency) + " " + T(L(na)(A.total_value)), 1))), 128))
-                    ])) : (h(), x("span", d_, T(M(
+                    ])) : (h(), x("span", h_, T(M(
                       P.daily_value_sell_success
                     )), 1))
                   ])
                 ]),
                 "cell-failed": I(({ row: P }) => [
-                  (P.reasons || []).length > 0 ? (h(), x("div", u_, [
-                    (h(!0), x(re, null, ge(P.reasons || [], (A) => (h(), x("div", {
+                  (P.reasons || []).length > 0 ? (h(), x("div", f_, [
+                    (h(!0), x(re, null, pe(P.reasons || [], (A) => (h(), x("div", {
                       key: A.reason,
                       class: "failed-reason-item"
                     }, [
-                      c("span", h_, T(A.reason) + ":", 1),
-                      c("span", f_, T(A.failed_count), 1)
+                      c("span", m_, T(A.reason) + ":", 1),
+                      c("span", p_, T(A.failed_count), 1)
                     ]))), 128))
-                  ])) : (h(), x("div", m_, "-"))
+                  ])) : (h(), x("div", g_, "-"))
                 ]),
                 _: 1
               }, 8, ["columns", "rows"])
@@ -17869,7 +17881,7 @@ Without Reason`
       _: 1
     }, 8, ["default-open", "loading"]));
   }
-}), gc = /* @__PURE__ */ be(g_, [["__scopeId", "data-v-77cfe628"]]), p_ = {
+}), gc = /* @__PURE__ */ be(v_, [["__scopeId", "data-v-77cfe628"]]), b_ = {
   initiated: "Sales Initiated",
   success: "% Sales Success",
   errors: "% Errors",
@@ -17877,16 +17889,16 @@ Without Reason`
   revenue: "Revenue",
   avgCompletionTime: "Avg Completion Time",
   avgInteractionsToComplete: "Interactions to Complete"
-}, v_ = { class: "flex flex-row gap-3" }, b_ = { class: "kpi-value-with-count" }, y_ = { class: "kpi-value-with-count__main" }, k_ = {
+}, y_ = { class: "flex flex-row gap-3" }, k_ = { class: "kpi-value-with-count" }, x_ = { class: "kpi-value-with-count__main" }, __ = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, x_ = { class: "kpi-value-with-count" }, __ = { class: "kpi-value-with-count__main" }, w_ = {
+}, w_ = { class: "kpi-value-with-count" }, C_ = { class: "kpi-value-with-count__main" }, $_ = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, C_ = { class: "kpi-value-with-count" }, $_ = { class: "kpi-value-with-count__main" }, S_ = {
+}, S_ = { class: "kpi-value-with-count" }, M_ = { class: "kpi-value-with-count__main" }, T_ = {
   key: 0,
   class: "kpi-value-with-count__secondary"
-}, M_ = /* @__PURE__ */ le({
+}, D_ = /* @__PURE__ */ le({
   __name: "SellerKPI",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -17916,18 +17928,18 @@ Without Reason`
   },
   setup(e, { expose: a }) {
     const t = e, { isDark: n } = Be(Te(t, "theme")), o = C(() => ({
-      ...p_,
+      ...b_,
       ...t.labels
     }));
     function s(M) {
-      return pe(M);
+      return ge(M);
     }
     function i(M) {
       return M ? `(${s(M)})` : null;
     }
     const l = C(() => Pa(t.successRatePct)), r = C(() => i(t.successCount)), d = C(() => Pa(t.errorRatePct)), u = C(() => i(t.errorCount)), m = C(
       () => Ea(t.errorRatePct, t.previousErrorRatePct, !0)
-    ), f = C(() => Pa(t.abandonRatePct)), p = C(() => i(t.abandonCount)), g = C(
+    ), f = C(() => Pa(t.abandonRatePct)), g = C(() => i(t.abandonCount)), p = C(
       () => Ea(t.abandonRatePct, t.previousAbandonRatePct, !0)
     ), y = C(
       () => !!t.revenueFormatted?.trim() || t.revenueUsd !== null && t.revenueUsd !== void 0
@@ -17954,7 +17966,7 @@ Without Reason`
       class: K(["seller-kpi w-full", { "seller-kpi--dark": L(n) }]),
       "data-testid": "seller-kpi"
     }, [
-      c("div", v_, [
+      c("div", y_, [
         V(Ve, {
           class: "min-w-0",
           label: o.value.initiated,
@@ -17986,9 +17998,9 @@ Without Reason`
             V(L(Kr), { class: "h-2 w-2" })
           ]),
           value: I(() => [
-            c("div", b_, [
-              c("span", y_, T(l.value), 1),
-              r.value ? (h(), x("span", k_, T(r.value), 1)) : E("", !0)
+            c("div", k_, [
+              c("span", x_, T(l.value), 1),
+              r.value ? (h(), x("span", __, T(r.value), 1)) : E("", !0)
             ])
           ]),
           _: 1
@@ -18008,9 +18020,9 @@ Without Reason`
             V(L(qr), { class: "h-1 w-1" })
           ]),
           value: I(() => [
-            c("div", x_, [
-              c("span", __, T(d.value), 1),
-              u.value ? (h(), x("span", w_, T(u.value), 1)) : E("", !0)
+            c("div", w_, [
+              c("span", C_, T(d.value), 1),
+              u.value ? (h(), x("span", $_, T(u.value), 1)) : E("", !0)
             ])
           ]),
           _: 2
@@ -18040,19 +18052,19 @@ Without Reason`
             V(L(Hr), { class: "h-1 w-1" })
           ]),
           value: I(() => [
-            c("div", C_, [
-              c("span", $_, T(f.value), 1),
-              p.value ? (h(), x("span", S_, T(p.value), 1)) : E("", !0)
+            c("div", S_, [
+              c("span", M_, T(f.value), 1),
+              g.value ? (h(), x("span", T_, T(g.value), 1)) : E("", !0)
             ])
           ]),
           _: 2
         }, [
-          g.value ? {
+          p.value ? {
             name: "headerAside",
             fn: I(() => [
               c("div", {
-                class: K(["percent-trend-badge", g.value.class])
-              }, T(g.value.label), 3)
+                class: K(["percent-trend-badge", p.value.class])
+              }, T(p.value.label), 3)
             ]),
             key: "0"
           } : void 0
@@ -18070,7 +18082,7 @@ Without Reason`
           "previous-value": t.previousRevenueUsd
         }, {
           icon: I(() => [
-            V(L(F0), { class: "h-2 w-2" })
+            V(L(O0), { class: "h-2 w-2" })
           ]),
           _: 1
         }, 8, ["label", "value", "loading", "theme", "icon-color", "current-value", "previous-value"])) : E("", !0),
@@ -18121,13 +18133,13 @@ Without Reason`
       ])
     ], 2));
   }
-}), pc = /* @__PURE__ */ be(M_, [["__scopeId", "data-v-a95c24e2"]]), T_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, D_ = {
+}), vc = /* @__PURE__ */ be(D_, [["__scopeId", "data-v-a95c24e2"]]), A_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, B_ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col"
-}, A_ = { class: "chart-line-area flex h-[280px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, B_ = {
+}, L_ = { class: "chart-line-area flex h-[280px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, R_ = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, L_ = { class: "max-w-[360px] px-4 text-center" }, R_ = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, I_ = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, E_ = /* @__PURE__ */ le({
+}, I_ = { class: "max-w-[360px] px-4 text-center" }, E_ = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, P_ = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, F_ = /* @__PURE__ */ le({
   __name: "SalesVolume",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -18154,7 +18166,7 @@ Without Reason`
       return "seller_by_day" in v;
     }
     function s(v, _) {
-      return Nx(v, _);
+      return jx(v, _);
     }
     function i(v) {
       const [_, w, b] = v.split("-").map(Number);
@@ -18169,8 +18181,8 @@ Without Reason`
         collapsible: !1,
         loading: l.loading
       }
-    ), p = C(() => l.data && o(l.data) && l.data.seller_by_day?.length ? s(l.data, l.failedData) : l.data && "by_day" in l.data ? l.data.by_day ?? [] : []), g = C(() => {
-      const v = p.value;
+    ), g = C(() => l.data && o(l.data) && l.data.seller_by_day?.length ? s(l.data, l.failedData) : l.data && "by_day" in l.data ? l.data.by_day ?? [] : []), p = C(() => {
+      const v = g.value;
       return {
         labels: v.map((_) => i(_.date)),
         datasets: n.map((_) => ({
@@ -18181,7 +18193,7 @@ Without Reason`
         }))
       };
     }), y = C(
-      () => p.value.map((v) => v.initiated || 0)
+      () => g.value.map((v) => v.initiated || 0)
     ), k = C(() => ({
       plugins: {
         tooltip: {
@@ -18194,22 +18206,22 @@ Without Reason`
         }
       }
     }));
-    return a({ isDark: m }), (v, _) => (h(), Y(nt(e.embedded ? "div" : Ae), ht({
+    return a({ isDark: m }), (v, _) => (h(), Y(ot(e.embedded ? "div" : Ae), ht({
       class: e.embedded ? "w-full min-h-0" : "w-full min-h-0 self-start"
     }, f.value), Rt({
       default: I(() => [
-        c("div", T_, [
-          g.value.labels.length ? (h(), x("section", D_, [
-            c("div", A_, [
+        c("div", A_, [
+          p.value.labels.length ? (h(), x("section", B_, [
+            c("div", L_, [
               V(mt, {
-                data: g.value,
+                data: p.value,
                 options: k.value,
                 theme: u.value,
                 "area-gradient": ""
               }, null, 8, ["data", "options", "theme"])
             ])
-          ])) : (h(), x("section", B_, [
-            c("div", L_, [
+          ])) : (h(), x("section", R_, [
+            c("div", I_, [
               _[0] || (_[0] = c("div", { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(59,130,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(59,130,246,0.15))]" }, [
                 c("svg", {
                   class: "h-10 w-10 text-[var(--kiut-primary,#3b82f6)]",
@@ -18226,8 +18238,8 @@ Without Reason`
                   })
                 ])
               ], -1)),
-              c("p", R_, T(l.emptyTitle), 1),
-              c("p", I_, T(l.emptyDescription), 1)
+              c("p", E_, T(l.emptyTitle), 1),
+              c("p", P_, T(l.emptyDescription), 1)
             ])
           ]))
         ])
@@ -18249,23 +18261,23 @@ Without Reason`
     ]), 1040, ["class"]));
   }
 });
-function P_(e) {
+function O_(e) {
   return Object.values(e).some((a) => a != null);
 }
-function F_(e) {
+function V_(e) {
   const a = e ?? {}, t = Object.keys(a).sort((n, o) => n.localeCompare(o));
-  return !t.length || !P_(a) ? { dates: [], values: [] } : {
+  return !t.length || !O_(a) ? { dates: [], values: [] } : {
     dates: t,
     values: t.map((n) => a[n] ?? null)
   };
 }
-const O_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, V_ = {
+const N_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, z_ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4"
-}, N_ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, z_ = {
+}, j_ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, H_ = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, j_ = { class: "max-w-[360px] px-4 text-center" }, H_ = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, W_ = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, K_ = /* @__PURE__ */ le({
+}, W_ = { class: "max-w-[360px] px-4 text-center" }, K_ = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, U_ = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, Y_ = /* @__PURE__ */ le({
   __name: "SellerInteractions",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -18293,8 +18305,8 @@ const O_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     ), u = X({
       labels: [],
       datasets: []
-    }), m = X([]), f = (y) => y == null ? "-" : y.toFixed(1), p = (y) => {
-      const k = F_(y?.avg_sell_interactions_by_day);
+    }), m = X([]), f = (y) => y == null ? "-" : y.toFixed(1), g = (y) => {
+      const k = V_(y?.avg_sell_interactions_by_day);
       if (!k.dates.length) {
         u.value = { labels: [], datasets: [] }, m.value = [];
         return;
@@ -18314,7 +18326,7 @@ const O_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
           }
         ]
       };
-    }, g = C(() => ({
+    }, p = C(() => ({
       scales: {
         y: {
           min: 0,
@@ -18337,26 +18349,26 @@ const O_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     return Ee(
       () => o.data,
       (y) => {
-        p(y ?? null);
+        g(y ?? null);
       },
       { deep: !0, immediate: !0 }
-    ), a({ isDark: r }), (y, k) => (h(), Y(nt(e.embedded ? "div" : Ae), ht({
+    ), a({ isDark: r }), (y, k) => (h(), Y(ot(e.embedded ? "div" : Ae), ht({
       class: e.embedded ? "w-full min-h-0" : "w-full min-h-0 self-start"
     }, d.value), Rt({
       default: I(() => [
-        c("div", O_, [
-          u.value.labels.length && u.value.datasets.length ? (h(), x("section", V_, [
-            c("div", N_, [
+        c("div", N_, [
+          u.value.labels.length && u.value.datasets.length ? (h(), x("section", z_, [
+            c("div", j_, [
               V(mt, {
                 data: u.value,
-                options: g.value,
+                options: p.value,
                 theme: l.value
               }, null, 8, ["data", "options", "theme"])
             ])
-          ])) : (h(), x("section", z_, [
-            c("div", j_, [
-              c("p", H_, T(o.emptyTitle), 1),
-              c("p", W_, T(o.emptyDescription), 1)
+          ])) : (h(), x("section", H_, [
+            c("div", W_, [
+              c("p", K_, T(o.emptyTitle), 1),
+              c("p", U_, T(o.emptyDescription), 1)
             ])
           ]))
         ])
@@ -18377,27 +18389,27 @@ const O_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       }
     ]), 1040, ["class"]));
   }
-}), vc = /* @__PURE__ */ be(K_, [["__scopeId", "data-v-50fad0d1"]]);
-function U_(e) {
+}), bc = /* @__PURE__ */ be(Y_, [["__scopeId", "data-v-50fad0d1"]]);
+function q_(e) {
   return e == null ? null : Number((e / 60).toFixed(2));
 }
-function Y_(e) {
+function G_(e) {
   return Object.values(e).some((a) => a != null);
 }
-function q_(e) {
+function X_(e) {
   const a = e ?? {}, t = Object.keys(a).sort((n, o) => n.localeCompare(o));
-  return !t.length || !Y_(a) ? { dates: [], seconds: [] } : {
+  return !t.length || !G_(a) ? { dates: [], seconds: [] } : {
     dates: t,
     seconds: t.map((n) => a[n] ?? null)
   };
 }
-const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, X_ = {
+const Z_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Q_ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4"
-}, Z_ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, Q_ = {
+}, J_ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, e2 = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, J_ = { class: "max-w-[360px] px-4 text-center" }, e2 = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, t2 = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, a2 = /* @__PURE__ */ le({
+}, t2 = { class: "max-w-[360px] px-4 text-center" }, a2 = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, n2 = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, o2 = /* @__PURE__ */ le({
   __name: "SellerCompletionTime",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -18413,8 +18425,8 @@ const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
   },
   emits: ["export"],
   setup(e, { expose: a, emit: t }) {
-    const n = De("--kiut-primary", "#8b5cf6"), o = e, s = t, i = (g) => {
-      s("export", g);
+    const n = De("--kiut-primary", "#8b5cf6"), o = e, s = t, i = (p) => {
+      s("export", p);
     }, l = Te(o, "theme"), { isDark: r } = Be(l), d = C(
       () => o.embedded ? {} : {
         title: o.title,
@@ -18425,8 +18437,8 @@ const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     ), u = X({
       labels: [],
       datasets: []
-    }), m = X([]), f = (g) => {
-      const y = q_(g?.avg_sell_completion_time_by_day);
+    }), m = X([]), f = (p) => {
+      const y = X_(p?.avg_sell_completion_time_by_day);
       if (!y.dates.length) {
         u.value = { labels: [], datasets: [] }, m.value = [];
         return;
@@ -18436,7 +18448,7 @@ const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
         datasets: [
           {
             label: "Avg completion time",
-            data: y.seconds.map((k) => U_(k)),
+            data: y.seconds.map((k) => q_(k)),
             borderColor: n,
             backgroundColor: "transparent",
             fill: !1,
@@ -18446,20 +18458,20 @@ const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
           }
         ]
       };
-    }, p = C(() => ({
+    }, g = C(() => ({
       scales: {
         y: {
           min: 0,
           ticks: {
-            callback: (g) => `${g}m`
+            callback: (p) => `${p}m`
           }
         }
       },
       plugins: {
         tooltip: {
           callbacks: {
-            label: (g) => {
-              const y = g.dataset.label || "", k = m.value[g.dataIndex];
+            label: (p) => {
+              const y = p.dataset.label || "", k = m.value[p.dataIndex];
               return k == null ? `${y}: -` : `${y}: ${An(k)}`;
             }
           }
@@ -18468,27 +18480,27 @@ const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
     }));
     return Ee(
       () => o.data,
-      (g) => {
-        f(g ?? null);
+      (p) => {
+        f(p ?? null);
       },
       { deep: !0, immediate: !0 }
-    ), a({ isDark: r }), (g, y) => (h(), Y(nt(e.embedded ? "div" : Ae), ht({
+    ), a({ isDark: r }), (p, y) => (h(), Y(ot(e.embedded ? "div" : Ae), ht({
       class: e.embedded ? "w-full min-h-0" : "w-full min-h-0 self-start"
     }, d.value), Rt({
       default: I(() => [
-        c("div", G_, [
-          u.value.labels.length && u.value.datasets.length ? (h(), x("section", X_, [
-            c("div", Z_, [
+        c("div", Z_, [
+          u.value.labels.length && u.value.datasets.length ? (h(), x("section", Q_, [
+            c("div", J_, [
               V(mt, {
                 data: u.value,
-                options: p.value,
+                options: g.value,
                 theme: l.value
               }, null, 8, ["data", "options", "theme"])
             ])
-          ])) : (h(), x("section", Q_, [
-            c("div", J_, [
-              c("p", e2, T(o.emptyTitle), 1),
-              c("p", t2, T(o.emptyDescription), 1)
+          ])) : (h(), x("section", e2, [
+            c("div", t2, [
+              c("p", a2, T(o.emptyTitle), 1),
+              c("p", n2, T(o.emptyDescription), 1)
             ])
           ]))
         ])
@@ -18509,41 +18521,41 @@ const G_ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var
       }
     ]), 1040, ["class"]));
   }
-}), bc = /* @__PURE__ */ be(a2, [["__scopeId", "data-v-9e6d7da1"]]);
-function yc(e) {
+}), yc = /* @__PURE__ */ be(o2, [["__scopeId", "data-v-9e6d7da1"]]);
+function kc(e) {
   return (e ?? "USD").trim().toUpperCase() || "USD";
 }
 function Xo(e, a) {
   return a ? e / a * 100 : 0;
 }
-function n2(e) {
+function s2(e) {
   return e == null || Number.isNaN(Number(e)) ? null : Number(e).toFixed(1);
 }
-function o2(e) {
+function i2(e) {
   return new Intl.NumberFormat("en-US").format(Math.round(e));
 }
 function Sl(e, a) {
-  return `${e} ${o2(a)}`;
+  return `${e} ${i2(a)}`;
 }
-function s2(e) {
+function l2(e) {
   return Array.isArray(e) ? e : typeof e == "number" && Number.isFinite(e) ? [{ currency: "USD", total_value: e }] : [];
 }
-function i2(e, a, t) {
+function r2(e, a, t) {
   if (e !== null) return Sl(a, e);
-  const n = yc(a), i = ((t?.total_value_sell_success_bank_transfer?.length ?? 0) > 0 || (t?.total_value_sell_success_cash?.length ?? 0) > 0 ? Ox(
+  const n = kc(a), i = ((t?.total_value_sell_success_bank_transfer?.length ?? 0) > 0 || (t?.total_value_sell_success_cash?.length ?? 0) > 0 ? Nx(
     t?.total_value_sell_success,
     t?.total_value_sell_success_bank_transfer,
     t?.total_value_sell_success_cash
-  ) : s2(t?.total_value_sell_success)).filter(
+  ) : l2(t?.total_value_sell_success)).filter(
     (l) => l.currency.toUpperCase() === n
   );
   return i.length ? i.map((l) => Sl(l.currency.toUpperCase(), l.total_value)).join(" · ") : null;
 }
-function l2(e, a) {
+function c2(e, a) {
   const t = Is(
     e,
     a
-  ), n = t?.initiated ?? e?.total_seller_conversations ?? e?.total_sell_started ?? 0, o = t?.success ?? fc(e);
+  ), n = t?.initiated ?? e?.total_seller_conversations ?? e?.total_sell_started ?? 0, o = t?.success ?? mc(e);
   if (t)
     return {
       initiated: n,
@@ -18560,10 +18572,10 @@ function l2(e, a) {
   };
 }
 function Ml(e, a, t) {
-  const n = yc(t?.revenueCurrency), { initiated: o, success: s, errorCount: i, abandonCount: l } = l2(
+  const n = kc(t?.revenueCurrency), { initiated: o, success: s, errorCount: i, abandonCount: l } = c2(
     e,
     a
-  ), r = e?.avg_sell_interactions_to_complete ?? null, d = Vx(e, n);
+  ), r = e?.avg_sell_interactions_to_complete ?? null, d = zx(e, n);
   return {
     salesInitiated: o,
     successRatePct: Xo(s, o),
@@ -18573,14 +18585,14 @@ function Ml(e, a, t) {
     abandonRatePct: Xo(l, o),
     abandonCount: l,
     revenueUsd: d,
-    revenueFormatted: i2(d, n, e),
+    revenueFormatted: r2(d, n, e),
     avgCompletionTimeSeconds: e?.avg_sell_completion_time_seconds ?? null,
     avgCompletionTimeFormatted: e?.avg_sell_completion_time_formatted ?? null,
     avgInteractionsToComplete: r,
-    avgInteractionsToCompleteFormatted: n2(r)
+    avgInteractionsToCompleteFormatted: s2(r)
   };
 }
-function r2(e, a) {
+function d2(e, a) {
   return a ? {
     ...e,
     previousSalesInitiated: a.salesInitiated ?? null,
@@ -18601,7 +18613,7 @@ function r2(e, a) {
     previousAvgInteractionsToComplete: null
   };
 }
-const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex items-center justify-end gap-3" }, u2 = { class: "w-56" }, h2 = /* @__PURE__ */ le({
+const u2 = { class: "seller-container__body" }, h2 = { class: "stage-select flex items-center justify-end gap-3" }, f2 = { class: "w-56" }, m2 = /* @__PURE__ */ le({
   __name: "SellerContainer",
   props: {
     containerInitiallyOpen: { type: Boolean, default: !1 },
@@ -18660,9 +18672,9 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
     }
     const f = C(
       () => s.loading ? !1 : s.kpiLoading ?? s.sellerLoading
-    ), p = C(
+    ), g = C(
       () => s.loading ? !1 : s.sellerLoading
-    ), g = C(() => {
+    ), p = C(() => {
       const v = { revenueCurrency: s.revenueCurrency }, _ = Ml(
         s.sellerData,
         s.failedData,
@@ -18673,7 +18685,7 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
         v
       ) : null;
       return {
-        ...r2(_, w),
+        ...d2(_, w),
         ...s.kpiProps,
         ...s.iconColor ? { iconColor: s.iconColor } : {},
         labels: {
@@ -18695,8 +18707,8 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
       onOpen: _[2] || (_[2] = (w) => i("open"))
     }, {
       default: I(() => [
-        c("div", c2, [
-          e.showKpi ? (h(), Y(pc, ht({ key: 0 }, g.value, {
+        c("div", u2, [
+          e.showKpi ? (h(), Y(vc, ht({ key: 0 }, p.value, {
             loading: f.value,
             theme: e.theme
           }), null, 16, ["loading", "theme"])) : E("", !0),
@@ -18704,7 +18716,7 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
             "initially-open": e.childrenInitiallyOpen,
             "seller-data": e.sellerData,
             "failed-data": e.failedData,
-            loading: p.value,
+            loading: g.value,
             theme: e.theme,
             "enable-export": e.enableExport,
             "export-loading": y.value,
@@ -18718,11 +18730,11 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
             title: r.value,
             subtitle: d.value,
             collapsible: !1,
-            loading: p.value
+            loading: g.value
           }, {
             headerAside: I(() => [
-              c("div", d2, [
-                c("div", u2, [
+              c("div", h2, [
+                c("div", f2, [
                   V($t, {
                     "model-value": l.value,
                     options: n,
@@ -18731,7 +18743,7 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
                     "onUpdate:modelValue": m
                   }, null, 8, ["model-value"])
                 ]),
-                e.enableExport && !p.value ? (h(), Y(L(je), {
+                e.enableExport && !g.value ? (h(), Y(L(je), {
                   key: 0,
                   variant: "inline",
                   loading: y.value,
@@ -18745,14 +18757,14 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
                 mode: "out-in"
               }, {
                 default: I(() => [
-                  l.value === "volume" ? (h(), Y(E_, {
+                  l.value === "volume" ? (h(), Y(F_, {
                     key: "volume",
                     embedded: "",
                     class: "w-full min-h-0",
                     data: e.sellerData,
                     "failed-data": e.failedData,
                     theme: e.theme
-                  }, null, 8, ["data", "failed-data", "theme"])) : l.value === "interactions" ? (h(), Y(vc, {
+                  }, null, 8, ["data", "failed-data", "theme"])) : l.value === "interactions" ? (h(), Y(bc, {
                     key: "interactions",
                     embedded: "",
                     class: "w-full min-h-0",
@@ -18760,7 +18772,7 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
                     theme: e.theme,
                     "empty-title": e.interactionsEmptyTitle,
                     "empty-description": e.interactionsEmptyDescription
-                  }, null, 8, ["data", "theme", "empty-title", "empty-description"])) : (h(), Y(bc, {
+                  }, null, 8, ["data", "theme", "empty-title", "empty-description"])) : (h(), Y(yc, {
                     key: "completionTime",
                     embedded: "",
                     class: "w-full min-h-0",
@@ -18780,22 +18792,22 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
       _: 1
     }, 8, ["default-open", "loading"]));
   }
-}), f2 = /* @__PURE__ */ be(h2, [["__scopeId", "data-v-52ebbbd6"]]), m2 = { class: "card-body" }, g2 = {
+}), p2 = /* @__PURE__ */ be(m2, [["__scopeId", "data-v-52ebbbd6"]]), g2 = { class: "card-body" }, v2 = {
   key: 0,
   class: "chart-section"
-}, p2 = { class: "chart-wrapper" }, v2 = {
+}, b2 = { class: "chart-wrapper" }, y2 = {
   key: 1,
   class: "empty-state"
-}, b2 = { class: "ancillaries-value-cards" }, y2 = {
+}, k2 = { class: "ancillaries-value-cards" }, x2 = {
   key: 2,
   class: "ancillaries-daily-section"
-}, k2 = { class: "w-full min-w-0" }, x2 = { class: "sl-cell font-medium" }, _2 = { class: "sl-cell text-center" }, w2 = { class: "sl-cell text-center" }, C2 = { class: "sl-cell text-center" }, $2 = { class: "sl-cell text-center" }, S2 = { class: "sl-cell text-center" }, M2 = {
+}, _2 = { class: "w-full min-w-0" }, w2 = { class: "sl-cell font-medium" }, C2 = { class: "sl-cell text-center" }, $2 = { class: "sl-cell text-center" }, S2 = { class: "sl-cell text-center" }, M2 = { class: "sl-cell text-center" }, T2 = { class: "sl-cell text-center" }, D2 = {
   key: 0,
   class: "failed-reasons"
-}, T2 = { class: "reason-name" }, D2 = { class: "reason-count" }, A2 = {
+}, A2 = { class: "reason-name" }, B2 = { class: "reason-count" }, L2 = {
   key: 1,
   class: "empty-cell"
-}, B2 = /* @__PURE__ */ le({
+}, R2 = /* @__PURE__ */ le({
   __name: "Ancillaries",
   props: {
     ancillariesData: { default: () => ({
@@ -18831,8 +18843,8 @@ const c2 = { class: "seller-container__body" }, d2 = { class: "stage-select flex
       () => n.ancillariesData?.ancillaries_cr || 0
     ), m = C(
       () => `${Number(u.value || 0).toFixed(1)}%`
-    ), f = (_) => _.replace(/_/g, " ").replace(/\b\w/g, (w) => w.toUpperCase()), p = (_) => `Declined:
-${f(_)}`, g = C(() => {
+    ), f = (_) => _.replace(/_/g, " ").replace(/\b\w/g, (w) => w.toUpperCase()), g = (_) => `Declined:
+${f(_)}`, p = C(() => {
       const _ = s.value, w = i.value, b = l.value, $ = r.value, S = d.value, M = n.ancillariesData?.declined_by_reason || [];
       if (_ === 0) return { nodes: [], links: [] };
       const D = [
@@ -18874,7 +18886,7 @@ ${f(_)}`, g = C(() => {
           name: N,
           value: F,
           status: "error",
-          label: p(H)
+          label: g(H)
         }), B.push({
           source: "Offered",
           target: N,
@@ -18951,22 +18963,22 @@ Without Reason`
         we(_.$slots, "headerAside", {}, void 0, !0)
       ]),
       default: I(() => [
-        c("div", m2, [
-          g.value.nodes.length > 0 ? (h(), x("section", g2, [
-            c("div", p2, [
+        c("div", g2, [
+          p.value.nodes.length > 0 ? (h(), x("section", v2, [
+            c("div", b2, [
               V(ba, {
-                data: g.value,
+                data: p.value,
                 height: "420px",
                 "node-gap": 16
               }, null, 8, ["data"])
             ])
-          ])) : (h(), x("section", v2, [...w[0] || (w[0] = [
+          ])) : (h(), x("section", y2, [...w[0] || (w[0] = [
             c("div", { class: "empty-state-content" }, [
               c("p", { class: "empty-title" }, "No ancillaries data available"),
               c("p", { class: "empty-description" }, " No ancillary funnel events found for the selected period. Try adjusting the date range. ")
             ], -1)
           ])])),
-          c("section", b2, [
+          c("section", k2, [
             V(Re, {
               class: "ancillaries-value-card",
               color: "var(--kiut-success)",
@@ -18977,35 +18989,35 @@ Without Reason`
               class: "ancillaries-value-card",
               color: "var(--kiut-primary, var(--kiut-primary-default))",
               title: "Offered",
-              value: L(pe)(s.value)
+              value: L(ge)(s.value)
             }, null, 8, ["value"]),
             V(Re, {
               class: "ancillaries-value-card",
               color: "var(--kiut-success)",
               title: "Selected",
-              value: L(pe)(i.value)
+              value: L(ge)(i.value)
             }, null, 8, ["value"]),
             V(Re, {
               class: "ancillaries-value-card",
               color: "var(--kiut-primary, var(--kiut-primary-default))",
               title: "Paid",
-              value: L(pe)(r.value)
+              value: L(ge)(r.value)
             }, null, 8, ["value"]),
             V(Re, {
               class: "ancillaries-value-card",
               color: "var(--kiut-error, #ef4444)",
               title: "Failed",
-              value: L(pe)(d.value)
+              value: L(ge)(d.value)
             }, null, 8, ["value"]),
             V(Re, {
               class: "ancillaries-value-card",
               color: "var(--kiut-error, #ef4444)",
               title: "Declined",
-              value: L(pe)(l.value)
+              value: L(ge)(l.value)
             }, null, 8, ["value"])
           ]),
-          v.value.length > 0 ? (h(), x("section", y2, [
-            c("div", k2, [
+          v.value.length > 0 ? (h(), x("section", x2, [
+            c("div", _2, [
               V(Nt, {
                 columns: k.value,
                 rows: v.value,
@@ -19013,33 +19025,33 @@ Without Reason`
                 "row-key": "id"
               }, {
                 "cell-date": I(({ row: b }) => [
-                  c("span", x2, T(L(Ne)(String(b.date)).format("MMM DD")), 1)
+                  c("span", w2, T(L(Ne)(String(b.date)).format("MMM DD")), 1)
                 ]),
                 "cell-offered": I(({ row: b }) => [
-                  c("span", _2, T(L(pe)(Number(b.offered_count) || 0)), 1)
+                  c("span", C2, T(L(ge)(Number(b.offered_count) || 0)), 1)
                 ]),
                 "cell-selected": I(({ row: b }) => [
-                  c("span", w2, T(L(pe)(Number(b.selected_count) || 0)), 1)
+                  c("span", $2, T(L(ge)(Number(b.selected_count) || 0)), 1)
                 ]),
                 "cell-paid": I(({ row: b }) => [
-                  c("span", C2, T(L(pe)(Number(b.paid_count) || 0)), 1)
+                  c("span", S2, T(L(ge)(Number(b.paid_count) || 0)), 1)
                 ]),
                 "cell-failed": I(({ row: b }) => [
-                  c("span", $2, T(L(pe)(Number(b.failed_count) || 0)), 1)
+                  c("span", M2, T(L(ge)(Number(b.failed_count) || 0)), 1)
                 ]),
                 "cell-declined": I(({ row: b }) => [
-                  c("span", S2, T(L(pe)(Number(b.declined_count) || 0)), 1)
+                  c("span", T2, T(L(ge)(Number(b.declined_count) || 0)), 1)
                 ]),
                 "cell-reasons": I(({ row: b }) => [
-                  (b.reasons || []).length > 0 ? (h(), x("div", M2, [
-                    (h(!0), x(re, null, ge(b.reasons || [], ($) => (h(), x("div", {
+                  (b.reasons || []).length > 0 ? (h(), x("div", D2, [
+                    (h(!0), x(re, null, pe(b.reasons || [], ($) => (h(), x("div", {
                       key: $.reason,
                       class: "failed-reason-item"
                     }, [
-                      c("span", T2, T($.reason) + ":", 1),
-                      c("span", D2, T($.count), 1)
+                      c("span", A2, T($.reason) + ":", 1),
+                      c("span", B2, T($.count), 1)
                     ]))), 128))
-                  ])) : (h(), x("div", A2, "-"))
+                  ])) : (h(), x("div", L2, "-"))
                 ]),
                 _: 1
               }, 8, ["columns", "rows"])
@@ -19050,7 +19062,7 @@ Without Reason`
       _: 3
     }, 8, ["default-open", "loading"]));
   }
-}), L2 = /* @__PURE__ */ be(B2, [["__scopeId", "data-v-acb1467a"]]), R2 = /* @__PURE__ */ le({
+}), I2 = /* @__PURE__ */ be(R2, [["__scopeId", "data-v-acb1467a"]]), E2 = /* @__PURE__ */ le({
   __name: "AncillariesCR",
   props: {
     ancillariesCr: { default: 0 },
@@ -19099,13 +19111,13 @@ Without Reason`
       _: 1
     }, 8, ["value", "loading", "theme", "current-value", "previous-value"]));
   }
-}), I2 = { class: "card-body" }, E2 = {
+}), P2 = { class: "card-body" }, F2 = {
   key: 0,
   class: "chart-section"
-}, P2 = {
+}, O2 = {
   key: 1,
   class: "empty-state"
-}, F2 = { class: "empty-state-content" }, O2 = { class: "empty-icon-wrapper" }, V2 = /* @__PURE__ */ le({
+}, V2 = { class: "empty-state-content" }, N2 = { class: "empty-icon-wrapper" }, z2 = /* @__PURE__ */ le({
   __name: "TopAgents",
   props: {
     data: { default: () => ({}) },
@@ -19135,23 +19147,23 @@ Without Reason`
       );
       if (f.length === 0)
         return { labels: [], datasets: [] };
-      const p = f.reduce(
+      const g = f.reduce(
         (k, v) => k + (Number(v.conversations) || 0),
         0
-      ), g = f.map((k) => {
+      ), p = f.map((k) => {
         const v = k.agent_type?.toLowerCase();
         return n[v] || "#94a3b8";
-      }), y = g.map((k) => `${k}80`);
+      }), y = p.map((k) => `${k}80`);
       return {
         labels: f.map((k) => {
-          const v = Number(k.conversations) || 0, _ = p ? v / p * 100 : 0;
+          const v = Number(k.conversations) || 0, _ = g ? v / g * 100 : 0;
           return `${Wt(k.agent_type)} - ${v.toLocaleString()} (${_.toFixed(1)}%)`;
         }),
         datasets: [
           {
             data: f.map((k) => k.conversations),
             backgroundColor: y,
-            borderColor: g,
+            borderColor: p,
             borderWidth: 2
           }
         ]
@@ -19194,11 +19206,11 @@ Without Reason`
           },
           callbacks: {
             label: (m) => {
-              const f = (m.label || "").toString().split(" - ")[0], p = Number(m.parsed) || 0, g = (m.dataset.data || []).reduce(
+              const f = (m.label || "").toString().split(" - ")[0], g = Number(m.parsed) || 0, p = (m.dataset.data || []).reduce(
                 (k, v) => k + (Number(v) || 0),
                 0
-              ), y = g ? p / g * 100 : 0;
-              return `${f}: ${p.toLocaleString()} (${y.toFixed(1)}%)`;
+              ), y = p ? g / p * 100 : 0;
+              return `${f}: ${g.toLocaleString()} (${y.toFixed(1)}%)`;
             }
           }
         }
@@ -19220,16 +19232,16 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", I2, [
-          d.value.labels && d.value.labels.length ? (h(), x("section", E2, [
+        c("div", P2, [
+          d.value.labels && d.value.labels.length ? (h(), x("section", F2, [
             V($o, {
               data: d.value,
               options: u.value
             }, null, 8, ["data", "options"])
-          ])) : (h(), x("section", P2, [
-            c("div", F2, [
-              c("div", O2, [
-                V(L(R0), { class: "empty-icon" })
+          ])) : (h(), x("section", O2, [
+            c("div", V2, [
+              c("div", N2, [
+                V(L(I0), { class: "empty-icon" })
               ]),
               f[0] || (f[0] = c("p", { class: "empty-title" }, "No top agents data", -1)),
               f[1] || (f[1] = c("p", { class: "empty-description" }, " Try adjusting the date range or check your filters to see agent interaction trends. ", -1))
@@ -19240,28 +19252,28 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), N2 = /* @__PURE__ */ be(V2, [["__scopeId", "data-v-4fff7cd9"]]), z2 = { class: "card-body" }, j2 = {
+}), j2 = /* @__PURE__ */ be(z2, [["__scopeId", "data-v-4fff7cd9"]]), H2 = { class: "card-body" }, W2 = {
   key: 0,
   class: "payment-methods-section"
-}, H2 = { class: "payment-methods-grid" }, W2 = {
+}, K2 = { class: "payment-methods-grid" }, U2 = {
   key: 1,
   class: "empty-state"
-}, K2 = { class: "empty-state-content" }, U2 = { class: "empty-icon-wrapper" }, Y2 = {
+}, Y2 = { class: "empty-state-content" }, q2 = { class: "empty-icon-wrapper" }, G2 = {
   key: 2,
   class: "payment-method-daily-section"
-}, q2 = { class: "w-full min-w-0" }, G2 = { class: "font-medium" }, X2 = { class: "text-center" }, Z2 = { class: "text-center success-value" }, Q2 = {
+}, X2 = { class: "w-full min-w-0" }, Z2 = { class: "font-medium" }, Q2 = { class: "text-center" }, J2 = { class: "text-center success-value" }, ew = {
   key: 0,
   class: "currency-cell-list"
-}, J2 = { class: "payment-tags" }, ew = { class: "tag-name" }, tw = {
+}, tw = { class: "payment-tags" }, aw = { class: "tag-name" }, nw = {
   key: 0,
   class: "tag-amount"
-}, aw = {
+}, ow = {
   key: 1,
   class: "tag-amount"
-}, nw = { class: "tag-count" }, ow = {
+}, sw = { class: "tag-count" }, iw = {
   key: 3,
   class: "empty-table-state"
-}, sw = "Not Registered", iw = /* @__PURE__ */ le({
+}, lw = "Not Registered", rw = /* @__PURE__ */ le({
   __name: "PaymentMethod",
   props: {
     data: { default: void 0 },
@@ -19297,7 +19309,7 @@ Without Reason`
         total_amount_by_currency: M.total_amount_by_currency,
         payment_methods: M.payment_methods
       }))
-    ), p = (M) => {
+    ), g = (M) => {
       if (!M)
         return {
           airline_name: n.airlineName,
@@ -19339,7 +19351,7 @@ Without Reason`
         payment_method_breakdown: D,
         payment_method_by_day: B
       };
-    }, g = async () => {
+    }, p = async () => {
       if (!(!n.fetchFunction || !n.dates || n.dates.length < 2 || !n.airlineName)) {
         i.value = !0;
         try {
@@ -19350,9 +19362,9 @@ Without Reason`
             M,
             D
           );
-          l.value = p(B);
+          l.value = g(B);
         } catch (M) {
-          console.error("Error fetching payment method metrics:", M), l.value = p(null);
+          console.error("Error fetching payment method metrics:", M), l.value = g(null);
         } finally {
           i.value = !1;
         }
@@ -19364,7 +19376,7 @@ Without Reason`
       "#f59e0b",
       "#f43f5e",
       "#06b6d4"
-    ], k = (M) => !M || M.toLowerCase() === "unknown" ? sw : M.replace(/_/g, " "), v = (M) => M == null ? "$0.00" : ut(M), _ = (M) => {
+    ], k = (M) => !M || M.toLowerCase() === "unknown" ? lw : M.replace(/_/g, " "), v = (M) => M == null ? "$0.00" : Zr(M), _ = (M) => {
       const D = M.total_amount_by_currency;
       return D && D.length > 0 ? D.map((B) => `${B.currency} ${v(B.total_value)}`).join(" · ") : v(M.total_amount);
     }, w = (M) => M ? Ne(M).format("MMM DD") : "-", b = (M) => M == null || Number.isNaN(Number(M)) ? 0 : Number(M), $ = (M) => {
@@ -19372,10 +19384,10 @@ Without Reason`
     };
     function S() {
       const M = n.data;
-      M && (Array.isArray(M.payment_method_breakdown) && M.payment_method_breakdown.length > 0 || Array.isArray(M.payment_method_by_day) && M.payment_method_by_day.length > 0) && (i.value = !1, l.value = p(M));
+      M && (Array.isArray(M.payment_method_breakdown) && M.payment_method_breakdown.length > 0 || Array.isArray(M.payment_method_by_day) && M.payment_method_by_day.length > 0) && (i.value = !1, l.value = g(M));
     }
-    return lt(() => {
-      n.data ? S() : g();
+    return rt(() => {
+      n.data ? S() : p();
     }), Ee(
       () => n.data,
       (M) => {
@@ -19385,7 +19397,7 @@ Without Reason`
     ), Ee(
       () => n.dates,
       (M) => {
-        n.data || M && M[0] && M[1] && g();
+        n.data || M && M[0] && M[1] && p();
       },
       { deep: !0 }
     ), a({ isDark: s }), (M, D) => (h(), Y(Ae, {
@@ -19405,11 +19417,11 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", z2, [
-          r.value ? (h(), x("section", j2, [
+        c("div", H2, [
+          r.value ? (h(), x("section", W2, [
             D[1] || (D[1] = c("p", { class: "section-label" }, "Sales by Payment Method", -1)),
-            c("div", H2, [
-              (h(!0), x(re, null, ge(l.value.payment_method_breakdown, (B, P) => (h(), Y(Re, {
+            c("div", K2, [
+              (h(!0), x(re, null, pe(l.value.payment_method_breakdown, (B, P) => (h(), Y(Re, {
                 key: B.payment_method,
                 class: "payment-method-card-item min-w-0",
                 color: y[P % y.length],
@@ -19418,18 +19430,18 @@ Without Reason`
                 subvalue: `${b(B.count)} ${b(B.count) === 1 ? "sale" : "sales"}`
               }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
             ])
-          ])) : (h(), x("section", W2, [
-            c("div", K2, [
-              c("div", U2, [
-                V(L(P0), { class: "empty-icon" })
+          ])) : (h(), x("section", U2, [
+            c("div", Y2, [
+              c("div", q2, [
+                V(L(F0), { class: "empty-icon" })
               ]),
               D[2] || (D[2] = c("p", { class: "empty-title" }, "No payment data available", -1)),
               D[3] || (D[3] = c("p", { class: "empty-description" }, " No payment method data found for the selected period. Try adjusting the date range. ", -1))
             ])
           ])),
-          d.value ? (h(), x("section", Y2, [
+          d.value ? (h(), x("section", G2, [
             D[5] || (D[5] = c("p", { class: "section-label" }, "Daily Breakdown", -1)),
-            c("div", q2, [
+            c("div", X2, [
               V(Nt, {
                 columns: m,
                 rows: f.value,
@@ -19437,15 +19449,15 @@ Without Reason`
                 "row-key": "id"
               }, {
                 "cell-date": I(({ row: B }) => [
-                  c("span", G2, T(w(String(B.date))), 1)
+                  c("span", Z2, T(w(String(B.date))), 1)
                 ]),
                 "cell-totalSales": I(({ row: B }) => [
-                  c("span", X2, T(L(pe)(B.total_count ?? 0)), 1)
+                  c("span", Q2, T(L(ge)(B.total_count ?? 0)), 1)
                 ]),
                 "cell-totalAmount": I(({ row: B }) => [
-                  c("span", Z2, [
-                    Array.isArray(B.total_amount_by_currency) && B.total_amount_by_currency.length > 0 ? (h(), x("div", Q2, [
-                      (h(!0), x(re, null, ge(B.total_amount_by_currency, (P) => (h(), x("span", {
+                  c("span", J2, [
+                    Array.isArray(B.total_amount_by_currency) && B.total_amount_by_currency.length > 0 ? (h(), x("div", ew, [
+                      (h(!0), x(re, null, pe(B.total_amount_by_currency, (P) => (h(), x("span", {
                         key: `${B.date}-${P.currency}`
                       }, T(P.currency) + " " + T(v(P.total_value)), 1))), 128))
                     ])) : (h(), x(re, { key: 1 }, [
@@ -19454,24 +19466,24 @@ Without Reason`
                   ])
                 ]),
                 "cell-paymentMethods": I(({ row: B }) => [
-                  c("div", J2, [
-                    (h(!0), x(re, null, ge(Array.isArray(B.payment_methods) ? B.payment_methods : [], (P) => (h(), x("div", {
+                  c("div", tw, [
+                    (h(!0), x(re, null, pe(Array.isArray(B.payment_methods) ? B.payment_methods : [], (P) => (h(), x("div", {
                       key: P.payment_method,
                       class: "payment-tag"
                     }, [
-                      c("span", ew, T(k(P.payment_method)), 1),
+                      c("span", aw, T(k(P.payment_method)), 1),
                       D[4] || (D[4] = c("span", { class: "tag-separator" }, "•", -1)),
-                      !P.total_amount_by_currency || P.total_amount_by_currency.length === 0 ? (h(), x("span", tw, T(v(P.total_amount)), 1)) : (h(), x("span", aw, T(P.total_amount_by_currency.map(
+                      !P.total_amount_by_currency || P.total_amount_by_currency.length === 0 ? (h(), x("span", nw, T(v(P.total_amount)), 1)) : (h(), x("span", ow, T(P.total_amount_by_currency.map(
                         (A) => `${A.currency} ${v(A.total_value)}`
                       ).join(" / ")), 1)),
-                      c("span", nw, "(" + T(b(P.count)) + ")", 1)
+                      c("span", sw, "(" + T(b(P.count)) + ")", 1)
                     ]))), 128))
                   ])
                 ]),
                 _: 1
               }, 8, ["rows"])
             ])
-          ])) : r.value ? (h(), x("div", ow, [...D[6] || (D[6] = [
+          ])) : r.value ? (h(), x("div", iw, [...D[6] || (D[6] = [
             c("p", { class: "empty-table-text" }, "No daily breakdown available", -1)
           ])])) : E("", !0)
         ])
@@ -19479,16 +19491,16 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), lw = /* @__PURE__ */ be(iw, [["__scopeId", "data-v-bb90505d"]]), rw = { class: "card-body" }, cw = { class: "kpi-closed-value" }, dw = { class: "kpi-closed-value__main" }, uw = {
+}), cw = /* @__PURE__ */ be(rw, [["__scopeId", "data-v-bb90505d"]]), dw = { class: "card-body" }, uw = { class: "kpi-closed-value" }, hw = { class: "kpi-closed-value__main" }, fw = {
   key: 0,
   class: "kpi-closed-value__pct"
-}, hw = { class: "table-view-select flex justify-end" }, fw = { class: "table-section w-full min-w-0" }, mw = { class: "cell-plain" }, gw = { class: "cell-plain" }, pw = { class: "cell-plain cell-plain--muted" }, vw = { class: "cell-plain" }, bw = { class: "cell-plain cell-plain--orange" }, yw = { class: "cell-plain cell-plain--orange" }, kw = { class: "cell-plain cell-plain--red" }, xw = { class: "cell-plain cell-plain--red" }, _w = { class: "cell-plain cell-plain--red" }, ww = { class: "cell-plain cell-plain--muted" }, Cw = { class: "cell-plain cell-plain--muted" }, $w = { class: "cell-plain cell-plain--muted" }, Sw = { class: "cell-plain cell-plain--muted" }, Mw = { class: "cell-plain" }, Tw = { class: "cell-plain" }, Dw = { class: "cell-plain" }, Aw = {
+}, mw = { class: "table-view-select flex justify-end" }, pw = { class: "table-section w-full min-w-0" }, gw = { class: "cell-plain" }, vw = { class: "cell-plain" }, bw = { class: "cell-plain cell-plain--muted" }, yw = { class: "cell-plain" }, kw = { class: "cell-plain cell-plain--orange" }, xw = { class: "cell-plain cell-plain--orange" }, _w = { class: "cell-plain cell-plain--red" }, ww = { class: "cell-plain cell-plain--red" }, Cw = { class: "cell-plain cell-plain--red" }, $w = { class: "cell-plain cell-plain--muted" }, Sw = { class: "cell-plain cell-plain--muted" }, Mw = { class: "cell-plain cell-plain--muted" }, Tw = { class: "cell-plain cell-plain--muted" }, Dw = { class: "cell-plain" }, Aw = { class: "cell-plain" }, Bw = { class: "cell-plain" }, Lw = {
   key: 2,
   class: "empty-state"
-}, Bw = {
+}, Rw = {
   key: 3,
   class: "mt-6 grid grid-cols-1 gap-6 md:grid-cols-2"
-}, Lw = 6, Rw = /* @__PURE__ */ le({
+}, Iw = 6, Ew = /* @__PURE__ */ le({
   __name: "AgentHumanConversations",
   props: {
     data: { default: () => ({
@@ -19527,7 +19539,7 @@ Without Reason`
     }
     function d(J) {
       if (!r(J.agent_email)) return !1;
-      const de = J.assigned_count ?? 0, z = J.closed_count ?? 0, ne = m(J), te = f(J), se = g(J), ce = y(J), he = J.closed_without_agent_reply_count ?? 0;
+      const de = J.assigned_count ?? 0, z = J.closed_count ?? 0, ne = m(J), te = f(J), se = p(J), ce = y(J), he = J.closed_without_agent_reply_count ?? 0;
       return de > 0 || z > 0 || ne > 0 || te > 0 || se > 0 || ce > 0 || he > 0;
     }
     function u(J) {
@@ -19539,14 +19551,14 @@ Without Reason`
     function f(J) {
       return J.transfers_made_count ?? 0;
     }
-    function p(J) {
+    function g(J) {
       return J.abandoned_by_customer_count != null || J.abandoned_by_agent_count != null;
     }
-    function g(J) {
-      return p(J) ? J.abandoned_by_customer_count ?? 0 : J.abandoned_count ?? 0;
+    function p(J) {
+      return g(J) ? J.abandoned_by_customer_count ?? 0 : J.abandoned_count ?? 0;
     }
     function y(J) {
-      return p(J) ? J.abandoned_by_agent_count ?? 0 : 0;
+      return g(J) ? J.abandoned_by_agent_count ?? 0 : 0;
     }
     function k(J) {
       const de = J?.trim();
@@ -19639,7 +19651,7 @@ Without Reason`
         n.previousAvgConversationDurationSeconds
       )
     );
-    function rt(J, de) {
+    function ct(J, de) {
       return {
         id: `${J.date}-${J.agent_email}-${de}`,
         date: J.date,
@@ -19649,7 +19661,7 @@ Without Reason`
         handled: u(J),
         transfersReceived: m(J),
         transfersMade: f(J),
-        abandonedByCustomer: g(J),
+        abandonedByCustomer: p(J),
         abandonedByAgent: y(J),
         closedWithoutReply: J.closed_without_agent_reply_count ?? 0,
         connected_at: J.connected_at ?? null,
@@ -19691,7 +19703,7 @@ Without Reason`
           resolutionWeight: 0
         });
         const te = de.get(ne), se = z.assigned_count ?? 0, ce = z.closed_count ?? 0;
-        te.handled += u(z), te.transfersReceived += m(z), te.transfersMade += f(z), te.abandonedByCustomer += g(z), te.abandonedByAgent += y(z), te.closedWithoutReply += z.closed_without_agent_reply_count ?? 0, z.agent_name?.trim() && (te.agent_name = z.agent_name.trim());
+        te.handled += u(z), te.transfersReceived += m(z), te.transfersMade += f(z), te.abandonedByCustomer += p(z), te.abandonedByAgent += y(z), te.closedWithoutReply += z.closed_without_agent_reply_count ?? 0, z.agent_name?.trim() && (te.agent_name = z.agent_name.trim());
         const he = F(z.avg_time_to_assign_seconds);
         he !== null && se > 0 && (te.assignSum += he * se, te.assignWeight += se);
         const ke = F(z.avg_conversation_duration_seconds);
@@ -19723,7 +19735,7 @@ Without Reason`
     }
     const ra = C(() => {
       const J = w.value;
-      return S.value === "aggregated" ? yt(J) : J.map(rt);
+      return S.value === "aggregated" ? yt(J) : J.map(ct);
     });
     function zt(J, de, z, ne) {
       const te = ne === "asc" ? 1 : -1;
@@ -19882,7 +19894,7 @@ Without Reason`
       }
       D.value = de, de === "date" ? B.value = "desc" : de === "name" || de === "email" ? B.value = "asc" : B.value = "desc";
     }
-    const ve = (J) => J == null ? "0" : pe(J), Le = (J) => new Date(J).toLocaleDateString("en-US", {
+    const ve = (J) => J == null ? "0" : ge(J), Le = (J) => new Date(J).toLocaleDateString("en-US", {
       month: "short",
       day: "numeric"
     });
@@ -19903,7 +19915,7 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", rw, [
+        c("div", dw, [
           $.value ? (h(), x("div", {
             key: 0,
             class: K(["agent-human-conv grid grid-cols-5 gap-2 overflow-hidden", { "agent-human-conv--dark": L(i) }])
@@ -19957,9 +19969,9 @@ Without Reason`
                 ], -1)
               ])]),
               value: I(() => [
-                c("div", cw, [
-                  c("span", dw, T(ve(ie.value)), 1),
-                  me.value ? (h(), x("span", uw, T(me.value), 1)) : E("", !0)
+                c("div", uw, [
+                  c("span", hw, T(ve(ie.value)), 1),
+                  me.value ? (h(), x("span", fw, T(me.value), 1)) : E("", !0)
                 ])
               ]),
               _: 1
@@ -20190,7 +20202,7 @@ Without Reason`
             collapsible: !1
           }, {
             headerAside: I(() => [
-              c("div", hw, [
+              c("div", mw, [
                 V($t, {
                   modelValue: S.value,
                   "onUpdate:modelValue": de[0] || (de[0] = (z) => S.value = z),
@@ -20201,72 +20213,72 @@ Without Reason`
               ])
             ]),
             default: I(() => [
-              c("div", fw, [
+              c("div", pw, [
                 (h(), Y(Nt, {
                   key: `${S.value}-${D.value}-${B.value}`,
                   columns: Z.value,
                   rows: W.value,
                   "sort-key": D.value,
                   "sort-direction": B.value,
-                  "max-visible-rows": Lw,
+                  "max-visible-rows": Iw,
                   "info-tooltip-dark": L(i),
                   "row-key": "id",
                   onSort: ue
                 }, {
                   "cell-date": I(({ row: z }) => [
-                    c("span", mw, T(Le(String(z.date))), 1)
+                    c("span", gw, T(Le(String(z.date))), 1)
                   ]),
                   "cell-name": I(({ row: z }) => [
-                    c("span", gw, T(k(z.agent_name)), 1)
+                    c("span", vw, T(k(z.agent_name)), 1)
                   ]),
                   "cell-email": I(({ row: z }) => [
-                    c("span", pw, T(z.agent_email), 1)
+                    c("span", bw, T(z.agent_email), 1)
                   ]),
                   "cell-handled": I(({ row: z }) => [
-                    c("span", vw, T(ve(Number(z.handled))), 1)
+                    c("span", yw, T(ve(Number(z.handled))), 1)
                   ]),
                   "cell-transfersReceived": I(({ row: z }) => [
-                    c("span", bw, T(ve(Number(z.transfersReceived))), 1)
+                    c("span", kw, T(ve(Number(z.transfersReceived))), 1)
                   ]),
                   "cell-transfersMade": I(({ row: z }) => [
-                    c("span", yw, T(ve(Number(z.transfersMade))), 1)
+                    c("span", xw, T(ve(Number(z.transfersMade))), 1)
                   ]),
                   "cell-abandonedByCustomer": I(({ row: z }) => [
-                    c("span", kw, T(_(z.abandonedByCustomer)), 1)
+                    c("span", _w, T(_(z.abandonedByCustomer)), 1)
                   ]),
                   "cell-abandonedByAgent": I(({ row: z }) => [
-                    c("span", xw, T(_(z.abandonedByAgent)), 1)
+                    c("span", ww, T(_(z.abandonedByAgent)), 1)
                   ]),
                   "cell-closedWithoutReply": I(({ row: z }) => [
-                    c("span", _w, T(_(z.closedWithoutReply)), 1)
+                    c("span", Cw, T(_(z.closedWithoutReply)), 1)
                   ]),
                   "cell-connected": I(({ row: z }) => [
-                    c("span", ww, T(v(z.connected_at)), 1)
+                    c("span", $w, T(v(z.connected_at)), 1)
                   ]),
                   "cell-disconnected": I(({ row: z }) => [
-                    c("span", Cw, T(v(z.disconnected_at)), 1)
+                    c("span", Sw, T(v(z.disconnected_at)), 1)
                   ]),
                   "cell-onlineTime": I(({ row: z }) => [
-                    c("span", $w, T(v(z.online_time_display)), 1)
+                    c("span", Mw, T(v(z.online_time_display)), 1)
                   ]),
                   "cell-offlineTime": I(({ row: z }) => [
-                    c("span", Sw, T(v(z.offline_time_display)), 1)
+                    c("span", Tw, T(v(z.offline_time_display)), 1)
                   ]),
                   "cell-avgAssignation": I(({ row: z }) => [
-                    c("span", Mw, T(z.avg_assignation_display), 1)
+                    c("span", Dw, T(z.avg_assignation_display), 1)
                   ]),
                   "cell-avgFirstResponse": I(({ row: z }) => [
-                    c("span", Tw, T(z.avg_first_response_display), 1)
+                    c("span", Aw, T(z.avg_first_response_display), 1)
                   ]),
                   "cell-avgResolution": I(({ row: z }) => [
-                    c("span", Dw, T(z.avg_resolution_display), 1)
+                    c("span", Bw, T(z.avg_resolution_display), 1)
                   ]),
                   _: 1
                 }, 8, ["columns", "rows", "sort-key", "sort-direction", "info-tooltip-dark"]))
               ])
             ]),
             _: 1
-          })) : $.value ? E("", !0) : (h(), x("div", Aw, [...de[12] || (de[12] = [
+          })) : $.value ? E("", !0) : (h(), x("div", Lw, [...de[12] || (de[12] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -20287,7 +20299,7 @@ Without Reason`
               c("p", { class: "empty-description" }, " Try adjusting the date range or check your filters. ")
             ], -1)
           ])])),
-          J.$slots.afterTable ? (h(), x("div", Bw, [
+          J.$slots.afterTable ? (h(), x("div", Rw, [
             we(J.$slots, "afterTable", {}, void 0, !0)
           ])) : E("", !0)
         ])
@@ -20295,19 +20307,19 @@ Without Reason`
       _: 3
     }, 8, ["loading"]));
   }
-}), Iw = /* @__PURE__ */ be(Rw, [["__scopeId", "data-v-c108e441"]]), Ew = {
+}), Pw = /* @__PURE__ */ be(Ew, [["__scopeId", "data-v-c108e441"]]), Fw = {
   key: 0,
   class: "w-52"
-}, Pw = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Fw = { class: "w-full shrink-0 flex min-h-0 flex-col" }, Ow = {
+}, Ow = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Vw = { class: "w-full shrink-0 flex min-h-0 flex-col" }, Nw = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-3"
-}, Vw = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, Nw = {
+}, zw = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, jw = {
   key: 1,
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, zw = {
+}, Hw = {
   key: 2,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, jw = { class: "max-w-[360px] px-4 text-center" }, Hw = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, Ww = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, Kw = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, Tl = 5, Uw = /* @__PURE__ */ le({
+}, Ww = { class: "max-w-[360px] px-4 text-center" }, Kw = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))] shadow-[var(--kiut-shadow-empty-icon,0_8px_24px_rgba(139,92,246,0.15))]" }, Uw = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, Yw = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, Tl = 5, qw = /* @__PURE__ */ le({
   __name: "ChannelMetrics",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -20352,14 +20364,14 @@ Without Reason`
     }, f = X({
       labels: [],
       datasets: []
-    }), p = C(
+    }), g = C(
       () => n.data ?? {
         channels_by_day: {},
         total_by_channel: {},
         total_conversations: 0
       }
-    ), g = C(() => {
-      const _ = p.value.total_by_channel || {}, w = Object.values(_).reduce(
+    ), p = C(() => {
+      const _ = g.value.total_by_channel || {}, w = Object.values(_).reduce(
         ($, S) => $ + S,
         0
       ), b = n.totalConversations ?? w;
@@ -20371,7 +20383,7 @@ Without Reason`
         color: m($)
       }));
     }), y = C(
-      () => g.value.slice(0, Tl)
+      () => p.value.slice(0, Tl)
     ), k = C(() => {
       const _ = Math.min(y.value.length, Tl);
       if (!(_ <= 0))
@@ -20414,7 +20426,7 @@ Without Reason`
       loading: n.loading
     }, {
       headerAside: I(() => [
-        n.breakdownOptions.length ? (h(), x("div", Ew, [
+        n.breakdownOptions.length ? (h(), x("div", Fw, [
           V($t, {
             "model-value": n.breakdownBy,
             options: n.breakdownOptions,
@@ -20431,10 +20443,10 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", Pw, [
-          c("div", Fw, [
-            f.value.labels && f.value.labels.length ? (h(), x("section", Ow, [
-              c("div", Vw, [
+        c("div", Ow, [
+          c("div", Vw, [
+            f.value.labels && f.value.labels.length ? (h(), x("section", Nw, [
+              c("div", zw, [
                 V(mt, {
                   data: f.value,
                   theme: l.value
@@ -20445,37 +20457,37 @@ Without Reason`
                 class: "grid w-full gap-3 md:gap-4",
                 style: Ie(k.value)
               }, [
-                (h(!0), x(re, null, ge(y.value, (b) => (h(), Y(Re, {
+                (h(!0), x(re, null, pe(y.value, (b) => (h(), Y(Re, {
                   key: b.name,
                   class: "min-w-0",
                   color: b.color,
                   title: b.label,
                   value: `${b.percentage}%`,
-                  subvalue: `${L(pe)(b.total)} ${n.unit}`
+                  subvalue: `${L(ge)(b.total)} ${n.unit}`
                 }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
               ], 4)) : E("", !0)
-            ])) : n.showSummaryCards && g.value.length ? (h(), x("section", Nw, [
+            ])) : n.showSummaryCards && p.value.length ? (h(), x("section", jw, [
               c("div", {
                 class: "grid w-full gap-3 md:gap-4",
                 style: Ie(k.value)
               }, [
-                (h(!0), x(re, null, ge(y.value, (b) => (h(), Y(Re, {
+                (h(!0), x(re, null, pe(y.value, (b) => (h(), Y(Re, {
                   key: b.name,
                   class: "min-w-0",
                   color: b.color,
                   title: b.label,
                   value: `${b.percentage}%`,
-                  subvalue: `${L(pe)(b.total)} ${n.unit}`
+                  subvalue: `${L(ge)(b.total)} ${n.unit}`
                 }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
               ], 4)
             ])) : E("", !0),
-            g.value.length ? E("", !0) : (h(), x("section", zw, [
-              c("div", jw, [
-                c("div", Hw, [
+            p.value.length ? E("", !0) : (h(), x("section", Hw, [
+              c("div", Ww, [
+                c("div", Kw, [
                   V(L(It), { class: "h-10 w-10 text-[var(--kiut-primary,var(--kiut-primary))]" })
                 ]),
-                c("p", Ww, T(n.emptyTitle), 1),
-                c("p", Kw, T(n.emptyDescription), 1)
+                c("p", Uw, T(n.emptyTitle), 1),
+                c("p", Yw, T(n.emptyDescription), 1)
               ])
             ]))
           ])
@@ -20484,16 +20496,16 @@ Without Reason`
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), kc = /* @__PURE__ */ be(Uw, [["__scopeId", "data-v-3809ea85"]]), Yw = {
+}), xc = /* @__PURE__ */ be(qw, [["__scopeId", "data-v-3809ea85"]]), Gw = {
   key: 0,
   class: "m-0 px-1 py-8 text-center text-sm text-[var(--kiut-text-danger,var(--kiut-danger,#dc2626))]"
-}, qw = {
+}, Xw = {
   key: 1,
   class: "flex min-h-[180px] items-center justify-center px-4 text-center text-sm text-[var(--kiut-text-secondary,#737373)]"
-}, Gw = {
+}, Zw = {
   key: 2,
   class: "w-full min-w-0"
-}, Xw = /* @__PURE__ */ le({
+}, Qw = /* @__PURE__ */ le({
   __name: "ConversationsHandledByAgent",
   props: {
     title: {},
@@ -20538,31 +20550,31 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        e.error ? (h(), x("p", Yw, T(e.errorMessage), 1)) : e.items.length ? (h(), x("div", Gw, [
+        e.error ? (h(), x("p", Gw, T(e.errorMessage), 1)) : e.items.length ? (h(), x("div", Zw, [
           V(Kt, {
             data: n.value,
             options: o,
             "height-px": t.value,
             theme: e.theme
           }, null, 8, ["data", "height-px", "theme"])
-        ])) : (h(), x("div", qw, T(e.emptyTitle), 1))
+        ])) : (h(), x("div", Xw, T(e.emptyTitle), 1))
       ]),
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), Zw = {
+}), Jw = {
   key: 0,
   class: "m-0 px-1 py-8 text-center text-sm text-[var(--kiut-text-danger,var(--kiut-danger,#dc2626))]"
-}, Qw = {
+}, e5 = {
   key: 1,
   class: "flex min-h-[180px] items-center justify-center px-4 text-center text-sm text-[var(--kiut-text-secondary,#737373)]"
-}, Jw = {
+}, t5 = {
   key: 2,
   class: "flex w-full min-w-0 flex-col gap-4"
-}, e5 = {
+}, a5 = {
   key: 0,
   class: "grid grid-cols-2 gap-2 md:grid-cols-4"
-}, t5 = { class: "m-0 flex items-center gap-2 text-xs text-[var(--kiut-text-secondary,#737373)]" }, a5 = { class: "m-0 mt-1 text-sm font-semibold text-[var(--kiut-text-primary,#171717)] dark:text-white" }, n5 = /* @__PURE__ */ le({
+}, n5 = { class: "m-0 flex items-center gap-2 text-xs text-[var(--kiut-text-secondary,#737373)]" }, o5 = { class: "m-0 mt-1 text-sm font-semibold text-[var(--kiut-text-primary,#171717)] dark:text-white" }, s5 = /* @__PURE__ */ le({
   __name: "HumanFirstResponseTime",
   props: {
     title: {},
@@ -20587,8 +20599,8 @@ Without Reason`
     ]);
     function s(f) {
       if (f == null || Number.isNaN(f)) return "—";
-      const p = Math.round(f), g = Math.floor(p / 60), y = p % 60;
-      return g <= 0 ? `${y}s` : `${g}m ${String(y).padStart(2, "0")}s`;
+      const g = Math.round(f), p = Math.floor(g / 60), y = g % 60;
+      return p <= 0 ? `${y}s` : `${p}m ${String(y).padStart(2, "0")}s`;
     }
     const i = C(() => n.value === "channel" ? t.channels : n.value === "agent" ? t.agents : [
       {
@@ -20600,21 +20612,21 @@ Without Reason`
       () => i.value.flatMap((f) => f.by_day)
     ), r = C(() => {
       const f = /* @__PURE__ */ new Set();
-      for (const p of i.value)
-        for (const g of p.by_day) f.add(g.date);
+      for (const g of i.value)
+        for (const p of g.by_day) f.add(p.date);
       return [...f].sort();
     }), d = C(() => ({
       labels: r.value,
-      datasets: i.value.map((f, p) => {
-        const g = a[p % a.length], y = new Map(f.by_day.map((k) => [k.date, k.avg_seconds]));
+      datasets: i.value.map((f, g) => {
+        const p = a[g % a.length], y = new Map(f.by_day.map((k) => [k.date, k.avg_seconds]));
         return {
           label: f.label,
           data: r.value.map((k) => {
             const v = y.get(k);
             return v == null ? 0 : Math.round(v);
           }),
-          borderColor: g,
-          backgroundColor: g,
+          borderColor: p,
+          backgroundColor: p,
           tension: 0.3,
           fill: n.value === "all"
         };
@@ -20639,12 +20651,12 @@ Without Reason`
           }
         }
       }
-    }, m = C(() => n.value === "all" ? [] : i.value.map((f, p) => ({
+    }, m = C(() => n.value === "all" ? [] : i.value.map((f, g) => ({
       label: f.label,
       value: s(f.avg_seconds),
-      color: a[p % a.length]
+      color: a[g % a.length]
     })));
-    return (f, p) => (h(), Y(Ae, {
+    return (f, g) => (h(), Y(Ae, {
       class: "w-full min-h-0 self-start",
       title: e.title,
       subtitle: e.subtitle,
@@ -20654,40 +20666,40 @@ Without Reason`
       headerAside: I(() => [
         V($t, {
           modelValue: n.value,
-          "onUpdate:modelValue": p[0] || (p[0] = (g) => n.value = g),
+          "onUpdate:modelValue": g[0] || (g[0] = (p) => n.value = p),
           options: o.value,
           "aria-label-trigger": "First response breakdown",
           "show-option-check": !1
         }, null, 8, ["modelValue", "options"])
       ]),
       default: I(() => [
-        e.error ? (h(), x("p", Zw, T(e.errorMessage), 1)) : l.value.length ? (h(), x("div", Jw, [
+        e.error ? (h(), x("p", Jw, T(e.errorMessage), 1)) : l.value.length ? (h(), x("div", t5, [
           V(mt, {
             data: d.value,
             options: u,
             theme: e.theme
           }, null, 8, ["data", "theme"]),
-          m.value.length ? (h(), x("div", e5, [
-            (h(!0), x(re, null, ge(m.value, (g) => (h(), x("div", {
-              key: g.label,
+          m.value.length ? (h(), x("div", a5, [
+            (h(!0), x(re, null, pe(m.value, (p) => (h(), x("div", {
+              key: p.label,
               class: "rounded-xl border border-[var(--kiut-border,#e5e5e5)] bg-[var(--kiut-bg-secondary,#fff)] px-3 py-2 dark:border-white/10 dark:bg-[#17171b]"
             }, [
-              c("p", t5, [
+              c("p", n5, [
                 c("span", {
                   class: "size-2 rounded-full",
-                  style: Ie({ background: g.color })
+                  style: Ie({ background: p.color })
                 }, null, 4),
-                Pe(" " + T(g.label), 1)
+                Pe(" " + T(p.label), 1)
               ]),
-              c("p", a5, T(g.value), 1)
+              c("p", o5, T(p.value), 1)
             ]))), 128))
           ])) : E("", !0)
-        ])) : (h(), x("div", Qw, T(e.emptyTitle), 1))
+        ])) : (h(), x("div", e5, T(e.emptyTitle), 1))
       ]),
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), o5 = /* @__PURE__ */ le({
+}), i5 = /* @__PURE__ */ le({
   __name: "ConversationVolume",
   props: {
     data: { default: null },
@@ -20710,10 +20722,10 @@ Without Reason`
   emits: ["changeBreakdown"],
   setup(e, { emit: a }) {
     const t = e, n = a, o = (m) => m.split("|")[0]?.trim().toLowerCase() === "triage", s = (m) => Object.fromEntries(
-      Object.entries(m).map(([f, p]) => [
+      Object.entries(m).map(([f, g]) => [
         f,
         Object.fromEntries(
-          Object.entries(p).filter(([g]) => !o(g))
+          Object.entries(g).filter(([p]) => !o(p))
         )
       ])
     ), i = C(() => t.data?.total_conversations ?? 0), l = C(() => t.data?.breakdown_by_day ?? {}), r = C(() => t.titles[t.breakdownBy]), d = C(() => ({
@@ -20725,7 +20737,7 @@ Without Reason`
       ),
       total_conversations: i.value
     }));
-    return (m, f) => t.breakdownBy === "channel" ? (h(), Y(kc, {
+    return (m, f) => t.breakdownBy === "channel" ? (h(), Y(xc, {
       key: 0,
       data: u.value,
       loading: t.loading,
@@ -20737,8 +20749,8 @@ Without Reason`
       "total-conversations": i.value,
       "empty-title": t.emptyTitle,
       "empty-description": t.emptyDescription,
-      onChangeBreakdown: f[0] || (f[0] = (p) => n("changeBreakdown", p))
-    }, null, 8, ["data", "loading", "title", "subtitle", "breakdown-by", "breakdown-options", "total-conversations", "empty-title", "empty-description"])) : (h(), Y(uc, {
+      onChangeBreakdown: f[0] || (f[0] = (g) => n("changeBreakdown", g))
+    }, null, 8, ["data", "loading", "title", "subtitle", "breakdown-by", "breakdown-options", "total-conversations", "empty-title", "empty-description"])) : (h(), Y(hc, {
       key: 1,
       data: d.value,
       loading: t.loading,
@@ -20753,16 +20765,10 @@ Without Reason`
       "accent-color": t.accentColor,
       "empty-title": t.emptyTitle,
       "empty-description": t.emptyDescription,
-      onChangeBreakdown: f[1] || (f[1] = (p) => n("changeBreakdown", p))
+      onChangeBreakdown: f[1] || (f[1] = (g) => n("changeBreakdown", g))
     }, null, 8, ["data", "loading", "title", "subtitle", "breakdown-by", "breakdown-options", "total-conversations", "max-series", "show-summary-cards", "accent-color", "empty-title", "empty-description"]));
   }
-}), s5 = { class: "card-body" }, i5 = { class: "chart-container" }, l5 = { class: "triage-table-block w-full min-w-0" }, r5 = { class: "triage-row-label" }, c5 = {
-  key: 1,
-  class: "triage-count"
-}, d5 = {
-  key: 1,
-  class: "triage-count"
-}, u5 = {
+}), l5 = { class: "card-body" }, r5 = { class: "chart-container" }, c5 = { class: "triage-table-block w-full min-w-0" }, d5 = { class: "triage-row-label" }, u5 = {
   key: 1,
   class: "triage-count"
 }, h5 = {
@@ -20773,8 +20779,14 @@ Without Reason`
   class: "triage-count"
 }, m5 = {
   key: 1,
+  class: "triage-count"
+}, p5 = {
+  key: 1,
+  class: "triage-count"
+}, g5 = {
+  key: 1,
   class: "empty-state"
-}, g5 = { class: "empty-state-content" }, p5 = { class: "empty-icon-wrapper" }, v5 = /* @__PURE__ */ le({
+}, v5 = { class: "empty-state-content" }, b5 = { class: "empty-icon-wrapper" }, y5 = /* @__PURE__ */ le({
   __name: "TriageCombinations",
   props: {
     data: { default: () => ({ combinations: {} }) },
@@ -20819,7 +20831,7 @@ Without Reason`
       { key: "b2", label: "2", align: "center" },
       { key: "b3", label: "3", align: "center" },
       { key: "b4p", label: "4 or more", align: "center" }
-    ], p = C(() => {
+    ], g = C(() => {
       const w = m.value, b = r.value;
       return [
         {
@@ -20841,7 +20853,7 @@ Without Reason`
           b4p: b["4p"]
         }
       ];
-    }), g = {
+    }), p = {
       c0: "#ef444480",
       // Rojo (0 intenciones adicionales)
       c1: "#10b98180",
@@ -20858,36 +20870,36 @@ Without Reason`
         {
           label: "0",
           data: [m.value.pct0],
-          backgroundColor: g.c0,
-          borderColor: y(g.c0),
+          backgroundColor: p.c0,
+          borderColor: y(p.c0),
           borderWidth: 1
         },
         {
           label: "1",
           data: [m.value.pct1],
-          backgroundColor: g.c1,
-          borderColor: y(g.c1),
+          backgroundColor: p.c1,
+          borderColor: y(p.c1),
           borderWidth: 1
         },
         {
           label: "2",
           data: [m.value.pct2],
-          backgroundColor: g.c2,
-          borderColor: y(g.c2),
+          backgroundColor: p.c2,
+          borderColor: y(p.c2),
           borderWidth: 1
         },
         {
           label: "3",
           data: [m.value.pct3],
-          backgroundColor: g.c3,
-          borderColor: y(g.c3),
+          backgroundColor: p.c3,
+          borderColor: y(p.c3),
           borderWidth: 1
         },
         {
           label: "4+",
           data: [m.value.pct4p],
-          backgroundColor: g.c4p,
-          borderColor: y(g.c4p),
+          backgroundColor: p.c4p,
+          borderColor: y(p.c4p),
           borderWidth: 1
         }
       ]
@@ -20954,9 +20966,9 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", s5, [
+        c("div", l5, [
           u.value ? (h(), x(re, { key: 0 }, [
-            c("div", i5, [
+            c("div", r5, [
               V(Kt, {
                 data: k.value,
                 options: v.value
@@ -20965,60 +20977,60 @@ Without Reason`
             V(Re, {
               class: "w-full min-w-0",
               title: "Total",
-              value: L(pe)(d.value),
+              value: L(ge)(d.value),
               subvalue: "Conversations with triage"
             }, null, 8, ["value"]),
-            c("div", l5, [
+            c("div", c5, [
               V(Nt, {
                 columns: f,
-                rows: p.value,
+                rows: g.value,
                 "max-visible-rows": 3,
                 "row-key": "id"
               }, {
                 "cell-metric": I(({ row: $ }) => [
-                  c("span", r5, T($.metric), 1)
+                  c("span", d5, T($.metric), 1)
                 ]),
                 "cell-b0": I(({ row: $ }) => [
                   $.id === "pct" ? (h(), x("span", {
                     key: 0,
                     class: "triage-pct",
-                    style: Ie({ color: y(g.c0) })
-                  }, T(_(Number($.b0))) + "%", 5)) : (h(), x("span", c5, T(L(pe)(Number($.b0))), 1))
+                    style: Ie({ color: y(p.c0) })
+                  }, T(_(Number($.b0))) + "%", 5)) : (h(), x("span", u5, T(L(ge)(Number($.b0))), 1))
                 ]),
                 "cell-b1": I(({ row: $ }) => [
                   $.id === "pct" ? (h(), x("span", {
                     key: 0,
                     class: "triage-pct",
-                    style: Ie({ color: y(g.c1) })
-                  }, T(_(Number($.b1))) + "%", 5)) : (h(), x("span", d5, T(L(pe)(Number($.b1))), 1))
+                    style: Ie({ color: y(p.c1) })
+                  }, T(_(Number($.b1))) + "%", 5)) : (h(), x("span", h5, T(L(ge)(Number($.b1))), 1))
                 ]),
                 "cell-b2": I(({ row: $ }) => [
                   $.id === "pct" ? (h(), x("span", {
                     key: 0,
                     class: "triage-pct",
-                    style: Ie({ color: y(g.c2) })
-                  }, T(_(Number($.b2))) + "%", 5)) : (h(), x("span", u5, T(L(pe)(Number($.b2))), 1))
+                    style: Ie({ color: y(p.c2) })
+                  }, T(_(Number($.b2))) + "%", 5)) : (h(), x("span", f5, T(L(ge)(Number($.b2))), 1))
                 ]),
                 "cell-b3": I(({ row: $ }) => [
                   $.id === "pct" ? (h(), x("span", {
                     key: 0,
                     class: "triage-pct",
-                    style: Ie({ color: y(g.c3) })
-                  }, T(_(Number($.b3))) + "%", 5)) : (h(), x("span", h5, T(L(pe)(Number($.b3))), 1))
+                    style: Ie({ color: y(p.c3) })
+                  }, T(_(Number($.b3))) + "%", 5)) : (h(), x("span", m5, T(L(ge)(Number($.b3))), 1))
                 ]),
                 "cell-b4p": I(({ row: $ }) => [
                   $.id === "pct" ? (h(), x("span", {
                     key: 0,
                     class: "triage-pct",
-                    style: Ie({ color: y(g.c4p) })
-                  }, T(_(Number($.b4p))) + "%", 5)) : (h(), x("span", f5, T(L(pe)(Number($.b4p))), 1))
+                    style: Ie({ color: y(p.c4p) })
+                  }, T(_(Number($.b4p))) + "%", 5)) : (h(), x("span", p5, T(L(ge)(Number($.b4p))), 1))
                 ]),
                 _: 1
               }, 8, ["rows"])
             ])
-          ], 64)) : (h(), x("div", m5, [
-            c("div", g5, [
-              c("div", p5, [
+          ], 64)) : (h(), x("div", g5, [
+            c("div", v5, [
+              c("div", b5, [
                 V(L(It), { class: "empty-icon" })
               ]),
               b[0] || (b[0] = c("p", { class: "empty-title" }, "No triage combinations data", -1)),
@@ -21030,13 +21042,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), b5 = /* @__PURE__ */ be(v5, [["__scopeId", "data-v-eee52ae2"]]), y5 = { class: "card-body" }, k5 = {
+}), k5 = /* @__PURE__ */ be(y5, [["__scopeId", "data-v-eee52ae2"]]), x5 = { class: "card-body" }, _5 = {
   key: 0,
   class: "distribution-with-total flex w-full min-w-0 flex-1 flex-col gap-3 min-h-0"
-}, x5 = { class: "pie-section" }, _5 = {
+}, w5 = { class: "pie-section" }, C5 = {
   key: 1,
   class: "empty-state"
-}, w5 = /* @__PURE__ */ le({
+}, $5 = /* @__PURE__ */ le({
   __name: "SelectLanguage",
   props: {
     data: { default: () => ({ items: [] }) },
@@ -21068,25 +21080,25 @@ Without Reason`
       zh: { label: "Chinese" },
       ko: { label: "Korean" },
       ru: { label: "Russian" }
-    }, l = (p) => i[p]?.label || p.toUpperCase(), r = C(
+    }, l = (g) => i[g]?.label || g.toUpperCase(), r = C(
       () => t.data?.items && t.data.items.length > 0
     ), d = C(
-      () => (t.data?.items || []).reduce((p, g) => p + g.count, 0)
+      () => (t.data?.items || []).reduce((g, p) => g + p.count, 0)
     ), u = C(() => {
-      const p = {};
-      for (const g of t.data?.items || [])
-        p[g.language] = (p[g.language] || 0) + g.count;
-      return Object.entries(p).map(([g, y]) => ({ language: g, count: y })).sort((g, y) => y.count - g.count);
+      const g = {};
+      for (const p of t.data?.items || [])
+        g[p.language] = (g[p.language] || 0) + p.count;
+      return Object.entries(g).map(([p, y]) => ({ language: p, count: y })).sort((p, y) => y.count - p.count);
     }), m = C(() => ({
-      labels: u.value.map((p) => l(p.language)),
+      labels: u.value.map((g) => l(g.language)),
       datasets: [
         {
-          data: u.value.map((p) => p.count),
+          data: u.value.map((g) => g.count),
           backgroundColor: u.value.map(
-            (p, g) => s[g % s.length] + "80"
+            (g, p) => s[p % s.length] + "80"
           ),
           borderColor: u.value.map(
-            (p, g) => s[g % s.length]
+            (g, p) => s[p % s.length]
           ),
           borderWidth: 2,
           hoverOffset: 6
@@ -21123,15 +21135,15 @@ Without Reason`
           },
           bodyFont: { family: xe(), size: 12 },
           callbacks: {
-            label: (p) => {
-              const g = p.raw || 0, y = d.value > 0 ? (g / d.value * 100).toFixed(1) : "0";
-              return ` ${p.label}: ${g} (${y}%)`;
+            label: (g) => {
+              const p = g.raw || 0, y = d.value > 0 ? (p / d.value * 100).toFixed(1) : "0";
+              return ` ${g.label}: ${p} (${y}%)`;
             }
           }
         }
       }
     }));
-    return a({ isDark: n }), (p, g) => (h(), Y(Ae, {
+    return a({ isDark: n }), (g, p) => (h(), Y(Ae, {
       class: "select-language-root h-full min-h-0",
       title: "Language Selection",
       subtitle: "Language distribution across conversations",
@@ -21139,9 +21151,9 @@ Without Reason`
       loading: t.loading
     }, {
       default: I(() => [
-        c("div", y5, [
-          r.value ? (h(), x("div", k5, [
-            c("section", x5, [
+        c("div", x5, [
+          r.value ? (h(), x("div", _5, [
+            c("section", w5, [
               V($o, {
                 data: m.value,
                 options: f.value
@@ -21150,10 +21162,10 @@ Without Reason`
             V(Re, {
               class: "shrink-0",
               title: "Total",
-              value: L(pe)(d.value),
+              value: L(ge)(d.value),
               color: "var(--kiut-primary)"
             }, null, 8, ["value"])
-          ])) : (h(), x("section", _5, [...g[0] || (g[0] = [
+          ])) : (h(), x("section", C5, [...p[0] || (p[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -21179,13 +21191,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), C5 = /* @__PURE__ */ be(w5, [["__scopeId", "data-v-8b288784"]]), $5 = { class: "card-body" }, S5 = {
+}), S5 = /* @__PURE__ */ be($5, [["__scopeId", "data-v-8b288784"]]), M5 = { class: "card-body" }, T5 = {
   key: 0,
   class: "guardrails-daily-section"
-}, M5 = { class: "w-full min-w-0" }, T5 = { class: "font-medium" }, D5 = { class: "font-semibold" }, A5 = { class: "type-badges-row" }, B5 = { class: "guardrails-kpis grid grid-cols-2 gap-3 lg:grid-cols-4" }, L5 = {
+}, D5 = { class: "w-full min-w-0" }, A5 = { class: "font-medium" }, B5 = { class: "font-semibold" }, L5 = { class: "type-badges-row" }, R5 = { class: "guardrails-kpis grid grid-cols-2 gap-3 lg:grid-cols-4" }, I5 = {
   key: 1,
   class: "empty-state"
-}, R5 = /* @__PURE__ */ le({
+}, E5 = /* @__PURE__ */ le({
   __name: "Guardrails",
   props: {
     data: { default: () => ({ items: [] }) },
@@ -21213,7 +21225,7 @@ Without Reason`
         name: _[0][0],
         pct: w > 0 ? Math.round(_[0][1] / w * 100) : 0
       };
-    }, u = C(() => d("guardrail_type")), m = C(() => d("guardrail_action")), f = C(() => d("guardrail_source")), p = C(() => {
+    }, u = C(() => d("guardrail_type")), m = C(() => d("guardrail_action")), f = C(() => d("guardrail_source")), g = C(() => {
       const k = {};
       for (const v of n.data?.items || [])
         k[v.date] || (k[v.date] = {}), k[v.date][v.guardrail_type] = (k[v.date][v.guardrail_type] || 0) + v.count;
@@ -21222,12 +21234,12 @@ Without Reason`
         total: Object.values(_).reduce((w, b) => w + b, 0),
         types: Object.entries(_).map(([w, b]) => ({ type: w, count: b })).sort((w, b) => b.count - w.count)
       })).sort((v, _) => new Date(v.date).getTime() - new Date(_.date).getTime());
-    }), g = [
+    }), p = [
       { key: "date", label: "Date", align: "center" },
       { key: "count", label: "Count", align: "center" },
       { key: "types", label: "Types", align: "left" }
     ], y = C(
-      () => p.value.map((k) => ({
+      () => g.value.map((k) => ({
         id: k.date,
         date: k.date,
         total: k.total,
@@ -21250,25 +21262,25 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", $5, [
+        c("div", M5, [
           l.value ? (h(), x(re, { key: 0 }, [
-            p.value.length > 0 ? (h(), x("section", S5, [
-              c("div", M5, [
+            g.value.length > 0 ? (h(), x("section", T5, [
+              c("div", D5, [
                 V(Nt, {
-                  columns: g,
+                  columns: p,
                   rows: y.value,
                   "max-visible-rows": 3,
                   "row-key": "id"
                 }, {
                   "cell-date": I(({ row: _ }) => [
-                    c("span", T5, T(L(Ne)(String(_.date)).format("MMM DD")), 1)
+                    c("span", A5, T(L(Ne)(String(_.date)).format("MMM DD")), 1)
                   ]),
                   "cell-count": I(({ row: _ }) => [
-                    c("span", D5, T(L(pe)(_.total)), 1)
+                    c("span", B5, T(L(ge)(_.total)), 1)
                   ]),
                   "cell-types": I(({ row: _ }) => [
-                    c("div", A5, [
-                      (h(!0), x(re, null, ge(_.types, (w) => (h(), x("span", {
+                    c("div", L5, [
+                      (h(!0), x(re, null, pe(_.types, (w) => (h(), x("span", {
                         key: w.type,
                         class: "type-count-badge"
                       }, T(w.type) + " (" + T(w.count) + ") ", 1))), 128))
@@ -21278,10 +21290,10 @@ Without Reason`
                 }, 8, ["rows"])
               ])
             ])) : E("", !0),
-            c("section", B5, [
+            c("section", R5, [
               V(Re, {
                 title: "Total Events",
-                value: L(pe)(r.value)
+                value: L(ge)(r.value)
               }, null, 8, ["value"]),
               V(Re, {
                 title: "Top type",
@@ -21299,7 +21311,7 @@ Without Reason`
                 subvalue: f.value.pct > 0 ? `(${f.value.pct}%)` : void 0
               }, null, 8, ["value", "subvalue"])
             ])
-          ], 64)) : (h(), x("section", L5, [...v[0] || (v[0] = [
+          ], 64)) : (h(), x("section", I5, [...v[0] || (v[0] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -21325,19 +21337,19 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), I5 = /* @__PURE__ */ be(R5, [["__scopeId", "data-v-9ae6900d"]]), E5 = { class: "card-body" }, P5 = { class: "chart-section" }, F5 = { class: "chart-wrapper" }, O5 = {
+}), P5 = /* @__PURE__ */ be(E5, [["__scopeId", "data-v-9ae6900d"]]), F5 = { class: "card-body" }, O5 = { class: "chart-section" }, V5 = { class: "chart-wrapper" }, N5 = {
   key: 1,
   class: "empty-chart"
-}, V5 = { class: "grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5" }, N5 = {
+}, z5 = { class: "grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5" }, j5 = {
   key: 0,
   class: "dn-failure-section"
-}, z5 = { class: "w-full min-w-0" }, j5 = { class: "failure-reason" }, H5 = { class: "failure-count" }, W5 = { class: "impact-bar-container" }, K5 = { class: "impact-label" }, U5 = { class: "dn-trend-health-block flex flex-col gap-0" }, Y5 = {
+}, H5 = { class: "w-full min-w-0" }, W5 = { class: "failure-reason" }, K5 = { class: "failure-count" }, U5 = { class: "impact-bar-container" }, Y5 = { class: "impact-label" }, q5 = { class: "dn-trend-health-block flex flex-col gap-0" }, G5 = {
   key: 0,
   class: "chart-section dn-trend-chart-section"
-}, q5 = { class: "dn-trend-chart-area min-h-[280px] w-full min-w-0 flex-1" }, G5 = { class: "system-health" }, X5 = { class: "system-health-content" }, Z5 = { class: "grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4" }, Q5 = {
+}, X5 = { class: "dn-trend-chart-area min-h-[280px] w-full min-w-0 flex-1" }, Z5 = { class: "system-health" }, Q5 = { class: "system-health-content" }, J5 = { class: "grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4" }, eC = {
   key: 1,
   class: "empty-state"
-}, J5 = /* @__PURE__ */ le({
+}, tC = /* @__PURE__ */ le({
   __name: "DisruptionNotifier",
   props: {
     data: { default: () => ({
@@ -21384,7 +21396,7 @@ Without Reason`
       () => d.value.row_count_total || u.value.processing_started
     ), f = C(
       () => Math.max(0, m.value - u.value.notification_sent)
-    ), p = ($, S) => S ? `${Math.round($ / S * 100)}%` : "0%", g = C(() => {
+    ), g = ($, S) => S ? `${Math.round($ / S * 100)}%` : "0%", p = C(() => {
       const $ = [
         { reason: "Booking not found", count: u.value.dq_booking },
         { reason: "Phone not found", count: u.value.dq_phone },
@@ -21423,7 +21435,7 @@ Without Reason`
         impactPct: $.impactPct
       }))
     ), _ = C(
-      () => dc({
+      () => uc({
         records: m.value,
         validReservations: u.value.processing_success,
         dataQualityIssues: u.value.totalDqErrors,
@@ -21572,59 +21584,59 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", E5, [
+        c("div", F5, [
           r.value ? (h(), x(re, { key: 0 }, [
-            c("section", P5, [
+            c("section", O5, [
               S[2] || (S[2] = c("div", { class: "chart-header" }, [
                 c("h4", { class: "section-title" }, "Passenger Disruption Funnel")
               ], -1)),
-              c("div", F5, [
+              c("div", V5, [
                 _.value.nodes.length > 0 && _.value.links.length > 0 ? (h(), Y(ba, {
                   key: 0,
                   data: _.value,
                   height: "350px",
                   "use-gradient": !1,
                   "node-gap": 16
-                }, null, 8, ["data"])) : (h(), x("div", O5, [...S[1] || (S[1] = [
+                }, null, 8, ["data"])) : (h(), x("div", N5, [...S[1] || (S[1] = [
                   c("p", { class: "empty-chart-text" }, " No processing data available for visualization ", -1)
                 ])]))
               ])
             ]),
-            c("div", V5, [
+            c("div", z5, [
               V(Re, {
                 color: "#3b82f6",
                 title: "Total Records",
-                value: L(pe)(d.value.row_count_total)
+                value: L(ge)(d.value.row_count_total)
               }, null, 8, ["value"]),
               V(Re, {
                 color: "var(--kiut-primary)",
                 title: "Passengers Affected",
-                value: L(pe)(m.value)
+                value: L(ge)(m.value)
               }, null, 8, ["value"]),
               V(Re, {
                 color: "#10b981",
                 title: "Successfully Notified",
-                value: L(pe)(u.value.notification_sent),
-                subvalue: p(u.value.notification_sent, m.value)
+                value: L(ge)(u.value.notification_sent),
+                subvalue: g(u.value.notification_sent, m.value)
               }, null, 8, ["value", "subvalue"]),
               V(Re, {
                 color: "#ef4444",
                 title: "Not Notified",
-                value: L(pe)(f.value),
-                subvalue: p(f.value, m.value)
+                value: L(ge)(f.value),
+                subvalue: g(f.value, m.value)
               }, null, 8, ["value", "subvalue"]),
               V(Re, {
                 color: "#f59e0b",
                 title: "Main Failure Reason",
-                value: g.value.reason,
-                subvalue: g.value.count > 0 ? `${L(pe)(g.value.count)} cases` : void 0
+                value: p.value.reason,
+                subvalue: p.value.count > 0 ? `${L(ge)(p.value.count)} cases` : void 0
               }, null, 8, ["value", "subvalue"])
             ]),
-            y.value.length > 0 ? (h(), x("section", N5, [
+            y.value.length > 0 ? (h(), x("section", j5, [
               S[3] || (S[3] = c("div", { class: "section-header" }, [
                 c("h4", { class: "section-title" }, "Why Passengers Were Not Notified")
               ], -1)),
-              c("div", z5, [
+              c("div", H5, [
                 V(Nt, {
                   columns: k,
                   rows: v.value,
@@ -21632,30 +21644,30 @@ Without Reason`
                   "row-key": "id"
                 }, {
                   "cell-reason": I(({ row: M }) => [
-                    c("span", j5, T(M.reason), 1)
+                    c("span", W5, T(M.reason), 1)
                   ]),
                   "cell-count": I(({ row: M }) => [
-                    c("span", H5, T(L(pe)(M.count)), 1)
+                    c("span", K5, T(L(ge)(M.count)), 1)
                   ]),
                   "cell-impact": I(({ row: M }) => [
-                    c("div", W5, [
+                    c("div", U5, [
                       c("div", {
                         class: "impact-bar",
                         style: Ie({ width: M.impactPct + "%" })
                       }, null, 4),
-                      c("span", K5, T(M.impactPct) + "%", 1)
+                      c("span", Y5, T(M.impactPct) + "%", 1)
                     ])
                   ]),
                   _: 1
                 }, 8, ["rows"])
               ])
             ])) : E("", !0),
-            c("div", U5, [
-              w.value.labels.length > 0 ? (h(), x("section", Y5, [
+            c("div", q5, [
+              w.value.labels.length > 0 ? (h(), x("section", G5, [
                 S[4] || (S[4] = c("div", { class: "chart-header" }, [
                   c("h4", { class: "section-title" }, "Notification Success Rate by Day")
                 ], -1)),
-                c("div", q5, [
+                c("div", X5, [
                   V(mt, {
                     data: w.value,
                     options: b.value,
@@ -21663,7 +21675,7 @@ Without Reason`
                   }, null, 8, ["data", "options", "theme"])
                 ])
               ])) : E("", !0),
-              c("details", G5, [
+              c("details", Z5, [
                 S[5] || (S[5] = c("summary", { class: "system-health-toggle" }, [
                   c("svg", {
                     class: "toggle-icon",
@@ -21686,37 +21698,37 @@ Without Reason`
                   ]),
                   Pe(" System Health Details ")
                 ], -1)),
-                c("div", X5, [
-                  c("div", Z5, [
+                c("div", Q5, [
+                  c("div", J5, [
                     V(Re, {
                       title: "Docs Started",
-                      value: L(pe)(d.value.processing_started)
+                      value: L(ge)(d.value.processing_started)
                     }, null, 8, ["value"]),
                     V(Re, {
                       title: "Docs Completed",
-                      value: L(pe)(d.value.processing_completed)
+                      value: L(ge)(d.value.processing_completed)
                     }, null, 8, ["value"]),
                     V(Re, {
                       title: "Docs Failed",
-                      value: L(pe)(d.value.processing_failed)
+                      value: L(ge)(d.value.processing_failed)
                     }, null, 8, ["value"]),
                     V(Re, {
                       title: "Processing Started",
-                      value: L(pe)(u.value.processing_started)
+                      value: L(ge)(u.value.processing_started)
                     }, null, 8, ["value"]),
                     V(Re, {
                       title: "Processing Success",
-                      value: L(pe)(u.value.processing_success)
+                      value: L(ge)(u.value.processing_success)
                     }, null, 8, ["value"]),
                     V(Re, {
                       title: "Notification Failed",
-                      value: L(pe)(u.value.notification_failed)
+                      value: L(ge)(u.value.notification_failed)
                     }, null, 8, ["value"])
                   ])
                 ])
               ])
             ])
-          ], 64)) : (h(), x("section", Q5, [...S[6] || (S[6] = [
+          ], 64)) : (h(), x("section", eC, [...S[6] || (S[6] = [
             c("div", { class: "empty-state-content" }, [
               c("div", { class: "empty-icon-wrapper" }, [
                 c("svg", {
@@ -21742,17 +21754,17 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), eC = /* @__PURE__ */ be(J5, [["__scopeId", "data-v-04dfde2b"]]), tC = "Total number of conversations initiated during the selected period.", aC = /* @__PURE__ */ le({
+}), aC = /* @__PURE__ */ be(tC, [["__scopeId", "data-v-04dfde2b"]]), nC = "Total number of conversations initiated during the selected period.", oC = /* @__PURE__ */ le({
   __name: "TotalConversationsCard",
   props: {
     totalConversations: { default: 0 },
     previousTotalConversations: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: tC }
+    tooltip: { default: nC }
   },
   setup(e, { expose: a }) {
-    const t = e, n = X(null), o = C(() => pe(t.totalConversations)), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
+    const t = e, n = X(null), o = C(() => ge(t.totalConversations)), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
     return a({ isDark: s, changePercent: i }), (l, r) => (h(), Y(Ve, {
       label: "Total Conversations",
       value: o.value,
@@ -21781,14 +21793,14 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), nC = "Score of the top 5% most satisfied customers. If it drops, it serves as an alert that the remaining 95% are receiving worse service and overall quality is declining.", oC = /* @__PURE__ */ le({
+}), sC = "Score of the top 5% most satisfied customers. If it drops, it serves as an alert that the remaining 95% are receiving worse service and overall quality is declining.", iC = /* @__PURE__ */ le({
   __name: "CsatP95Card",
   props: {
     csatP95: { default: 0 },
     previousCsatP95: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: nC }
+    tooltip: { default: sC }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), o = C(() => `${t.csatP95.toFixed(1)}`), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
@@ -21820,7 +21832,7 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), sC = /* @__PURE__ */ le({
+}), lC = /* @__PURE__ */ le({
   __name: "CsatPulseCard",
   props: {
     csatPulse: { default: 0 },
@@ -21857,13 +21869,13 @@ Without Reason`
       _: 1
     }, 8, ["value", "loading", "theme", "current-value", "previous-value"]));
   }
-}), iC = {
+}), rC = {
   key: 0,
   class: "card-body"
-}, lC = { class: "chart-wrapper" }, rC = { class: "overview-card-infos mt-4 flex w-full flex-col gap-3 sm:flex-row sm:gap-4" }, cC = {
+}, cC = { class: "chart-wrapper" }, dC = { class: "overview-card-infos mt-4 flex w-full flex-col gap-3 sm:flex-row sm:gap-4" }, uC = {
   key: 1,
   class: "empty-state"
-}, dC = 520, uC = 300, hC = 40, fC = 48, mC = 48, gC = {
+}, hC = 520, fC = 300, mC = 40, pC = 48, gC = 48, vC = {
   __name: "npsOverviewMetrics",
   props: {
     data: {
@@ -21912,8 +21924,8 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        l.value && l.value.total_nps_responses > 0 ? (h(), x("div", iC, [
-          c("div", lC, [
+        l.value && l.value.total_nps_responses > 0 ? (h(), x("div", rC, [
+          c("div", cC, [
             V(zr, {
               histogram: l.value.histogram || [],
               "min-score": l.value.min_score || 0,
@@ -21922,18 +21934,18 @@ Without Reason`
               "median-score": l.value.median_score || 0,
               "q3-score": l.value.q3_score || 0,
               "average-score": l.value.average_score || 0,
-              "chart-width": dC,
-              "chart-height": uC,
-              "chart-margin": hC,
-              "chart-margin-right": fC,
-              "chart-bottom-margin": mC,
+              "chart-width": hC,
+              "chart-height": fC,
+              "chart-margin": mC,
+              "chart-margin-right": pC,
+              "chart-bottom-margin": gC,
               "plot-inset": 10,
               "show-legend": !1,
               "show-stat-labels": !1,
               "accent-color": e.accentColor
             }, null, 8, ["histogram", "min-score", "max-score", "q1-score", "median-score", "q3-score", "average-score", "accent-color"])
           ]),
-          c("div", rC, [
+          c("div", dC, [
             V(Re, {
               class: "min-w-0 flex-1",
               title: "Responses",
@@ -21946,7 +21958,7 @@ Without Reason`
               value: String(l.value.p95_score)
             }, null, 8, ["value"])) : E("", !0)
           ])
-        ])) : (h(), x("div", cC, [...d[0] || (d[0] = [
+        ])) : (h(), x("div", uC, [...d[0] || (d[0] = [
           c("div", { class: "empty-state-content" }, [
             c("div", { class: "empty-icon-wrapper" }, [
               c("svg", {
@@ -21971,13 +21983,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}, xc = /* @__PURE__ */ be(gC, [["__scopeId", "data-v-cc9c7af9"]]), pC = {
+}, _c = /* @__PURE__ */ be(vC, [["__scopeId", "data-v-cc9c7af9"]]), bC = {
   key: 0,
   class: "card-body"
-}, vC = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, bC = {
+}, yC = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, kC = {
   key: 1,
   class: "empty-state"
-}, yC = {
+}, xC = {
   __name: "npsDailyMetrics",
   props: {
     data: {
@@ -22057,15 +22069,15 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        i.value ? (h(), x("div", pC, [
-          c("div", vC, [
+        i.value ? (h(), x("div", bC, [
+          c("div", yC, [
             V(mt, {
               data: l.value,
               options: r,
               "uppercase-legend-labels": !0
             }, null, 8, ["data"])
           ])
-        ])) : (h(), x("div", bC, [...u[0] || (u[0] = [
+        ])) : (h(), x("div", kC, [...u[0] || (u[0] = [
           c("p", { class: "empty-title" }, "No daily CSAT P95 available", -1),
           c("p", { class: "empty-description" }, " No CSAT P95 points were found for the selected date range. ", -1)
         ])]))
@@ -22073,13 +22085,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}, _c = /* @__PURE__ */ be(yC, [["__scopeId", "data-v-4037a5d0"]]), kC = {
+}, wc = /* @__PURE__ */ be(xC, [["__scopeId", "data-v-4037a5d0"]]), _C = {
   key: 0,
   class: "card-body"
-}, xC = {
+}, wC = {
   key: 1,
   class: "empty-state"
-}, _C = /* @__PURE__ */ le({
+}, CC = /* @__PURE__ */ le({
   __name: "npsResolutionMetrics",
   props: {
     data: {
@@ -22135,13 +22147,13 @@ Without Reason`
       loading: a.loading
     }, {
       default: I(() => [
-        n.value ? (h(), x("div", kC, [
+        n.value ? (h(), x("div", _C, [
           V(Kt, {
             data: o.value,
             options: s,
             "uppercase-legend-labels": !0
           }, null, 8, ["data"])
-        ])) : (h(), x("div", xC, [...l[0] || (l[0] = [
+        ])) : (h(), x("div", wC, [...l[0] || (l[0] = [
           c("p", { class: "empty-title" }, "No resolution answers available", -1),
           c("p", { class: "empty-description" }, " This airline has the resolution survey configured, but no responses were found for the selected dates. ", -1)
         ])]))
@@ -22149,13 +22161,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), wC = /* @__PURE__ */ be(_C, [["__scopeId", "data-v-6849ef24"]]), CC = {
+}), $C = /* @__PURE__ */ be(CC, [["__scopeId", "data-v-6849ef24"]]), SC = {
   key: 0,
   class: "card-body"
-}, $C = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, SC = {
+}, MC = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, TC = {
   key: 1,
   class: "empty-state"
-}, MC = /* @__PURE__ */ le({
+}, DC = /* @__PURE__ */ le({
   __name: "npsPulseMetrics",
   props: {
     data: {
@@ -22241,15 +22253,15 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        i.value ? (h(), x("div", CC, [
-          c("div", $C, [
+        i.value ? (h(), x("div", SC, [
+          c("div", MC, [
             V(mt, {
               data: l.value,
               options: r,
               "uppercase-legend-labels": !0
             }, null, 8, ["data"])
           ])
-        ])) : (h(), x("div", SC, [...u[0] || (u[0] = [
+        ])) : (h(), x("div", TC, [...u[0] || (u[0] = [
           c("p", { class: "empty-title" }, "No CSAT Pulse data available", -1),
           c("p", { class: "empty-description" }, " No CSAT pulse points were found for the selected date range. ", -1)
         ])]))
@@ -22257,7 +22269,7 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), TC = /* @__PURE__ */ be(MC, [["__scopeId", "data-v-5821b70d"]]), DC = { class: "nps-metrics-container flex flex-col gap-6 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, AC = { class: "grid w-full grid-cols-1 items-start gap-6 md:grid-cols-2" }, wc = {
+}), AC = /* @__PURE__ */ be(DC, [["__scopeId", "data-v-5821b70d"]]), BC = { class: "nps-metrics-container flex flex-col gap-6 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, LC = { class: "grid w-full grid-cols-1 items-start gap-6 md:grid-cols-2" }, Cc = {
   __name: "npsMetrics",
   props: {
     data: {
@@ -22294,9 +22306,9 @@ Without Reason`
     ), r = C(() => l.value > 0), d = C(
       () => l.value > 1 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"
     );
-    return (u, m) => (h(), x("div", DC, [
-      c("div", AC, [
-        V(xc, {
+    return (u, m) => (h(), x("div", BC, [
+      c("div", LC, [
+        V(_c, {
           class: "min-w-0",
           data: e.data,
           loading: e.loading,
@@ -22304,7 +22316,7 @@ Without Reason`
           "accent-color": e.accentColor,
           onExport: n
         }, null, 8, ["data", "loading", "enable-export", "accent-color"]),
-        V(_c, {
+        V(wc, {
           class: "min-w-0",
           data: e.data,
           loading: e.loading,
@@ -22317,13 +22329,13 @@ Without Reason`
         key: 0,
         class: K(["grid w-full items-start gap-6", d.value])
       }, [
-        s.value ? (h(), Y(wC, {
+        s.value ? (h(), Y($C, {
           key: 0,
           class: "min-w-0",
           data: e.data,
           loading: e.loading
         }, null, 8, ["data", "loading"])) : E("", !0),
-        i.value ? (h(), Y(TC, {
+        i.value ? (h(), Y(AC, {
           key: 1,
           class: "min-w-0",
           data: e.data,
@@ -22335,7 +22347,7 @@ Without Reason`
       ], 2)) : E("", !0)
     ]));
   }
-}, BC = { class: "csat-container__body" }, LC = /* @__PURE__ */ le({
+}, RC = { class: "csat-container__body" }, IC = /* @__PURE__ */ le({
   __name: "CSATContainer",
   props: {
     containerInitiallyOpen: { type: Boolean, default: !1 },
@@ -22362,8 +22374,8 @@ Without Reason`
       onOpen: s[0] || (s[0] = (i) => t("open"))
     }, {
       default: I(() => [
-        c("div", BC, [
-          V(wc, {
+        c("div", RC, [
+          V(Cc, {
             data: e.data,
             "enable-export": e.enableExport,
             "show-resolution-chart": e.showResolutionChart,
@@ -22376,7 +22388,7 @@ Without Reason`
       _: 1
     }, 8, ["default-open", "loading"]));
   }
-}), RC = /* @__PURE__ */ be(LC, [["__scopeId", "data-v-f2abac4c"]]), IC = "Sum of all sales made across all flows (check-in, seller, ancillaries, booking manager, disruptions) in all currencies, converted to the selected currency.", EC = /* @__PURE__ */ le({
+}), EC = /* @__PURE__ */ be(IC, [["__scopeId", "data-v-f2abac4c"]]), PC = "Sum of all sales made across all flows (check-in, seller, ancillaries, booking manager, disruptions) in all currencies, converted to the selected currency.", FC = /* @__PURE__ */ le({
   __name: "AiGeneratedRevenueCard",
   props: {
     totalRevenue: { default: 0 },
@@ -22384,7 +22396,7 @@ Without Reason`
     currencyCode: { default: "USD" },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: IC }
+    tooltip: { default: PC }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), o = C(() => na(t.totalRevenue)), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
@@ -22417,21 +22429,21 @@ Without Reason`
       _: 1
     }, 8, ["value", "prefix", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), PC = { class: "flex justify-end" }, FC = { class: "w-52" }, OC = {
+}), OC = { class: "flex justify-end" }, VC = { class: "w-52" }, NC = {
   key: "loading",
   class: "bm-status shrink-0",
   "aria-busy": "true",
   "aria-label": "Loading chart"
-}, VC = {
+}, zC = {
   key: "content",
   class: "w-full shrink-0 flex min-h-0 flex-col"
-}, NC = {
+}, jC = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, zC = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, jC = {
+}, HC = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, WC = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, HC = { class: "max-w-[360px] px-4 text-center" }, WC = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, KC = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, UC = /* @__PURE__ */ le({
+}, KC = { class: "max-w-[360px] px-4 text-center" }, UC = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, YC = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, qC = /* @__PURE__ */ le({
   __name: "AiGeneratedChart",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -22463,8 +22475,8 @@ Without Reason`
       agent_and_product: "AI Generated Revenue by Agent & Product"
     }, s = e, i = t, l = Te(s, "theme"), { isDark: r, colors: d } = Be(l), u = X(s.breakdownBy), m = C(() => s.data?.currency ?? "USD"), f = C(
       () => s.breakdownOptions && s.breakdownOptions.length > 0 ? s.breakdownOptions : n
-    ), p = C(() => s.titles ?? o), g = C(
-      () => p.value[u.value] ?? p.value.all
+    ), g = C(() => s.titles ?? o), p = C(
+      () => g.value[u.value] ?? g.value.all
     ), y = C(() => u.value === "payment_method"), k = [
       De("--kiut-primary", "#8b5cf6"),
       "#34d399",
@@ -22586,14 +22598,14 @@ Without Reason`
     };
     return a({ isDark: r }), (F, N) => (h(), Y(Ae, {
       class: "w-full min-h-0 self-start",
-      title: g.value,
+      title: p.value,
       subtitle: s.subtitle,
       collapsible: !1,
       loading: e.loading
     }, {
       headerAside: I(() => [
-        c("div", PC, [
-          c("div", FC, [
+        c("div", OC, [
+          c("div", VC, [
             V($t, {
               "model-value": u.value,
               options: f.value,
@@ -22611,14 +22623,14 @@ Without Reason`
             mode: "out-in"
           }, {
             default: I(() => [
-              s.loading ? (h(), x("div", OC, [...N[0] || (N[0] = [
+              s.loading ? (h(), x("div", NC, [...N[0] || (N[0] = [
                 c("div", {
                   class: "flex-1 bm-skeleton-blink",
                   "aria-hidden": "true"
                 }, null, -1)
-              ])])) : (h(), x("div", VC, [
-                b.value.labels && b.value.labels.length && b.value.datasets.length ? (h(), x("section", NC, [
-                  c("div", zC, [
+              ])])) : (h(), x("div", zC, [
+                b.value.labels && b.value.labels.length && b.value.datasets.length ? (h(), x("section", jC, [
+                  c("div", HC, [
                     y.value ? (h(), Y(Kt, {
                       key: 0,
                       data: b.value,
@@ -22636,7 +22648,7 @@ Without Reason`
                     class: "grid w-full gap-3 md:gap-4",
                     style: Ie(S.value)
                   }, [
-                    (h(!0), x(re, null, ge($.value, (G) => (h(), Y(Re, {
+                    (h(!0), x(re, null, pe($.value, (G) => (h(), Y(Re, {
                       key: `card-${G.key}`,
                       class: "min-w-0",
                       color: G.color,
@@ -22645,10 +22657,10 @@ Without Reason`
                       subvalue: `${G.percentage.toFixed(1)}%`
                     }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
                   ], 4)) : E("", !0)
-                ])) : (h(), x("section", jC, [
-                  c("div", HC, [
-                    c("p", WC, T(s.emptyTitle), 1),
-                    c("p", KC, T(s.emptyDescription), 1)
+                ])) : (h(), x("section", WC, [
+                  c("div", KC, [
+                    c("p", UC, T(s.emptyTitle), 1),
+                    c("p", YC, T(s.emptyDescription), 1)
                   ])
                 ]))
               ]))
@@ -22660,21 +22672,21 @@ Without Reason`
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), YC = /* @__PURE__ */ be(UC, [["__scopeId", "data-v-eb1a4e95"]]), qC = { class: "stage-select flex items-center justify-end gap-3" }, GC = { class: "w-52" }, XC = {
+}), GC = /* @__PURE__ */ be(qC, [["__scopeId", "data-v-eb1a4e95"]]), XC = { class: "stage-select flex items-center justify-end gap-3" }, ZC = { class: "w-52" }, QC = {
   key: "loading",
   class: "bm-status shrink-0",
   "aria-busy": "true",
   "aria-label": "Loading chart"
-}, ZC = {
+}, JC = {
   key: "content",
   class: "w-full shrink-0 flex min-h-0 flex-col"
-}, QC = {
+}, e$ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, JC = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, e$ = {
+}, t$ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, a$ = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, t$ = { class: "max-w-[360px] px-4 text-center" }, a$ = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, n$ = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, o$ = /* @__PURE__ */ le({
+}, n$ = { class: "max-w-[360px] px-4 text-center" }, o$ = { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, s$ = { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, i$ = /* @__PURE__ */ le({
   __name: "TransactionsChart",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -22708,9 +22720,9 @@ Without Reason`
       agent_and_product: "Transactions by Agent & Product"
     }, s = e, i = t, l = Te(s, "theme"), { isDark: r, colors: d } = Be(l), u = X(s.breakdownBy), m = C(
       () => s.breakdownOptions && s.breakdownOptions.length > 0 ? s.breakdownOptions : n
-    ), f = C(() => s.titles ?? o), p = C(
+    ), f = C(() => s.titles ?? o), g = C(
       () => f.value[u.value] ?? f.value.all
-    ), g = C(
+    ), p = C(
       () => u.value === "payment_method"
     ), y = (U) => {
       i("export", U);
@@ -22794,7 +22806,7 @@ Without Reason`
       }
       const fe = [...oe].sort((Q, Ce) => Q.date.localeCompare(Ce.date)), q = fe.map((Q) => Ne(Q.date).format("MMM DD")), ee = u.value, ae = $(ie, fe).map((Q, Ce) => {
         const me = v(Ce), Me = fe.map((He) => Number((He.breakdown ?? {})[Q] ?? 0));
-        return g.value ? {
+        return p.value ? {
           label: b(Q, ee),
           data: Me,
           backgroundColor: me,
@@ -22871,14 +22883,14 @@ Without Reason`
     };
     return a({ isDark: r }), (U, ie) => (h(), Y(Ae, {
       class: "w-full min-h-0 self-start",
-      title: p.value,
+      title: g.value,
       subtitle: s.subtitle,
       collapsible: !1,
       loading: e.loading
     }, {
       headerAside: I(() => [
-        c("div", qC, [
-          c("div", GC, [
+        c("div", XC, [
+          c("div", ZC, [
             V($t, {
               "model-value": u.value,
               options: m.value,
@@ -22902,15 +22914,15 @@ Without Reason`
             mode: "out-in"
           }, {
             default: I(() => [
-              s.loading ? (h(), x("div", XC, [...ie[0] || (ie[0] = [
+              s.loading ? (h(), x("div", QC, [...ie[0] || (ie[0] = [
                 c("div", {
                   class: "flex-1 bm-skeleton-blink",
                   "aria-hidden": "true"
                 }, null, -1)
-              ])])) : (h(), x("div", ZC, [
-                M.value.labels && M.value.labels.length && M.value.datasets.length ? (h(), x("section", QC, [
-                  c("div", JC, [
-                    g.value ? (h(), Y(Kt, {
+              ])])) : (h(), x("div", JC, [
+                M.value.labels && M.value.labels.length && M.value.datasets.length ? (h(), x("section", e$, [
+                  c("div", t$, [
+                    p.value ? (h(), Y(Kt, {
                       key: 0,
                       data: M.value,
                       options: N.value,
@@ -22927,7 +22939,7 @@ Without Reason`
                     class: "grid w-full gap-3 md:gap-4",
                     style: Ie(B.value)
                   }, [
-                    (h(!0), x(re, null, ge(D.value, (oe) => (h(), Y(Re, {
+                    (h(!0), x(re, null, pe(D.value, (oe) => (h(), Y(Re, {
                       key: `card-${oe.key}`,
                       class: "min-w-0",
                       color: oe.color,
@@ -22936,10 +22948,10 @@ Without Reason`
                       subvalue: `${oe.percentage.toFixed(1)}%`
                     }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
                   ], 4)) : E("", !0)
-                ])) : (h(), x("section", e$, [
-                  c("div", t$, [
-                    c("p", a$, T(s.emptyTitle), 1),
-                    c("p", n$, T(s.emptyDescription), 1)
+                ])) : (h(), x("section", a$, [
+                  c("div", n$, [
+                    c("p", o$, T(s.emptyTitle), 1),
+                    c("p", s$, T(s.emptyDescription), 1)
                   ])
                 ]))
               ]))
@@ -22951,7 +22963,7 @@ Without Reason`
       _: 1
     }, 8, ["title", "subtitle", "loading"]));
   }
-}), s$ = /* @__PURE__ */ be(o$, [["__scopeId", "data-v-28efab82"]]), Dl = 1, i$ = /* @__PURE__ */ le({
+}), l$ = /* @__PURE__ */ be(i$, [["__scopeId", "data-v-28efab82"]]), Dl = 1, r$ = /* @__PURE__ */ le({
   __name: "CostCard",
   props: {
     totalConversations: { default: 0 },
@@ -22960,7 +22972,7 @@ Without Reason`
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
-    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => t.totalConversations * Dl), i = C(() => t.previousTotalConversations === null || t.previousTotalConversations === void 0 ? null : t.previousTotalConversations * Dl), l = C(() => pe(s.value)), r = C(
+    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => t.totalConversations * Dl), i = C(() => t.previousTotalConversations === null || t.previousTotalConversations === void 0 ? null : t.previousTotalConversations * Dl), l = C(() => ge(s.value)), r = C(
       () => i.value !== null && i.value !== void 0
     ), d = C(() => {
       if (!r.value) return 0;
@@ -22970,7 +22982,7 @@ Without Reason`
       const f = d.value.toFixed(1);
       return d.value > 0 ? `+${f}%` : `${f}%`;
     }), m = C(() => d.value < 0 ? "change-badge--up" : d.value > 0 ? "change-badge--down" : "change-badge--neutral");
-    return a({ isDark: o, changePercent: d }), (f, p) => (h(), Y(Ve, {
+    return a({ isDark: o, changePercent: d }), (f, g) => (h(), Y(Ve, {
       label: "Cost",
       value: l.value,
       prefix: "USD",
@@ -22979,7 +22991,7 @@ Without Reason`
       ref_key: "cardMetricRef",
       ref: n
     }, {
-      icon: I(() => [...p[0] || (p[0] = [
+      icon: I(() => [...g[0] || (g[0] = [
         c("svg", {
           viewBox: "0 0 24 24",
           fill: "none",
@@ -23000,13 +23012,13 @@ Without Reason`
       _: 1
     }, 8, ["value", "loading", "theme"]));
   }
-}), l$ = /* @__PURE__ */ be(i$, [["__scopeId", "data-v-9c199ebe"]]), r$ = { class: "flex justify-end" }, c$ = { class: "w-52" }, d$ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, u$ = { class: "w-full shrink-0 flex min-h-0 flex-col" }, h$ = {
+}), c$ = /* @__PURE__ */ be(r$, [["__scopeId", "data-v-9c199ebe"]]), d$ = { class: "flex justify-end" }, u$ = { class: "w-52" }, h$ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, f$ = { class: "w-full shrink-0 flex min-h-0 flex-col" }, m$ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, f$ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, m$ = {
+}, p$ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, g$ = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, g$ = /* @__PURE__ */ le({
+}, v$ = /* @__PURE__ */ le({
   __name: "HumanEscalations",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -23035,11 +23047,11 @@ Without Reason`
     }), m = X({
       labels: [],
       datasets: []
-    }), f = X([]), p = C(() => {
+    }), f = X([]), g = C(() => {
       const $ = f.value.length;
       if (!($ <= 0))
         return { gridTemplateColumns: `repeat(${$}, minmax(0, 1fr))` };
-    }), g = X(
+    }), p = X(
       []
     ), y = [
       "#3b82f6",
@@ -23080,7 +23092,7 @@ Without Reason`
       if (d.value === "all") {
         const O = $?.escalations_by_day ?? [];
         if (!O.length) {
-          m.value = { labels: [], datasets: [] }, f.value = [], g.value = [];
+          m.value = { labels: [], datasets: [] }, f.value = [], p.value = [];
           return;
         }
         const j = [...O].sort((H, F) => H.date.localeCompare(F.date));
@@ -23098,12 +23110,12 @@ Without Reason`
               tension: 0.35
             }
           ]
-        }, f.value = [], g.value = [];
+        }, f.value = [], p.value = [];
         return;
       }
       const S = $?.breakdown_by_day ?? [], M = $?.breakdown_items ?? [];
       if (!S.length) {
-        m.value = { labels: [], datasets: [] }, f.value = [], g.value = [];
+        m.value = { labels: [], datasets: [] }, f.value = [], p.value = [];
         return;
       }
       const D = [...S].sort(
@@ -23130,7 +23142,7 @@ Without Reason`
         label: w(O.label),
         percentage: Number(O.percentage || 0),
         color: k(j)
-      })), g.value = M.slice(0, 5).map((O, j) => ({
+      })), p.value = M.slice(0, 5).map((O, j) => ({
         key: O.key,
         label: w(O.label),
         color: k(j)
@@ -23163,8 +23175,8 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       headerAside: I(() => [
-        c("div", r$, [
-          c("div", c$, [
+        c("div", d$, [
+          c("div", u$, [
             V($t, {
               "model-value": d.value,
               options: i,
@@ -23174,10 +23186,10 @@ Without Reason`
         ])
       ]),
       default: I(() => [
-        c("div", d$, [
-          c("div", u$, [
-            m.value.labels && m.value.labels.length && m.value.datasets.length ? (h(), x("section", h$, [
-              c("div", f$, [
+        c("div", h$, [
+          c("div", f$, [
+            m.value.labels && m.value.labels.length && m.value.datasets.length ? (h(), x("section", m$, [
+              c("div", p$, [
                 V(mt, {
                   data: m.value,
                   options: v,
@@ -23187,9 +23199,9 @@ Without Reason`
               f.value.length ? (h(), x("div", {
                 key: 0,
                 class: "grid w-full gap-3 md:gap-4",
-                style: Ie(p.value)
+                style: Ie(g.value)
               }, [
-                (h(!0), x(re, null, ge(f.value, (M) => (h(), Y(Re, {
+                (h(!0), x(re, null, pe(f.value, (M) => (h(), Y(Re, {
                   key: `card-${M.key}`,
                   class: "min-w-0",
                   color: M.color,
@@ -23197,7 +23209,7 @@ Without Reason`
                   value: `${M.percentage.toFixed(2)}%`
                 }, null, 8, ["color", "title", "value"]))), 128))
               ], 4)) : E("", !0)
-            ])) : (h(), x("section", m$, [...S[0] || (S[0] = [
+            ])) : (h(), x("section", g$, [...S[0] || (S[0] = [
               c("div", { class: "max-w-[360px] px-4 text-center" }, [
                 c("p", { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, " No human escalations data available "),
                 c("p", { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, " No escalation data found for the selected period. Try adjusting the date range. ")
@@ -23209,14 +23221,14 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), p$ = /* @__PURE__ */ be(g$, [["__scopeId", "data-v-b094b04c"]]), v$ = "Percentage of conversations transferred to a human out of the total initiated conversations.", b$ = /* @__PURE__ */ le({
+}), b$ = /* @__PURE__ */ be(v$, [["__scopeId", "data-v-b094b04c"]]), y$ = "Percentage of conversations transferred to a human out of the total initiated conversations.", k$ = /* @__PURE__ */ le({
   __name: "HumanEscalationsCard",
   props: {
     escalationRatePercentage: { default: 0 },
     previousEscalationRatePercentage: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: v$ }
+    tooltip: { default: y$ }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), o = C(() => `${Number(t.escalationRatePercentage || 0).toFixed(2)}%`), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
@@ -23263,13 +23275,13 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), y$ = { class: "flex justify-end" }, k$ = { class: "w-52" }, x$ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, _$ = { class: "w-full shrink-0 flex min-h-0 flex-col" }, w$ = {
+}), x$ = { class: "flex justify-end" }, _$ = { class: "w-52" }, w$ = { class: "flex min-h-0 w-full shrink-0 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, C$ = { class: "w-full shrink-0 flex min-h-0 flex-col" }, $$ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col gap-4 sm:gap-6"
-}, C$ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, $$ = {
+}, S$ = { class: "chart-line-area flex h-[230px] w-full min-w-0 shrink-0 flex-col overflow-hidden" }, M$ = {
   key: 1,
   class: "flex min-h-[280px] flex-1 items-center justify-center"
-}, S$ = "#9ca3af", M$ = /* @__PURE__ */ le({
+}, T$ = "#9ca3af", D$ = /* @__PURE__ */ le({
   __name: "AvgResolutionTime",
   props: {
     loading: { type: Boolean, default: !1 },
@@ -23296,11 +23308,11 @@ Without Reason`
       return N ? `Average resolution time by ${N}` : "Average resolution time";
     }), m = (F) => {
       d.value = String(F), o("changeBreakdown", d.value);
-    }, f = De("--kiut-primary", "#8b5cf6"), p = [
+    }, f = De("--kiut-primary", "#8b5cf6"), g = [
       { key: "ai_agent", label: "AI Agent", color: De("--kiut-primary", "#8b5cf6") },
       { key: "human", label: "Human", color: "#f59e0b" },
       { key: "hybrid", label: "AI + Human", color: "#06b6d4" }
-    ], g = {
+    ], p = {
       wsp: "#25D366",
       whatsapp: "#25D366",
       voice: De("--kiut-primary", "#8b5cf6"),
@@ -23310,7 +23322,7 @@ Without Reason`
       messenger: "#0084ff",
       telegram: "#0088cc",
       instagram: "#E4405F"
-    }, y = (F) => g[F.toLowerCase()] || S$, k = (F) => {
+    }, y = (F) => p[F.toLowerCase()] || T$, k = (F) => {
       if (!F) return "Unknown";
       const N = Wt(F).replace(/_/g, " ").trim();
       return N ? N.charAt(0).toUpperCase() + N.slice(1) : "Unknown";
@@ -23344,7 +23356,7 @@ Without Reason`
         human: F.human_avg_resolution_time_formatted,
         hybrid: F.hybrid_avg_resolution_time_formatted
       };
-      return p.map((U) => ({
+      return g.map((U) => ({
         key: U.key,
         label: U.label,
         color: U.color,
@@ -23398,11 +23410,11 @@ Without Reason`
         _.value = { labels: [], datasets: [] }, B.value = [];
         return;
       }
-      B.value = p.map(
+      B.value = g.map(
         (U) => G.map((ie) => N[ie]?.[U.key] ?? null)
       ), _.value = {
         labels: G.map((U) => Ne(U).format("MMM DD")),
-        datasets: p.map((U, ie) => ({
+        datasets: g.map((U, ie) => ({
           label: U.label,
           data: B.value[ie].map((oe) => D(oe)),
           borderColor: U.color,
@@ -23496,8 +23508,8 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       headerAside: I(() => [
-        c("div", y$, [
-          c("div", k$, [
+        c("div", x$, [
+          c("div", _$, [
             V($t, {
               "model-value": d.value,
               options: i,
@@ -23507,10 +23519,10 @@ Without Reason`
         ])
       ]),
       default: I(() => [
-        c("div", x$, [
-          c("div", _$, [
-            _.value.labels.length && _.value.datasets.length ? (h(), x("section", w$, [
-              c("div", C$, [
+        c("div", w$, [
+          c("div", C$, [
+            _.value.labels.length && _.value.datasets.length ? (h(), x("section", $$, [
+              c("div", S$, [
                 V(mt, {
                   data: _.value,
                   options: H.value,
@@ -23522,7 +23534,7 @@ Without Reason`
                 class: "grid w-full gap-3 md:gap-4",
                 style: Ie(M.value)
               }, [
-                (h(!0), x(re, null, ge(S.value, (G) => (h(), Y(Re, {
+                (h(!0), x(re, null, pe(S.value, (G) => (h(), Y(Re, {
                   key: `card-${G.key}`,
                   class: "min-w-0",
                   color: G.color,
@@ -23531,7 +23543,7 @@ Without Reason`
                   subvalue: G.subvalue
                 }, null, 8, ["color", "title", "value", "subvalue"]))), 128))
               ], 4)) : E("", !0)
-            ])) : (h(), x("section", $$, [...N[0] || (N[0] = [
+            ])) : (h(), x("section", M$, [...N[0] || (N[0] = [
               c("div", { class: "max-w-[360px] px-4 text-center" }, [
                 c("p", { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, " No resolution time data available "),
                 c("p", { class: "m-0 text-sm leading-relaxed text-[var(--kiut-text-secondary,#737373)] dark:text-[var(--kiut-text-secondary,#a3a3a3)]" }, " No conversations found for the selected period. Try adjusting the date range. ")
@@ -23543,14 +23555,14 @@ Without Reason`
       _: 1
     }, 8, ["title", "loading"]));
   }
-}), T$ = /* @__PURE__ */ be(M$, [["__scopeId", "data-v-0255a4e7"]]), D$ = { class: "art-values__item" }, A$ = { class: "art-values__number" }, B$ = { class: "art-values__item" }, L$ = { class: "art-values__number" }, R$ = "Average time from the first message to the resolution of each conversation, broken down by resolver: AI Agent vs. Human.", I$ = /* @__PURE__ */ le({
+}), A$ = /* @__PURE__ */ be(D$, [["__scopeId", "data-v-0255a4e7"]]), B$ = { class: "art-values__item" }, L$ = { class: "art-values__number" }, R$ = { class: "art-values__item" }, I$ = { class: "art-values__number" }, E$ = "Average time from the first message to the resolution of each conversation, broken down by resolver: AI Agent vs. Human.", P$ = /* @__PURE__ */ le({
   __name: "AvgResolutionTimeCard",
   props: {
     aiAgentAvgResolutionTimeSeconds: { default: null },
     humanAvgResolutionTimeSeconds: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: R$ }
+    tooltip: { default: E$ }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => An(t.aiAgentAvgResolutionTimeSeconds)), i = C(() => An(t.humanAvgResolutionTimeSeconds));
@@ -23581,16 +23593,16 @@ Without Reason`
         c("div", {
           class: K(["art-values", { "art-values--dark": L(o) }])
         }, [
-          c("div", D$, [
-            c("span", A$, T(s.value), 1),
+          c("div", B$, [
+            c("span", L$, T(s.value), 1),
             r[1] || (r[1] = c("span", { class: "art-values__label" }, "AI Agent", -1))
           ]),
           r[3] || (r[3] = c("div", {
             class: "art-values__divider",
             "aria-hidden": "true"
           }, null, -1)),
-          c("div", B$, [
-            c("span", L$, T(i.value), 1),
+          c("div", R$, [
+            c("span", I$, T(i.value), 1),
             r[2] || (r[2] = c("span", { class: "art-values__label" }, "Human", -1))
           ])
         ], 2)
@@ -23598,14 +23610,14 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme"]));
   }
-}), E$ = /* @__PURE__ */ be(I$, [["__scopeId", "data-v-80b2067c"]]), P$ = "Percentage of Check In Success relative to Check In Started.", F$ = /* @__PURE__ */ le({
+}), F$ = /* @__PURE__ */ be(P$, [["__scopeId", "data-v-80b2067c"]]), O$ = "Percentage of Check In Success relative to Check In Started.", V$ = /* @__PURE__ */ le({
   __name: "CheckinCR",
   props: {
     checkinCr: { default: 0 },
     previousCheckinCr: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: P$ }
+    tooltip: { default: O$ }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), o = C(() => `${Number(t.checkinCr || 0).toFixed(1)}%`), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
@@ -23636,14 +23648,14 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), O$ = "Percentage of Sell Success relative to Sell Started.", V$ = /* @__PURE__ */ le({
+}), N$ = "Percentage of Sell Success relative to Sell Started.", z$ = /* @__PURE__ */ le({
   __name: "SellerCR",
   props: {
     sellerCr: { default: 0 },
     previousSellerCr: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: O$ }
+    tooltip: { default: N$ }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), o = C(() => `${Number(t.sellerCr || 0).toFixed(1)}%`), s = C(() => L(n.value?.isDark) ?? !1), i = C(() => L(n.value?.changePercent) ?? 0);
@@ -23675,14 +23687,14 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), N$ = "Percentage of Booking Success relative to Booking Started.", z$ = /* @__PURE__ */ le({
+}), j$ = "Percentage of Booking Success relative to Booking Started.", H$ = /* @__PURE__ */ le({
   __name: "BookingManagerCR",
   props: {
     bookingManagerCr: { default: 0 },
     previousBookingManagerCr: { default: null },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 },
-    tooltip: { default: N$ }
+    tooltip: { default: j$ }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), o = C(
@@ -23720,13 +23732,13 @@ Without Reason`
       _: 1
     }, 8, ["value", "tooltip", "loading", "theme", "current-value", "previous-value"]));
   }
-}), j$ = { class: "flex w-full shrink-0 flex-col min-h-0 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, H$ = {
+}), W$ = { class: "flex w-full shrink-0 flex-col min-h-0 font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, K$ = {
   key: 0,
   class: "flex w-full shrink-0 flex-col min-h-0"
-}, W$ = { class: "flex h-[230px] max-h-[230px] w-full shrink-0 flex-col min-h-0 mb-4" }, K$ = { class: "grid w-full grid-cols-1 gap-3 sm:grid-cols-2" }, U$ = {
+}, U$ = { class: "flex h-[230px] max-h-[230px] w-full shrink-0 flex-col min-h-0 mb-4" }, Y$ = { class: "grid w-full grid-cols-1 gap-3 sm:grid-cols-2" }, q$ = {
   key: 1,
   class: "flex min-h-[280px] w-full items-center justify-center"
-}, Y$ = { class: "max-w-[360px] text-center" }, q$ = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))]" }, G$ = {
+}, G$ = { class: "max-w-[360px] text-center" }, X$ = { class: "mx-auto mb-5 inline-flex h-20 w-20 items-center justify-center rounded-[20px] bg-[var(--kiut-bg-empty-icon,rgba(139,92,246,0.12))]" }, Z$ = {
   __name: "AWSCost",
   props: {
     data: {
@@ -23755,11 +23767,11 @@ Without Reason`
     const a = e, { isDark: t, colors: n } = Be(Te(a, "theme")), o = C(() => {
       const l = a.data ?? {}, r = l.daily, d = l.days, u = Array.isArray(r) && r.length > 0, m = Array.isArray(d) && d.length > 0 && Array.isArray(l.allocatedCostSeries) && l.allocatedCostSeries.length === d.length;
       let f = [];
-      return u ? f = r : m && (f = d.map((p, g) => ({
-        date: p,
-        allocated_cost: l.allocatedCostSeries[g] ?? 0,
-        aws_cost: l.awsCostSeries[g] ?? 0,
-        airline_conversations: l.airlineConversationsSeries[g] ?? 0
+      return u ? f = r : m && (f = d.map((g, p) => ({
+        date: g,
+        allocated_cost: l.allocatedCostSeries[p] ?? 0,
+        aws_cost: l.awsCostSeries[p] ?? 0,
+        airline_conversations: l.airlineConversationsSeries[p] ?? 0
       }))), {
         daily: f,
         total_allocated_cost: l.total_allocated_cost ?? l.totalAllocated ?? 0,
@@ -23836,7 +23848,7 @@ Without Reason`
           callbacks: {
             label(l) {
               const r = l.dataset.label ? `${l.dataset.label}: ` : "", d = l.parsed.y;
-              return l.dataset.yAxisID === "y" ? r + ut(d) : r + String(d);
+              return l.dataset.yAxisID === "y" ? r + Qe(d) : r + String(d);
             }
           }
         }
@@ -23853,7 +23865,7 @@ Without Reason`
           ticks: {
             color: n.value.textSecondary,
             font: { family: xe(), size: 10 },
-            callback: (l) => ut(l)
+            callback: (l) => Qe(l)
           }
         },
         y1: {
@@ -23882,30 +23894,30 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        c("div", j$, [
-          o.value.daily.length > 0 ? (h(), x("div", H$, [
-            c("div", W$, [
+        c("div", W$, [
+          o.value.daily.length > 0 ? (h(), x("div", K$, [
+            c("div", U$, [
               V(mt, {
                 class: "h-full min-h-0 w-full",
                 data: s.value,
                 options: i.value
               }, null, 8, ["data", "options"])
             ]),
-            c("div", K$, [
+            c("div", Y$, [
               V(Re, {
                 color: L(n).primaryLight,
                 title: "Total Allocated",
-                value: L(ut)(o.value.total_allocated_cost)
+                value: L(Qe)(o.value.total_allocated_cost)
               }, null, 8, ["color", "value"]),
               V(Re, {
                 color: "#FF9900",
                 title: "Total AWS",
-                value: L(ut)(o.value.total_cost)
+                value: L(Qe)(o.value.total_cost)
               }, null, 8, ["value"])
             ])
-          ])) : (h(), x("section", U$, [
-            c("div", Y$, [
-              c("div", q$, [
+          ])) : (h(), x("section", q$, [
+            c("div", G$, [
+              c("div", X$, [
                 V(L(It), { class: "h-10 w-10 text-[var(--kiut-primary,var(--kiut-primary))]" })
               ]),
               r[0] || (r[0] = c("p", { class: "mb-2 text-lg font-semibold tracking-tight text-[var(--kiut-text-primary,#171717)] dark:text-[var(--kiut-text-primary,#e5e5e5)]" }, " Sin datos de costos ", -1)),
@@ -23917,13 +23929,13 @@ Without Reason`
       _: 1
     }, 8, ["title", "loading"]));
   }
-}, X$ = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Z$ = { class: "card-body" }, Q$ = {
+}, Q$ = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, J$ = { class: "card-body" }, e4 = {
   key: 0,
   class: "chart-section"
-}, J$ = { class: "chart-container" }, e4 = { class: "mt-auto grid grid-cols-2 gap-3 max-[768px]:gap-2" }, t4 = {
+}, t4 = { class: "chart-container" }, a4 = { class: "mt-auto grid grid-cols-2 gap-3 max-[768px]:gap-2" }, n4 = {
   key: 1,
   class: "empty-state"
-}, a4 = { class: "empty-state-content" }, n4 = { class: "empty-icon-wrapper" }, Al = 10, Bl = 3, o4 = /* @__PURE__ */ le({
+}, o4 = { class: "empty-state-content" }, s4 = { class: "empty-icon-wrapper" }, Al = 10, Bl = 3, i4 = /* @__PURE__ */ le({
   __name: "CostUsage",
   props: {
     data: { default: () => ({}) },
@@ -23940,11 +23952,7 @@ Without Reason`
       output: "#22d3ee",
       cache_read: "#4ade80",
       cache_write: "#fb923c"
-    }, l = (k) => new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      maximumFractionDigits: 0
-    }).format(k), r = C(() => {
+    }, l = (k) => Qe(k, 0), r = C(() => {
       const k = t.data?.costs_by_day || {};
       return Object.values(k).reduce(
         (v, _) => v + (_.input_cost || 0),
@@ -23970,7 +23978,7 @@ Without Reason`
       );
     }), f = C(
       () => r.value + d.value + u.value + m.value
-    ), p = (k) => f.value <= 0 ? "0% of total" : `${(k / f.value * 100).toFixed(1)}% of total`, g = C(() => {
+    ), g = (k) => f.value <= 0 ? "0% of total" : `${(k / f.value * 100).toFixed(1)}% of total`, p = C(() => {
       const k = t.data?.costs_by_day || {}, v = Object.keys(k).sort();
       if (v.length === 0)
         return { labels: [], datasets: [] };
@@ -24069,7 +24077,7 @@ Without Reason`
           callbacks: {
             label: function(k) {
               let v = k.dataset.label || "";
-              return v && (v += ": "), k.parsed.y !== null && (v += ut(k.parsed.y)), v;
+              return v && (v += ": "), k.parsed.y !== null && (v += Qe(k.parsed.y)), v;
             }
           }
         }
@@ -24115,46 +24123,46 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        c("div", X$, [
-          c("div", Z$, [
-            g.value.labels && g.value.labels.length ? (h(), x("section", Q$, [
-              c("div", J$, [
+        c("div", Q$, [
+          c("div", J$, [
+            p.value.labels && p.value.labels.length ? (h(), x("section", e4, [
+              c("div", t4, [
                 V(Kt, {
-                  data: g.value,
+                  data: p.value,
                   options: y.value,
                   stacked: !0,
                   "height-px": 280
                 }, null, 8, ["data", "options"])
               ]),
-              c("footer", e4, [
+              c("footer", a4, [
                 V(Re, {
                   title: "Input",
                   value: l(r.value),
-                  subvalue: p(r.value),
+                  subvalue: g(r.value),
                   color: i.input
                 }, null, 8, ["value", "subvalue", "color"]),
                 V(Re, {
                   title: "Output",
                   value: l(d.value),
-                  subvalue: p(d.value),
+                  subvalue: g(d.value),
                   color: i.output
                 }, null, 8, ["value", "subvalue", "color"]),
                 V(Re, {
                   title: "Cache read",
                   value: l(u.value),
-                  subvalue: p(u.value),
+                  subvalue: g(u.value),
                   color: i.cache_read
                 }, null, 8, ["value", "subvalue", "color"]),
                 V(Re, {
                   title: "Cache write",
                   value: l(m.value),
-                  subvalue: p(m.value),
+                  subvalue: g(m.value),
                   color: i.cache_write
                 }, null, 8, ["value", "subvalue", "color"])
               ])
-            ])) : (h(), x("section", t4, [
-              c("div", a4, [
-                c("div", n4, [
+            ])) : (h(), x("section", n4, [
+              c("div", o4, [
+                c("div", s4, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 v[0] || (v[0] = c("p", { class: "empty-title" }, "No cost usage data", -1)),
@@ -24167,13 +24175,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), s4 = /* @__PURE__ */ be(o4, [["__scopeId", "data-v-ab77d071"]]), i4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, l4 = { class: "card-body" }, r4 = {
+}), l4 = /* @__PURE__ */ be(i4, [["__scopeId", "data-v-67d5c4c5"]]), r4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, c4 = { class: "card-body" }, d4 = {
   key: 0,
   class: "chart-section"
-}, c4 = { class: "chart-container" }, d4 = { class: "mt-auto grid grid-cols-2 gap-3 max-[768px]:gap-2" }, u4 = {
+}, u4 = { class: "chart-container" }, h4 = { class: "mt-auto grid grid-cols-2 gap-3 max-[768px]:gap-2" }, f4 = {
   key: 1,
   class: "empty-state"
-}, h4 = { class: "empty-state-content" }, f4 = { class: "empty-icon-wrapper" }, Ll = 10, Rl = 3, m4 = /* @__PURE__ */ le({
+}, m4 = { class: "empty-state-content" }, p4 = { class: "empty-icon-wrapper" }, Ll = 10, Rl = 3, g4 = /* @__PURE__ */ le({
   __name: "TokenUsage",
   props: {
     data: { default: () => ({}) },
@@ -24192,7 +24200,7 @@ Without Reason`
       cache_write: "#fb923c"
     }, l = (k) => {
       const v = Math.abs(k), _ = k < 0 ? "-" : "";
-      return v >= 1e6 ? `${_}${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${_}${(v / 1e3).toFixed(1)}K` : pe(k);
+      return v >= 1e6 ? `${_}${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${_}${(v / 1e3).toFixed(1)}K` : ge(k);
     }, r = C(() => {
       const k = t.data?.tokens_by_day || {};
       return Object.values(k).reduce(
@@ -24219,7 +24227,7 @@ Without Reason`
       );
     }), f = C(
       () => r.value + d.value + u.value + m.value
-    ), p = (k) => f.value <= 0 ? "0% of total" : `${(k / f.value * 100).toFixed(1)}% of total`, g = C(() => {
+    ), g = (k) => f.value <= 0 ? "0% of total" : `${(k / f.value * 100).toFixed(1)}% of total`, p = C(() => {
       const k = t.data?.tokens_by_day || {}, v = Object.keys(k).sort();
       if (v.length === 0)
         return { labels: [], datasets: [] };
@@ -24327,7 +24335,7 @@ Without Reason`
           callbacks: {
             label: function(k) {
               let v = k.dataset.label || "";
-              return v && (v += ": "), k.parsed.y !== null && (v += pe(k.parsed.y)), v;
+              return v && (v += ": "), k.parsed.y !== null && (v += ge(k.parsed.y)), v;
             }
           }
         }
@@ -24373,46 +24381,46 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        c("div", i4, [
-          c("div", l4, [
-            g.value.labels && g.value.labels.length ? (h(), x("section", r4, [
-              c("div", c4, [
+        c("div", r4, [
+          c("div", c4, [
+            p.value.labels && p.value.labels.length ? (h(), x("section", d4, [
+              c("div", u4, [
                 V(Kt, {
-                  data: g.value,
+                  data: p.value,
                   options: y.value,
                   stacked: !0,
                   "height-px": 280
                 }, null, 8, ["data", "options"])
               ]),
-              c("footer", d4, [
+              c("footer", h4, [
                 V(Re, {
                   title: "Input",
                   value: l(r.value),
-                  subvalue: p(r.value),
+                  subvalue: g(r.value),
                   color: i.input
                 }, null, 8, ["value", "subvalue", "color"]),
                 V(Re, {
                   title: "Output",
                   value: l(d.value),
-                  subvalue: p(d.value),
+                  subvalue: g(d.value),
                   color: i.output
                 }, null, 8, ["value", "subvalue", "color"]),
                 V(Re, {
                   title: "Cache read",
                   value: l(u.value),
-                  subvalue: p(u.value),
+                  subvalue: g(u.value),
                   color: i.cache_read
                 }, null, 8, ["value", "subvalue", "color"]),
                 V(Re, {
                   title: "Cache write",
                   value: l(m.value),
-                  subvalue: p(m.value),
+                  subvalue: g(m.value),
                   color: i.cache_write
                 }, null, 8, ["value", "subvalue", "color"])
               ])
-            ])) : (h(), x("section", u4, [
-              c("div", h4, [
-                c("div", f4, [
+            ])) : (h(), x("section", f4, [
+              c("div", m4, [
+                c("div", p4, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 v[0] || (v[0] = c("p", { class: "empty-title" }, "No token usage data", -1)),
@@ -24425,13 +24433,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), g4 = /* @__PURE__ */ be(m4, [["__scopeId", "data-v-c5bf7a9f"]]), p4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, v4 = { class: "card-body" }, b4 = {
+}), v4 = /* @__PURE__ */ be(g4, [["__scopeId", "data-v-c5bf7a9f"]]), b4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, y4 = { class: "card-body" }, k4 = {
   key: 0,
   class: "chart-section"
-}, y4 = { class: "chart-container" }, k4 = { class: "mt-4 w-full min-w-0" }, x4 = {
+}, x4 = { class: "chart-container" }, _4 = { class: "mt-4 w-full min-w-0" }, w4 = {
   key: 1,
   class: "empty-state"
-}, _4 = { class: "empty-state-content" }, w4 = { class: "empty-icon-wrapper" }, C4 = /* @__PURE__ */ le({
+}, C4 = { class: "empty-state-content" }, $4 = { class: "empty-icon-wrapper" }, S4 = /* @__PURE__ */ le({
   __name: "ConversationCount",
   props: {
     data: { default: () => ({}) },
@@ -24444,15 +24452,15 @@ Without Reason`
       const u = new Date(d), m = String(u.getDate()).padStart(2, "0");
       return `${String(u.getMonth() + 1).padStart(2, "0")}-${m}`;
     }, i = C(
-      () => pe(t.data?.total_conversations ?? 0)
+      () => ge(t.data?.total_conversations ?? 0)
     ), l = C(() => {
       const d = t.data?.conversations_by_day || {}, u = Object.keys(d).sort();
       if (u.length === 0)
         return { labels: [], datasets: [] };
-      const m = u.map((p) => s(p)), f = [
+      const m = u.map((g) => s(g)), f = [
         {
           label: "Conversations",
-          data: u.map((p) => d[p] || 0),
+          data: u.map((g) => d[g] || 0),
           backgroundColor: De("--kiut-primary-light", "#a78bfa") + "80",
           borderColor: De("--kiut-primary-light", "#a78bfa"),
           borderWidth: 2,
@@ -24554,25 +24562,25 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        c("div", p4, [
-          c("div", v4, [
-            l.value.labels && l.value.labels.length ? (h(), x("section", b4, [
-              c("div", y4, [
+        c("div", b4, [
+          c("div", y4, [
+            l.value.labels && l.value.labels.length ? (h(), x("section", k4, [
+              c("div", x4, [
                 V(mt, {
                   data: l.value,
                   options: r.value
                 }, null, 8, ["data", "options"])
               ]),
-              c("div", k4, [
+              c("div", _4, [
                 V(Re, {
                   class: "min-w-0 w-full",
                   title: "Total",
                   value: i.value
                 }, null, 8, ["value"])
               ])
-            ])) : (h(), x("section", x4, [
-              c("div", _4, [
-                c("div", w4, [
+            ])) : (h(), x("section", w4, [
+              c("div", C4, [
+                c("div", $4, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 u[0] || (u[0] = c("p", { class: "empty-title" }, "No conversation count data", -1)),
@@ -24585,13 +24593,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), $4 = /* @__PURE__ */ be(C4, [["__scopeId", "data-v-96072958"]]), S4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, M4 = { class: "card-body" }, T4 = {
+}), M4 = /* @__PURE__ */ be(S4, [["__scopeId", "data-v-96072958"]]), T4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, D4 = { class: "card-body" }, A4 = {
   key: 0,
   class: "charts-grid"
-}, D4 = { class: "chart-section" }, A4 = { class: "chart-container" }, B4 = { class: "chart-section" }, L4 = { class: "chart-container" }, R4 = {
+}, B4 = { class: "chart-section" }, L4 = { class: "chart-container" }, R4 = { class: "chart-section" }, I4 = { class: "chart-container" }, E4 = {
   key: 1,
   class: "empty-state"
-}, I4 = { class: "empty-state-content" }, E4 = { class: "empty-icon-wrapper" }, P4 = /* @__PURE__ */ le({
+}, P4 = { class: "empty-state-content" }, F4 = { class: "empty-icon-wrapper" }, O4 = /* @__PURE__ */ le({
   __name: "TopAgentsAnalysis",
   props: {
     data: { default: () => ({}) },
@@ -24600,14 +24608,14 @@ Without Reason`
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
-    const t = e, { isDark: n, colors: o } = Be(Te(t, "theme")), s = C(() => t.data?.top_agents && t.data.top_agents.length > 0), i = C(() => t.data?.top_agents ? [...t.data.top_agents].sort((f, p) => (p.total_cost || 0) - (f.total_cost || 0)) : []), l = C(() => t.data?.top_agents ? [...t.data.top_agents].sort((f, p) => (p.total_tokens || 0) - (f.total_tokens || 0)) : []), r = C(() => {
+    const t = e, { isDark: n, colors: o } = Be(Te(t, "theme")), s = C(() => t.data?.top_agents && t.data.top_agents.length > 0), i = C(() => t.data?.top_agents ? [...t.data.top_agents].sort((f, g) => (g.total_cost || 0) - (f.total_cost || 0)) : []), l = C(() => t.data?.top_agents ? [...t.data.top_agents].sort((f, g) => (g.total_tokens || 0) - (f.total_tokens || 0)) : []), r = C(() => {
       const f = i.value;
       return f.length === 0 ? { labels: [], datasets: [] } : {
-        labels: f.map((p) => Wt(p.agent_type)),
+        labels: f.map((g) => Wt(g.agent_type)),
         datasets: [
           {
             label: "Total Cost",
-            data: f.map((p) => p.total_cost || 0),
+            data: f.map((g) => g.total_cost || 0),
             backgroundColor: De("--kiut-primary-light", "#a78bfa") + "80",
             borderColor: De("--kiut-primary-light", "#a78bfa"),
             borderWidth: 1
@@ -24617,11 +24625,11 @@ Without Reason`
     }), d = C(() => {
       const f = l.value;
       return f.length === 0 ? { labels: [], datasets: [] } : {
-        labels: f.map((p) => Wt(p.agent_type)),
+        labels: f.map((g) => Wt(g.agent_type)),
         datasets: [
           {
             label: "Total Tokens",
-            data: f.map((p) => p.total_tokens || 0),
+            data: f.map((g) => g.total_tokens || 0),
             backgroundColor: "#f59e0b80",
             borderColor: "#f59e0b",
             borderWidth: 1
@@ -24659,15 +24667,15 @@ Without Reason`
               return f[0]?.label || "";
             },
             label: function(f) {
-              const p = f.label, g = t.data?.top_agents?.find(
-                (y) => Wt(y.agent_type) === p
+              const g = f.label, p = t.data?.top_agents?.find(
+                (y) => Wt(y.agent_type) === g
               );
-              return g ? [
-                `Total Cost: ${ut(g.total_cost)}`,
-                `Input Cost: ${ut(g.total_input_tokens_cost)}`,
-                `Output Cost: ${ut(g.total_output_tokens_cost)}`,
-                `Cache Read: ${ut(g.total_read_tokens_cost)}`,
-                `Cache Write: ${ut(g.total_write_tokens_cost)}`
+              return p ? [
+                `Total Cost: ${Qe(p.total_cost)}`,
+                `Input Cost: ${Qe(p.total_input_tokens_cost)}`,
+                `Output Cost: ${Qe(p.total_output_tokens_cost)}`,
+                `Cache Read: ${Qe(p.total_read_tokens_cost)}`,
+                `Cache Write: ${Qe(p.total_write_tokens_cost)}`
               ] : "No data";
             }
           }
@@ -24696,7 +24704,7 @@ Without Reason`
             color: o.value.textSecondary,
             padding: 8,
             callback: function(f) {
-              return ut(f);
+              return Qe(f);
             }
           }
         }
@@ -24732,15 +24740,15 @@ Without Reason`
               return f[0]?.label || "";
             },
             label: function(f) {
-              const p = f.label, g = t.data?.top_agents?.find(
-                (y) => Wt(y.agent_type) === p
+              const g = f.label, p = t.data?.top_agents?.find(
+                (y) => Wt(y.agent_type) === g
               );
-              return g ? [
-                `Total Tokens: ${g.total_tokens.toLocaleString()}`,
-                `Input Tokens: ${g.total_input_tokens.toLocaleString()}`,
-                `Output Tokens: ${g.total_output_tokens.toLocaleString()}`,
-                `Cache Read: ${g.total_read_tokens.toLocaleString()}`,
-                `Cache Write: ${g.total_write_tokens.toLocaleString()}`
+              return p ? [
+                `Total Tokens: ${p.total_tokens.toLocaleString()}`,
+                `Input Tokens: ${p.total_input_tokens.toLocaleString()}`,
+                `Output Tokens: ${p.total_output_tokens.toLocaleString()}`,
+                `Cache Read: ${p.total_read_tokens.toLocaleString()}`,
+                `Cache Write: ${p.total_write_tokens.toLocaleString()}`
               ] : "No data";
             }
           }
@@ -24775,7 +24783,7 @@ Without Reason`
         }
       }
     });
-    return a({ isDark: n }), (f, p) => (h(), Y(Ae, {
+    return a({ isDark: n }), (f, g) => (h(), Y(Ae, {
       class: "h-full min-h-0",
       title: "Top Agents Analysis",
       subtitle: "Cost and token usage by agent",
@@ -24783,34 +24791,34 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        c("div", S4, [
-          c("div", M4, [
-            s.value ? (h(), x("div", T4, [
-              c("section", D4, [
-                p[0] || (p[0] = c("h4", { class: "chart-section-title" }, "Total cost per agent", -1)),
-                c("div", A4, [
+        c("div", T4, [
+          c("div", D4, [
+            s.value ? (h(), x("div", A4, [
+              c("section", B4, [
+                g[0] || (g[0] = c("h4", { class: "chart-section-title" }, "Total cost per agent", -1)),
+                c("div", L4, [
                   V(Kt, {
                     data: r.value,
                     options: u.value
                   }, null, 8, ["data", "options"])
                 ])
               ]),
-              c("section", B4, [
-                p[1] || (p[1] = c("h4", { class: "chart-section-title" }, "Total tokens per agent", -1)),
-                c("div", L4, [
+              c("section", R4, [
+                g[1] || (g[1] = c("h4", { class: "chart-section-title" }, "Total tokens per agent", -1)),
+                c("div", I4, [
                   V(Kt, {
                     data: d.value,
                     options: m.value
                   }, null, 8, ["data", "options"])
                 ])
               ])
-            ])) : (h(), x("section", R4, [
-              c("div", I4, [
-                c("div", E4, [
+            ])) : (h(), x("section", E4, [
+              c("div", P4, [
+                c("div", F4, [
                   V(L(It), { class: "empty-icon" })
                 ]),
-                p[2] || (p[2] = c("p", { class: "empty-title" }, "No top agents data", -1)),
-                p[3] || (p[3] = c("p", { class: "empty-description" }, "Try adjusting the date range or check your filters to see agent analysis.", -1))
+                g[2] || (g[2] = c("p", { class: "empty-title" }, "No top agents data", -1)),
+                g[3] || (g[3] = c("p", { class: "empty-description" }, "Try adjusting the date range or check your filters to see agent analysis.", -1))
               ])
             ]))
           ])
@@ -24819,13 +24827,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), F4 = /* @__PURE__ */ be(P4, [["__scopeId", "data-v-0c1e1df9"]]), O4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, V4 = { class: "card-body" }, N4 = {
+}), V4 = /* @__PURE__ */ be(O4, [["__scopeId", "data-v-827f3937"]]), N4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, z4 = { class: "card-body" }, j4 = {
   key: 0,
   class: "chart-section"
-}, z4 = { class: "chart-container" }, j4 = {
+}, H4 = { class: "chart-container" }, W4 = {
   key: 1,
   class: "empty-state"
-}, H4 = { class: "empty-state-content" }, W4 = { class: "empty-icon-wrapper" }, K4 = /* @__PURE__ */ le({
+}, K4 = { class: "empty-state-content" }, U4 = { class: "empty-icon-wrapper" }, Y4 = /* @__PURE__ */ le({
   __name: "TopAgents",
   props: {
     data: { default: () => ({}) },
@@ -24853,7 +24861,7 @@ Without Reason`
       const f = m.map((y) => {
         const k = y.agent_type?.toLowerCase();
         return (s[k] || De("--kiut-primary-light", "#a78bfa")) + "80";
-      }), p = m.map((y) => {
+      }), g = m.map((y) => {
         const k = y.agent_type?.toLowerCase();
         return s[k] || De("--kiut-primary-light", "#a78bfa");
       });
@@ -24866,7 +24874,7 @@ Without Reason`
           {
             data: m.map((y) => y.conversations || 0),
             backgroundColor: f,
-            borderColor: p,
+            borderColor: g,
             borderWidth: 2
           }
         ]
@@ -24911,8 +24919,8 @@ Without Reason`
           },
           callbacks: {
             label: (m) => {
-              const f = (m.label || "").toString(), p = Number(m.parsed) || 0, g = (m.dataset.data || []).reduce((k, v) => k + (Number(v) || 0), 0), y = g ? p / g * 100 : 0;
-              return `${f}: ${p.toLocaleString()} (${y.toFixed(1)}%)`;
+              const f = (m.label || "").toString(), g = Number(m.parsed) || 0, p = (m.dataset.data || []).reduce((k, v) => k + (Number(v) || 0), 0), y = p ? g / p * 100 : 0;
+              return `${f}: ${g.toLocaleString()} (${y.toFixed(1)}%)`;
             }
           }
         }
@@ -24926,18 +24934,18 @@ Without Reason`
       loading: e.loading
     }, {
       default: I(() => [
-        c("div", O4, [
-          c("div", V4, [
-            l.value ? (h(), x("section", N4, [
-              c("div", z4, [
+        c("div", N4, [
+          c("div", z4, [
+            l.value ? (h(), x("section", j4, [
+              c("div", H4, [
                 V($o, {
                   data: d.value,
                   options: u.value
                 }, null, 8, ["data", "options"])
               ])
-            ])) : (h(), x("section", j4, [
-              c("div", H4, [
-                c("div", W4, [
+            ])) : (h(), x("section", W4, [
+              c("div", K4, [
+                c("div", U4, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 f[0] || (f[0] = c("p", { class: "empty-title" }, "No top agents data", -1)),
@@ -24950,13 +24958,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), U4 = /* @__PURE__ */ be(K4, [["__scopeId", "data-v-07df1baa"]]), Y4 = { class: "flex items-center justify-end gap-3" }, q4 = { class: "w-44" }, G4 = { class: "w-28" }, X4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, Z4 = { class: "card-body" }, Q4 = {
+}), q4 = /* @__PURE__ */ be(Y4, [["__scopeId", "data-v-07df1baa"]]), G4 = { class: "flex items-center justify-end gap-3" }, X4 = { class: "w-44" }, Z4 = { class: "w-28" }, Q4 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, J4 = { class: "card-body" }, e3 = {
   key: 0,
   class: "chart-section"
-}, J4 = { class: "chart-container" }, e3 = {
+}, t3 = { class: "chart-container" }, a3 = {
   key: 1,
   class: "empty-state"
-}, t3 = { class: "empty-state-content" }, a3 = { class: "empty-icon-wrapper" }, n3 = /* @__PURE__ */ le({
+}, n3 = { class: "empty-state-content" }, o3 = { class: "empty-icon-wrapper" }, s3 = /* @__PURE__ */ le({
   __name: "DailyCostTrends",
   props: {
     costData: { default: () => ({}) },
@@ -24986,13 +24994,8 @@ Without Reason`
         u.value = w;
       }
     );
-    const m = C(() => u.value === "all" ? "Aggregated across all agents" : "Average cost over time"), f = (w) => Ne(w).format("MMM D"), p = (w) => new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 3,
-      maximumFractionDigits: 3
-    }).format(w);
-    function g(w) {
+    const m = C(() => u.value === "all" ? "Aggregated across all agents" : "Average cost over time"), f = (w) => Ne(w).format("MMM D"), g = (w) => Qe(w, 3);
+    function p(w) {
       w !== "per_conversation" && w !== "per_interaction" || w !== "per_interaction" && (d.value = w, i("update:metricType", w));
     }
     function y(w) {
@@ -25087,7 +25090,7 @@ Without Reason`
           callbacks: {
             label: function(w) {
               let b = w.dataset.label || "";
-              return b && (b += ": "), w.parsed.y !== null && (b += ut(w.parsed.y)), b;
+              return b && (b += ": "), w.parsed.y !== null && (b += Qe(w.parsed.y)), b;
             }
           }
         }
@@ -25122,7 +25125,7 @@ Without Reason`
             color: r.value.textSecondary,
             padding: 8,
             callback: function(w) {
-              return p(Number(w));
+              return g(Number(w));
             }
           }
         }
@@ -25136,17 +25139,17 @@ Without Reason`
       loading: e.loading
     }, {
       headerAside: I(() => [
-        c("div", Y4, [
-          c("div", q4, [
+        c("div", G4, [
+          c("div", X4, [
             V($t, {
               "model-value": d.value,
               options: n,
               "aria-label-trigger": "Average cost metric",
               "show-option-check": !1,
-              "onUpdate:modelValue": g
+              "onUpdate:modelValue": p
             }, null, 8, ["model-value"])
           ]),
-          c("div", G4, [
+          c("div", Z4, [
             V($t, {
               "model-value": u.value,
               options: o,
@@ -25158,18 +25161,18 @@ Without Reason`
         ])
       ]),
       default: I(() => [
-        c("div", X4, [
-          c("div", Z4, [
-            k.value ? (h(), x("section", Q4, [
-              c("div", J4, [
+        c("div", Q4, [
+          c("div", J4, [
+            k.value ? (h(), x("section", e3, [
+              c("div", t3, [
                 V(mt, {
                   data: v.value,
                   options: _.value
                 }, null, 8, ["data", "options"])
               ])
-            ])) : (h(), x("section", e3, [
-              c("div", t3, [
-                c("div", a3, [
+            ])) : (h(), x("section", a3, [
+              c("div", n3, [
+                c("div", o3, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 b[0] || (b[0] = c("p", { class: "empty-title" }, "No average cost data", -1)),
@@ -25182,15 +25185,15 @@ Without Reason`
       _: 1
     }, 8, ["subtitle", "loading"]));
   }
-}), o3 = /* @__PURE__ */ be(n3, [["__scopeId", "data-v-fe9780e4"]]), s3 = { class: "tabs text-sm" }, i3 = ["aria-label"], l3 = ["id", "aria-selected", "aria-disabled", "aria-label", "tabindex", "onClick", "onKeydown"], r3 = {
+}), i3 = /* @__PURE__ */ be(s3, [["__scopeId", "data-v-3327b24a"]]), l3 = { class: "tabs text-sm" }, r3 = ["aria-label"], c3 = ["id", "aria-selected", "aria-disabled", "aria-label", "tabindex", "onClick", "onKeydown"], d3 = {
   key: 1,
   class: "truncate whitespace-nowrap font-medium tracking-tight"
-}, c3 = {
+}, u3 = {
   key: 0,
   role: "tooltip",
   "aria-hidden": "true",
   class: "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white px-3 py-1.5 font-sans text-xs font-medium text-[color:var(--kiut-text-primary)] opacity-0 shadow-lg shadow-slate-900/10 ring-1 ring-black/5 transition-opacity duration-150 will-change-[opacity,visibility] invisible group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 dark:bg-slate-800 dark:text-slate-100 dark:shadow-black/40 dark:ring-white/10"
-}, d3 = /* @__PURE__ */ le({
+}, h3 = /* @__PURE__ */ le({
   name: "Tabs",
   __name: "Tabs",
   props: {
@@ -25202,7 +25205,7 @@ Without Reason`
   },
   emits: ["update:modelValue", "change", "tab-click"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = X([]), s = `tabs-${Je()}`, i = (v) => `${s}-tab-${v}`, l = C(
+    const t = e, n = a, o = X([]), s = `tabs-${et()}`, i = (v) => `${s}-tab-${v}`, l = C(
       () => t.items.map((v, _) => v.disabled ? -1 : _).filter((v) => v >= 0)
     );
     function r(v) {
@@ -25221,11 +25224,11 @@ Without Reason`
       const _ = r(v), w = d(v), S = `${m(v)} ${w ? "group" : ""} h-8 max-h-8 min-h-8 items-stretch cursor-pointer rounded-lg border border-transparent text-center outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--kiut-bg-primary)] dark:focus-visible:ring-offset-[color:var(--kiut-bg-primary)] active:scale-[0.99] motion-reduce:active:scale-100 transition-[padding,width]`;
       return v.disabled ? `${S} cursor-not-allowed opacity-40` : _ ? `${S} bg-[color:var(--kiut-bg-secondary)] text-[color:var(--kiut-text-primary)] shadow-sm ring-1 ring-black/[0.04] dark:bg-[color:var(--kiut-bg-primary)] dark:text-[color:var(--kiut-text-primary)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.35)] dark:ring-white/[0.06]` : `${S} text-[color:var(--kiut-text-secondary)] hover:text-[color:var(--kiut-text-primary)] dark:text-[color:var(--kiut-text-muted)] dark:hover:text-[color:var(--kiut-text-secondary)]`;
     }
-    function p(v, _) {
+    function g(v, _) {
       v === _ || t.items.find((b) => b.value === v)?.disabled || (n("update:modelValue", v), n("change", { value: v, previousValue: _ }));
     }
-    function g(v, _) {
-      n("tab-click", { value: v.value, originalEvent: _ }), !v.disabled && (p(v.value, t.modelValue), Qe(() => {
+    function p(v, _) {
+      n("tab-click", { value: v.value, originalEvent: _ }), !v.disabled && (g(v.value, t.modelValue), Je(() => {
         o.value[t.items.indexOf(v)]?.focus();
       }));
     }
@@ -25243,9 +25246,9 @@ Without Reason`
       let b = _;
       v.key === "ArrowLeft" ? b = y(_, -1) : v.key === "ArrowRight" ? b = y(_, 1) : v.key === "Home" ? b = l.value[0] ?? 0 : v.key === "End" && (b = l.value[l.value.length - 1] ?? _);
       const $ = t.items[b];
-      !$ || $.disabled || (p($.value, t.modelValue), await Qe(), o.value[b]?.focus());
+      !$ || $.disabled || (g($.value, t.modelValue), await Je(), o.value[b]?.focus());
     }
-    return (v, _) => (h(), x("div", s3, [
+    return (v, _) => (h(), x("div", l3, [
       c("div", {
         role: "tablist",
         "aria-label": e.ariaLabel,
@@ -25254,7 +25257,7 @@ Without Reason`
           e.fullWidth ? "flex w-full" : "inline-flex w-fit max-w-full"
         ])
       }, [
-        (h(!0), x(re, null, ge(e.items, (w, b) => (h(), x("button", {
+        (h(!0), x(re, null, pe(e.items, (w, b) => (h(), x("button", {
           id: i(w.value),
           key: w.value,
           ref_for: !0,
@@ -25267,7 +25270,7 @@ Without Reason`
           "aria-label": d(w) ? w.label : void 0,
           tabindex: r(w) ? 0 : -1,
           class: K(f(w)),
-          onClick: ($) => g(w, $),
+          onClick: ($) => p(w, $),
           onKeydown: ($) => k($, b)
         }, [
           c("span", {
@@ -25276,16 +25279,16 @@ Without Reason`
               { "min-w-0 flex-1": e.fullWidth && !d(w) }
             ]])
           }, [
-            w.icon ? (h(), Y(nt(w.icon), {
+            w.icon ? (h(), Y(ot(w.icon), {
               key: 0,
               class: "h-[1.125rem] w-[1.125rem] shrink-0",
               "aria-hidden": "true"
             })) : E("", !0),
-            u(w) ? (h(), x("span", r3, T(w.label), 1)) : E("", !0)
+            u(w) ? (h(), x("span", d3, T(w.label), 1)) : E("", !0)
           ], 2),
-          d(w) ? (h(), x("span", c3, T(w.label), 1)) : E("", !0)
-        ], 42, l3))), 128))
-      ], 10, i3),
+          d(w) ? (h(), x("span", u3, T(w.label), 1)) : E("", !0)
+        ], 42, c3))), 128))
+      ], 10, r3),
       v.$slots.default ? (h(), Y(Ct, {
         key: 0,
         name: "tabs-panel",
@@ -25303,13 +25306,13 @@ Without Reason`
       })) : E("", !0)
     ]));
   }
-}), Cc = /* @__PURE__ */ be(d3, [["__scopeId", "data-v-f7dde25f"]]), u3 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, h3 = { class: "card-body" }, f3 = {
+}), $c = /* @__PURE__ */ be(h3, [["__scopeId", "data-v-f7dde25f"]]), f3 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, m3 = { class: "card-body" }, p3 = {
   key: 0,
   class: "model-usage-table-block"
-}, m3 = { class: "w-full min-w-0" }, g3 = {
+}, g3 = { class: "w-full min-w-0" }, v3 = {
   key: 1,
   class: "empty-state"
-}, p3 = { class: "empty-state-content" }, v3 = { class: "empty-icon-wrapper" }, b3 = /* @__PURE__ */ le({
+}, b3 = { class: "empty-state-content" }, y3 = { class: "empty-icon-wrapper" }, k3 = /* @__PURE__ */ le({
   __name: "ModelUsage",
   props: {
     data: { default: () => ({
@@ -25323,8 +25326,8 @@ Without Reason`
   },
   emits: ["export"],
   setup(e, { expose: a, emit: t }) {
-    const n = e, o = t, s = (g) => {
-      o("export", g);
+    const n = e, o = t, s = (p) => {
+      o("export", p);
     }, { isDark: i } = Be(Te(n, "theme")), l = [
       { value: "by_model", label: "Model" },
       { value: "by_provider", label: "Provider" }
@@ -25336,17 +25339,17 @@ Without Reason`
       { key: "totalCost", label: "Total cost", align: "center" },
       { key: "totalTokens", label: "Total tokens", align: "center" }
     ]), m = C(
-      () => Object.entries(d.value).map(([g, y]) => ({
-        id: g,
-        name: g,
-        avgCost: p(y.avg_cost_per_message),
+      () => Object.entries(d.value).map(([p, y]) => ({
+        id: p,
+        name: p,
+        avgCost: g(y.avg_cost_per_message),
         avgTokens: f(y.avg_tokens_per_message),
         messageCount: f(y.message_count),
-        totalCost: p(y.total_cost),
+        totalCost: g(y.total_cost),
         totalTokens: f(y.total_tokens)
       }))
-    ), f = (g) => g == null ? "0" : pe(g), p = (g) => g == null ? "$0.00" : ut(g);
-    return a({ isDark: i }), (g, y) => (h(), Y(Ae, {
+    ), f = (p) => p == null ? "0" : ge(p), g = (p) => p == null ? "$0.00" : Qe(p);
+    return a({ isDark: i }), (p, y) => (h(), Y(Ae, {
       class: "h-full min-h-0",
       title: "Model Usage",
       subtitle: "AI model performance and costs",
@@ -25362,9 +25365,9 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", u3, [
-          c("div", h3, [
-            V(Cc, {
+        c("div", f3, [
+          c("div", m3, [
+            V($c, {
               modelValue: r.value,
               "onUpdate:modelValue": y[0] || (y[0] = (k) => r.value = k),
               items: l,
@@ -25372,8 +25375,8 @@ Without Reason`
               "full-width": ""
             }, {
               default: I(() => [
-                d.value && Object.keys(d.value).length > 0 ? (h(), x("div", f3, [
-                  c("div", m3, [
+                d.value && Object.keys(d.value).length > 0 ? (h(), x("div", p3, [
+                  c("div", g3, [
                     V(Nt, {
                       columns: u.value,
                       rows: m.value,
@@ -25381,9 +25384,9 @@ Without Reason`
                       "row-key": "id"
                     }, null, 8, ["columns", "rows"])
                   ])
-                ])) : (h(), x("div", g3, [
-                  c("div", p3, [
-                    c("div", v3, [
+                ])) : (h(), x("div", v3, [
+                  c("div", b3, [
+                    c("div", y3, [
                       V(L(It), { class: "empty-icon" })
                     ]),
                     y[1] || (y[1] = c("p", { class: "empty-title" }, "No model usage data available", -1)),
@@ -25399,13 +25402,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), y3 = /* @__PURE__ */ be(b3, [["__scopeId", "data-v-37ae4a36"]]), k3 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, x3 = { class: "card-body" }, _3 = {
+}), x3 = /* @__PURE__ */ be(k3, [["__scopeId", "data-v-a5267e73"]]), _3 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, w3 = { class: "card-body" }, C3 = {
   key: 0,
   class: "message-roles-table-block"
-}, w3 = { class: "w-full min-w-0" }, C3 = {
+}, $3 = { class: "w-full min-w-0" }, S3 = {
   key: 1,
   class: "empty-state"
-}, $3 = { class: "empty-state-content" }, S3 = { class: "empty-icon-wrapper" }, M3 = /* @__PURE__ */ le({
+}, M3 = { class: "empty-state-content" }, T3 = { class: "empty-icon-wrapper" }, D3 = /* @__PURE__ */ le({
   __name: "MessageRoles",
   props: {
     data: { default: () => ({
@@ -25430,14 +25433,14 @@ Without Reason`
     ], d = C(() => n.data?.total_by_role || {}), u = C(
       () => l.map((y) => ({
         id: y,
-        role: g(y),
-        avgCost: p(d.value[y]?.avg_cost_per_message),
+        role: p(y),
+        avgCost: g(d.value[y]?.avg_cost_per_message),
         avgTokens: f(d.value[y]?.avg_tokens_per_message),
         messageCount: f(d.value[y]?.message_count),
-        totalCost: p(d.value[y]?.total_cost),
+        totalCost: g(d.value[y]?.total_cost),
         totalTokens: f(d.value[y]?.total_tokens)
       }))
-    ), m = C(() => Object.keys(d.value).length > 0), f = (y) => y == null ? "0" : pe(y), p = (y) => y == null ? "$0.00" : ut(y), g = (y) => y.charAt(0).toUpperCase() + y.slice(1);
+    ), m = C(() => Object.keys(d.value).length > 0), f = (y) => y == null ? "0" : ge(y), g = (y) => y == null ? "$0.00" : Qe(y), p = (y) => y.charAt(0).toUpperCase() + y.slice(1);
     return a({ isDark: i }), (y, k) => (h(), Y(Ae, {
       class: "h-full min-h-0",
       title: "Message Roles",
@@ -25454,10 +25457,10 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", k3, [
-          c("div", x3, [
-            m.value ? (h(), x("div", _3, [
-              c("div", w3, [
+        c("div", _3, [
+          c("div", w3, [
+            m.value ? (h(), x("div", C3, [
+              c("div", $3, [
                 V(Nt, {
                   columns: r,
                   rows: u.value,
@@ -25465,9 +25468,9 @@ Without Reason`
                   "row-key": "id"
                 }, null, 8, ["rows"])
               ])
-            ])) : (h(), x("div", C3, [
-              c("div", $3, [
-                c("div", S3, [
+            ])) : (h(), x("div", S3, [
+              c("div", M3, [
+                c("div", T3, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 k[0] || (k[0] = c("p", { class: "empty-title" }, "No message role data available", -1)),
@@ -25480,13 +25483,13 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), T3 = /* @__PURE__ */ be(M3, [["__scopeId", "data-v-401c8b89"]]), D3 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, A3 = { class: "card-body" }, B3 = {
+}), A3 = /* @__PURE__ */ be(D3, [["__scopeId", "data-v-3df2aba2"]]), B3 = { class: "flex min-h-0 flex-1 flex-col font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, L3 = { class: "card-body" }, R3 = {
   key: 0,
   class: "chart-section"
-}, L3 = { class: "chart-container" }, R3 = { class: "kpi-grid" }, I3 = {
+}, I3 = { class: "chart-container" }, E3 = { class: "kpi-grid" }, P3 = {
   key: 1,
   class: "empty-state"
-}, E3 = { class: "empty-state-content" }, P3 = { class: "empty-icon-wrapper" }, F3 = 40, O3 = 230, V3 = /* @__PURE__ */ le({
+}, F3 = { class: "empty-state-content" }, O3 = { class: "empty-icon-wrapper" }, V3 = 40, N3 = 230, z3 = /* @__PURE__ */ le({
   __name: "CostPerConversations",
   props: {
     data: { default: () => ({ top_agents: [] }) },
@@ -25518,9 +25521,9 @@ Without Reason`
         if (b.includes($))
           return S;
       return "#9ca3af";
-    }, f = C(() => [...n.data?.top_agents || []].sort((b, $) => $.avg_cost_per_conversation - b.avg_cost_per_conversation)), p = C(
-      () => Math.max(O3, f.value.length * F3 + 32)
-    ), g = C(() => n.data?.total_conversations !== void 0 ? Number(n.data.total_conversations) || 0 : f.value.reduce((w, b) => w + b.conversations, 0)), y = C(() => n.data?.total_cost !== void 0 ? Number(n.data.total_cost) || 0 : f.value.reduce((w, b) => w + b.total_cost, 0)), k = C(() => n.data?.overall_avg_cost_per_conversation !== void 0 ? Number(n.data.overall_avg_cost_per_conversation) || 0 : g.value === 0 ? 0 : y.value / g.value), v = C(() => {
+    }, f = C(() => [...n.data?.top_agents || []].sort((b, $) => $.avg_cost_per_conversation - b.avg_cost_per_conversation)), g = C(
+      () => Math.max(N3, f.value.length * V3 + 32)
+    ), p = C(() => n.data?.total_conversations !== void 0 ? Number(n.data.total_conversations) || 0 : f.value.reduce((w, b) => w + b.conversations, 0)), y = C(() => n.data?.total_cost !== void 0 ? Number(n.data.total_cost) || 0 : f.value.reduce((w, b) => w + b.total_cost, 0)), k = C(() => n.data?.overall_avg_cost_per_conversation !== void 0 ? Number(n.data.overall_avg_cost_per_conversation) || 0 : p.value === 0 ? 0 : y.value / p.value), v = C(() => {
       const w = f.value;
       if (w.length === 0)
         return { labels: [], datasets: [] };
@@ -25573,9 +25576,9 @@ Without Reason`
             label: function(w) {
               const b = f.value[w.dataIndex];
               return [
-                `Cost: ${ut(w.parsed.x)}`,
-                `Conversations: ${pe(b.conversations)}`,
-                `Total Cost: ${ut(b.total_cost)}`
+                `Cost: ${Qe(w.parsed.x)}`,
+                `Conversations: ${ge(b.conversations)}`,
+                `Total Cost: ${Qe(b.total_cost)}`
               ];
             }
           }
@@ -25596,7 +25599,7 @@ Without Reason`
             color: l.value.textSecondary,
             padding: 8,
             callback: function(w) {
-              return ut(w);
+              return Qe(w);
             }
           }
         },
@@ -25628,38 +25631,38 @@ Without Reason`
         }, null, 8, ["loading"])) : E("", !0)
       ]),
       default: I(() => [
-        c("div", D3, [
-          c("div", A3, [
-            v.value.labels && v.value.labels.length ? (h(), x("section", B3, [
-              c("div", L3, [
+        c("div", B3, [
+          c("div", L3, [
+            v.value.labels && v.value.labels.length ? (h(), x("section", R3, [
+              c("div", I3, [
                 V(Kt, {
                   data: v.value,
                   options: _.value,
-                  "height-px": p.value,
+                  "height-px": g.value,
                   "category-label-max-length": 18
                 }, null, 8, ["data", "options", "height-px"])
               ]),
-              c("footer", R3, [
+              c("footer", E3, [
                 V(L(Re), {
                   title: "Total Agents",
                   value: String(f.value.length)
                 }, null, 8, ["value"]),
                 V(L(Re), {
                   title: "Total Conversations",
-                  value: L(pe)(g.value)
+                  value: L(ge)(p.value)
                 }, null, 8, ["value"]),
                 V(L(Re), {
                   title: "Total Cost",
-                  value: L(ut)(y.value)
+                  value: L(Qe)(y.value)
                 }, null, 8, ["value"]),
                 V(L(Re), {
                   title: "Avg Cost / Conv.",
-                  value: L(ut)(k.value)
+                  value: L(Qe)(k.value)
                 }, null, 8, ["value"])
               ])
-            ])) : (h(), x("section", I3, [
-              c("div", E3, [
-                c("div", P3, [
+            ])) : (h(), x("section", P3, [
+              c("div", F3, [
+                c("div", O3, [
                   V(L(It), { class: "empty-icon" })
                 ]),
                 b[0] || (b[0] = c("p", { class: "empty-title" }, "No cost per conversation data", -1)),
@@ -25672,27 +25675,24 @@ Without Reason`
       _: 1
     }, 8, ["loading"]));
   }
-}), N3 = /* @__PURE__ */ be(V3, [["__scopeId", "data-v-d280e297"]]), z3 = { class: "metric-row" }, j3 = { class: "metric-value" }, H3 = {
+}), j3 = /* @__PURE__ */ be(z3, [["__scopeId", "data-v-eca8f189"]]), H3 = { class: "metric-row" }, W3 = { class: "metric-value" }, K3 = {
   key: 0,
   class: "metric-daily"
-}, W3 = "AWS cost", K3 = "Allocated AWS infrastructure spend for the selected period, with the daily average shown in parentheses.", U3 = /* @__PURE__ */ le({
+}, U3 = "AWS cost", Y3 = "Allocated AWS infrastructure spend for the selected period, with the daily average shown in parentheses.", q3 = /* @__PURE__ */ le({
   __name: "AwsCostCard",
   props: {
     totalCost: { default: 0 },
     dailyMean: { default: 0 },
     previousTotalCost: { default: null },
-    label: { default: W3 },
-    tooltip: { default: K3 },
+    label: { default: U3 },
+    tooltip: { default: Y3 },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
-    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => na(t.totalCost)), i = C(() => t.dailyMean > 0), l = C(() => i.value ? new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(t.dailyMean) : ""), r = C(
+    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(
+      () => t.totalCost !== 0 && Math.abs(t.totalCost) < 1 ? Qe(t.totalCost, 2) : na(t.totalCost)
+    ), i = C(() => t.dailyMean > 0), l = C(() => i.value ? Qe(t.dailyMean, 0) : ""), r = C(
       () => t.previousTotalCost !== null && t.previousTotalCost !== void 0
     ), d = C(() => {
       if (!r.value) return 0;
@@ -25702,7 +25702,7 @@ Without Reason`
       const f = d.value.toFixed(1);
       return d.value > 0 ? `+${f}%` : `${f}%`;
     }), m = C(() => d.value < 0 ? "change-badge--up" : d.value > 0 ? "change-badge--down" : "change-badge--neutral");
-    return a({ isDark: o, changePercent: d }), (f, p) => (h(), Y(Ve, {
+    return a({ isDark: o, changePercent: d }), (f, g) => (h(), Y(Ve, {
       label: e.label,
       value: s.value,
       tooltip: e.tooltip,
@@ -25713,7 +25713,7 @@ Without Reason`
     }, {
       icon: I(() => [
         we(f.$slots, "icon", {}, () => [
-          p[0] || (p[0] = c("svg", {
+          g[0] || (g[0] = c("svg", {
             viewBox: "0 0 24 24",
             fill: "none",
             stroke: "currentColor",
@@ -25733,18 +25733,18 @@ Without Reason`
         }, T(u.value), 3)) : E("", !0)
       ]),
       value: I(() => [
-        c("div", z3, [
-          c("span", j3, T(s.value), 1),
-          i.value ? (h(), x("span", H3, "(" + T(l.value) + "/day)", 1)) : E("", !0)
+        c("div", H3, [
+          c("span", W3, T(s.value), 1),
+          i.value ? (h(), x("span", K3, "(" + T(l.value) + "/day)", 1)) : E("", !0)
         ])
       ]),
       _: 3
     }, 8, ["label", "value", "tooltip", "loading", "theme"]));
   }
-}), Y3 = /* @__PURE__ */ be(U3, [["__scopeId", "data-v-8295fe9f"]]), q3 = { class: "metric-row" }, G3 = { class: "metric-value" }, X3 = {
+}), G3 = /* @__PURE__ */ be(q3, [["__scopeId", "data-v-938acb4c"]]), X3 = { class: "metric-row" }, Z3 = { class: "metric-value" }, Q3 = {
   key: 0,
   class: "metric-daily"
-}, Z3 = "LLM cost", Q3 = "Total LLM spend for the selected period, with the daily average shown in parentheses.", J3 = /* @__PURE__ */ le({
+}, J3 = "LLM cost", eS = "Total LLM spend for the selected period, with the daily average shown in parentheses.", tS = /* @__PURE__ */ le({
   __name: "TotalCost",
   props: {
     totalCost: { default: 0 },
@@ -25752,18 +25752,15 @@ Without Reason`
     peakDayDate: { default: "-" },
     peakDayValue: { default: 0 },
     previousTotalCost: { default: null },
-    label: { default: Z3 },
-    tooltip: { default: Q3 },
+    label: { default: J3 },
+    tooltip: { default: eS },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
-    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => na(t.totalCost)), i = C(() => t.dailyMean > 0), l = C(() => i.value ? new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(t.dailyMean) : ""), r = C(
+    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(
+      () => t.totalCost !== 0 && Math.abs(t.totalCost) < 1 ? Qe(t.totalCost, 2) : na(t.totalCost)
+    ), i = C(() => t.dailyMean > 0), l = C(() => i.value ? Qe(t.dailyMean, 0) : ""), r = C(
       () => t.previousTotalCost !== null && t.previousTotalCost !== void 0
     ), d = C(() => {
       if (!r.value) return 0;
@@ -25773,7 +25770,7 @@ Without Reason`
       const f = d.value.toFixed(1);
       return d.value > 0 ? `+${f}%` : `${f}%`;
     }), m = C(() => d.value < 0 ? "change-badge--up" : d.value > 0 ? "change-badge--down" : "change-badge--neutral");
-    return a({ isDark: o, changePercent: d }), (f, p) => (h(), Y(Ve, {
+    return a({ isDark: o, changePercent: d }), (f, g) => (h(), Y(Ve, {
       label: e.label,
       value: s.value,
       tooltip: e.tooltip,
@@ -25784,7 +25781,7 @@ Without Reason`
     }, {
       icon: I(() => [
         we(f.$slots, "icon", {}, () => [
-          p[0] || (p[0] = c("svg", {
+          g[0] || (g[0] = c("svg", {
             viewBox: "0 0 24 24",
             fill: "none",
             stroke: "currentColor",
@@ -25804,15 +25801,15 @@ Without Reason`
         }, T(u.value), 3)) : E("", !0)
       ]),
       value: I(() => [
-        c("div", q3, [
-          c("span", G3, T(s.value), 1),
-          i.value ? (h(), x("span", X3, "(" + T(l.value) + "/day)", 1)) : E("", !0)
+        c("div", X3, [
+          c("span", Z3, T(s.value), 1),
+          i.value ? (h(), x("span", Q3, "(" + T(l.value) + "/day)", 1)) : E("", !0)
         ])
       ]),
       _: 3
     }, 8, ["label", "value", "tooltip", "loading", "theme"]));
   }
-}), eS = /* @__PURE__ */ be(J3, [["__scopeId", "data-v-51528abb"]]), tS = { class: "metric-value" }, aS = "Total tokens", nS = "Total LLM tokens consumed during the selected period.", oS = /* @__PURE__ */ le({
+}), aS = /* @__PURE__ */ be(tS, [["__scopeId", "data-v-96748b7b"]]), nS = { class: "metric-value" }, oS = "Total tokens", sS = "Total LLM tokens consumed during the selected period.", iS = /* @__PURE__ */ le({
   __name: "TotalTokens",
   props: {
     totalTokens: { default: 0 },
@@ -25821,13 +25818,13 @@ Without Reason`
     outputTokens: { default: 0 },
     cacheReadTokens: { default: 0 },
     cacheWriteTokens: { default: 0 },
-    label: { default: aS },
-    tooltip: { default: nS },
+    label: { default: oS },
+    tooltip: { default: sS },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
-    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => qv(t.totalTokens)), i = C(
+    const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => Xv(t.totalTokens)), i = C(
       () => t.previousTotalTokens !== null && t.previousTotalTokens !== void 0
     ), l = C(() => {
       if (!i.value) return 0;
@@ -25877,12 +25874,12 @@ Without Reason`
         }, T(r.value), 3)) : E("", !0)
       ]),
       value: I(() => [
-        c("span", tS, T(s.value), 1)
+        c("span", nS, T(s.value), 1)
       ]),
       _: 3
     }, 8, ["label", "value", "tooltip", "loading", "theme"]));
   }
-}), sS = /* @__PURE__ */ be(oS, [["__scopeId", "data-v-2c109677"]]), iS = { class: "metric-value" }, lS = "Avg cost per conversation", rS = "Average LLM cost per conversation for the selected period.", cS = /* @__PURE__ */ le({
+}), lS = /* @__PURE__ */ be(iS, [["__scopeId", "data-v-2c109677"]]), rS = { class: "metric-value" }, cS = "Avg cost per conversation", dS = "Average LLM cost per conversation for the selected period.", uS = /* @__PURE__ */ le({
   __name: "MeanConversationCost",
   props: {
     mean: { default: 0 },
@@ -25890,20 +25887,15 @@ Without Reason`
     minDaily: { default: 0 },
     peakDay: { default: "-" },
     peakDayValue: { default: 0 },
-    label: { default: lS },
-    tooltip: { default: rS },
+    label: { default: cS },
+    tooltip: { default: dS },
     loading: { type: Boolean, default: !1 },
     theme: { default: void 0 }
   },
   setup(e, { expose: a }) {
     const t = e, n = X(null), { isDark: o } = Be(Te(t, "theme")), s = C(() => {
       const u = t.mean, m = Math.abs(u) < 1 ? 3 : 2;
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        minimumFractionDigits: m,
-        maximumFractionDigits: m
-      }).format(u);
+      return Qe(u, m);
     }), i = C(
       () => t.previousMean !== null && t.previousMean !== void 0
     ), l = C(() => {
@@ -25946,12 +25938,12 @@ Without Reason`
         }, T(r.value), 3)) : E("", !0)
       ]),
       value: I(() => [
-        c("span", iS, T(s.value), 1)
+        c("span", rS, T(s.value), 1)
       ]),
       _: 3
     }, 8, ["label", "value", "tooltip", "loading", "theme"]));
   }
-}), dS = /* @__PURE__ */ be(cS, [["__scopeId", "data-v-fd2ce978"]]), Il = /* @__PURE__ */ le({
+}), hS = /* @__PURE__ */ be(uS, [["__scopeId", "data-v-684afbb3"]]), Il = /* @__PURE__ */ le({
   name: "ButtonLoadingSpinner",
   __name: "ButtonLoadingSpinner",
   props: {
@@ -25979,47 +25971,47 @@ Without Reason`
       c("path", { d: "M12 2a10 10 0 0 1 10 10" }, null, -1)
     ])], 2));
   }
-}), uS = ["disabled", "aria-pressed", "aria-expanded", "aria-label"], hS = {
+}), fS = ["disabled", "aria-pressed", "aria-expanded", "aria-label"], mS = {
   key: 0,
   class: "inline-flex shrink-0 [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem]",
   "aria-hidden": "true"
-}, fS = { class: "min-w-0 truncate" }, mS = ["disabled", "onClick", "onMouseenter"], gS = {
+}, pS = { class: "min-w-0 truncate" }, gS = ["disabled", "onClick", "onMouseenter"], vS = {
   key: 0,
   class: "inline-flex shrink-0 text-[color:var(--kiut-text-muted)] dark:text-slate-400",
   "aria-hidden": "true"
-}, pS = {
+}, bS = {
   key: 1,
   class: "h-5 w-5 shrink-0",
   "aria-hidden": "true"
-}, vS = { class: "min-w-0 flex-1 text-left" }, bS = { class: "block text-sm font-semibold text-[color:var(--kiut-text-primary)] dark:text-slate-100" }, yS = {
+}, yS = { class: "min-w-0 flex-1 text-left" }, kS = { class: "block text-sm font-semibold text-[color:var(--kiut-text-primary)] dark:text-slate-100" }, xS = {
   key: 0,
   class: "mt-0.5 block text-xs text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, kS = ["disabled", "aria-pressed", "aria-expanded", "aria-label"], xS = {
+}, _S = ["disabled", "aria-pressed", "aria-expanded", "aria-label"], wS = {
   key: 0,
   class: "inline-flex shrink-0 [&>svg]:size-4",
   "aria-hidden": "true"
-}, _S = ["disabled", "onClick", "onMouseenter"], wS = {
+}, CS = ["disabled", "onClick", "onMouseenter"], $S = {
   key: 0,
   class: "inline-flex shrink-0 text-[color:var(--kiut-text-muted)] dark:text-slate-400",
   "aria-hidden": "true"
-}, CS = {
+}, SS = {
   key: 1,
   class: "h-5 w-5 shrink-0",
   "aria-hidden": "true"
-}, $S = { class: "min-w-0 flex-1 text-left" }, SS = { class: "block text-sm font-semibold text-[color:var(--kiut-text-primary)] dark:text-slate-100" }, MS = {
+}, MS = { class: "min-w-0 flex-1 text-left" }, TS = { class: "block text-sm font-semibold text-[color:var(--kiut-text-primary)] dark:text-slate-100" }, DS = {
   key: 0,
   class: "mt-0.5 block text-xs text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, TS = {
+}, AS = {
   key: 2,
   class: "group relative inline-flex shrink-0"
-}, DS = ["type", "disabled", "aria-busy", "aria-pressed", "aria-label"], AS = {
+}, BS = ["type", "disabled", "aria-busy", "aria-pressed", "aria-label"], LS = {
   key: 2,
   class: "min-w-0 truncate"
-}, BS = {
+}, RS = {
   role: "tooltip",
   "aria-hidden": "true",
   class: "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white px-3 py-1.5 font-sans text-xs font-medium text-[color:var(--kiut-text-primary)] opacity-0 shadow-lg shadow-slate-900/10 ring-1 ring-black/5 transition-opacity duration-150 will-change-[opacity,visibility] invisible group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 dark:bg-slate-800 dark:text-slate-100 dark:shadow-black/40 dark:ring-white/10"
-}, LS = ["type", "disabled", "aria-busy", "aria-pressed", "aria-label"], RS = {
+}, IS = ["type", "disabled", "aria-busy", "aria-pressed", "aria-label"], ES = {
   key: 2,
   class: "min-w-0 truncate"
 }, Yt = /* @__PURE__ */ le({
@@ -26045,7 +26037,7 @@ Without Reason`
       () => !d.value && !r.value && !!s.default
     ), m = C(() => t.disabled || t.loading), f = C(
       () => t.loading ? "cursor-wait disabled:pointer-events-none" : "disabled:pointer-events-none disabled:opacity-45"
-    ), p = C(() => t.active ? !0 : void 0), g = C(() => t.active ? t.variant === "secondary" ? [
+    ), g = C(() => t.active ? !0 : void 0), p = C(() => t.active ? t.variant === "secondary" ? [
       "!border-[color:var(--kiut-primary)] !bg-[color:var(--kiut-primary)] !text-white shadow-sm",
       "hover:!border-[color:var(--kiut-primary-hover)] hover:!bg-[color:var(--kiut-primary-hover)] hover:!text-white",
       "dark:!border-[color:var(--kiut-primary)] dark:!bg-[color:var(--kiut-primary)] dark:!text-white",
@@ -26097,7 +26089,7 @@ Without Reason`
       "dark:text-slate-200",
       "dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white",
       "dark:active:bg-[color:var(--kiut-primary-dark)]"
-    ]), w = `kiut-button-menu-${Je()}`, b = `${w}-btn`, $ = `${w}-menu`, S = X(null), M = X(null), D = X(null), B = X(!1), P = X(0), A = X({}), O = C(() => t.options.filter((R) => !R.disabled));
+    ]), w = `kiut-button-menu-${et()}`, b = `${w}-btn`, $ = `${w}-menu`, S = X(null), M = X(null), D = X(null), B = X(!1), P = X(0), A = X({}), O = C(() => t.options.filter((R) => !R.disabled));
     function j(R) {
       return `${R.value}-${R.label}`;
     }
@@ -26120,7 +26112,7 @@ Without Reason`
       B.value = !1;
     }
     function G() {
-      H(), P.value = 0, Qe(() => D.value?.focus());
+      H(), P.value = 0, Je(() => D.value?.focus());
     }
     function U() {
       if (!t.disabled) {
@@ -26167,7 +26159,7 @@ Without Reason`
         }
       }
     }
-    return lt(() => {
+    return rt(() => {
       document.addEventListener("click", fe);
     }), bt(() => {
       document.removeEventListener("click", fe);
@@ -26182,9 +26174,9 @@ Without Reason`
         ref: M,
         id: b,
         type: "button",
-        class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [_.value, L(o).class, g.value]],
+        class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [_.value, L(o).class, p.value]],
         disabled: e.disabled,
-        "aria-pressed": p.value,
+        "aria-pressed": g.value,
         "aria-expanded": B.value,
         "aria-haspopup": "menu",
         "aria-controls": $,
@@ -26193,19 +26185,19 @@ Without Reason`
         onClick: oe,
         onKeydown: q
       }), [
-        R.$slots.icon ? (h(), x("span", hS, [
+        R.$slots.icon ? (h(), x("span", mS, [
           we(R.$slots, "icon")
         ])) : E("", !0),
-        c("span", fS, [
+        c("span", pS, [
           we(R.$slots, "default")
         ]),
-        V(L(pa), {
+        V(L(ga), {
           class: K(["h-[1.125rem] w-[1.125rem] shrink-0 transition-transform", B.value ? "rotate-180" : ""]),
           "aria-hidden": "true"
         }, null, 8, ["class"])
-      ], 16, uS),
-      (h(), Y(ga, { to: "body" }, [
-        it(c("div", {
+      ], 16, fS),
+      (h(), Y(pa, { to: "body" }, [
+        lt(c("div", {
           ref_key: "panelRef",
           ref: D,
           id: $,
@@ -26215,7 +26207,7 @@ Without Reason`
           style: Ie(A.value),
           onKeydown: Fe(ee, ["stop"])
         }, [
-          (h(!0), x(re, null, ge(O.value, (Q, Ce) => (h(), x("button", {
+          (h(!0), x(re, null, pe(O.value, (Q, Ce) => (h(), x("button", {
             key: j(Q),
             type: "button",
             role: "menuitem",
@@ -26224,14 +26216,14 @@ Without Reason`
             onClick: Fe((me) => ie(Q), ["stop"]),
             onMouseenter: (me) => P.value = Ce
           }, [
-            Q.icon ? (h(), x("span", gS, [
-              (h(), Y(nt(Q.icon), { class: "h-5 w-5" }))
-            ])) : (h(), x("span", pS)),
-            c("span", vS, [
-              c("span", bS, T(Q.label), 1),
-              Q.description ? (h(), x("span", yS, T(Q.description), 1)) : E("", !0)
+            Q.icon ? (h(), x("span", vS, [
+              (h(), Y(ot(Q.icon), { class: "h-5 w-5" }))
+            ])) : (h(), x("span", bS)),
+            c("span", yS, [
+              c("span", kS, T(Q.label), 1),
+              Q.description ? (h(), x("span", xS, T(Q.description), 1)) : E("", !0)
             ])
-          ], 42, mS))), 128))
+          ], 42, gS))), 128))
         ], 36), [
           [Gt, B.value]
         ])
@@ -26246,9 +26238,9 @@ Without Reason`
         ref_key: "buttonRef",
         ref: M,
         type: "button",
-        class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [_.value, L(o).class, g.value]],
+        class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [_.value, L(o).class, p.value]],
         disabled: e.disabled,
-        "aria-pressed": p.value,
+        "aria-pressed": g.value,
         "aria-expanded": B.value,
         "aria-haspopup": "menu",
         "aria-controls": $,
@@ -26257,12 +26249,12 @@ Without Reason`
         onClick: oe,
         onKeydown: q
       }), [
-        R.$slots.icon ? (h(), x("span", xS, [
+        R.$slots.icon ? (h(), x("span", wS, [
           we(R.$slots, "icon")
         ])) : E("", !0)
-      ], 16, kS),
-      (h(), Y(ga, { to: "body" }, [
-        it(c("div", {
+      ], 16, _S),
+      (h(), Y(pa, { to: "body" }, [
+        lt(c("div", {
           ref_key: "panelRef",
           ref: D,
           id: $,
@@ -26272,7 +26264,7 @@ Without Reason`
           style: Ie(A.value),
           onKeydown: Fe(ee, ["stop"])
         }, [
-          (h(!0), x(re, null, ge(O.value, (Q, Ce) => (h(), x("button", {
+          (h(!0), x(re, null, pe(O.value, (Q, Ce) => (h(), x("button", {
             key: j(Q),
             type: "button",
             role: "menuitem",
@@ -26281,25 +26273,25 @@ Without Reason`
             onClick: Fe((me) => ie(Q), ["stop"]),
             onMouseenter: (me) => P.value = Ce
           }, [
-            Q.icon ? (h(), x("span", wS, [
-              (h(), Y(nt(Q.icon), { class: "h-5 w-5" }))
-            ])) : (h(), x("span", CS)),
-            c("span", $S, [
-              c("span", SS, T(Q.label), 1),
-              Q.description ? (h(), x("span", MS, T(Q.description), 1)) : E("", !0)
+            Q.icon ? (h(), x("span", $S, [
+              (h(), Y(ot(Q.icon), { class: "h-5 w-5" }))
+            ])) : (h(), x("span", SS)),
+            c("span", MS, [
+              c("span", TS, T(Q.label), 1),
+              Q.description ? (h(), x("span", DS, T(Q.description), 1)) : E("", !0)
             ])
-          ], 42, _S))), 128))
+          ], 42, CS))), 128))
         ], 36), [
           [Gt, B.value]
         ])
       ]))
-    ], 512)) : i.value ? (h(), x("span", TS, [
+    ], 512)) : i.value ? (h(), x("span", AS, [
       c("button", ht({
         type: k.value,
-        class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [f.value, _.value, L(o).class, g.value]],
+        class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [f.value, _.value, L(o).class, p.value]],
         disabled: m.value,
         "aria-busy": e.loading || void 0,
-        "aria-pressed": p.value,
+        "aria-pressed": g.value,
         "aria-label": y.value
       }, v.value), [
         e.loading ? (h(), Y(Il, {
@@ -26315,18 +26307,18 @@ Without Reason`
         }, [
           we(R.$slots, "icon")
         ], 2)) : E("", !0),
-        u.value ? (h(), x("span", AS, [
+        u.value ? (h(), x("span", LS, [
           we(R.$slots, "default")
         ])) : E("", !0)
-      ], 16, DS),
-      c("span", BS, T(e.tooltip), 1)
+      ], 16, BS),
+      c("span", RS, T(e.tooltip), 1)
     ])) : (h(), x("button", ht({
       key: 3,
       type: k.value,
-      class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [f.value, _.value, L(o).class, g.value]],
+      class: ["inline-flex items-center justify-center gap-2 rounded-xl font-sans text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[color:var(--kiut-bg-secondary)]", [f.value, _.value, L(o).class, p.value]],
       disabled: m.value,
       "aria-busy": e.loading || void 0,
-      "aria-pressed": p.value,
+      "aria-pressed": g.value,
       "aria-label": y.value
     }, v.value), [
       e.loading ? (h(), Y(Il, {
@@ -26342,12 +26334,12 @@ Without Reason`
       }, [
         we(R.$slots, "icon")
       ], 2)) : E("", !0),
-      u.value ? (h(), x("span", RS, [
+      u.value ? (h(), x("span", ES, [
         we(R.$slots, "default")
       ])) : E("", !0)
-    ], 16, LS));
+    ], 16, IS));
   }
-}), IS = ["id", "data-kiut-toggle-size", "aria-checked", "aria-disabled", "disabled", "onKeydown"], ES = { class: "sr-only" }, $c = /* @__PURE__ */ le({
+}), PS = ["id", "data-kiut-toggle-size", "aria-checked", "aria-disabled", "disabled", "onKeydown"], FS = { class: "sr-only" }, Sc = /* @__PURE__ */ le({
   name: "Toggle",
   __name: "Toggle",
   props: {
@@ -26391,10 +26383,10 @@ Without Reason`
         ]]),
         "aria-hidden": "true"
       }, null, 2),
-      c("span", ES, T(e.ariaLabel), 1)
-    ], 42, IS));
+      c("span", FS, T(e.ariaLabel), 1)
+    ], 42, PS));
   }
-}), PS = {
+}), OS = {
   method: "MÉTODO",
   name: "NOMBRE",
   url: "URL",
@@ -26416,7 +26408,7 @@ Without Reason`
   collapseRow: "Contraer fila",
   toggleActive: "Activar o desactivar",
   loadingHistory: "Cargando historial de versiones"
-}, FS = [
+}, VS = [
   {
     key: "method",
     label: "MÉTODO",
@@ -26468,7 +26460,7 @@ Without Reason`
     cellClass: "w-28",
     actions: ["view", "run", "edit"]
   }
-], r7 = [
+], d7 = [
   {
     key: "name",
     label: "NOMBRE",
@@ -26514,24 +26506,24 @@ Without Reason`
     cellClass: "w-36",
     actions: ["view", "createDraft", "edit", "delete"]
   }
-], OS = { class: "kiut-table-versions-wrap overflow-hidden rounded-xl border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] shadow-sm dark:border-[color:var(--kiut-border-light)]" }, VS = { class: "w-full overflow-x-auto overflow-y-auto md:overflow-y-hidden" }, NS = { class: "kiut-table-versions w-full min-w-[640px] table-fixed border-collapse text-left text-sm" }, zS = { class: "h-12 border-b border-[#e5e7eb] bg-[#eaeaec80] dark:border-[color:var(--kiut-border-light)] dark:bg-[#23232f80]" }, jS = { class: "h-14 border-b border-[#e5e7eb] bg-transparent transition-colors hover:[background:var(--kiut-bg-table-hover)] dark:border-[color:var(--kiut-border-light)] dark:bg-[#141419]" }, HS = {
+], NS = { class: "kiut-table-versions-wrap overflow-hidden rounded-xl border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] shadow-sm dark:border-[color:var(--kiut-border-light)]" }, zS = { class: "w-full overflow-x-auto overflow-y-auto md:overflow-y-hidden" }, jS = { class: "kiut-table-versions w-full min-w-[640px] table-fixed border-collapse text-left text-sm" }, HS = { class: "h-12 border-b border-[#e5e7eb] bg-[#eaeaec80] dark:border-[color:var(--kiut-border-light)] dark:bg-[#23232f80]" }, WS = { class: "h-14 border-b border-[#e5e7eb] bg-transparent transition-colors hover:[background:var(--kiut-bg-table-hover)] dark:border-[color:var(--kiut-border-light)] dark:bg-[#141419]" }, KS = {
   key: 0,
   class: "flex min-w-0 items-center gap-1.5"
-}, WS = ["aria-expanded", "aria-label", "onClick"], KS = { class: "min-w-0 flex-1" }, US = {
+}, US = ["aria-expanded", "aria-label", "onClick"], YS = { class: "min-w-0 flex-1" }, qS = {
   key: 0,
   class: "border-b border-[#e5e7eb] bg-[#f9fafb] dark:border-[color:var(--kiut-border-light)] dark:bg-[#1a1a22]"
-}, YS = ["colspan"], qS = { class: "mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--kiut-text-muted)]" }, GS = ["aria-label"], XS = {
+}, GS = ["colspan"], XS = { class: "mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--kiut-text-muted)]" }, ZS = ["aria-label"], QS = {
   key: 1,
   class: "text-sm text-[color:var(--kiut-text-muted)]"
-}, ZS = {
+}, JS = {
   key: 2,
   class: "space-y-2"
-}, QS = { class: "text-sm font-medium text-[color:var(--kiut-text-primary)]" }, JS = ["title"], e8 = { class: "whitespace-nowrap text-xs text-[color:var(--kiut-text-muted)]" }, t8 = { class: "ml-auto flex shrink-0 items-center gap-2" }, a8 = /* @__PURE__ */ le({
+}, e8 = { class: "text-sm font-medium text-[color:var(--kiut-text-primary)]" }, t8 = ["title"], a8 = { class: "whitespace-nowrap text-xs text-[color:var(--kiut-text-muted)]" }, n8 = { class: "ml-auto flex shrink-0 items-center gap-2" }, o8 = /* @__PURE__ */ le({
   name: "TableVersions",
   __name: "TableVersions",
   props: {
     rows: { default: () => [] },
-    columns: { default: () => FS },
+    columns: { default: () => VS },
     rowKey: { type: [String, Function], default: "id" },
     expandedKeys: { default: void 0 },
     defaultExpandedKeys: { default: () => [] },
@@ -26550,7 +26542,7 @@ Without Reason`
         o.value = A, n("update:expandedKeys", A);
       }
     }), i = C(() => ({
-      ...PS,
+      ...OS,
       ...t.labels
     })), l = C(
       () => t.expandColumnKey ?? t.columns[0]?.key ?? ""
@@ -26579,23 +26571,23 @@ Without Reason`
     function f(A) {
       return A === "center" ? "text-center" : A === "right" ? "text-right" : "text-left";
     }
-    function p(A) {
+    function g(A) {
       return A === l.value;
     }
-    function g(A, O) {
+    function p(A, O) {
       if (typeof t.rowKey == "function")
         return t.rowKey(A);
       const j = A[t.rowKey];
       return j != null ? String(j) : `__index_${O}`;
     }
     function y(A, O) {
-      return s.value.includes(g(A, O));
+      return s.value.includes(p(A, O));
     }
     function k(A) {
       return A.versionsLoading === !0;
     }
     function v(A, O) {
-      const j = g(A, O), H = new Set(s.value);
+      const j = p(A, O), H = new Set(s.value);
       H.has(j) ? (H.delete(j), n("collapse", j, A)) : (t.singleExpand && H.clear(), H.add(j), n("expand", j, A)), s.value = [...H];
     }
     function _(A) {
@@ -26616,13 +26608,13 @@ Without Reason`
       return Number.isNaN(O.getTime()) ? String(A) : O.toLocaleString("es-ES");
     }
     function M(A) {
-      return at("div", { class: "min-w-0" }, [
-        at(
+      return nt("div", { class: "min-w-0" }, [
+        nt(
           "p",
           { class: "truncate font-medium text-[color:var(--kiut-text-primary)]" },
           A.name
         ),
-        A.description ? at(
+        A.description ? nt(
           "p",
           { class: "truncate text-xs text-[color:var(--kiut-text-muted)]" },
           A.description
@@ -26630,7 +26622,7 @@ Without Reason`
       ]);
     }
     function D(A) {
-      return A.method ? at(
+      return A.method ? nt(
         "span",
         {
           class: [
@@ -26645,7 +26637,7 @@ Without Reason`
       const j = O.actions ?? ["view", "edit"], H = [];
       for (const F of j)
         F === "view" ? H.push(
-          at(
+          nt(
             Yt,
             {
               variant: "action",
@@ -26653,10 +26645,10 @@ Without Reason`
               ariaLabel: i.value.view,
               onClick: () => n("view", A)
             },
-            { icon: () => at(pl, { class: "h-4 w-4" }) }
+            { icon: () => nt(gl, { class: "h-4 w-4" }) }
           )
         ) : F === "run" ? H.push(
-          at(
+          nt(
             Yt,
             {
               variant: "action",
@@ -26664,10 +26656,10 @@ Without Reason`
               ariaLabel: i.value.run,
               onClick: () => n("run", A)
             },
-            { icon: () => at(W0, { class: "h-4 w-4" }) }
+            { icon: () => nt(K0, { class: "h-4 w-4" }) }
           )
         ) : F === "edit" ? H.push(
-          at(
+          nt(
             Yt,
             {
               variant: "action",
@@ -26675,10 +26667,10 @@ Without Reason`
               ariaLabel: i.value.edit,
               onClick: () => n("edit", A)
             },
-            { icon: () => at(H0, { class: "h-4 w-4" }) }
+            { icon: () => nt(W0, { class: "h-4 w-4" }) }
           )
         ) : F === "createDraft" ? H.push(
-          at(
+          nt(
             Yt,
             {
               variant: "action",
@@ -26686,10 +26678,10 @@ Without Reason`
               ariaLabel: i.value.createDraft,
               onClick: () => n("createDraft", A)
             },
-            { icon: () => at(gl, { class: "h-4 w-4" }) }
+            { icon: () => nt(pl, { class: "h-4 w-4" }) }
           )
         ) : F === "delete" && H.push(
-          at(
+          nt(
             Yt,
             {
               variant: "action",
@@ -26698,10 +26690,10 @@ Without Reason`
               ariaLabel: i.value.delete,
               onClick: () => n("delete", A)
             },
-            { icon: () => at(U0, { class: "h-4 w-4" }) }
+            { icon: () => nt(Y0, { class: "h-4 w-4" }) }
           )
         );
-      return at(
+      return nt(
         "div",
         { class: "flex items-center justify-end gap-1" },
         H
@@ -26714,7 +26706,7 @@ Without Reason`
         case "method":
           return D(A);
         case "url":
-          return A.url ? at(
+          return A.url ? nt(
             "span",
             {
               class: "block truncate font-mono text-xs text-[color:var(--kiut-text-secondary)]",
@@ -26723,21 +26715,21 @@ Without Reason`
             A.url
           ) : null;
         case "status":
-          return at(
+          return nt(
             kt,
             { color: b(A.status), outlined: !1 },
             () => A.status
           );
         case "version":
-          return at("span", {}, A.version);
+          return nt("span", {}, A.version);
         case "updated":
-          return at(
+          return nt(
             "span",
             { class: "whitespace-nowrap text-xs" },
             $(A.updatedAt)
           );
         case "active":
-          return at($c, {
+          return nt(Sc, {
             modelValue: A.active ?? !1,
             ariaLabel: i.value.toggleActive,
             "onUpdate:modelValue": (F) => n("toggleActive", A, F)
@@ -26745,15 +26737,15 @@ Without Reason`
         case "actions":
           return B(A, O);
         default:
-          return at("span", {}, String(A[O.key] ?? ""));
+          return nt("span", {}, String(A[O.key] ?? ""));
       }
     }
-    return (A, O) => (h(), x("div", OS, [
-      c("div", VS, [
-        c("table", NS, [
+    return (A, O) => (h(), x("div", NS, [
+      c("div", zS, [
+        c("table", jS, [
           c("thead", null, [
-            c("tr", zS, [
-              (h(!0), x(re, null, ge(e.columns, (j) => (h(), x("th", {
+            c("tr", HS, [
+              (h(!0), x(re, null, pe(e.columns, (j) => (h(), x("th", {
                 key: j.key,
                 scope: "col",
                 class: K([
@@ -26765,11 +26757,11 @@ Without Reason`
             ])
           ]),
           c("tbody", null, [
-            (h(!0), x(re, null, ge(e.rows, (j, H) => (h(), x(re, {
-              key: g(j, H)
+            (h(!0), x(re, null, pe(e.rows, (j, H) => (h(), x(re, {
+              key: p(j, H)
             }, [
-              c("tr", jS, [
-                (h(!0), x(re, null, ge(e.columns, (F) => (h(), x("td", {
+              c("tr", WS, [
+                (h(!0), x(re, null, pe(e.columns, (F) => (h(), x("td", {
                   key: F.key,
                   class: K([
                     "px-4 py-3 align-middle text-[color:var(--kiut-text-secondary)]",
@@ -26778,7 +26770,7 @@ Without Reason`
                   ])
                 }, [
                   we(A.$slots, d(F.key), ht({ ref_for: !0 }, u(j, F, H)), () => [
-                    p(F.key) ? (h(), x("div", HS, [
+                    g(F.key) ? (h(), x("div", KS, [
                       c("button", {
                         type: "button",
                         class: "kiut-table-versions-expand-btn shrink-0",
@@ -26786,24 +26778,24 @@ Without Reason`
                         "aria-label": y(j, H) ? i.value.collapseRow : i.value.expandRow,
                         onClick: (N) => v(j, H)
                       }, [
-                        V(L(pa), {
+                        V(L(ga), {
                           class: K(["h-4 w-4 text-[color:var(--kiut-text-muted)] transition-transform duration-200", { "-rotate-90": !y(j, H) }]),
                           "aria-hidden": "true"
                         }, null, 8, ["class"])
-                      ], 8, WS),
-                      c("div", KS, [
-                        (h(), Y(nt(() => P(j, F))))
+                      ], 8, US),
+                      c("div", YS, [
+                        (h(), Y(ot(() => P(j, F))))
                       ])
-                    ])) : (h(), Y(nt(() => P(j, F)), { key: 1 }))
+                    ])) : (h(), Y(ot(() => P(j, F)), { key: 1 }))
                   ], !0)
                 ], 2))), 128))
               ]),
-              y(j, H) ? (h(), x("tr", US, [
+              y(j, H) ? (h(), x("tr", qS, [
                 c("td", {
                   colspan: e.columns.length,
                   class: "py-3 px-4"
                 }, [
-                  c("h4", qS, T(i.value.historialTitle), 1),
+                  c("h4", XS, T(i.value.historialTitle), 1),
                   k(j) ? (h(), x("div", {
                     key: 0,
                     class: "space-y-2",
@@ -26811,15 +26803,15 @@ Without Reason`
                     "aria-busy": "true",
                     "aria-label": i.value.loadingHistory
                   }, [
-                    (h(!0), x(re, null, ge(e.historySkeletonCount, (F) => (h(), x("div", {
+                    (h(!0), x(re, null, pe(e.historySkeletonCount, (F) => (h(), x("div", {
                       key: F,
                       class: "flex flex-wrap items-center gap-3 rounded-lg border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] px-4 py-3 dark:border-[color:var(--kiut-border-light)]",
                       "aria-hidden": "true"
                     }, [...O[0] || (O[0] = [
                       es('<div class="kiut-table-versions-skeleton h-5 w-16 rounded-full" data-v-5d8829d6></div><div class="kiut-table-versions-skeleton h-4 w-8" data-v-5d8829d6></div><div class="kiut-table-versions-skeleton h-4 w-14 rounded-full" data-v-5d8829d6></div><div class="kiut-table-versions-skeleton h-4 min-w-[8rem] flex-1" data-v-5d8829d6></div><div class="kiut-table-versions-skeleton h-4 w-28" data-v-5d8829d6></div>', 5)
                     ])]))), 128))
-                  ], 8, GS)) : j.versions?.length ? (h(), x("div", ZS, [
-                    (h(!0), x(re, null, ge(j.versions, (F) => (h(), x("div", {
+                  ], 8, ZS)) : j.versions?.length ? (h(), x("div", JS, [
+                    (h(!0), x(re, null, pe(j.versions, (F) => (h(), x("div", {
                       key: F.id,
                       class: "flex flex-wrap items-center gap-3 rounded-lg border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] px-4 py-3 dark:border-[color:var(--kiut-border-light)]"
                     }, [
@@ -26836,7 +26828,7 @@ Without Reason`
                           ]),
                           _: 2
                         }, 1024),
-                        c("span", QS, T(F.version), 1),
+                        c("span", e8, T(F.version), 1),
                         F.method ? (h(), x("span", {
                           key: 0,
                           class: K(["inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold", w(F.method)])
@@ -26845,10 +26837,10 @@ Without Reason`
                           key: 1,
                           class: "min-w-0 flex-1 truncate font-mono text-xs text-[color:var(--kiut-text-secondary)]",
                           title: F.url
-                        }, T(F.url), 9, JS)) : E("", !0),
-                        c("span", e8, T(S(F.updatedAt)), 1)
+                        }, T(F.url), 9, t8)) : E("", !0),
+                        c("span", a8, T(S(F.updatedAt)), 1)
                       ], !0),
-                      c("div", t8, [
+                      c("div", n8, [
                         we(A.$slots, "history-actions", {
                           version: F,
                           row: j
@@ -26859,7 +26851,7 @@ Without Reason`
                             onClick: (N) => n("viewVersion", F, j)
                           }, {
                             icon: I(() => [
-                              V(L(pl), { class: "h-4 w-4" })
+                              V(L(gl), { class: "h-4 w-4" })
                             ]),
                             default: I(() => [
                               Pe(" " + T(i.value.viewVersion), 1)
@@ -26872,7 +26864,7 @@ Without Reason`
                             onClick: (N) => n("createDraftFromVersion", F, j)
                           }, {
                             icon: I(() => [
-                              V(L(gl), { class: "h-4 w-4" })
+                              V(L(pl), { class: "h-4 w-4" })
                             ]),
                             default: I(() => [
                               Pe(" " + T(i.value.createDraftFromVersion), 1)
@@ -26882,8 +26874,8 @@ Without Reason`
                         ], !0)
                       ])
                     ]))), 128))
-                  ])) : (h(), x("p", XS, T(i.value.emptyHistory), 1))
-                ], 8, YS)
+                  ])) : (h(), x("p", QS, T(i.value.emptyHistory), 1))
+                ], 8, GS)
               ])) : E("", !0)
             ], 64))), 128))
           ])
@@ -26891,40 +26883,40 @@ Without Reason`
       ])
     ]));
   }
-}), n8 = /* @__PURE__ */ be(a8, [["__scopeId", "data-v-5d8829d6"]]), o8 = {
+}), s8 = /* @__PURE__ */ be(o8, [["__scopeId", "data-v-5d8829d6"]]), i8 = {
   rowHeader: "METRIC",
   empty: "No metrics to compare.",
   expandGroup: "Expand group",
   collapseGroup: "Collapse group",
   deltaHint: "vs benchmark",
   metricsCount: (e) => e === 1 ? "1 metric" : `${e} metrics`
-}, s8 = { class: "kiut-table-comparative-wrap overflow-hidden rounded-xl border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] shadow-sm dark:border-[color:var(--kiut-border-light)]" }, i8 = {
+}, l8 = { class: "kiut-table-comparative-wrap overflow-hidden rounded-xl border border-[#e5e7eb] bg-[color:var(--kiut-bg-secondary)] shadow-sm dark:border-[color:var(--kiut-border-light)]" }, r8 = {
   key: 0,
   class: "space-y-3 px-4 py-8",
   role: "status",
   "aria-live": "polite"
-}, l8 = {
+}, c8 = {
   key: 1,
   class: "px-4 py-12 text-center text-sm text-[color:var(--kiut-text-secondary)]"
-}, r8 = { class: "kiut-table-comparative w-full min-w-[640px] text-left text-sm" }, c8 = { class: "border-b border-[#e5e7eb] dark:border-[color:var(--kiut-border-light)]" }, d8 = {
+}, d8 = { class: "kiut-table-comparative w-full min-w-[640px] text-left text-sm" }, u8 = { class: "border-b border-[#e5e7eb] dark:border-[color:var(--kiut-border-light)]" }, h8 = {
   scope: "col",
   class: "kiut-table-comparative__head-corner text-[13px] font-semibold uppercase tracking-wide text-[color:var(--kiut-text-muted)]"
-}, u8 = { class: "inline-flex items-center justify-center gap-2" }, h8 = { class: "kiut-table-comparative__category-row" }, f8 = {
+}, f8 = { class: "inline-flex items-center justify-center gap-2" }, m8 = { class: "kiut-table-comparative__category-row" }, p8 = {
   scope: "row",
   class: "kiut-table-comparative__category-cell kiut-table-comparative__category-cell--label px-2 py-2 text-left"
-}, m8 = ["aria-expanded", "aria-label", "onClick"], g8 = { class: "min-w-0 truncate text-[11px] font-bold uppercase tracking-wider text-[color:var(--kiut-primary)]" }, p8 = { class: "shrink-0 text-[11px] font-medium text-[color:var(--kiut-text-muted)]" }, v8 = ["onClick"], b8 = {
+}, g8 = ["aria-expanded", "aria-label", "onClick"], v8 = { class: "min-w-0 truncate text-[11px] font-bold uppercase tracking-wider text-[color:var(--kiut-primary)]" }, b8 = { class: "shrink-0 text-[11px] font-medium text-[color:var(--kiut-text-muted)]" }, y8 = ["onClick"], k8 = {
   scope: "row",
   class: "kiut-table-comparative__row-label align-middle px-3 py-2.5 text-sm font-normal"
-}, y8 = { class: "block font-semibold text-[color:var(--kiut-text-primary)]" }, k8 = {
+}, x8 = { class: "block font-semibold text-[color:var(--kiut-text-primary)]" }, _8 = {
   key: 0,
   class: "text-xs text-[color:var(--kiut-text-muted)]"
-}, x8 = {
+}, w8 = {
   key: 1,
   class: "flex flex-col items-center gap-0.5"
-}, _8 = {
+}, C8 = {
   key: 1,
   class: "sr-only"
-}, w8 = /* @__PURE__ */ le({
+}, $8 = /* @__PURE__ */ le({
   name: "TableComparative",
   __name: "TableComparative",
   props: {
@@ -26944,7 +26936,7 @@ Without Reason`
       neutral: "text-[color:var(--kiut-text-primary)]"
     }, n = e, o = a, s = C(
       () => ({
-        ...o8,
+        ...i8,
         ...n.labels
       })
     ), i = C(() => n.empty !== void 0 ? n.empty : n.groups.length === 0);
@@ -26982,14 +26974,14 @@ Without Reason`
       const D = new Set(d.value);
       D.has(S) ? (D.delete(S), o("collapse", S, M)) : (D.add(S), o("expand", S, M)), d.value = [...D];
     }
-    function p(S) {
+    function g(S) {
       return `${u(S.id) ? s.value.collapseGroup : s.value.expandGroup}: ${S.label}`;
     }
-    function g(S, M) {
+    function p(S, M) {
       return S.cells[M.key];
     }
     function y(S, M) {
-      const D = g(S, M);
+      const D = p(S, M);
       return !D || D.empty ? !0 : D.value == null || D.value === "";
     }
     function k(S, M, D) {
@@ -26997,7 +26989,7 @@ Without Reason`
         row: S,
         group: M,
         column: D,
-        cell: g(S, D)
+        cell: p(S, D)
       };
     }
     const v = X(null);
@@ -27014,28 +27006,28 @@ Without Reason`
     function $(S) {
       return t[S ?? "neutral"];
     }
-    return (S, M) => (h(), x("div", s8, [
-      e.loading ? (h(), x("div", i8, [...M[0] || (M[0] = [
+    return (S, M) => (h(), x("div", l8, [
+      e.loading ? (h(), x("div", r8, [...M[0] || (M[0] = [
         c("span", { class: "sr-only" }, "Loading", -1),
         c("div", { class: "h-4 max-w-xs animate-pulse rounded bg-[#eaeaec] dark:bg-[#2d2d39]" }, null, -1),
         c("div", { class: "h-24 animate-pulse rounded bg-[#f3f4f6] dark:bg-[#23232f]" }, null, -1),
         c("div", { class: "h-24 animate-pulse rounded bg-[#f3f4f6] dark:bg-[#23232f]" }, null, -1)
-      ])])) : i.value ? (h(), x("p", l8, T(s.value.empty), 1)) : (h(), x("div", {
+      ])])) : i.value ? (h(), x("p", c8, T(s.value.empty), 1)) : (h(), x("div", {
         key: 2,
         class: "kiut-table-comparative-scroll w-full overflow-auto",
         style: Ie({ maxHeight: e.maxHeight })
       }, [
-        c("table", r8, [
+        c("table", d8, [
           c("thead", null, [
-            c("tr", c8, [
-              c("th", d8, T(s.value.rowHeader), 1),
-              (h(!0), x(re, null, ge(e.columns, (D) => (h(), x("th", {
+            c("tr", u8, [
+              c("th", h8, T(s.value.rowHeader), 1),
+              (h(!0), x(re, null, pe(e.columns, (D) => (h(), x("th", {
                 key: D.key,
                 scope: "col",
                 class: "kiut-table-comparative__head-cell min-w-[7.5rem] px-3 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[color:var(--kiut-text-table-header)]"
               }, [
                 we(S.$slots, "column-header", { column: D }, () => [
-                  c("div", u8, [
+                  c("div", f8, [
                     D.color ? (h(), x("span", {
                       key: 0,
                       class: "h-2 w-2 shrink-0 rounded-full",
@@ -27049,63 +27041,63 @@ Without Reason`
             ])
           ]),
           c("tbody", null, [
-            (h(!0), x(re, null, ge(e.groups, (D) => (h(), x(re, {
+            (h(!0), x(re, null, pe(e.groups, (D) => (h(), x(re, {
               key: D.id
             }, [
-              c("tr", h8, [
-                c("th", f8, [
+              c("tr", m8, [
+                c("th", p8, [
                   c("button", {
                     type: "button",
                     class: "kiut-table-comparative__group-btn flex w-full min-w-0 items-center gap-2",
                     "aria-expanded": u(D.id),
-                    "aria-label": p(D),
+                    "aria-label": g(D),
                     onClick: (B) => f(D.id)
                   }, [
-                    V(L(pa), {
+                    V(L(ga), {
                       class: K(["h-4 w-4 shrink-0 text-[color:var(--kiut-text-muted)] transition-transform duration-200", { "-rotate-90": !u(D.id) }]),
                       "aria-hidden": "true"
                     }, null, 8, ["class"]),
-                    c("span", g8, T(D.label), 1),
-                    c("span", p8, T(s.value.metricsCount(D.rows.length)), 1)
-                  ], 8, m8)
+                    c("span", v8, T(D.label), 1),
+                    c("span", b8, T(s.value.metricsCount(D.rows.length)), 1)
+                  ], 8, g8)
                 ]),
-                (h(!0), x(re, null, ge(e.columns, (B) => (h(), x("td", {
+                (h(!0), x(re, null, pe(e.columns, (B) => (h(), x("td", {
                   key: `${D.id}-${B.key}`,
                   class: "kiut-table-comparative__category-cell kiut-table-comparative__category-cell--fill",
                   "aria-hidden": "true"
                 }))), 128))
               ]),
-              (h(!0), x(re, null, ge(D.rows, (B) => it((h(), x("tr", {
+              (h(!0), x(re, null, pe(D.rows, (B) => lt((h(), x("tr", {
                 key: `${D.id}-${B.id}`,
                 class: K(["kiut-table-comparative__metric-row h-14 dark:border-[color:var(--kiut-border-table-row)]", { "is-active": w(D, B) }]),
                 onClick: (P) => b(D, B)
               }, [
-                c("th", b8, [
+                c("th", k8, [
                   we(S.$slots, "row-header", {
                     row: B,
                     group: D
                   }, () => [
-                    c("span", y8, T(B.label), 1)
+                    c("span", x8, T(B.label), 1)
                   ], !0)
                 ]),
-                (h(!0), x(re, null, ge(e.columns, (P) => (h(), x("td", {
+                (h(!0), x(re, null, pe(e.columns, (P) => (h(), x("td", {
                   key: `${B.id}-${P.key}`,
                   class: "kiut-table-comparative__row-data align-middle px-3 py-2.5 text-center"
                 }, [
                   we(S.$slots, "cell", ht({ ref_for: !0 }, k(B, D, P)), () => [
-                    y(B, P) ? (h(), x("div", k8, " — ")) : (h(), x("div", x8, [
+                    y(B, P) ? (h(), x("div", _8, " — ")) : (h(), x("div", w8, [
                       c("span", {
-                        class: K(["tabular-nums text-sm font-bold leading-tight", $(g(B, P)?.tone)])
-                      }, T(g(B, P)?.value), 3),
-                      g(B, P)?.delta ? (h(), x("span", {
+                        class: K(["tabular-nums text-sm font-bold leading-tight", $(p(B, P)?.tone)])
+                      }, T(p(B, P)?.value), 3),
+                      p(B, P)?.delta ? (h(), x("span", {
                         key: 0,
-                        class: K(["tabular-nums text-[11px] font-medium leading-tight", $(g(B, P)?.tone)])
-                      }, T(g(B, P)?.delta), 3)) : E("", !0),
-                      g(B, P)?.delta ? (h(), x("span", _8, T(s.value.deltaHint), 1)) : E("", !0)
+                        class: K(["tabular-nums text-[11px] font-medium leading-tight", $(p(B, P)?.tone)])
+                      }, T(p(B, P)?.delta), 3)) : E("", !0),
+                      p(B, P)?.delta ? (h(), x("span", C8, T(s.value.deltaHint), 1)) : E("", !0)
                     ]))
                   ], !0)
                 ]))), 128))
-              ], 10, v8)), [
+              ], 10, y8)), [
                 [Gt, u(D.id)]
               ])), 128))
             ], 64))), 128))
@@ -27114,7 +27106,7 @@ Without Reason`
       ], 4))
     ]));
   }
-}), C8 = /* @__PURE__ */ be(w8, [["__scopeId", "data-v-79786b4b"]]);
+}), S8 = /* @__PURE__ */ be($8, [["__scopeId", "data-v-79786b4b"]]);
 function El(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
@@ -27130,7 +27122,7 @@ function El(e, a) {
     })
   ]);
 }
-function $8(e, a) {
+function M8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27145,7 +27137,7 @@ function $8(e, a) {
     })
   ]);
 }
-function S8(e, a) {
+function T8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27160,7 +27152,7 @@ function S8(e, a) {
     })
   ]);
 }
-function M8(e, a) {
+function D8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27175,7 +27167,7 @@ function M8(e, a) {
     })
   ]);
 }
-function T8(e, a) {
+function A8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27186,7 +27178,7 @@ function T8(e, a) {
     c("path", { d: "M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" })
   ]);
 }
-function D8(e, a) {
+function B8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27197,7 +27189,7 @@ function D8(e, a) {
     c("path", { d: "M15.98 1.804a1 1 0 0 0-1.96 0l-.24 1.192a1 1 0 0 1-.784.785l-1.192.238a1 1 0 0 0 0 1.962l1.192.238a1 1 0 0 1 .785.785l.238 1.192a1 1 0 0 0 1.962 0l.238-1.192a1 1 0 0 1 .785-.785l1.192-.238a1 1 0 0 0 0-1.962l-1.192-.238a1 1 0 0 1-.785-.785l-.238-1.192ZM6.949 5.684a1 1 0 0 0-1.898 0l-.683 2.051a1 1 0 0 1-.633.633l-2.051.683a1 1 0 0 0 0 1.898l2.051.684a1 1 0 0 1 .633.632l.683 2.051a1 1 0 0 0 1.898 0l.683-2.051a1 1 0 0 1 .633-.633l2.051-.683a1 1 0 0 0 0-1.898l-2.051-.683a1 1 0 0 1-.633-.633L6.95 5.684ZM13.949 13.684a1 1 0 0 0-1.898 0l-.184.551a1 1 0 0 1-.632.633l-.551.183a1 1 0 0 0 0 1.898l.551.183a1 1 0 0 1 .633.633l.183.551a1 1 0 0 0 1.898 0l.184-.551a1 1 0 0 1 .632-.633l.551-.183a1 1 0 0 0 0-1.898l-.551-.184a1 1 0 0 1-.633-.632l-.183-.551Z" })
   ]);
 }
-function A8(e, a) {
+function L8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27212,7 +27204,7 @@ function A8(e, a) {
     })
   ]);
 }
-function B8(e, a) {
+function R8(e, a) {
   return h(), x("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
@@ -27223,16 +27215,16 @@ function B8(e, a) {
     c("path", { d: "M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" })
   ]);
 }
-const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 gap-y-1.5" }, I8 = { class: "shrink-0 font-medium text-[color:var(--kiut-text-secondary)] dark:text-slate-400" }, E8 = { class: "flex min-w-0 flex-1 flex-wrap items-center gap-1.5" }, P8 = ["aria-label", "aria-expanded", "aria-controls", "onClick"], F8 = { class: "truncate" }, O8 = {
+const I8 = ["aria-label"], E8 = { class: "flex flex-wrap items-center gap-x-2 gap-y-1.5" }, P8 = { class: "shrink-0 font-medium text-[color:var(--kiut-text-secondary)] dark:text-slate-400" }, F8 = { class: "flex min-w-0 flex-1 flex-wrap items-center gap-1.5" }, O8 = ["aria-label", "aria-expanded", "aria-controls", "onClick"], V8 = { class: "truncate" }, N8 = {
   key: 0,
   class: "ml-0.5 inline-flex min-h-[1.125rem] min-w-[1.125rem] shrink-0 items-center justify-center rounded-full bg-[color:var(--kiut-primary)]/20 px-1 text-[10px] font-semibold tabular-nums text-[color:var(--kiut-primary-default)] dark:bg-[color:var(--kiut-primary)]/25 dark:text-[color:var(--kiut-primary-light)]"
-}, V8 = {
+}, z8 = {
   key: 0,
   class: "mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5"
-}, N8 = { class: "flex min-w-0 flex-wrap items-center gap-1.5" }, z8 = ["aria-label", "onClick"], j8 = ["aria-label", "onClick"], H8 = ["aria-label"], W8 = ["aria-label"], K8 = {
+}, j8 = { class: "flex min-w-0 flex-wrap items-center gap-1.5" }, H8 = ["aria-label", "onClick"], W8 = ["aria-label", "onClick"], K8 = ["aria-label"], U8 = ["aria-label"], Y8 = {
   key: 1,
   class: "space-y-2"
-}, U8 = ["for"], Y8 = ["id", "placeholder", "onKeydown"], q8 = { class: "text-xs font-medium leading-tight text-[color:var(--kiut-text-secondary)] dark:text-slate-400" }, G8 = ["aria-label"], X8 = { class: "flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-xs text-[color:var(--kiut-text-primary)] transition hover:bg-black/[0.04] dark:text-slate-100 dark:hover:bg-white/[0.06]" }, Z8 = ["checked", "onChange"], Q8 = { class: "min-w-0 flex-1" }, J8 = { class: "text-xs font-medium leading-tight text-[color:var(--kiut-text-secondary)] dark:text-slate-400" }, eM = { class: "flex flex-wrap items-end gap-2" }, tM = { class: "min-w-[120px] flex-1" }, aM = ["for"], nM = ["id"], oM = { class: "min-w-[120px] flex-1" }, sM = ["for"], iM = ["id"], lM = /* @__PURE__ */ le({
+}, q8 = ["for"], G8 = ["id", "placeholder", "onKeydown"], X8 = { class: "text-xs font-medium leading-tight text-[color:var(--kiut-text-secondary)] dark:text-slate-400" }, Z8 = ["aria-label"], Q8 = { class: "flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-xs text-[color:var(--kiut-text-primary)] transition hover:bg-black/[0.04] dark:text-slate-100 dark:hover:bg-white/[0.06]" }, J8 = ["checked", "onChange"], eM = { class: "min-w-0 flex-1" }, tM = { class: "text-xs font-medium leading-tight text-[color:var(--kiut-text-secondary)] dark:text-slate-400" }, aM = { class: "flex flex-wrap items-end gap-2" }, nM = { class: "min-w-[120px] flex-1" }, oM = ["for"], sM = ["id"], iM = { class: "min-w-[120px] flex-1" }, lM = ["for"], rM = ["id"], cM = /* @__PURE__ */ le({
   name: "Filters",
   __name: "Filters",
   props: {
@@ -27244,10 +27236,10 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   },
   emits: ["update:modelValue", "change"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = Rn(), i = `${`kiut-filters-${Je()}`}-panel`, l = X(null), r = /* @__PURE__ */ new Map(), d = X(null), u = X(!1), m = X({}), f = X(null), p = X(""), g = X([]), y = X(""), k = X(""), v = C(() => d.value ? t.filterDefinitions.find((W) => W.id === d.value) ?? null : null), _ = C(() => {
+    const t = e, n = a, o = Rn(), i = `${`kiut-filters-${et()}`}-panel`, l = X(null), r = /* @__PURE__ */ new Map(), d = X(null), u = X(!1), m = X({}), f = X(null), g = X(""), p = X([]), y = X(""), k = X(""), v = C(() => d.value ? t.filterDefinitions.find((W) => W.id === d.value) ?? null : null), _ = C(() => {
       const W = v.value;
       if (W)
-        return W.type === "text" ? p.value : W.type === "select" ? g.value : { start: y.value, end: k.value };
+        return W.type === "text" ? g.value : W.type === "select" ? p.value : { start: y.value, end: k.value };
     });
     function w(W, Z) {
       Z && Z instanceof HTMLElement ? r.set(W, Z) : r.delete(W);
@@ -27324,16 +27316,16 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       return Z || ue ? "border border-solid border-[color:var(--kiut-primary)] bg-[color:var(--kiut-primary)]/10 text-[color:var(--kiut-primary-default)] dark:border-[color:var(--kiut-primary-light)] dark:bg-[color:var(--kiut-primary)]/15 dark:text-[color:var(--kiut-primary-light)]" : "border border-dashed border-[#838395] text-[color:var(--kiut-text-secondary)] hover:border-[#838395] hover:bg-slate-50 dark:border-[#838395] dark:text-slate-400 dark:hover:border-[#838395] dark:hover:bg-white/[0.04]";
     }
     function H(W) {
-      return S(W, b(W.id)) ? rt(W) : `Editar filtro ${W.label.replace(/^\+\s*/, "")}`;
+      return S(W, b(W.id)) ? ct(W) : `Editar filtro ${W.label.replace(/^\+\s*/, "")}`;
     }
     function F(W) {
       const Z = b(W.id);
       if (W.type === "text") {
-        p.value = Z != null ? String(Z) : "";
+        g.value = Z != null ? String(Z) : "";
         return;
       }
       if (W.type === "select") {
-        g.value = [...$(Z)];
+        p.value = [...$(Z)];
         return;
       }
       const ue = Z;
@@ -27343,11 +27335,11 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       const W = v.value;
       if (!W || W.type !== "select") return;
       const Z = { ...t.modelValue };
-      g.value.length === 0 ? delete Z[W.id] : Z[W.id] = [...g.value], n("update:modelValue", Z), n("change", Z);
+      p.value.length === 0 ? delete Z[W.id] : Z[W.id] = [...p.value], n("update:modelValue", Z), n("change", Z);
     }
     function G(W) {
-      const Z = g.value.indexOf(W);
-      Z >= 0 ? g.value = g.value.filter((ue, ve) => ve !== Z) : g.value = [...g.value, W], N();
+      const Z = p.value.indexOf(W);
+      Z >= 0 ? p.value = p.value.filter((ue, ve) => ve !== Z) : p.value = [...p.value, W], N();
     }
     function U(W) {
       if (!W) return;
@@ -27368,8 +27360,8 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
         R();
         return;
       }
-      u.value && d.value !== W.id && R(), d.value = W.id, u.value = !0, F(W), Qe().then(async () => {
-        U(Z.currentTarget), await Qe(), fe();
+      u.value && d.value !== W.id && R(), d.value = W.id, u.value = !0, F(W), Je().then(async () => {
+        U(Z.currentTarget), await Je(), fe();
       });
     }
     function oe(W, Z) {
@@ -27377,9 +27369,9 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
         R();
         return;
       }
-      u.value && d.value !== W.id && R(), d.value = W.id, u.value = !0, F(W), Qe().then(async () => {
+      u.value && d.value !== W.id && R(), d.value = W.id, u.value = !0, F(W), Je().then(async () => {
         const ue = r.get(W.id) ?? Z.currentTarget;
-        U(ue), await Qe(), fe();
+        U(ue), await Je(), fe();
       });
     }
     function fe() {
@@ -27396,11 +27388,11 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       const Z = v.value;
       if (!Z) return;
       if (Z.type === "text") {
-        p.value = W != null ? String(W) : "";
+        g.value = W != null ? String(W) : "";
         return;
       }
       if (Z.type === "select") {
-        g.value = Array.isArray(W) ? W.filter((ve) => typeof ve == "string") : $(W);
+        p.value = Array.isArray(W) ? W.filter((ve) => typeof ve == "string") : $(W);
         return;
       }
       const ue = W;
@@ -27410,7 +27402,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       const W = v.value;
       if (!W) return;
       if (W.type === "text") {
-        const Le = p.value.trim(), J = { ...t.modelValue };
+        const Le = g.value.trim(), J = { ...t.modelValue };
         Le === "" ? delete J[W.id] : J[W.id] = Le, n("update:modelValue", J), n("change", J), q();
         return;
       }
@@ -27453,7 +27445,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       }
       return `Editar filtro ${Z}`;
     }
-    function rt(W) {
+    function ct(W) {
       return `Añadir filtro ${W.label.replace(/^\+\s*/, "")}`;
     }
     const yt = C(() => t.clearLabel);
@@ -27472,7 +27464,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
     function _e() {
       !u.value || !f.value || U(f.value);
     }
-    return lt(() => {
+    return rt(() => {
       document.addEventListener("mousedown", ra, !0), window.addEventListener("keydown", zt, !0), window.addEventListener("resize", _e);
     }), Nl(() => {
       document.removeEventListener("mousedown", ra, !0), window.removeEventListener("keydown", zt, !0), window.removeEventListener("resize", _e);
@@ -27488,10 +27480,10 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       role: "region",
       "aria-label": e.regionAriaLabel
     }, [
-      c("div", R8, [
-        c("span", I8, T(e.label), 1),
-        c("div", E8, [
-          (h(!0), x(re, null, ge(e.filterDefinitions, (ue) => (h(), x("button", {
+      c("div", E8, [
+        c("span", P8, T(e.label), 1),
+        c("div", F8, [
+          (h(!0), x(re, null, pe(e.filterDefinitions, (ue) => (h(), x("button", {
             key: `pill-${ue.id}`,
             ref_for: !0,
             ref: (ve) => w(ue.id, ve),
@@ -27503,18 +27495,18 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             "aria-controls": d.value === ue.id ? i : void 0,
             onClick: (ve) => oe(ue, ve)
           }, [
-            V(L(T8), {
+            V(L(A8), {
               class: "h-2.5 w-2.5 shrink-0",
               "aria-hidden": "true"
             }),
-            c("span", F8, T(ue.label), 1),
-            ue.type === "select" && B(ue) > 0 ? (h(), x("span", O8, T(B(ue)), 1)) : E("", !0)
-          ], 10, P8))), 128))
+            c("span", V8, T(ue.label), 1),
+            ue.type === "select" && B(ue) > 0 ? (h(), x("span", N8, T(B(ue)), 1)) : E("", !0)
+          ], 10, O8))), 128))
         ])
       ]),
-      M.value ? (h(), x("div", V8, [
-        c("div", N8, [
-          (h(!0), x(re, null, ge(D.value, (ue) => (h(), x("div", {
+      M.value ? (h(), x("div", z8, [
+        c("div", j8, [
+          (h(!0), x(re, null, pe(D.value, (ue) => (h(), x("div", {
             key: ue.key,
             "data-kiut-filter-chip": "",
             class: "inline-flex h-[26px] max-w-full items-center gap-1 rounded-full border border-[color:var(--kiut-border-light)] bg-slate-100/90 pl-2 pr-1 text-[color:var(--kiut-text-primary)] dark:bg-white/[0.08] dark:text-slate-100"
@@ -27532,18 +27524,18 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
               }, () => [
                 Pe(T(A(ue)), 1)
               ], !0)
-            ], 8, z8),
+            ], 8, H8),
             c("button", {
               type: "button",
               class: "shrink-0 rounded p-0.5 text-[color:var(--kiut-text-muted)] transition hover:bg-black/5 hover:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/10 dark:hover:text-slate-100",
               "aria-label": Me(ue),
               onClick: (ve) => Q(ue)
             }, [
-              V(L(B8), {
+              V(L(R8), {
                 class: "h-3.5 w-3.5",
                 "aria-hidden": "true"
               })
-            ], 8, j8)
+            ], 8, W8)
           ]))), 128))
         ]),
         c("button", {
@@ -27551,9 +27543,9 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
           class: "shrink-0 text-[color:var(--kiut-text-secondary)] underline-offset-2 transition hover:text-[color:var(--kiut-primary)] hover:underline dark:text-slate-400 dark:hover:text-[color:var(--kiut-primary-light)]",
           "aria-label": yt.value,
           onClick: Ce
-        }, T(e.clearLabel), 9, H8)
+        }, T(e.clearLabel), 9, K8)
       ])) : E("", !0),
-      (h(), Y(ga, { to: "body" }, [
+      (h(), Y(pa, { to: "body" }, [
         d.value && u.value ? (h(), x("div", {
           key: 0,
           id: i,
@@ -27574,72 +27566,72 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
               close: R,
               value: _.value,
               updateValue: ee
-            }, void 0, !0) : (h(), x("div", K8, [
+            }, void 0, !0) : (h(), x("div", Y8, [
               v.value.type === "text" ? (h(), x(re, { key: 0 }, [
                 c("label", {
                   for: `${i}-text`,
                   class: "block text-xs font-medium leading-tight text-[color:var(--kiut-text-secondary)] dark:text-slate-400"
-                }, T(v.value.label), 9, U8),
-                it(c("input", {
+                }, T(v.value.label), 9, q8),
+                lt(c("input", {
                   id: `${i}-text`,
-                  "onUpdate:modelValue": Z[0] || (Z[0] = (ue) => p.value = ue),
+                  "onUpdate:modelValue": Z[0] || (Z[0] = (ue) => g.value = ue),
                   type: "text",
                   class: "w-full rounded-md border border-[color:var(--kiut-border-table)] bg-white px-2 py-1.5 text-xs text-[color:var(--kiut-text-primary)] outline-none ring-[color:var(--kiut-primary)]/25 placeholder:text-[color:var(--kiut-text-muted)] focus:border-[color:var(--kiut-primary)] focus:ring-2 dark:bg-[#1e1e20] dark:text-slate-100 dark:placeholder:text-slate-500",
                   placeholder: v.value.placeholder ?? "…",
                   onKeydown: Sa(Fe(R, ["prevent"]), ["enter"])
-                }, null, 40, Y8), [
-                  [sa, p.value]
+                }, null, 40, G8), [
+                  [sa, g.value]
                 ])
               ], 64)) : v.value.type === "select" ? (h(), x(re, { key: 1 }, [
-                c("p", q8, T(v.value.label), 1),
+                c("p", X8, T(v.value.label), 1),
                 c("ul", {
                   class: "max-h-[min(280px,50vh)] space-y-0.5 overflow-y-auto",
                   role: "listbox",
                   "aria-label": v.value.label,
                   "aria-multiselectable": !0
                 }, [
-                  (h(!0), x(re, null, ge(v.value.options, (ue) => (h(), x("li", {
+                  (h(!0), x(re, null, pe(v.value.options, (ue) => (h(), x("li", {
                     key: ue.value
                   }, [
-                    c("label", X8, [
+                    c("label", Q8, [
                       c("input", {
                         type: "checkbox",
                         class: "kiut-filter-ms-checkbox shrink-0",
-                        checked: g.value.includes(ue.value),
+                        checked: p.value.includes(ue.value),
                         onChange: (ve) => G(ue.value)
-                      }, null, 40, Z8),
-                      c("span", Q8, T(ue.label), 1)
+                      }, null, 40, J8),
+                      c("span", eM, T(ue.label), 1)
                     ])
                   ]))), 128))
-                ], 8, G8)
+                ], 8, Z8)
               ], 64)) : v.value.type === "dateRange" ? (h(), x(re, { key: 2 }, [
-                c("p", J8, T(v.value.label), 1),
-                c("div", eM, [
-                  c("div", tM, [
+                c("p", tM, T(v.value.label), 1),
+                c("div", aM, [
+                  c("div", nM, [
                     c("label", {
                       for: `${i}-start`,
                       class: "mb-0.5 block text-xs leading-tight text-[color:var(--kiut-text-muted)]"
-                    }, " Desde ", 8, aM),
-                    it(c("input", {
+                    }, " Desde ", 8, oM),
+                    lt(c("input", {
                       id: `${i}-start`,
                       "onUpdate:modelValue": Z[1] || (Z[1] = (ue) => y.value = ue),
                       type: "date",
                       class: "w-full rounded-md border border-[color:var(--kiut-border-table)] bg-white px-1.5 py-1.5 text-xs text-[color:var(--kiut-text-primary)] outline-none focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 dark:bg-[#1e1e20] dark:text-slate-100"
-                    }, null, 8, nM), [
+                    }, null, 8, sM), [
                       [sa, y.value]
                     ])
                   ]),
-                  c("div", oM, [
+                  c("div", iM, [
                     c("label", {
                       for: `${i}-end`,
                       class: "mb-0.5 block text-xs leading-tight text-[color:var(--kiut-text-muted)]"
-                    }, " Hasta ", 8, sM),
-                    it(c("input", {
+                    }, " Hasta ", 8, lM),
+                    lt(c("input", {
                       id: `${i}-end`,
                       "onUpdate:modelValue": Z[2] || (Z[2] = (ue) => k.value = ue),
                       type: "date",
                       class: "w-full rounded-md border border-[color:var(--kiut-border-table)] bg-white px-1.5 py-1.5 text-xs text-[color:var(--kiut-text-primary)] outline-none focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 dark:bg-[#1e1e20] dark:text-slate-100"
-                    }, null, 8, iM), [
+                    }, null, 8, rM), [
                       [sa, k.value]
                     ])
                   ])
@@ -27647,11 +27639,11 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
               ], 64)) : E("", !0)
             ]))
           ], 64)) : E("", !0)
-        ], 44, W8)) : E("", !0)
+        ], 44, U8)) : E("", !0)
       ]))
-    ], 8, L8));
+    ], 8, I8));
   }
-}), rM = /* @__PURE__ */ be(lM, [["__scopeId", "data-v-0a84a565"]]), cM = { class: "font-sans" }, dM = ["for"], uM = { class: "relative" }, hM = ["id", "name", "type", "placeholder", "disabled", "value", "aria-invalid", "aria-describedby"], fM = ["id"], Sc = /* @__PURE__ */ le({
+}), dM = /* @__PURE__ */ be(cM, [["__scopeId", "data-v-0a84a565"]]), uM = { class: "font-sans" }, hM = ["for"], fM = { class: "relative" }, mM = ["id", "name", "type", "placeholder", "disabled", "value", "aria-invalid", "aria-describedby"], pM = ["id"], Mc = /* @__PURE__ */ le({
   name: "InputText",
   inheritAttrs: !1,
   __name: "InputText",
@@ -27669,25 +27661,25 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = In(), s = zl("$pcForm", null), i = `kiut-input-text-${Je()}`, l = C(() => t.id ?? i), r = C(() => `${l.value}-err`), d = C(() => t.name ?? o.name ?? ""), u = X(t.modelValue ?? "");
+    const t = e, n = a, o = In(), s = zl("$pcForm", null), i = `kiut-input-text-${et()}`, l = C(() => t.id ?? i), r = C(() => `${l.value}-err`), d = C(() => t.name ?? o.name ?? ""), u = X(t.modelValue ?? "");
     Ee(
       () => t.modelValue,
       (v) => {
         u.value = v ?? "";
       }
-    ), lt(() => {
+    ), rt(() => {
       s && d.value && s.register?.(d.value, {});
     }), bt(() => {
       s && d.value && s.deregister?.(d.value);
     });
     const m = C(() => s && d.value ? s.fields?.[d.value]?.states?.value ?? u.value : u.value), f = C(() => s && d.value ? s.fields?.[d.value]?.states?.invalid ?? t.invalid ?? !1 : t.invalid ?? !1);
-    function p(v) {
+    function g(v) {
       const _ = v.target.value;
       u.value = _, n("update:modelValue", _);
       const w = s?.fields?.[d.value]?.props;
       w?.onInput && w.onInput(v);
     }
-    function g(v) {
+    function p(v) {
       const _ = s?.fields?.[d.value]?.props;
       _?.onChange && _.onChange(v);
     }
@@ -27699,14 +27691,14 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       const { name: v, id: _, type: w, ...b } = o;
       return b;
     });
-    return (v, _) => (h(), x("div", cM, [
+    return (v, _) => (h(), x("div", uM, [
       e.label ? (h(), x("label", {
         key: 0,
         for: l.value,
         class: K(L(St))
-      }, T(e.label), 11, dM)) : E("", !0),
-      c("div", uM, [
-        e.icon ? (h(), Y(nt(e.icon), {
+      }, T(e.label), 11, hM)) : E("", !0),
+      c("div", fM, [
+        e.icon ? (h(), Y(ot(e.icon), {
           key: 0,
           class: "pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500 dark:text-slate-400",
           "aria-hidden": "true"
@@ -27726,20 +27718,20 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
           value: m.value,
           "aria-invalid": f.value ? "true" : void 0,
           "aria-describedby": e.errorText ? r.value : void 0,
-          onInput: p,
-          onChange: g,
+          onInput: g,
+          onChange: p,
           onBlur: y
-        }), null, 16, hM)
+        }), null, 16, mM)
       ]),
       e.errorText ? (h(), x("p", {
         key: 1,
         id: r.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, fM)) : E("", !0)
+      }, T(e.errorText), 11, pM)) : E("", !0)
     ]));
   }
-}), mM = { class: "font-sans" }, gM = ["for"], pM = { class: "relative" }, vM = ["id", "name", "type", "placeholder", "disabled", "value", "aria-invalid", "aria-describedby"], bM = ["aria-label"], yM = {
+}), gM = { class: "font-sans" }, vM = ["for"], bM = { class: "relative" }, yM = ["id", "name", "type", "placeholder", "disabled", "value", "aria-invalid", "aria-describedby"], kM = ["aria-label"], xM = {
   key: 0,
   xmlns: "http://www.w3.org/2000/svg",
   fill: "none",
@@ -27747,7 +27739,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   "stroke-width": "1.5",
   stroke: "currentColor",
   class: "size-4"
-}, kM = {
+}, _M = {
   key: 1,
   xmlns: "http://www.w3.org/2000/svg",
   fill: "none",
@@ -27755,7 +27747,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   "stroke-width": "1.5",
   stroke: "currentColor",
   class: "size-4"
-}, xM = ["id"], _M = /* @__PURE__ */ le({
+}, wM = ["id"], CM = /* @__PURE__ */ le({
   name: "InputPassword",
   inheritAttrs: !1,
   __name: "InputPassword",
@@ -27771,19 +27763,19 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = In(), s = zl("$pcForm", null), i = `kiut-input-password-${Je()}`, l = C(() => t.id ?? i), r = C(() => `${l.value}-err`), d = C(() => t.name ?? o.name ?? ""), u = X(!1), m = X(t.modelValue ?? "");
+    const t = e, n = a, o = In(), s = zl("$pcForm", null), i = `kiut-input-password-${et()}`, l = C(() => t.id ?? i), r = C(() => `${l.value}-err`), d = C(() => t.name ?? o.name ?? ""), u = X(!1), m = X(t.modelValue ?? "");
     Ee(
       () => t.modelValue,
       (_) => {
         _ !== void 0 && _ !== m.value && (m.value = _);
       }
-    ), lt(() => {
+    ), rt(() => {
       s && d.value && s.register?.(d.value, {});
     }), bt(() => {
       s && d.value && s.deregister?.(d.value);
     });
-    const f = C(() => s && d.value ? s.fields?.[d.value]?.states?.value ?? m.value : m.value), p = C(() => s && d.value ? s.fields?.[d.value]?.states?.invalid ?? t.invalid ?? !1 : t.invalid ?? !1);
-    function g(_) {
+    const f = C(() => s && d.value ? s.fields?.[d.value]?.states?.value ?? m.value : m.value), g = C(() => s && d.value ? s.fields?.[d.value]?.states?.invalid ?? t.invalid ?? !1 : t.invalid ?? !1);
+    function p(_) {
       const w = _.target.value;
       m.value = w, n("update:modelValue", w);
       const b = s?.fields?.[d.value]?.props;
@@ -27801,28 +27793,28 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
       const { name: _, id: w, ...b } = o;
       return b;
     });
-    return (_, w) => (h(), x("div", mM, [
+    return (_, w) => (h(), x("div", gM, [
       e.label ? (h(), x("label", {
         key: 0,
         for: l.value,
         class: K(L(St))
-      }, T(e.label), 11, gM)) : E("", !0),
-      c("div", pM, [
+      }, T(e.label), 11, vM)) : E("", !0),
+      c("div", bM, [
         c("input", ht(v.value, {
           id: l.value,
           name: d.value,
           type: u.value ? "text" : "password",
           autocomplete: "current-password",
-          class: [L(vt), p.value ? L(Qt) : "", "pr-10"],
+          class: [L(vt), g.value ? L(Qt) : "", "pr-10"],
           placeholder: e.placeholder,
           disabled: e.disabled,
           value: f.value,
-          "aria-invalid": p.value ? "true" : void 0,
+          "aria-invalid": g.value ? "true" : void 0,
           "aria-describedby": e.errorText ? r.value : void 0,
-          onInput: g,
+          onInput: p,
           onChange: y,
           onBlur: k
-        }), null, 16, vM),
+        }), null, 16, yM),
         c("button", {
           type: "button",
           tabindex: "-1",
@@ -27830,13 +27822,13 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
           class: "absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors",
           "aria-label": u.value ? "Hide password" : "Show password"
         }, [
-          u.value ? (h(), x("svg", kM, [...w[2] || (w[2] = [
+          u.value ? (h(), x("svg", _M, [...w[2] || (w[2] = [
             c("path", {
               "stroke-linecap": "round",
               "stroke-linejoin": "round",
               d: "M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"
             }, null, -1)
-          ])])) : (h(), x("svg", yM, [...w[1] || (w[1] = [
+          ])])) : (h(), x("svg", xM, [...w[1] || (w[1] = [
             c("path", {
               "stroke-linecap": "round",
               "stroke-linejoin": "round",
@@ -27848,17 +27840,17 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
               d: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
             }, null, -1)
           ])]))
-        ], 8, bM)
+        ], 8, kM)
       ]),
       e.errorText ? (h(), x("p", {
         key: 1,
         id: r.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, xM)) : E("", !0)
+      }, T(e.errorText), 11, wM)) : E("", !0)
     ]));
   }
-}), wM = { class: "font-sans" }, CM = ["for"], $M = ["id", "rows", "placeholder", "disabled", "aria-invalid", "aria-describedby"], SM = ["id"], MM = /* @__PURE__ */ le({
+}), $M = { class: "font-sans" }, SM = ["for"], MM = ["id", "rows", "placeholder", "disabled", "aria-invalid", "aria-describedby"], TM = ["id"], DM = /* @__PURE__ */ le({
   name: "InputTextarea",
   __name: "InputTextarea",
   props: {
@@ -27873,27 +27865,27 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-input-textarea-${Je()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = C({
+    const t = e, n = a, o = `kiut-input-textarea-${et()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = C({
       get: () => t.modelValue,
       set: (r) => n("update:modelValue", r)
     });
-    return (r, d) => (h(), x("div", wM, [
+    return (r, d) => (h(), x("div", $M, [
       e.label ? (h(), x("label", {
         key: 0,
         for: s.value,
         class: K(L(St))
-      }, T(e.label), 11, CM)) : E("", !0),
-      it(c("textarea", {
+      }, T(e.label), 11, SM)) : E("", !0),
+      lt(c("textarea", {
         id: s.value,
         "onUpdate:modelValue": d[0] || (d[0] = (u) => l.value = u),
         rows: e.rows,
         autocomplete: "off",
-        class: K([L(Xb), e.invalid ? L(Qt) : ""]),
+        class: K([L(Qb), e.invalid ? L(Qt) : ""]),
         placeholder: e.placeholder,
         disabled: e.disabled,
         "aria-invalid": e.invalid ? "true" : void 0,
         "aria-describedby": e.errorText ? i.value : void 0
-      }, null, 10, $M), [
+      }, null, 10, MM), [
         [sa, l.value]
       ]),
       e.errorText ? (h(), x("p", {
@@ -27901,20 +27893,20 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
         id: i.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, SM)) : E("", !0)
+      }, T(e.errorText), 11, TM)) : E("", !0)
     ]));
   }
-}), TM = { class: "font-sans" }, DM = ["for"], AM = ["id", "name", "accept", "disabled", "aria-invalid", "aria-describedby"], BM = ["for"], LM = ["title"], RM = ["aria-label"], IM = {
+}), AM = { class: "font-sans" }, BM = ["for"], LM = ["id", "name", "accept", "disabled", "aria-invalid", "aria-describedby"], RM = ["for"], IM = ["title"], EM = ["aria-label"], PM = {
   key: 2,
   class: "space-y-3"
-}, EM = ["id", "name", "accept", "disabled", "aria-invalid", "aria-describedby"], PM = ["for"], FM = { class: "min-w-0 flex-1 truncate text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400" }, OM = {
+}, FM = ["id", "name", "accept", "disabled", "aria-invalid", "aria-describedby"], OM = ["for"], VM = { class: "min-w-0 flex-1 truncate text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400" }, NM = {
   key: 0,
   class: "shrink-0 text-xs text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, VM = {
+}, zM = {
   key: 0,
   class: "space-y-2",
   role: "list"
-}, NM = { class: "flex items-start gap-2" }, zM = { class: "min-w-0 flex-1 space-y-2" }, jM = { class: "flex items-center gap-2" }, HM = ["title"], WM = { class: "shrink-0 text-xs text-[color:var(--kiut-text-muted)]" }, KM = ["aria-label", "onClick"], UM = ["id"], YM = /* @__PURE__ */ le({
+}, jM = { class: "flex items-start gap-2" }, HM = { class: "min-w-0 flex-1 space-y-2" }, WM = { class: "flex items-center gap-2" }, KM = ["title"], UM = { class: "shrink-0 text-xs text-[color:var(--kiut-text-muted)]" }, YM = ["aria-label", "onClick"], qM = ["id"], GM = /* @__PURE__ */ le({
   name: "InputFile",
   __name: "InputFile",
   props: {
@@ -27942,7 +27934,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-input-file-${Je()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = X(null), r = C(
+    const t = e, n = a, o = `kiut-input-file-${et()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = X(null), r = C(
       () => t.multiple ? null : t.modelValue
     ), d = C(() => {
       if (!t.multiple) return [];
@@ -27953,15 +27945,15 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
     ), m = C(
       () => t.multiple && d.value.length >= t.maxFiles
     ), f = C(() => d.value.length === 0 ? t.placeholder : d.value.length === 1 ? d.value[0].file.name : `${d.value.length} archivos seleccionados`);
-    function p(M) {
+    function g(M) {
       return t.showDescriptions && t.submitted && t.requireDescriptions && M.description.trim() === "";
     }
-    function g(M) {
+    function p(M) {
       return M < 1024 ? `${M} B` : M < 1024 * 1024 ? `${(M / 1024).toFixed(1)} KB` : `${(M / (1024 * 1024)).toFixed(1)} MB`;
     }
     function y(M) {
       return {
-        id: `file-${Je()}`,
+        id: `file-${et()}`,
         file: M,
         description: ""
       };
@@ -28005,13 +27997,13 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
         )
       );
     }
-    return (M, D) => (h(), x("div", TM, [
+    return (M, D) => (h(), x("div", AM, [
       e.label ? (h(), x("label", {
         key: 0,
         for: s.value,
         class: K(L(St))
-      }, T(e.label), 11, DM)) : E("", !0),
-      e.multiple ? (h(), x("div", IM, [
+      }, T(e.label), 11, BM)) : E("", !0),
+      e.multiple ? (h(), x("div", PM, [
         c("div", {
           class: K([
             L(vt),
@@ -28034,7 +28026,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             "aria-invalid": e.invalid ? "true" : void 0,
             "aria-describedby": e.errorText ? i.value : void 0,
             onChange: w
-          }, null, 40, EM),
+          }, null, 40, FM),
           c("label", {
             for: s.value,
             class: K(["inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-xs font-semibold text-[color:var(--kiut-text-primary)] transition hover:bg-gray-100 dark:border-[color:var(--kiut-border-light)] dark:bg-white/[0.06] dark:hover:bg-white/[0.1]", e.disabled || m.value ? "cursor-not-allowed opacity-50" : ""])
@@ -28044,27 +28036,27 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
               "aria-hidden": "true"
             }),
             Pe(" " + T(e.chooseLabel), 1)
-          ], 10, PM),
-          c("span", FM, T(f.value), 1),
-          e.filesCountLabel ? (h(), x("span", OM, T(e.filesCountLabel), 1)) : E("", !0)
+          ], 10, OM),
+          c("span", VM, T(f.value), 1),
+          e.filesCountLabel ? (h(), x("span", NM, T(e.filesCountLabel), 1)) : E("", !0)
         ], 2),
-        d.value.length > 0 ? (h(), x("ul", VM, [
-          (h(!0), x(re, null, ge(d.value, (B) => (h(), x("li", {
+        d.value.length > 0 ? (h(), x("ul", zM, [
+          (h(!0), x(re, null, pe(d.value, (B) => (h(), x("li", {
             key: B.id,
             class: "rounded-xl border border-[color:var(--kiut-border-light)] bg-[color:var(--bg-secondary,#f9fafb)] p-3 dark:bg-white/[0.03]"
           }, [
-            c("div", NM, [
-              V(L(O0), {
+            c("div", jM, [
+              V(L(V0), {
                 class: "mt-0.5 h-5 w-5 shrink-0 text-[color:var(--kiut-primary)]",
                 "aria-hidden": "true"
               }),
-              c("div", zM, [
-                c("div", jM, [
+              c("div", HM, [
+                c("div", WM, [
                   c("span", {
                     class: "min-w-0 flex-1 truncate text-sm font-medium text-[color:var(--kiut-text-primary)] dark:text-slate-100",
                     title: B.file.name
-                  }, T(B.file.name), 9, HM),
-                  c("span", WM, T(g(B.file.size)), 1),
+                  }, T(B.file.name), 9, KM),
+                  c("span", UM, T(p(B.file.size)), 1),
                   e.disabled ? E("", !0) : (h(), x("button", {
                     key: 0,
                     type: "button",
@@ -28076,16 +28068,16 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
                       class: "h-4 w-4",
                       "aria-hidden": "true"
                     })
-                  ], 8, KM))
+                  ], 8, YM))
                 ]),
-                e.showDescriptions ? (h(), Y(Sc, {
+                e.showDescriptions ? (h(), Y(Mc, {
                   key: 0,
                   "model-value": B.description,
                   label: e.descriptionLabel,
                   placeholder: e.descriptionPlaceholder,
                   disabled: e.disabled,
-                  invalid: p(B),
-                  "error-text": p(B) ? e.descriptionErrorText : "",
+                  invalid: g(B),
+                  "error-text": g(B) ? e.descriptionErrorText : "",
                   "onUpdate:modelValue": (P) => S(B.id, P)
                 }, null, 8, ["model-value", "label", "placeholder", "disabled", "invalid", "error-text", "onUpdate:modelValue"])) : E("", !0)
               ])
@@ -28114,7 +28106,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
           "aria-invalid": e.invalid ? "true" : void 0,
           "aria-describedby": e.errorText ? i.value : void 0,
           onChange: _
-        }, null, 40, AM),
+        }, null, 40, LM),
         c("label", {
           for: s.value,
           class: K(["inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-xs font-semibold text-[color:var(--kiut-text-primary)] transition hover:bg-gray-100 dark:border-[color:var(--kiut-border-light)] dark:bg-white/[0.06] dark:hover:bg-white/[0.1]", e.disabled ? "cursor-not-allowed opacity-50" : ""])
@@ -28124,11 +28116,11 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             "aria-hidden": "true"
           }),
           Pe(" " + T(e.chooseLabel), 1)
-        ], 10, BM),
+        ], 10, RM),
         c("span", {
           class: "min-w-0 flex-1 truncate text-sm text-[color:var(--kiut-text-primary)] dark:text-slate-100",
           title: u.value || void 0
-        }, T(u.value), 9, LM),
+        }, T(u.value), 9, IM),
         r.value && !e.disabled ? (h(), x("button", {
           key: 0,
           type: "button",
@@ -28140,17 +28132,17 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             class: "h-4 w-4",
             "aria-hidden": "true"
           })
-        ], 8, RM)) : E("", !0)
+        ], 8, EM)) : E("", !0)
       ], 2)),
       e.errorText ? (h(), x("p", {
         key: 3,
         id: i.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, UM)) : E("", !0)
+      }, T(e.errorText), 11, qM)) : E("", !0)
     ]));
   }
-}), qM = ["for"], GM = { class: "flex w-full min-w-0 items-center gap-3" }, XM = ["for", "aria-label"], ZM = ["src"], QM = ["id", "accept", "disabled"], JM = ["id", "value", "placeholder", "disabled"], eT = /* @__PURE__ */ le({
+}), XM = ["for"], ZM = { class: "flex w-full min-w-0 items-center gap-3" }, QM = ["for", "aria-label"], JM = ["src"], eT = ["id", "accept", "disabled"], tT = ["id", "value", "placeholder", "disabled"], aT = /* @__PURE__ */ le({
   name: "ImageUploadCircle",
   inheritAttrs: !1,
   __name: "ImageUploadCircle",
@@ -28169,27 +28161,27 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   },
   emits: ["update:modelValue", "select"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = X(!1), s = X(null), i = `kiut-image-upload-circle-${Je()}`, l = C(() => t.id ?? i), r = C(() => `${l.value}-url`), d = C(() => t.size === "sm" ? "h-10 w-10" : t.size === "lg" ? "h-16 w-16" : "h-12 w-12"), u = C(() => t.size === "sm" ? "h-4 w-4" : t.size === "lg" ? "h-6 w-6" : "h-5 w-5"), m = C(() => !t.disabled && !t.loading);
+    const t = e, n = a, o = X(!1), s = X(null), i = `kiut-image-upload-circle-${et()}`, l = C(() => t.id ?? i), r = C(() => `${l.value}-url`), d = C(() => t.size === "sm" ? "h-10 w-10" : t.size === "lg" ? "h-16 w-16" : "h-12 w-12"), u = C(() => t.size === "sm" ? "h-4 w-4" : t.size === "lg" ? "h-6 w-6" : "h-5 w-5"), m = C(() => !t.disabled && !t.loading);
     Ee(
       () => t.modelValue,
       () => {
         o.value = !1;
       }
     );
-    function f(g) {
-      const y = g.target, k = y.files?.[0];
+    function f(p) {
+      const y = p.target, k = y.files?.[0];
       k && n("select", k), y.value = "";
     }
-    function p(g) {
-      n("update:modelValue", g.target.value);
+    function g(p) {
+      n("update:modelValue", p.target.value);
     }
-    return (g, y) => (h(), x("div", ht({ class: "font-sans flex w-full flex-col gap-2" }, g.$attrs), [
+    return (p, y) => (h(), x("div", ht({ class: "font-sans flex w-full flex-col gap-2" }, p.$attrs), [
       e.label ? (h(), x("label", {
         key: 0,
         for: l.value,
         class: K(L(St))
-      }, T(e.label), 11, qM)) : E("", !0),
-      c("div", GM, [
+      }, T(e.label), 11, XM)) : E("", !0),
+      c("div", ZM, [
         c("label", {
           for: l.value,
           class: K(["relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[color:var(--kiut-border-light)] bg-[color:var(--kiut-bg-primary)] text-[color:var(--kiut-text-muted)] transition hover:border-[color:var(--kiut-primary)]/40", [
@@ -28204,7 +28196,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             alt: "",
             class: "h-full w-full object-cover",
             onError: y[0] || (y[0] = (k) => o.value = !0)
-          }, null, 40, ZM)) : e.loading ? (h(), Y(L(As), {
+          }, null, 40, JM)) : e.loading ? (h(), Y(L(As), {
             key: 1,
             class: K([u.value, "animate-spin text-[color:var(--kiut-primary)]"]),
             "aria-hidden": "true"
@@ -28213,7 +28205,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             class: K([u.value, "text-[color:var(--kiut-primary)]"]),
             "aria-hidden": "true"
           }, null, 8, ["class"]))
-        ], 10, XM),
+        ], 10, QM),
         c("input", {
           id: l.value,
           ref_key: "fileInputRef",
@@ -28223,7 +28215,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
           accept: e.accept,
           disabled: e.disabled || e.loading,
           onChange: f
-        }, null, 40, QM),
+        }, null, 40, eT),
         e.showUrlInput ? (h(), x("div", {
           key: 0,
           class: K(["min-w-0 flex-1 basis-0", e.urlInputClass])
@@ -28236,22 +28228,22 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
             placeholder: e.urlPlaceholder,
             disabled: e.disabled,
             class: K([L(vt), "w-full min-w-0"]),
-            onInput: p
-          }, null, 42, JM)
+            onInput: g
+          }, null, 42, tT)
         ], 2)) : E("", !0)
       ])
     ], 16));
   }
-}), tT = {
+}), nT = {
   en: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
   es: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"]
-}, aT = {
+}, oT = {
   en: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
   es: ["lu", "ma", "mi", "ju", "vi", "sá", "do"]
-}, nT = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/, oT = {
+}, sT = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/, iT = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
-}, sT = {
+}, lT = {
   en: [
     "January",
     "February",
@@ -28280,7 +28272,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
     "Noviembre",
     "Diciembre"
   ]
-}, iT = {
+}, rT = {
   es: {
     today: "Hoy",
     yesterday: "Ayer",
@@ -28303,7 +28295,7 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
     lastMonth: "Last month",
     yearToDate: "Year to date"
   }
-}, lT = [
+}, cT = [
   "today",
   "yesterday",
   "last7",
@@ -28314,20 +28306,20 @@ const L8 = ["aria-label"], R8 = { class: "flex flex-wrap items-center gap-x-2 ga
   "lastMonth",
   "yearToDate"
 ];
-function rT(e = "en") {
-  return tT[e];
-}
-function cT(e = "en") {
-  return aT[e];
-}
-function Mc(e = "en") {
-  return lT.map((a) => ({ id: a, label: iT[e][a] }));
-}
 function dT(e = "en") {
+  return nT[e];
+}
+function uT(e = "en") {
+  return oT[e];
+}
+function Tc(e = "en") {
+  return cT.map((a) => ({ id: a, label: rT[e][a] }));
+}
+function hT(e = "en") {
   return "Presets";
 }
-Mc("es");
-function dt(e) {
+Tc("es");
+function ut(e) {
   const [a, t, n] = e.split("-").map(Number);
   return new Date(a, t - 1, n);
 }
@@ -28344,17 +28336,17 @@ function Vt(e) {
 function Na(e, a) {
   return new Date(e.getFullYear(), e.getMonth() + a, e.getDate());
 }
-function uT(e, a) {
+function fT(e, a) {
   const t = new Date(e.getFullYear(), e.getMonth(), e.getDate() + a);
   return Ke(t);
 }
 function hn(e, a) {
-  return uT(e, -a);
+  return fT(e, -a);
 }
-function hT(e) {
+function mT(e) {
   return new Date(e.getFullYear(), e.getMonth() + 1, 0);
 }
-function Tc(e, a = /* @__PURE__ */ new Date()) {
+function Dc(e, a = /* @__PURE__ */ new Date()) {
   const t = Ke(a);
   switch (e) {
     case "today":
@@ -28375,27 +28367,27 @@ function Tc(e, a = /* @__PURE__ */ new Date()) {
       return { start: Vt(t), end: t };
     case "lastMonth": {
       const n = Vt(Na(t, -1));
-      return { start: n, end: hT(n) };
+      return { start: n, end: mT(n) };
     }
     case "yearToDate":
       return { start: new Date(t.getFullYear(), 0, 1), end: t };
   }
 }
-function Dc(e, a, t) {
+function Ac(e, a, t) {
   let n = Ke(e.start), o = Ke(e.end);
   if (a) {
-    const s = Ke(dt(a));
+    const s = Ke(ut(a));
     Zt(n, s) && (n = s), Zt(o, s) && (o = s);
   }
   if (t) {
-    const s = Ke(dt(t));
+    const s = Ke(ut(t));
     so(n, s) && (n = s), so(o, s) && (o = s);
   }
   return so(n, o) ? { start: o, end: n } : { start: n, end: o };
 }
-function fT(e, a, t = /* @__PURE__ */ new Date(), n, o) {
+function pT(e, a, t = /* @__PURE__ */ new Date(), n, o) {
   if (!e.start || !e.end) return !1;
-  const s = Dc(Tc(a, t), n, o);
+  const s = Ac(Dc(a, t), n, o);
   return wt(s.start) === e.start && wt(s.end) === e.end;
 }
 function Pn(e, a) {
@@ -28411,10 +28403,10 @@ function Zt(e, a) {
 function so(e, a) {
   return Pn(e, a) > 0;
 }
-function Ac(e, a) {
+function Bc(e, a) {
   return Pn(e, a) >= 0;
 }
-function Bc(e, a) {
+function Lc(e, a) {
   return Pn(e, a) <= 0;
 }
 function Es(e) {
@@ -28425,7 +28417,7 @@ function Es(e) {
     s.push(new Date(i)), i.setDate(i.getDate() + 1);
   return s;
 }
-function mT(e) {
+function gT(e) {
   const a = e.getFullYear(), t = e.getMonth(), n = new Date(a, t, 1), o = new Date(n);
   o.setDate(n.getDate() - (n.getDay() + 6) % 7);
   const s = [], i = new Date(o);
@@ -28435,20 +28427,20 @@ function mT(e) {
 }
 function Za(e) {
   if (!e?.trim()) return null;
-  const a = nT.exec(e.trim());
+  const a = sT.exec(e.trim());
   if (!a) return null;
   const t = Number(a[1]), n = Number(a[2]), o = Number(a[3]), s = Number(a[4]), i = Number(a[5]), l = new Date(t, n - 1, o, s, i);
   return Number.isNaN(l.getTime()) ? null : l;
 }
-function gT(e) {
+function vT(e) {
   const a = e.getFullYear(), t = String(e.getMonth() + 1).padStart(2, "0"), n = String(e.getDate()).padStart(2, "0"), o = String(e.getHours()).padStart(2, "0"), s = String(e.getMinutes()).padStart(2, "0");
   return `${a}-${t}-${n}T${o}:${s}`;
 }
-function pT(e) {
+function bT(e) {
   const a = Za(e);
   return a ? `${String(a.getHours()).padStart(2, "0")}:${String(a.getMinutes()).padStart(2, "0")}` : "00:00";
 }
-function vT(e, a = "es") {
+function yT(e, a = "es") {
   const t = Za(e);
   if (!t) return "";
   const n = new Intl.DateTimeFormat(a, {
@@ -28469,16 +28461,16 @@ function Fl(e, a) {
   return e.getTime() > a.getTime();
 }
 function Bn(e, a = "en") {
-  return `${oT[a][e.getMonth()]} ${String(e.getDate()).padStart(2, "0")}`;
+  return `${iT[a][e.getMonth()]} ${String(e.getDate()).padStart(2, "0")}`;
 }
 function oa(e, a = "en") {
-  return `${sT[a][e.getMonth()]} ${e.getFullYear()}`;
+  return `${lT[a][e.getMonth()]} ${e.getFullYear()}`;
 }
-const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }, kT = {
+const kT = ["name", "value"], xT = { class: "flex flex-row gap-3 items-center" }, _T = {
   key: 0,
   class: "mb-1.5 inline-flex shrink-0 text-[color:var(--kiut-text-muted)] [&>svg]:h-4 [&>svg]:w-4",
   "aria-hidden": "true"
-}, xT = ["for"], _T = ["id", "disabled", "aria-expanded", "aria-labelledby", "aria-label", "aria-invalid", "aria-describedby"], wT = ["aria-label", "onKeydown"], CT = { class: "p-3" }, $T = { class: "mb-4 flex items-center justify-between gap-2" }, ST = ["aria-label"], MT = { class: "min-w-0 truncate px-1 text-sm font-medium text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, TT = ["aria-label"], DT = { class: "mb-2 grid grid-cols-7 text-center text-xs font-normal tracking-wide text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, AT = { class: "grid grid-cols-7 gap-y-2" }, BT = ["disabled", "onClick"], LT = { class: "border-t border-gray-200 px-3 py-3 dark:border-[color:var(--kiut-border-light)]" }, RT = { class: "relative" }, IT = ["value", "disabled", "min", "max", "step", "aria-label"], ET = /* @__PURE__ */ le({
+}, wT = ["for"], CT = ["id", "disabled", "aria-expanded", "aria-labelledby", "aria-label", "aria-invalid", "aria-describedby"], $T = ["aria-label", "onKeydown"], ST = { class: "p-3" }, MT = { class: "mb-4 flex items-center justify-between gap-2" }, TT = ["aria-label"], DT = { class: "min-w-0 truncate px-1 text-sm font-medium text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, AT = ["aria-label"], BT = { class: "mb-2 grid grid-cols-7 text-center text-xs font-normal tracking-wide text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, LT = { class: "grid grid-cols-7 gap-y-2" }, RT = ["disabled", "onClick"], IT = { class: "border-t border-gray-200 px-3 py-3 dark:border-[color:var(--kiut-border-light)]" }, ET = { class: "relative" }, PT = ["value", "disabled", "min", "max", "step", "aria-label"], FT = /* @__PURE__ */ le({
   name: "InputDateTime",
   __name: "InputDateTime",
   props: {
@@ -28498,7 +28490,7 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-input-datetime-${Je()}`, s = `${o}-label`, i = C(() => t.id ?? `${o}-btn`), l = `${o}-panel`, r = `${o}-err`, d = X(null), u = X(null), m = X(null), f = X(!1), p = X(Vt(/* @__PURE__ */ new Date())), g = X(null), y = X("00:00"), k = C(() => !!t.modelValue), v = C(() => cT(t.locale)), _ = C(() => mT(p.value)), w = C(() => t.placeholder), b = C(() => t.modelValue ? vT(t.modelValue, t.locale) : t.placeholder), $ = C(() => {
+    const t = e, n = a, o = `kiut-input-datetime-${et()}`, s = `${o}-label`, i = C(() => t.id ?? `${o}-btn`), l = `${o}-panel`, r = `${o}-err`, d = X(null), u = X(null), m = X(null), f = X(!1), g = X(Vt(/* @__PURE__ */ new Date())), p = X(null), y = X("00:00"), k = C(() => !!t.modelValue), v = C(() => uT(t.locale)), _ = C(() => gT(g.value)), w = C(() => t.placeholder), b = C(() => t.modelValue ? yT(t.modelValue, t.locale) : t.placeholder), $ = C(() => {
       const me = "max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2 sm:translate-x-0";
       return t.panelAlign === "end" ? `right-0 left-auto ${me}` : `left-0 right-auto ${me}`;
     }), S = C(
@@ -28510,10 +28502,10 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
     ), B = C(
       () => t.locale === "es" ? "Hora" : "Time"
     ), P = C(() => Za(t.min)), A = C(() => Za(t.max)), O = C(() => {
-      if (!(!g.value || !P.value) && Ot(g.value, P.value))
+      if (!(!p.value || !P.value) && Ot(p.value, P.value))
         return `${String(P.value.getHours()).padStart(2, "0")}:${String(P.value.getMinutes()).padStart(2, "0")}`;
     }), j = C(() => {
-      if (!(!g.value || !A.value) && Ot(g.value, A.value))
+      if (!(!p.value || !A.value) && Ot(p.value, A.value))
         return `${String(A.value.getHours()).padStart(2, "0")}:${String(A.value.getMinutes()).padStart(2, "0")}`;
     });
     function H(me, Me) {
@@ -28524,58 +28516,58 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
       return !!(P.value && Zt(Me, Ke(P.value)) || A.value && so(Me, Ke(A.value)));
     }
     function N(me) {
-      const Me = H(me, p.value), He = F(me), rt = g.value ? Ot(me, g.value) : !1;
+      const Me = H(me, g.value), He = F(me), ct = p.value ? Ot(me, p.value) : !1;
       if (He)
         return "rounded-lg text-[color:var(--kiut-text-subtitle)] opacity-40";
       let yt = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white";
-      return rt && (yt = "rounded-lg bg-[color:var(--kiut-primary)] font-semibold text-white"), Me || (yt = `${yt} opacity-30`), yt;
+      return ct && (yt = "rounded-lg bg-[color:var(--kiut-primary)] font-semibold text-white"), Me || (yt = `${yt} opacity-30`), yt;
     }
     function G() {
       const me = Za(t.modelValue);
       if (me) {
-        g.value = Ke(me), y.value = pT(t.modelValue), p.value = Vt(me);
+        p.value = Ke(me), y.value = bT(t.modelValue), g.value = Vt(me);
         return;
       }
-      g.value = null, y.value = "00:00", p.value = Vt(/* @__PURE__ */ new Date());
+      p.value = null, y.value = "00:00", g.value = Vt(/* @__PURE__ */ new Date());
     }
     function U(me) {
-      if (!g.value) return me;
+      if (!p.value) return me;
       let Me = Za(
-        `${wt(g.value)}T${me}`
+        `${wt(p.value)}T${me}`
       );
-      return Me ? (P.value && Ot(g.value, P.value) && Pl(Me, P.value) && (Me = P.value), A.value && Ot(g.value, A.value) && Fl(Me, A.value) && (Me = A.value), `${String(Me.getHours()).padStart(2, "0")}:${String(Me.getMinutes()).padStart(2, "0")}`) : me;
+      return Me ? (P.value && Ot(p.value, P.value) && Pl(Me, P.value) && (Me = P.value), A.value && Ot(p.value, A.value) && Fl(Me, A.value) && (Me = A.value), `${String(Me.getHours()).padStart(2, "0")}:${String(Me.getMinutes()).padStart(2, "0")}`) : me;
     }
     function ie() {
-      if (!g.value) {
+      if (!p.value) {
         n("update:modelValue", null);
         return;
       }
       const me = U(y.value);
       y.value = me;
       const Me = new Date(
-        g.value.getFullYear(),
-        g.value.getMonth(),
-        g.value.getDate(),
+        p.value.getFullYear(),
+        p.value.getMonth(),
+        p.value.getDate(),
         Number(me.slice(0, 2)),
         Number(me.slice(3, 5))
-      ), He = gT(Me);
+      ), He = vT(Me);
       P.value && Pl(Me, P.value) || A.value && Fl(Me, A.value) || n("update:modelValue", He);
     }
     function oe(me) {
-      F(me) || (g.value = Ke(me), y.value = U(y.value), ie());
+      F(me) || (p.value = Ke(me), y.value = U(y.value), ie());
     }
     function fe(me) {
       const Me = me.target.value;
       Me && (y.value = Me, ie());
     }
     function q(me) {
-      p.value = Na(p.value, me);
+      g.value = Na(g.value, me);
     }
     function ee() {
       f.value = !1;
     }
     function R() {
-      t.disabled || (G(), f.value = !0, Qe(() => m.value?.focus()));
+      t.disabled || (G(), f.value = !0, Je(() => m.value?.focus()));
     }
     function ae(me) {
       if (me.stopPropagation(), !t.disabled) {
@@ -28599,7 +28591,7 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
       () => {
         f.value || G();
       }
-    ), lt(() => {
+    ), rt(() => {
       G(), document.addEventListener("click", Ce);
     }), bt(() => {
       document.removeEventListener("click", Ce);
@@ -28613,9 +28605,9 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
         type: "hidden",
         name: e.name,
         value: e.modelValue ?? ""
-      }, null, 8, bT)) : E("", !0),
-      c("div", yT, [
-        me.$slots.icon ? (h(), x("span", kT, [
+      }, null, 8, kT)) : E("", !0),
+      c("div", xT, [
+        me.$slots.icon ? (h(), x("span", _T, [
           we(me.$slots, "icon")
         ])) : E("", !0),
         e.label ? (h(), x("label", {
@@ -28623,7 +28615,7 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
           id: s,
           for: i.value,
           class: K(L(St))
-        }, T(e.label), 11, xT)) : E("", !0)
+        }, T(e.label), 11, wT)) : E("", !0)
       ]),
       c("button", {
         id: i.value,
@@ -28657,14 +28649,14 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
             k.value ? "" : "text-[color:var(--kiut-text-muted)] dark:text-slate-500"
           ])
         }, T(b.value), 3)
-      ], 42, _T),
+      ], 42, CT),
       e.errorText ? (h(), x("p", {
         key: 1,
         id: r,
         class: K(L(Jt)),
         role: "alert"
       }, T(e.errorText), 3)) : E("", !0),
-      it(c("div", {
+      lt(c("div", {
         ref_key: "panelRef",
         ref: m,
         id: l,
@@ -28678,8 +28670,8 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
         ]),
         onKeydown: Sa(Fe(ee, ["stop"]), ["escape"])
       }, [
-        c("div", CT, [
-          c("div", $T, [
+        c("div", ST, [
+          c("div", MT, [
             c("button", {
               type: "button",
               class: "inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-md border border-gray-300 text-[color:var(--kiut-text-subtitle)] transition hover:bg-black/[0.04] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/30 dark:border-[color:var(--kiut-border-light)] dark:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/[0.06]",
@@ -28690,8 +28682,8 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
                 class: "h-4 w-4",
                 "aria-hidden": "true"
               })
-            ], 8, ST),
-            c("span", MT, T(L(oa)(p.value, e.locale)), 1),
+            ], 8, TT),
+            c("span", DT, T(L(oa)(g.value, e.locale)), 1),
             c("button", {
               type: "button",
               class: "inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-md border border-gray-300 text-[color:var(--kiut-text-subtitle)] transition hover:bg-black/[0.04] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/30 dark:border-[color:var(--kiut-border-light)] dark:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/[0.06]",
@@ -28702,23 +28694,23 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
                 class: "h-4 w-4",
                 "aria-hidden": "true"
               })
-            ], 8, TT)
+            ], 8, AT)
           ]),
-          c("div", DT, [
-            (h(!0), x(re, null, ge(v.value, (He) => (h(), x("span", { key: He }, T(He), 1))), 128))
+          c("div", BT, [
+            (h(!0), x(re, null, pe(v.value, (He) => (h(), x("span", { key: He }, T(He), 1))), 128))
           ]),
-          c("div", AT, [
-            (h(!0), x(re, null, ge(_.value, (He) => (h(), x("button", {
+          c("div", LT, [
+            (h(!0), x(re, null, pe(_.value, (He) => (h(), x("button", {
               key: L(wt)(He),
               type: "button",
               disabled: F(He),
               class: K(["relative mx-auto flex h-[36px] w-[36px] items-center justify-center text-xs outline-none transition focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 disabled:cursor-not-allowed", N(He)]),
-              onClick: Fe((rt) => oe(He), ["stop"])
-            }, T(He.getDate()), 11, BT))), 128))
+              onClick: Fe((ct) => oe(He), ["stop"])
+            }, T(He.getDate()), 11, RT))), 128))
           ])
         ]),
-        c("div", LT, [
-          c("div", RT, [
+        c("div", IT, [
+          c("div", ET, [
             V(L(ja), {
               class: "pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500 dark:text-slate-400",
               "aria-hidden": "true"
@@ -28728,7 +28720,7 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
               type: "time",
               autocomplete: "off",
               class: K([L(vt), "min-h-0 py-2 pl-10 pr-3 text-sm"]),
-              disabled: !g.value,
+              disabled: !p.value,
               min: O.value,
               max: j.value,
               step: e.step,
@@ -28736,19 +28728,19 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
               onInput: fe,
               onClick: Me[2] || (Me[2] = Fe(() => {
               }, ["stop"]))
-            }, null, 42, IT)
+            }, null, 42, PT)
           ])
         ])
-      ], 42, wT), [
+      ], 42, $T), [
         [Gt, f.value]
       ])
     ], 512));
   }
-}), PT = { class: "font-sans" }, FT = { class: "flex flex-row gap-3 items-center" }, OT = {
+}), OT = { class: "font-sans" }, VT = { class: "flex flex-row gap-3 items-center" }, NT = {
   key: 0,
   class: "mb-1.5 inline-flex shrink-0 text-[color:var(--kiut-text-muted)] [&>svg]:h-4 [&>svg]:w-4",
   "aria-hidden": "true"
-}, VT = ["for"], NT = { class: "relative" }, zT = ["id", "value", "name", "disabled", "min", "max", "step", "aria-invalid", "aria-describedby"], jT = ["id"], HT = /* @__PURE__ */ le({
+}, zT = ["for"], jT = { class: "relative" }, HT = ["id", "value", "name", "disabled", "min", "max", "step", "aria-invalid", "aria-describedby"], WT = ["id"], KT = /* @__PURE__ */ le({
   name: "InputTime",
   __name: "InputTime",
   props: {
@@ -28768,29 +28760,29 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
     function t(m) {
       const f = /^(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?$/.exec(m.trim());
       if (!f) return null;
-      const p = Number(f[1]), g = Number(f[2]);
-      return !Number.isInteger(p) || !Number.isInteger(g) || p < 0 || p > 23 || g < 0 || g > 59 ? null : `${String(p).padStart(2, "0")}:${String(g).padStart(2, "0")}`;
+      const g = Number(f[1]), p = Number(f[2]);
+      return !Number.isInteger(g) || !Number.isInteger(p) || g < 0 || g > 23 || p < 0 || p > 59 ? null : `${String(g).padStart(2, "0")}:${String(p).padStart(2, "0")}`;
     }
     function n(m) {
       return m === "" ? null : t(m);
     }
-    const o = e, s = a, i = `kiut-input-time-${Je()}`, l = C(() => o.id ?? i), r = C(() => `${l.value}-err`), d = C(() => o.modelValue == null || o.modelValue === "" ? "" : t(o.modelValue) ?? "");
+    const o = e, s = a, i = `kiut-input-time-${et()}`, l = C(() => o.id ?? i), r = C(() => `${l.value}-err`), d = C(() => o.modelValue == null || o.modelValue === "" ? "" : t(o.modelValue) ?? "");
     function u(m) {
       const f = m.target.value;
       s("update:modelValue", n(f));
     }
-    return (m, f) => (h(), x("div", PT, [
-      c("div", FT, [
-        m.$slots.icon ? (h(), x("span", OT, [
+    return (m, f) => (h(), x("div", OT, [
+      c("div", VT, [
+        m.$slots.icon ? (h(), x("span", NT, [
           we(m.$slots, "icon")
         ])) : E("", !0),
         e.label ? (h(), x("label", {
           key: 1,
           for: l.value,
           class: K(L(St))
-        }, T(e.label), 11, VT)) : E("", !0)
+        }, T(e.label), 11, zT)) : E("", !0)
       ]),
-      c("div", NT, [
+      c("div", jT, [
         V(L(ja), {
           class: "pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500 dark:text-slate-400",
           "aria-hidden": "true"
@@ -28813,32 +28805,32 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
           "aria-invalid": e.invalid ? "true" : void 0,
           "aria-describedby": e.errorText ? r.value : void 0,
           onInput: u
-        }, null, 42, zT)
+        }, null, 42, HT)
       ]),
       e.errorText ? (h(), x("p", {
         key: 0,
         id: r.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, jT)) : E("", !0)
+      }, T(e.errorText), 11, WT)) : E("", !0)
     ]));
   }
-}), WT = { class: "font-sans" }, KT = ["for"], UT = {
+}), UT = { class: "font-sans" }, YT = ["for"], qT = {
   key: 0,
   class: "order-1 text-center text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, YT = ["id", "value", "min", "max", "step", "disabled", "aria-orientation", "aria-invalid", "aria-describedby"], qT = {
+}, GT = ["id", "value", "min", "max", "step", "disabled", "aria-orientation", "aria-invalid", "aria-describedby"], XT = {
   key: 1,
   class: "text-center text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, GT = {
+}, ZT = {
   key: 2,
   class: "grid w-full max-w-full grid-cols-[1fr_auto_1fr] items-start gap-x-3 text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, XT = { class: "min-w-0 text-left leading-snug" }, ZT = { class: "max-w-[min(100%,12rem)] shrink px-1 text-center leading-snug" }, QT = { class: "min-w-0 text-right leading-snug" }, JT = {
+}, QT = { class: "min-w-0 text-left leading-snug" }, JT = { class: "max-w-[min(100%,12rem)] shrink px-1 text-center leading-snug" }, eD = { class: "min-w-0 text-right leading-snug" }, tD = {
   key: 3,
   class: "order-3 text-center text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, eD = {
+}, aD = {
   key: 4,
   class: "order-4 text-center text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-400"
-}, tD = ["id"], aD = /* @__PURE__ */ le({
+}, nD = ["id"], oD = /* @__PURE__ */ le({
   name: "InputRange",
   __name: "InputRange",
   props: {
@@ -28859,34 +28851,34 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-input-range-${Je()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = C(() => {
-      const p = [];
-      return t.errorText && p.push(i.value), p.length ? p.join(" ") : void 0;
+    const t = e, n = a, o = `kiut-input-range-${et()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = C(() => {
+      const g = [];
+      return t.errorText && g.push(i.value), g.length ? g.join(" ") : void 0;
     }), r = C(
       () => !!(t.caption && !t.captionMin && !t.captionMax)
     ), d = C(() => !!(t.captionMin || t.captionMax)), u = C(() => {
-      const { min: p, max: g, modelValue: y } = t;
-      if (g === p) return 0;
-      const k = (y - p) / (g - p);
+      const { min: g, max: p, modelValue: y } = t;
+      if (p === g) return 0;
+      const k = (y - g) / (p - g);
       return Math.min(100, Math.max(0, k * 100));
     }), m = C(() => ({
       "--kiut-range-fill": `${u.value}%`,
       "--kiut-range-length": t.trackLength
     }));
-    function f(p) {
-      const g = Number(p.target.value);
-      n("update:modelValue", Number.isNaN(g) ? t.min : g);
+    function f(g) {
+      const p = Number(g.target.value);
+      n("update:modelValue", Number.isNaN(p) ? t.min : p);
     }
-    return (p, g) => (h(), x("div", WT, [
+    return (g, p) => (h(), x("div", UT, [
       e.label ? (h(), x("label", {
         key: 0,
         for: s.value,
         class: K(L(St))
-      }, T(e.label), 11, KT)) : E("", !0),
+      }, T(e.label), 11, YT)) : E("", !0),
       c("div", {
         class: K(["flex flex-col items-center gap-2", (e.orientation === "vertical", "w-full")])
       }, [
-        e.orientation === "vertical" && e.captionMax ? (h(), x("p", UT, T(e.captionMax), 1)) : E("", !0),
+        e.orientation === "vertical" && e.captionMax ? (h(), x("p", qT, T(e.captionMax), 1)) : E("", !0),
         c("div", {
           class: K(["flex items-center justify-center", [
             e.orientation === "vertical" ? "order-2 h-[var(--kiut-range-length)] w-11 shrink-0" : "order-none w-full py-1"
@@ -28910,25 +28902,25 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
               e.orientation === "vertical" ? "kiut-range-input--vertical" : "kiut-range-input--horizontal w-full"
             ]),
             onInput: f
-          }, null, 42, YT)
+          }, null, 42, GT)
         ], 6),
-        e.orientation === "horizontal" && r.value ? (h(), x("p", qT, T(e.caption), 1)) : e.orientation === "horizontal" && d.value ? (h(), x("div", GT, [
-          c("span", XT, T(e.captionMin), 1),
-          c("span", ZT, T(e.caption), 1),
-          c("span", QT, T(e.captionMax), 1)
+        e.orientation === "horizontal" && r.value ? (h(), x("p", XT, T(e.caption), 1)) : e.orientation === "horizontal" && d.value ? (h(), x("div", ZT, [
+          c("span", QT, T(e.captionMin), 1),
+          c("span", JT, T(e.caption), 1),
+          c("span", eD, T(e.captionMax), 1)
         ])) : E("", !0),
-        e.orientation === "vertical" && e.captionMin ? (h(), x("p", JT, T(e.captionMin), 1)) : E("", !0),
-        e.orientation === "vertical" && e.caption ? (h(), x("p", eD, T(e.caption), 1)) : E("", !0)
+        e.orientation === "vertical" && e.captionMin ? (h(), x("p", tD, T(e.captionMin), 1)) : E("", !0),
+        e.orientation === "vertical" && e.caption ? (h(), x("p", aD, T(e.caption), 1)) : E("", !0)
       ], 2),
       e.errorText ? (h(), x("p", {
         key: 1,
         id: i.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, tD)) : E("", !0)
+      }, T(e.errorText), 11, nD)) : E("", !0)
     ]));
   }
-}), nD = /* @__PURE__ */ be(aD, [["__scopeId", "data-v-ce7263e4"]]), oD = { class: "font-sans" }, sD = ["for"], iD = ["id", "value", "placeholder", "disabled", "min", "max", "step", "aria-invalid", "aria-describedby"], lD = ["id"], rD = /* @__PURE__ */ le({
+}), sD = /* @__PURE__ */ be(oD, [["__scopeId", "data-v-ce7263e4"]]), iD = { class: "font-sans" }, lD = ["for"], rD = ["id", "value", "placeholder", "disabled", "min", "max", "step", "aria-invalid", "aria-describedby"], cD = ["id"], dD = /* @__PURE__ */ le({
   name: "InputNumber",
   __name: "InputNumber",
   props: {
@@ -28946,7 +28938,7 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-input-number-${Je()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = C(() => {
+    const t = e, n = a, o = `kiut-input-number-${et()}`, s = C(() => t.id ?? o), i = C(() => `${s.value}-err`), l = C(() => {
       switch (t.align) {
         case "start":
           return "text-start";
@@ -28967,12 +28959,12 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
       const f = Number(m);
       n("update:modelValue", Number.isNaN(f) ? null : f);
     }
-    return (u, m) => (h(), x("div", oD, [
+    return (u, m) => (h(), x("div", iD, [
       e.label ? (h(), x("label", {
         key: 0,
         for: s.value,
         class: K(L(St))
-      }, T(e.label), 11, sD)) : E("", !0),
+      }, T(e.label), 11, lD)) : E("", !0),
       c("input", {
         id: s.value,
         value: r.value,
@@ -28991,16 +28983,16 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
         step: e.step,
         "aria-invalid": e.invalid ? "true" : void 0,
         "aria-describedby": e.errorText ? i.value : void 0
-      }, null, 42, iD),
+      }, null, 42, rD),
       e.errorText ? (h(), x("p", {
         key: 1,
         id: i.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, lD)) : E("", !0)
+      }, T(e.errorText), 11, cD)) : E("", !0)
     ]));
   }
-}), cD = { class: "font-sans" }, dD = ["for"], uD = ["id", "value", "disabled", "aria-invalid", "aria-describedby"], hD = ["disabled"], fD = ["id"], mD = "#3b82f6", gD = "#aabbcc", pD = "flex min-h-[2.75rem] w-full items-center gap-3 rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-sans shadow-sm outline-none transition focus-within:border-[color:var(--kiut-primary)] focus-within:ring-2 focus-within:ring-[color:var(--kiut-primary)]/25 focus-within:ring-offset-0 dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)]", vD = /* @__PURE__ */ le({
+}), uD = { class: "font-sans" }, hD = ["for"], fD = ["id", "value", "disabled", "aria-invalid", "aria-describedby"], mD = ["disabled"], pD = ["id"], gD = "#3b82f6", vD = "#aabbcc", bD = "flex min-h-[2.75rem] w-full items-center gap-3 rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-sans shadow-sm outline-none transition focus-within:border-[color:var(--kiut-primary)] focus-within:ring-2 focus-within:ring-[color:var(--kiut-primary)]/25 focus-within:ring-offset-0 dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)]", yD = /* @__PURE__ */ le({
   name: "InputColorPicker",
   __name: "InputColorPicker",
   props: {
@@ -29014,8 +29006,8 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    function t(g) {
-      const y = g.trim(), k = /^#?([0-9a-fA-F]{6})$/.exec(y);
+    function t(p) {
+      const y = p.trim(), k = /^#?([0-9a-fA-F]{6})$/.exec(y);
       if (k) return `#${k[1].toLowerCase()}`;
       const v = /^#?([0-9a-fA-F]{3})$/.exec(y);
       if (v) {
@@ -29024,35 +29016,35 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
       }
       return null;
     }
-    function n(g) {
-      return t(g) ?? mD;
+    function n(p) {
+      return t(p) ?? gD;
     }
-    const o = e, s = a, i = `kiut-input-color-${Je()}`, l = C(() => o.id ?? i), r = C(() => `${l.value}-err`), d = C(() => n(o.modelValue)), u = X(d.value), m = X(!1);
-    Ee(d, (g) => {
-      m.value || (u.value = g);
+    const o = e, s = a, i = `kiut-input-color-${et()}`, l = C(() => o.id ?? i), r = C(() => `${l.value}-err`), d = C(() => n(o.modelValue)), u = X(d.value), m = X(!1);
+    Ee(d, (p) => {
+      m.value || (u.value = p);
     });
-    function f(g) {
-      const y = g.target, k = t(y.value);
+    function f(p) {
+      const y = p.target, k = t(y.value);
       k && s("update:modelValue", k);
     }
-    function p() {
+    function g() {
       m.value = !1;
-      const g = t(u.value);
-      g ? (u.value = g, s("update:modelValue", g)) : u.value = d.value;
+      const p = t(u.value);
+      p ? (u.value = p, s("update:modelValue", p)) : u.value = d.value;
     }
-    return Ee(u, (g) => {
+    return Ee(u, (p) => {
       if (!m.value) return;
-      const y = t(g);
+      const y = t(p);
       y && s("update:modelValue", y);
-    }), (g, y) => (h(), x("div", cD, [
+    }), (p, y) => (h(), x("div", uD, [
       e.label ? (h(), x("label", {
         key: 0,
         for: l.value,
         class: K(L(St))
-      }, T(e.label), 11, dD)) : E("", !0),
+      }, T(e.label), 11, hD)) : E("", !0),
       c("div", {
         class: K([
-          pD,
+          bD,
           e.invalid ? L(Qt) : "",
           e.disabled ? "cursor-not-allowed opacity-50" : ""
         ])
@@ -29066,8 +29058,8 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
           "aria-describedby": e.errorText ? r.value : void 0,
           class: "h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-gray-200 bg-[color:var(--kiut-bg-secondary)] p-0.5 shadow-inner outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/35 disabled:cursor-not-allowed dark:border-slate-600 dark:bg-slate-800/80",
           onInput: f
-        }, null, 40, uD),
-        e.showHexInput ? it((h(), x("input", {
+        }, null, 40, fD),
+        e.showHexInput ? lt((h(), x("input", {
           key: 0,
           "onUpdate:modelValue": y[0] || (y[0] = (k) => u.value = k),
           type: "text",
@@ -29076,10 +29068,10 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
           spellcheck: "false",
           "aria-label": "Código hexadecimal del color",
           class: "min-h-0 min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-sm font-medium text-[color:var(--kiut-text-primary)] outline-none ring-0 placeholder:text-[color:var(--kiut-text-muted)] focus:ring-0 disabled:cursor-not-allowed dark:text-slate-100 dark:placeholder:text-slate-500",
-          placeholder: gD,
+          placeholder: vD,
           onFocus: y[1] || (y[1] = (k) => m.value = !0),
-          onBlur: p
-        }, null, 40, hD)), [
+          onBlur: g
+        }, null, 40, mD)), [
           [sa, u.value]
         ]) : E("", !0)
       ], 2),
@@ -29088,16 +29080,16 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
         id: r.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, fD)) : E("", !0)
+      }, T(e.errorText), 11, pD)) : E("", !0)
     ]));
   }
-}), Lc = {
+}), Rc = {
   smileys: "Smileys",
   gestures: "Gestos",
   symbols: "Símbolos",
   travel: "Viajes",
   objects: "Objetos"
-}, Rc = [
+}, Ic = [
   {
     id: "smileys",
     emojis: [
@@ -29267,14 +29259,14 @@ const bT = ["name", "value"], yT = { class: "flex flex-row gap-3 items-center" }
     ]
   }
 ];
-function bD(e, a) {
+function kD(e, a) {
   return e.char.includes(a) ? !0 : e.terms?.some((t) => t.toLowerCase().includes(a)) ?? !1;
 }
-function yD(e, a, t) {
+function xD(e, a, t) {
   const n = t.trim().toLowerCase();
   return n ? e.map((o) => {
     const s = a[o.id]?.toLowerCase().includes(n) || o.id.includes(n), i = o.emojis.filter(
-      (l) => s || bD(l, n)
+      (l) => s || kD(l, n)
     ).map((l) => l.char);
     return {
       id: o.id,
@@ -29287,36 +29279,36 @@ function yD(e, a, t) {
     emojis: o.emojis.map((s) => s.char)
   }));
 }
-function c7(e) {
+function u7(e) {
   const a = {
-    ...Lc,
+    ...Rc,
     ...e
   };
-  return Rc.map((t) => ({
+  return Ic.map((t) => ({
     id: t.id,
     label: a[t.id],
     emojis: t.emojis.map((n) => n.char)
   }));
 }
-function kD(e) {
+function _D(e) {
   return e ? e.match(new RegExp("\\p{Extended_Pictographic}(\\u200d\\p{Extended_Pictographic})*", "gu")) ?? [] : [];
 }
-function xD(e, a) {
+function wD(e, a) {
   return `${e}${a}`;
 }
-const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
+const CD = ["disabled", "aria-expanded", "aria-label"], $D = {
   class: "inline-flex shrink-0 text-[color:var(--kiut-text-muted)] dark:text-slate-400",
   "aria-hidden": "true"
-}, CD = {
+}, SD = {
   key: 0,
   class: "truncate text-sm"
-}, $D = ["aria-label"], SD = { class: "border-b border-gray-200/80 p-3 dark:border-white/10" }, MD = ["disabled", "placeholder", "aria-label"], TD = { class: "min-h-0 flex-1 space-y-4 overflow-y-auto p-3" }, DD = { class: "mb-2 text-[11px] font-bold uppercase tracking-wide text-[color:var(--kiut-text-muted)] dark:text-slate-500" }, AD = { class: "grid grid-cols-8 gap-0.5" }, BD = ["disabled", "aria-label", "onClick"], LD = { class: "text-[1.35rem] leading-none" }, RD = {
+}, MD = ["aria-label"], TD = { class: "border-b border-gray-200/80 p-3 dark:border-white/10" }, DD = ["disabled", "placeholder", "aria-label"], AD = { class: "min-h-0 flex-1 space-y-4 overflow-y-auto p-3" }, BD = { class: "mb-2 text-[11px] font-bold uppercase tracking-wide text-[color:var(--kiut-text-muted)] dark:text-slate-500" }, LD = { class: "grid grid-cols-8 gap-0.5" }, RD = ["disabled", "aria-label", "onClick"], ID = { class: "text-[1.35rem] leading-none" }, ED = {
   key: 1,
   class: "py-8 text-center text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, ID = {
+}, PD = {
   key: 0,
   class: "border-t border-gray-200/80 px-3 py-2.5 text-[11px] leading-relaxed text-[color:var(--kiut-text-muted)] dark:border-white/10 dark:text-slate-500"
-}, ED = /* @__PURE__ */ le({
+}, FD = /* @__PURE__ */ le({
   name: "EmojiPicker",
   __name: "EmojiPicker",
   props: {
@@ -29333,12 +29325,12 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:draft", "select", "open", "close"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-emoji-picker-${Je()}`, s = `${o}-btn`, i = `${o}-panel`, l = X(null), r = X(null), d = X(null), u = X(null), m = X(!1), f = X(""), p = X({}), g = C(
+    const t = e, n = a, o = `kiut-emoji-picker-${et()}`, s = `${o}-btn`, i = `${o}-panel`, l = X(null), r = X(null), d = X(null), u = X(null), m = X(!1), f = X(""), g = X({}), p = C(
       () => t.ariaLabelTrigger ?? t.triggerLabel ?? t.ariaLabel
     ), y = C(() => ({
-      ...Lc,
+      ...Rc,
       ...t.categoryLabels
-    })), k = C(() => new Set(kD(t.draft))), v = C(() => {
+    })), k = C(() => new Set(_D(t.draft))), v = C(() => {
       if (t.categories?.length) {
         const j = f.value.trim().toLowerCase();
         return j ? t.categories.map((H) => ({
@@ -29346,8 +29338,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
           emojis: H.emojis.filter((F) => F.includes(j) || H.label.toLowerCase().includes(j) ? !0 : H.id.toLowerCase().includes(j))
         })).filter((H) => H.emojis.length > 0) : t.categories;
       }
-      return yD(
-        Rc,
+      return xD(
+        Ic,
         y.value,
         f.value
       );
@@ -29359,7 +29351,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       let U = H.right - F;
       U < G && (U = H.left), U + F > window.innerWidth - G && (U = Math.max(G, window.innerWidth - F - G));
       const ie = Math.max(160, H.top - N - G);
-      p.value = {
+      g.value = {
         bottom: `${window.innerHeight - H.top + N}px`,
         left: `${U}px`,
         width: `${F}px`,
@@ -29372,11 +29364,11 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
     }
     function b(j) {
       if (t.disabled) return;
-      const H = xD(t.draft ?? "", j);
+      const H = wD(t.draft ?? "", j);
       n("update:draft", H), n("select", j);
     }
     function $() {
-      f.value = "", n("open"), Qe(() => {
+      f.value = "", n("open"), Je(() => {
         _(), u.value?.focus();
       });
     }
@@ -29409,7 +29401,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
     function O() {
       m.value && _();
     }
-    return lt(() => {
+    return rt(() => {
       document.addEventListener("click", B), window.addEventListener("resize", O), window.addEventListener("scroll", O, !0);
     }), bt(() => {
       document.removeEventListener("click", B), window.removeEventListener("resize", O), window.removeEventListener("scroll", O, !0);
@@ -29433,37 +29425,37 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         "aria-expanded": m.value,
         "aria-haspopup": "dialog",
         "aria-controls": i,
-        "aria-label": g.value,
+        "aria-label": p.value,
         onClick: D,
         onKeydown: P
       }, [
-        c("span", wD, [
+        c("span", $D, [
           we(j.$slots, "icon", {}, () => [
-            V(L(z0), { class: "h-5 w-5" })
+            V(L(j0), { class: "h-5 w-5" })
           ])
         ]),
-        e.triggerLabel ? (h(), x("span", CD, T(e.triggerLabel), 1)) : E("", !0),
-        e.triggerLabel ? (h(), Y(L(pa), {
+        e.triggerLabel ? (h(), x("span", SD, T(e.triggerLabel), 1)) : E("", !0),
+        e.triggerLabel ? (h(), Y(L(ga), {
           key: 1,
           class: K(["h-5 w-5 shrink-0 text-gray-400 transition-transform dark:text-slate-500", m.value ? "rotate-180" : ""]),
           "aria-hidden": "true"
         }, null, 8, ["class"])) : E("", !0)
-      ], 42, _D),
-      (h(), Y(ga, { to: "body" }, [
-        it(c("div", {
+      ], 42, CD),
+      (h(), Y(pa, { to: "body" }, [
+        lt(c("div", {
           ref_key: "panelRef",
           ref: d,
           id: i,
           role: "dialog",
           "aria-label": e.ariaLabel,
-          style: Ie(p.value),
+          style: Ie(g.value),
           class: "fixed z-[300] flex w-[20rem] flex-col overflow-hidden rounded-xl border border-gray-300/80 bg-white shadow-lg dark:border-[color:var(--kiut-border-light)] dark:bg-[#141416]",
           onClick: H[2] || (H[2] = Fe(() => {
           }, ["stop"])),
           onKeydown: Fe(A, ["stop"])
         }, [
-          c("div", SD, [
-            it(c("input", {
+          c("div", TD, [
+            lt(c("input", {
               ref_key: "searchInputRef",
               ref: u,
               "onUpdate:modelValue": H[0] || (H[0] = (F) => f.value = F),
@@ -29476,17 +29468,17 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
               class: "min-h-[2.5rem] w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-[color:var(--kiut-text-primary)] shadow-sm outline-none transition placeholder:text-[color:var(--kiut-text-muted)] focus:border-[color:var(--kiut-primary)] focus:ring-2 focus:ring-[color:var(--kiut-primary)]/25 disabled:cursor-not-allowed dark:border-[color:var(--kiut-border-light)] dark:bg-[color:var(--kiut-bg-secondary)] dark:text-slate-100 dark:placeholder:text-slate-500",
               onClick: H[1] || (H[1] = Fe(() => {
               }, ["stop"]))
-            }, null, 8, MD), [
+            }, null, 8, DD), [
               [sa, f.value]
             ])
           ]),
-          c("div", TD, [
-            v.value.length > 0 ? (h(!0), x(re, { key: 0 }, ge(v.value, (F) => (h(), x("section", {
+          c("div", AD, [
+            v.value.length > 0 ? (h(!0), x(re, { key: 0 }, pe(v.value, (F) => (h(), x("section", {
               key: F.id
             }, [
-              c("h3", DD, T(F.label), 1),
-              c("div", AD, [
-                (h(!0), x(re, null, ge(F.emojis, (N) => (h(), x("button", {
+              c("h3", BD, T(F.label), 1),
+              c("div", LD, [
+                (h(!0), x(re, null, pe(F.emojis, (N) => (h(), x("button", {
                   key: `${F.id}-${N}`,
                   type: "button",
                   disabled: e.disabled,
@@ -29494,19 +29486,19 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
                   class: K(w(N)),
                   onClick: Fe((G) => b(N), ["stop"])
                 }, [
-                  c("span", LD, T(N), 1)
-                ], 10, BD))), 128))
+                  c("span", ID, T(N), 1)
+                ], 10, RD))), 128))
               ])
-            ]))), 128)) : (h(), x("p", RD, T(e.emptySearchText), 1))
+            ]))), 128)) : (h(), x("p", ED, T(e.emptySearchText), 1))
           ]),
-          e.hint ? (h(), x("p", ID, T(e.hint), 1)) : E("", !0)
-        ], 44, $D), [
+          e.hint ? (h(), x("p", PD, T(e.hint), 1)) : E("", !0)
+        ], 44, MD), [
           [Gt, m.value]
         ])
       ]))
     ], 512));
   }
-}), PD = /* @__PURE__ */ le({
+}), OD = /* @__PURE__ */ le({
   name: "LanguageSelect",
   __name: "LanguageSelect",
   props: {
@@ -29549,16 +29541,16 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       "onUpdate:modelValue": s
     }, null, 8, ["model-value", "options", "label", "aria-label-trigger", "placeholder", "disabled", "show-option-check", "search-placeholder", "no-results-text", "list-section-label"]));
   }
-}), FD = { class: "border-b border-gray-200 bg-[color:var(--kiut-bg-secondary)] p-3 dark:border-[color:var(--kiut-border-light)]" }, OD = { class: "relative" }, VD = {
+}), VD = { class: "border-b border-gray-200 bg-[color:var(--kiut-bg-secondary)] p-3 dark:border-[color:var(--kiut-border-light)]" }, ND = { class: "relative" }, zD = {
   class: "pointer-events-none absolute inset-y-0 left-0 flex w-9 items-center justify-center",
   "aria-hidden": "true"
-}, ND = ["placeholder", "aria-label", "disabled"], zD = {
+}, jD = ["placeholder", "aria-label", "disabled"], HD = {
   key: 0,
   class: "px-3 pb-1 pt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, jD = ["aria-label"], HD = {
+}, WD = ["aria-label"], KD = {
   key: 0,
   class: "px-3 py-6 text-center text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, WD = ["aria-selected", "onClick", "onMouseenter"], KD = { class: "min-w-0 flex-1 truncate" }, UD = /* @__PURE__ */ le({
+}, UD = ["aria-selected", "onClick", "onMouseenter"], YD = { class: "min-w-0 flex-1 truncate" }, qD = /* @__PURE__ */ le({
   name: "LanguagePicker",
   __name: "LanguagePicker",
   props: {
@@ -29572,18 +29564,18 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:modelValue"],
   setup(e, { expose: a, emit: t }) {
-    const n = e, o = t, i = `${`kiut-language-picker-${Je()}`}-listbox`, l = X(null), r = X(null), d = X(""), u = X(0), m = C(() => n.options.filter((b) => !b.disabled)), f = C(() => {
+    const n = e, o = t, i = `${`kiut-language-picker-${et()}`}-listbox`, l = X(null), r = X(null), d = X(""), u = X(0), m = C(() => n.options.filter((b) => !b.disabled)), f = C(() => {
       const b = d.value.trim().toLowerCase();
       return b ? m.value.filter(($) => $.label.toLowerCase().includes(b)) : m.value;
     });
-    function p(b) {
+    function g(b) {
       return `${b.value}-${b.label}`;
     }
-    function g(b) {
+    function p(b) {
       return n.modelValue === b.value;
     }
     function y(b, $) {
-      const S = g(b), M = u.value === $;
+      const S = p(b), M = u.value === $;
       return [
         "flex cursor-pointer items-center gap-2.5 border-b border-gray-200 px-3 py-2.5 text-sm transition-colors last:border-b-0 dark:border-white/5",
         S ? "bg-[color:var(--kiut-primary)]/10 font-medium text-[color:var(--kiut-text-primary)] dark:bg-[color:var(--kiut-primary)]/15 dark:text-slate-100" : "text-[color:var(--kiut-text-primary)] dark:text-slate-100",
@@ -29652,12 +29644,12 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
     }), (b, $) => (h(), x("div", {
       class: K(["overflow-hidden rounded-xl border border-gray-300 bg-[color:var(--kiut-bg-secondary)] font-sans shadow-sm dark:border-[color:var(--kiut-border-light)]", e.disabled ? "pointer-events-none opacity-50" : ""])
     }, [
-      c("div", FD, [
-        c("div", OD, [
-          c("span", VD, [
+      c("div", VD, [
+        c("div", ND, [
+          c("span", zD, [
             V(L(Bs), { class: "h-4 w-4 text-[color:var(--kiut-text-muted)] dark:text-slate-500" })
           ]),
-          it(c("input", {
+          lt(c("input", {
             ref_key: "searchInputRef",
             ref: l,
             "onUpdate:modelValue": $[0] || ($[0] = (S) => d.value = S),
@@ -29667,12 +29659,12 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             "aria-label": e.searchPlaceholder,
             disabled: e.disabled,
             onKeydown: _
-          }, null, 42, ND), [
+          }, null, 42, jD), [
             [sa, d.value]
           ])
         ])
       ]),
-      e.listSectionLabel ? (h(), x("p", zD, T(e.listSectionLabel), 1)) : E("", !0),
+      e.listSectionLabel ? (h(), x("p", HD, T(e.listSectionLabel), 1)) : E("", !0),
       c("ul", {
         id: i,
         ref_key: "listRef",
@@ -29683,11 +29675,11 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         class: K([e.listMaxHeightClass, "overflow-auto pb-1 outline-none"]),
         onKeydown: w
       }, [
-        f.value.length === 0 ? (h(), x("li", HD, T(e.noResultsText), 1)) : E("", !0),
-        (h(!0), x(re, null, ge(f.value, (S, M) => (h(), x("li", {
-          key: p(S),
+        f.value.length === 0 ? (h(), x("li", KD, T(e.noResultsText), 1)) : E("", !0),
+        (h(!0), x(re, null, pe(f.value, (S, M) => (h(), x("li", {
+          key: g(S),
           role: "option",
-          "aria-selected": g(S),
+          "aria-selected": p(S),
           class: K(y(S, M)),
           onClick: (D) => v(S),
           onMouseenter: (D) => u.value = M
@@ -29697,34 +29689,34 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             class: K([S.flagClass, "shrink-0"]),
             "aria-hidden": "true"
           }, null, 2)) : E("", !0),
-          c("span", KD, T(S.label), 1)
-        ], 42, WD))), 128))
-      ], 42, jD)
+          c("span", YD, T(S.label), 1)
+        ], 42, UD))), 128))
+      ], 42, WD)
     ], 2));
   }
-}), YD = { class: "flex flex-row gap-3 items-center" }, qD = {
+}), GD = { class: "flex flex-row gap-3 items-center" }, XD = {
   key: 0,
   class: "mb-1.5 inline-flex shrink-0 text-[color:var(--kiut-text-muted)] [&>svg]:h-4 [&>svg]:w-4",
   "aria-hidden": "true"
-}, GD = ["disabled", "aria-expanded", "aria-labelledby", "aria-label"], XD = { class: "min-h-[1.25rem] min-w-0 flex-1 max-h-32 overflow-y-auto py-0.5" }, ZD = {
+}, ZD = ["disabled", "aria-expanded", "aria-labelledby", "aria-label"], QD = { class: "min-h-[1.25rem] min-w-0 flex-1 max-h-32 overflow-y-auto py-0.5" }, JD = {
   key: 0,
   class: "block truncate text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, QD = {
+}, eA = {
   key: 1,
   class: "flex flex-wrap gap-1"
-}, JD = { class: "truncate" }, eA = { class: "absolute left-0 right-0 z-50 mt-[-3px] overflow-hidden rounded-xl border border-gray-300 bg-[color:var(--kiut-bg-secondary)] shadow-lg dark:border-[color:var(--kiut-border-light)]" }, tA = {
+}, tA = { class: "truncate" }, aA = { class: "absolute left-0 right-0 z-50 mt-[-3px] overflow-hidden rounded-xl border border-gray-300 bg-[color:var(--kiut-bg-secondary)] shadow-lg dark:border-[color:var(--kiut-border-light)]" }, nA = {
   key: 0,
   class: "border-b border-gray-200 bg-[color:var(--kiut-bg-secondary)] p-3 dark:border-[color:var(--kiut-border-light)]"
-}, aA = { class: "relative" }, nA = {
+}, oA = { class: "relative" }, sA = {
   class: "pointer-events-none absolute inset-y-0 left-0 flex w-9 items-center justify-center",
   "aria-hidden": "true"
-}, oA = ["placeholder", "aria-label"], sA = ["aria-checked", "disabled"], iA = {
+}, iA = ["placeholder", "aria-label"], lA = ["aria-checked", "disabled"], rA = {
   key: 0,
   class: "px-3 py-2 text-sm text-[color:var(--kiut-text-muted)] dark:text-slate-500"
-}, lA = ["aria-selected", "onClick", "onMouseenter"], rA = {
+}, cA = ["aria-selected", "onClick", "onMouseenter"], dA = {
   class: "flex w-5 shrink-0 justify-center",
   "aria-hidden": "true"
-}, cA = { class: "min-w-0 flex-1" }, dA = /* @__PURE__ */ le({
+}, uA = { class: "min-w-0 flex-1" }, hA = /* @__PURE__ */ le({
   name: "MultiSelect",
   __name: "MultiSelect",
   props: {
@@ -29742,9 +29734,9 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-multiselect-${Je()}`, s = `${o}-label`, i = `${o}-btn`, l = `${o}-listbox`, r = X(null), d = X(null), u = X(null), m = X(null), f = X(!1), p = X(0), g = X(""), y = C(() => t.options.filter((R) => !R.disabled)), k = C(() => {
+    const t = e, n = a, o = `kiut-multiselect-${et()}`, s = `${o}-label`, i = `${o}-btn`, l = `${o}-listbox`, r = X(null), d = X(null), u = X(null), m = X(null), f = X(!1), g = X(0), p = X(""), y = C(() => t.options.filter((R) => !R.disabled)), k = C(() => {
       if (!t.searchable) return y.value;
-      const R = g.value.trim().toLowerCase();
+      const R = p.value.trim().toLowerCase();
       return R ? y.value.filter(
         (ae) => ae.label.toLowerCase().includes(R)
       ) : y.value;
@@ -29769,7 +29761,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       return v.value.has(R.value);
     }
     function P(R, ae) {
-      const Q = B(R), Ce = p.value === ae;
+      const Q = B(R), Ce = g.value === ae;
       return [
         "flex cursor-pointer items-center gap-1.5 px-2 py-2 text-sm outline-none transition-colors",
         Q ? "mx-1 rounded-lg bg-[color:var(--kiut-primary)] font-medium text-white" : "text-[color:var(--kiut-text-primary)] dark:text-slate-100",
@@ -29792,11 +29784,11 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
     function j() {
       const R = k.value;
       if (R.length === 0) {
-        p.value = 0;
+        g.value = 0;
         return;
       }
       const ae = v.value, Q = R.findIndex((Ce) => ae.has(Ce.value));
-      p.value = Q >= 0 ? Q : 0;
+      g.value = Q >= 0 ? Q : 0;
     }
     function H() {
       if (t.searchable) {
@@ -29810,10 +29802,10 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       d.value?.focus();
     }
     function F() {
-      g.value = "", j(), Qe(() => H());
+      p.value = "", j(), Je(() => H());
     }
     function N() {
-      f.value = !1, g.value = "";
+      f.value = !1, p.value = "";
     }
     function G() {
       if (!t.disabled) {
@@ -29847,17 +29839,17 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
           return;
         }
         if (ae.length === 0) return;
-        p.value = 0, d.value?.focus();
+        g.value = 0, d.value?.focus();
         return;
       }
       if (R.key === "ArrowUp") {
         if (R.preventDefault(), ae.length === 0) return;
-        p.value = ae.length - 1, d.value?.focus();
+        g.value = ae.length - 1, d.value?.focus();
         return;
       }
       if (R.key === "Enter") {
         R.preventDefault();
-        const Q = ae[p.value];
+        const Q = ae[g.value];
         Q && A(Q);
       }
     }
@@ -29867,7 +29859,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         return;
       }
       if (R.key === "ArrowDown" && k.value.length > 0) {
-        R.preventDefault(), p.value = 0, d.value?.focus();
+        R.preventDefault(), g.value = 0, d.value?.focus();
         return;
       }
       R.key === "ArrowUp" && t.searchable && (R.preventDefault(), u.value?.focus());
@@ -29880,31 +29872,31 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       }
       if (ae.length !== 0) {
         if (R.key === "ArrowDown") {
-          R.preventDefault(), p.value = Math.min(p.value + 1, ae.length - 1);
+          R.preventDefault(), g.value = Math.min(g.value + 1, ae.length - 1);
           return;
         }
         if (R.key === "ArrowUp") {
-          if (R.preventDefault(), p.value === 0 && t.showSelectAll) {
+          if (R.preventDefault(), g.value === 0 && t.showSelectAll) {
             m.value?.focus();
             return;
           }
-          if (p.value === 0 && t.searchable) {
+          if (g.value === 0 && t.searchable) {
             u.value?.focus();
             return;
           }
-          p.value = Math.max(p.value - 1, 0);
+          g.value = Math.max(g.value - 1, 0);
           return;
         }
         if (R.key === "Enter" || R.key === " ") {
           R.preventDefault();
-          const Q = ae[p.value];
+          const Q = ae[g.value];
           Q && A(Q);
         }
       }
     }
-    return Ee(g, () => {
-      p.value = 0;
-    }), lt(() => {
+    return Ee(p, () => {
+      g.value = 0;
+    }), rt(() => {
       document.addEventListener("click", ie);
     }), bt(() => {
       document.removeEventListener("click", ie);
@@ -29913,8 +29905,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       ref: r,
       class: "relative font-sans"
     }, [
-      c("div", YD, [
-        R.$slots.icon ? (h(), x("span", qD, [
+      c("div", GD, [
+        R.$slots.icon ? (h(), x("span", XD, [
           we(R.$slots, "icon")
         ])) : E("", !0),
         e.label ? (h(), x("label", {
@@ -29940,31 +29932,31 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         onClick: U,
         onKeydown: oe
       }, [
-        c("div", XD, [
-          S.value.length === 0 ? (h(), x("span", ZD, T(e.placeholder), 1)) : (h(), x("div", QD, [
-            (h(!0), x(re, null, ge(S.value, (Q) => (h(), x("span", {
+        c("div", QD, [
+          S.value.length === 0 ? (h(), x("span", JD, T(e.placeholder), 1)) : (h(), x("div", eA, [
+            (h(!0), x(re, null, pe(S.value, (Q) => (h(), x("span", {
               key: D(Q),
               class: "inline-flex max-w-full items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-[color:var(--kiut-text-primary)] dark:bg-white/10 dark:text-slate-100"
             }, [
-              c("span", JD, T(Q.label), 1)
+              c("span", tA, T(Q.label), 1)
             ]))), 128))
           ]))
         ]),
-        V(L(pa), {
+        V(L(ga), {
           class: K(["mt-0.5 h-5 w-5 shrink-0 text-gray-400 transition-transform dark:text-slate-500", f.value ? "rotate-180" : ""]),
           "aria-hidden": "true"
         }, null, 8, ["class"])
-      ], 42, GD),
-      it(c("div", eA, [
-        e.searchable ? (h(), x("div", tA, [
-          c("div", aA, [
-            c("span", nA, [
+      ], 42, ZD),
+      lt(c("div", aA, [
+        e.searchable ? (h(), x("div", nA, [
+          c("div", oA, [
+            c("span", sA, [
               V(L(Bs), { class: "h-4 w-4 text-[color:var(--kiut-text-muted)] dark:text-slate-500" })
             ]),
-            it(c("input", {
+            lt(c("input", {
               ref_key: "searchInputRef",
               ref: u,
-              "onUpdate:modelValue": ae[0] || (ae[0] = (Q) => g.value = Q),
+              "onUpdate:modelValue": ae[0] || (ae[0] = (Q) => p.value = Q),
               type: "search",
               class: K([L(vt), "min-h-0 py-2 pl-9 pr-3 text-sm"]),
               placeholder: e.searchPlaceholder,
@@ -29972,8 +29964,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
               onClick: ae[1] || (ae[1] = Fe(() => {
               }, ["stop"])),
               onKeydown: Fe(fe, ["stop"])
-            }, null, 42, oA), [
-              [sa, g.value]
+            }, null, 42, iA), [
+              [sa, p.value]
             ])
           ])
         ])) : E("", !0),
@@ -29996,7 +29988,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             ]),
             "aria-hidden": "true"
           }, [
-            b.value ? (h(), Y(L(Gb), {
+            b.value ? (h(), Y(L(Zb), {
               key: 0,
               class: "h-3 w-3"
             })) : w.value ? (h(), Y(L(mo), {
@@ -30005,7 +29997,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             })) : E("", !0)
           ], 2),
           c("span", null, T(e.selectAllLabel), 1)
-        ], 40, sA)) : E("", !0),
+        ], 40, lA)) : E("", !0),
         c("ul", {
           id: l,
           ref_key: "listRef",
@@ -30016,30 +30008,30 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
           class: "max-h-60 overflow-auto py-1",
           onKeydown: Fe(ee, ["stop"])
         }, [
-          k.value.length === 0 ? (h(), x("li", iA, T(e.noResultsText), 1)) : E("", !0),
-          (h(!0), x(re, null, ge(k.value, (Q, Ce) => (h(), x("li", {
+          k.value.length === 0 ? (h(), x("li", rA, T(e.noResultsText), 1)) : E("", !0),
+          (h(!0), x(re, null, pe(k.value, (Q, Ce) => (h(), x("li", {
             key: D(Q),
             role: "option",
             "aria-selected": B(Q),
             class: K(P(Q, Ce)),
             onClick: Fe((me) => A(Q), ["stop"]),
-            onMouseenter: (me) => p.value = Ce
+            onMouseenter: (me) => g.value = Ce
           }, [
-            c("span", rA, [
+            c("span", dA, [
               B(Q) ? (h(), Y(L(mo), {
                 key: 0,
                 class: "h-4 w-4 text-white"
               })) : E("", !0)
             ]),
-            c("span", cA, T(Q.label), 1)
-          ], 42, lA))), 128))
+            c("span", uA, T(Q.label), 1)
+          ], 42, cA))), 128))
         ], 544)
       ], 512), [
         [Gt, f.value]
       ])
     ], 512));
   }
-}), uA = ["id", "aria-checked", "aria-label", "disabled"], hA = {
+}), fA = ["id", "aria-checked", "aria-label", "disabled"], mA = {
   key: 0,
   viewBox: "0 0 16 16",
   class: "h-3 w-3",
@@ -30047,7 +30039,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   stroke: "currentColor",
   "stroke-width": "2.2",
   "aria-hidden": "true"
-}, fA = /* @__PURE__ */ le({
+}, pA = /* @__PURE__ */ le({
   name: "Checkbox",
   __name: "Checkbox",
   props: {
@@ -30077,16 +30069,16 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       ]),
       onClick: o
     }, [
-      e.modelValue ? (h(), x("svg", hA, [...i[0] || (i[0] = [
+      e.modelValue ? (h(), x("svg", mA, [...i[0] || (i[0] = [
         c("path", {
           d: "M3.5 8.2 6.4 11 12.5 5",
           "stroke-linecap": "round",
           "stroke-linejoin": "round"
         }, null, -1)
       ])])) : E("", !0)
-    ], 10, uA));
+    ], 10, fA));
   }
-}), mA = { class: "font-sans" }, gA = ["for"], pA = { class: "flex gap-2" }, vA = { class: "w-[7.5rem] shrink-0" }, bA = { class: "min-w-0 flex-1" }, yA = ["id", "placeholder", "disabled", "aria-invalid", "aria-describedby"], kA = ["id"], xA = /* @__PURE__ */ le({
+}), gA = { class: "font-sans" }, vA = ["for"], bA = { class: "flex gap-2" }, yA = { class: "w-[7.5rem] shrink-0" }, kA = { class: "min-w-0 flex-1" }, xA = ["id", "placeholder", "disabled", "aria-invalid", "aria-describedby"], _A = ["id"], wA = /* @__PURE__ */ le({
   name: "InputPhone",
   __name: "InputPhone",
   props: {
@@ -30102,21 +30094,21 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-phone-${Je()}`, s = C(() => t.id ?? `${o}-num`), i = C(() => `${s.value}-err`), l = C({
+    const t = e, n = a, o = `kiut-phone-${et()}`, s = C(() => t.id ?? `${o}-num`), i = C(() => `${s.value}-err`), l = C({
       get: () => t.modelValue.prefix,
       set: (d) => n("update:modelValue", { ...t.modelValue, prefix: d })
     }), r = C({
       get: () => t.modelValue.number,
       set: (d) => n("update:modelValue", { ...t.modelValue, number: d })
     });
-    return (d, u) => (h(), x("div", mA, [
+    return (d, u) => (h(), x("div", gA, [
       e.label ? (h(), x("label", {
         key: 0,
         for: s.value,
         class: K(L(St))
-      }, T(e.label), 11, gA)) : E("", !0),
-      c("div", pA, [
-        c("div", vA, [
+      }, T(e.label), 11, vA)) : E("", !0),
+      c("div", bA, [
+        c("div", yA, [
           V($t, {
             modelValue: l.value,
             "onUpdate:modelValue": u[0] || (u[0] = (m) => l.value = m),
@@ -30129,8 +30121,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             "search-placeholder": "Buscar país…"
           }, null, 8, ["modelValue", "options", "placeholder", "disabled"])
         ]),
-        c("div", bA, [
-          it(c("input", {
+        c("div", kA, [
+          lt(c("input", {
             id: s.value,
             "onUpdate:modelValue": u[1] || (u[1] = (m) => r.value = m),
             type: "tel",
@@ -30141,7 +30133,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             disabled: e.disabled,
             "aria-invalid": e.invalid ? "true" : void 0,
             "aria-describedby": e.errorText ? i.value : void 0
-          }, null, 10, yA), [
+          }, null, 10, xA), [
             [sa, r.value]
           ])
         ])
@@ -30151,13 +30143,13 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         id: i.value,
         class: K(L(Jt)),
         role: "alert"
-      }, T(e.errorText), 11, kA)) : E("", !0)
+      }, T(e.errorText), 11, _A)) : E("", !0)
     ]));
   }
-}), _A = ["role", "aria-label"], wA = { class: "flex flex-wrap gap-2" }, CA = ["aria-checked", "role", "onClick"], $A = { class: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--kiut-primary)] bg-white transition dark:bg-[color:var(--kiut-bg-secondary)]" }, SA = {
+}), CA = ["role", "aria-label"], $A = { class: "flex flex-wrap gap-2" }, SA = ["aria-checked", "role", "onClick"], MA = { class: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--kiut-primary)] bg-white transition dark:bg-[color:var(--kiut-bg-secondary)]" }, TA = {
   key: 0,
   class: "h-2 w-2 rounded-full bg-[color:var(--kiut-primary)]"
-}, MA = { class: "text-sm font-medium text-[color:var(--kiut-text-primary)] dark:text-slate-100" }, TA = /* @__PURE__ */ le({
+}, DA = { class: "text-sm font-medium text-[color:var(--kiut-text-primary)] dark:text-slate-100" }, AA = /* @__PURE__ */ le({
   name: "SelectablePills",
   __name: "SelectablePills",
   props: {
@@ -30192,8 +30184,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       role: e.multiple ? "group" : "radiogroup",
       "aria-label": e.ariaLabel
     }, [
-      c("div", wA, [
-        (h(!0), x(re, null, ge(e.items, (u) => (h(), x("button", {
+      c("div", $A, [
+        (h(!0), x(re, null, pe(e.items, (u) => (h(), x("button", {
           key: u.value,
           type: "button",
           class: K(i(u)),
@@ -30201,8 +30193,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
           role: e.multiple ? "checkbox" : "radio",
           onClick: (m) => l(u)
         }, [
-          c("span", $A, [
-            s(u) ? (h(), x("span", SA)) : E("", !0)
+          c("span", MA, [
+            s(u) ? (h(), x("span", TA)) : E("", !0)
           ]),
           u.dotColor ? (h(), x("span", {
             key: 0,
@@ -30210,12 +30202,12 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             style: Ie({ backgroundColor: u.dotColor }),
             "aria-hidden": "true"
           }, null, 4)) : E("", !0),
-          c("span", MA, T(u.label), 1)
-        ], 10, CA))), 128))
+          c("span", DA, T(u.label), 1)
+        ], 10, SA))), 128))
       ])
-    ], 8, _A));
+    ], 8, CA));
   }
-}), DA = ["aria-label"], AA = ["id", "aria-selected", "aria-disabled", "tabindex", "onClick", "onKeydown"], BA = { class: "truncate px-3 py-2 text-sm font-medium" }, LA = /* @__PURE__ */ le({
+}), BA = ["aria-label"], LA = ["id", "aria-selected", "aria-disabled", "tabindex", "onClick", "onKeydown"], RA = { class: "truncate px-3 py-2 text-sm font-medium" }, IA = /* @__PURE__ */ le({
   name: "SegmentedControl",
   __name: "SegmentedControl",
   props: {
@@ -30225,7 +30217,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, o = `kiut-seg-${Je()}`, s = (y) => `${o}-seg-${y}`, i = X([]);
+    const t = e, n = a, o = `kiut-seg-${et()}`, s = (y) => `${o}-seg-${y}`, i = X([]);
     function l(y, k) {
       y instanceof HTMLButtonElement ? i.value[k] = y : i.value[k] = null;
     }
@@ -30240,12 +30232,12 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       y.disabled || y.value !== t.modelValue && n("update:modelValue", y.value);
     }
     function m(y, k, v) {
-      u(y), Qe(() => i.value[k]?.focus());
+      u(y), Je(() => i.value[k]?.focus());
     }
     const f = C(
       () => t.items.map((y, k) => y.disabled ? -1 : k).filter((y) => y >= 0)
     );
-    function p(y, k) {
+    function g(y, k) {
       const v = t.items.length;
       if (v === 0) return 0;
       let _ = y;
@@ -30253,28 +30245,28 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         if (_ = (_ + k + v) % v, !t.items[_]?.disabled) return _;
       return y;
     }
-    function g(y, k) {
+    function p(y, k) {
       if (y.key === "ArrowRight" || y.key === "ArrowDown") {
         y.preventDefault();
-        const v = p(k, 1), _ = t.items[v];
-        _ && u(_), Qe(() => i.value[v]?.focus());
+        const v = g(k, 1), _ = t.items[v];
+        _ && u(_), Je(() => i.value[v]?.focus());
       } else if (y.key === "ArrowLeft" || y.key === "ArrowUp") {
         y.preventDefault();
-        const v = p(k, -1), _ = t.items[v];
-        _ && u(_), Qe(() => i.value[v]?.focus());
+        const v = g(k, -1), _ = t.items[v];
+        _ && u(_), Je(() => i.value[v]?.focus());
       } else if (y.key === "Home") {
         y.preventDefault();
         const v = f.value[0];
         if (v !== void 0) {
           const _ = t.items[v];
-          _ && u(_), Qe(() => i.value[v]?.focus());
+          _ && u(_), Je(() => i.value[v]?.focus());
         }
       } else if (y.key === "End") {
         y.preventDefault();
         const v = f.value[f.value.length - 1];
         if (v !== void 0) {
           const _ = t.items[v];
-          _ && u(_), Qe(() => i.value[v]?.focus());
+          _ && u(_), Je(() => i.value[v]?.focus());
         }
       }
     }
@@ -30283,7 +30275,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       "aria-label": e.ariaLabel,
       class: "inline-flex w-full max-w-full rounded-lg border border-gray-300 bg-transparent p-0.5 font-sans dark:border-[color:var(--kiut-border-light)]"
     }, [
-      (h(!0), x(re, null, ge(e.items, (v, _) => (h(), x("button", {
+      (h(!0), x(re, null, pe(e.items, (v, _) => (h(), x("button", {
         id: s(v.value),
         key: v.value,
         ref_for: !0,
@@ -30295,13 +30287,13 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         tabindex: r(v) ? 0 : -1,
         class: K(d(v)),
         onClick: (w) => m(v, _),
-        onKeydown: (w) => g(w, _)
+        onKeydown: (w) => p(w, _)
       }, [
-        c("span", BA, T(v.label), 1)
-      ], 42, AA))), 128))
-    ], 8, DA));
+        c("span", RA, T(v.label), 1)
+      ], 42, LA))), 128))
+    ], 8, BA));
   }
-}), RA = ["aria-expanded", "aria-labelledby", "aria-label"], IA = ["onKeydown"], EA = { class: "min-w-0 flex-1 overflow-x-hidden p-3" }, PA = { class: "mb-4 flex items-center justify-between gap-2" }, FA = { class: "flex min-w-0 flex-1 justify-center text-center text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, OA = { class: "min-w-0 truncate px-1 text-sm font-medium sm:hidden" }, VA = { class: "hidden min-w-0 flex-1 justify-center gap-4 sm:flex" }, NA = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, zA = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, jA = { class: "flex flex-col items-center gap-4 sm:flex-row sm:items-start" }, HA = { class: "mb-2 grid grid-cols-7 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] font-normal text-[0.8rem]" }, WA = { class: "grid grid-cols-7 gap-y-2 mt-2" }, KA = ["disabled", "onClick"], UA = "rounded-lg text-[color:var(--kiut-text-subtitle)]", YA = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", qA = "opacity-30", GA = "bg-[color:var(--kiut-primary-hover)] font-medium text-white", XA = "bg-[color:var(--kiut-primary)] font-semibold text-white", ZA = /* @__PURE__ */ le({
+}), EA = ["aria-expanded", "aria-labelledby", "aria-label"], PA = ["onKeydown"], FA = { class: "min-w-0 flex-1 overflow-x-hidden p-3" }, OA = { class: "mb-4 flex items-center justify-between gap-2" }, VA = { class: "flex min-w-0 flex-1 justify-center text-center text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, NA = { class: "min-w-0 truncate px-1 text-sm font-medium sm:hidden" }, zA = { class: "hidden min-w-0 flex-1 justify-center gap-4 sm:flex" }, jA = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, HA = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, WA = { class: "flex flex-col items-center gap-4 sm:flex-row sm:items-start" }, KA = { class: "mb-2 grid grid-cols-7 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] font-normal text-[0.8rem]" }, UA = { class: "grid grid-cols-7 gap-y-2 mt-2" }, YA = ["disabled", "onClick"], qA = "rounded-lg text-[color:var(--kiut-text-subtitle)]", GA = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", XA = "opacity-30", ZA = "bg-[color:var(--kiut-primary-hover)] font-medium text-white", QA = "bg-[color:var(--kiut-primary)] font-semibold text-white", JA = /* @__PURE__ */ le({
   name: "DateRangePicker",
   __name: "DateRangePicker",
   props: {
@@ -30315,17 +30307,17 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, s = `${`kiut-drp-${Je()}`}-lbl`, i = X(null), l = X(null), r = X(!1), d = X(null), u = X(Vt(/* @__PURE__ */ new Date())), m = C(() => !!(t.modelValue.start && t.modelValue.end)), f = C(() => {
+    const t = e, n = a, s = `${`kiut-drp-${et()}`}-lbl`, i = X(null), l = X(null), r = X(!1), d = X(null), u = X(Vt(/* @__PURE__ */ new Date())), m = C(() => !!(t.modelValue.start && t.modelValue.end)), f = C(() => {
       const A = Vt(u.value);
       return [A, Na(A, 1)];
-    }), p = C(() => t.ariaLabel ?? t.placeholder), g = C(() => {
+    }), g = C(() => t.ariaLabel ?? t.placeholder), p = C(() => {
       const A = "max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2 sm:translate-x-0";
       return t.panelAlign === "end" ? `right-0 left-auto ${A}` : `left-0 right-auto ${A}`;
     }), y = C(
       () => `${oa(f.value[0])} – ${oa(f.value[1])}`
     ), k = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], v = C(() => {
       if (!t.modelValue.start || !t.modelValue.end) return t.placeholder;
-      const A = dt(t.modelValue.start), O = dt(t.modelValue.end);
+      const A = ut(t.modelValue.start), O = ut(t.modelValue.end);
       return `${Bn(A)} – ${Bn(O)}`;
     });
     function _(A, O) {
@@ -30334,11 +30326,11 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
     function w(A) {
       const O = Ke(A);
       if (t.minDate) {
-        const j = Ke(dt(t.minDate));
+        const j = Ke(ut(t.minDate));
         if (Zt(O, j)) return !0;
       }
       if (t.maxDate) {
-        const j = Ke(dt(t.maxDate));
+        const j = Ke(ut(t.maxDate));
         if (Zt(j, O)) return !0;
       }
       return !1;
@@ -30350,15 +30342,15 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       return N && G ? "rounded-lg" : N ? "rounded-l-lg" : G ? "rounded-r-lg" : "rounded-none";
     }
     function $(A, O) {
-      const j = _(O, A), H = w(O), F = t.modelValue.start ? Ke(dt(t.modelValue.start)) : null, N = t.modelValue.end ? Ke(dt(t.modelValue.end)) : null, G = Ke(O);
+      const j = _(O, A), H = w(O), F = t.modelValue.start ? Ke(ut(t.modelValue.start)) : null, N = t.modelValue.end ? Ke(ut(t.modelValue.end)) : null, G = Ke(O);
       if (H)
-        return UA;
-      let U = YA;
-      if (F && N && Ac(G, F) && Bc(G, N)) {
+        return qA;
+      let U = GA;
+      if (F && N && Bc(G, F) && Lc(G, N)) {
         const oe = Ot(G, F), fe = Ot(G, N);
-        U = `${b(G, F, N)} ${oe || fe ? XA : GA}`;
+        U = `${b(G, F, N)} ${oe || fe ? QA : ZA}`;
       }
-      return j || (U = `${U} ${qA}`), U;
+      return j || (U = `${U} ${XA}`), U;
     }
     function S(A) {
       if (w(A)) return;
@@ -30380,10 +30372,10 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       if (A?.stopPropagation(), !r.value) {
         if (r.value = !0, d.value = null, t.modelValue.start)
           try {
-            u.value = Vt(dt(t.modelValue.start));
+            u.value = Vt(ut(t.modelValue.start));
           } catch {
           }
-        Qe(() => l.value?.focus());
+        Je(() => l.value?.focus());
       }
     }
     function P(A) {
@@ -30393,7 +30385,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
     }
     return Ee(r, (A) => {
       A && (d.value = null);
-    }), lt(() => {
+    }), rt(() => {
       document.addEventListener("click", P);
     }), bt(() => {
       document.removeEventListener("click", P);
@@ -30417,7 +30409,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         "aria-expanded": r.value,
         "aria-haspopup": "dialog",
         "aria-labelledby": e.label ? s : void 0,
-        "aria-label": e.label ? void 0 : p.value,
+        "aria-label": e.label ? void 0 : g.value,
         onFocus: B,
         onClick: B
       }, [
@@ -30431,8 +30423,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             m.value ? "" : "text-[color:var(--kiut-text-muted)] dark:text-slate-500"
           ])
         }, T(v.value), 3)
-      ], 42, RA),
-      it(c("div", {
+      ], 42, EA),
+      lt(c("div", {
         ref_key: "panelRef",
         ref: l,
         role: "dialog",
@@ -30440,13 +30432,13 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         "aria-modal": "true",
         "aria-label": "Calendario de rango",
         class: K([
-          g.value,
+          p.value,
           "absolute top-full z-[120] mt-2 w-[min(calc(100vw-2rem),720px)] max-w-[calc(100vw-2rem)] rounded-2xl border border-gray-300 bg-[color:var(--kiut-bg-secondary)] shadow-xl outline-none dark:border-[color:var(--kiut-border-light)]"
         ]),
         onKeydown: Sa(Fe(D, ["stop"]), ["escape"])
       }, [
-        c("div", EA, [
-          c("div", PA, [
+        c("div", FA, [
+          c("div", OA, [
             c("button", {
               type: "button",
               class: "inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-md border border-gray-300 text-[color:var(--kiut-text-subtitle)] transition hover:bg-black/[0.04] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/30 dark:border-[color:var(--kiut-border-light)] dark:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/[0.06]",
@@ -30458,11 +30450,11 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
                 "aria-hidden": "true"
               })
             ]),
-            c("div", FA, [
-              c("span", OA, T(y.value), 1),
-              c("div", VA, [
-                c("span", NA, T(L(oa)(f.value[0])), 1),
-                c("span", zA, T(L(oa)(f.value[1])), 1)
+            c("div", VA, [
+              c("span", NA, T(y.value), 1),
+              c("div", zA, [
+                c("span", jA, T(L(oa)(f.value[0])), 1),
+                c("span", HA, T(L(oa)(f.value[1])), 1)
               ])
             ]),
             c("button", {
@@ -30477,32 +30469,32 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
               })
             ])
           ]),
-          c("div", jA, [
-            (h(!0), x(re, null, ge(f.value, (j) => (h(), x("div", {
+          c("div", WA, [
+            (h(!0), x(re, null, pe(f.value, (j) => (h(), x("div", {
               key: `${j.getFullYear()}-${j.getMonth()}`,
               class: "w-full max-w-[252px] shrink-0"
             }, [
-              c("div", HA, [
-                (h(), x(re, null, ge(k, (H) => c("span", { key: H }, T(H), 1)), 64))
+              c("div", KA, [
+                (h(), x(re, null, pe(k, (H) => c("span", { key: H }, T(H), 1)), 64))
               ]),
-              c("div", WA, [
-                (h(!0), x(re, null, ge(L(Es)(j), (H) => (h(), x("button", {
+              c("div", UA, [
+                (h(!0), x(re, null, pe(L(Es)(j), (H) => (h(), x("button", {
                   key: L(wt)(H),
                   type: "button",
                   disabled: w(H),
                   class: K(["relative flex h-[36px] w-[36px] items-center justify-center text-xs outline-none transition focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 disabled:cursor-not-allowed disabled:opacity-100", $(j, H)]),
                   onClick: (F) => S(H)
-                }, T(H.getDate()), 11, KA))), 128))
+                }, T(H.getDate()), 11, YA))), 128))
               ])
             ]))), 128))
           ])
         ])
-      ], 42, IA), [
+      ], 42, PA), [
         [Gt, r.value]
       ])
     ], 512));
   }
-}), QA = ["aria-expanded", "aria-labelledby", "aria-label"], JA = ["onKeydown"], e6 = { class: "p-3" }, t6 = { class: "mb-4 flex items-center justify-between gap-2" }, a6 = { class: "min-w-0 truncate px-1 text-sm font-medium text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, n6 = { class: "mb-2 grid grid-cols-7 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] font-normal text-[0.8rem]" }, o6 = { class: "grid grid-cols-7 gap-y-2 mt-2" }, s6 = ["disabled", "onMousedown"], i6 = "rounded-lg text-[color:var(--kiut-text-subtitle)]", l6 = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", r6 = "opacity-30", c6 = "bg-[color:var(--kiut-primary)] font-semibold text-white", d6 = /* @__PURE__ */ le({
+}), e6 = ["aria-expanded", "aria-labelledby", "aria-label"], t6 = ["onKeydown"], a6 = { class: "p-3" }, n6 = { class: "mb-4 flex items-center justify-between gap-2" }, o6 = { class: "min-w-0 truncate px-1 text-sm font-medium text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, s6 = { class: "mb-2 grid grid-cols-7 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] font-normal text-[0.8rem]" }, i6 = { class: "grid grid-cols-7 gap-y-2 mt-2" }, l6 = ["disabled", "onMousedown"], r6 = "rounded-lg text-[color:var(--kiut-text-subtitle)]", c6 = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", d6 = "opacity-30", u6 = "bg-[color:var(--kiut-primary)] font-semibold text-white", h6 = /* @__PURE__ */ le({
   name: "DatePicker",
   __name: "DatePicker",
   props: {
@@ -30516,31 +30508,31 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, s = `${`kiut-dp-${Je()}`}-lbl`, i = X(null), l = X(null), r = X(!1), d = X(Vt(/* @__PURE__ */ new Date())), u = C(() => !!t.modelValue), m = C(() => Es(d.value)), f = C(() => t.ariaLabel ?? t.placeholder), p = C(() => {
+    const t = e, n = a, s = `${`kiut-dp-${et()}`}-lbl`, i = X(null), l = X(null), r = X(!1), d = X(Vt(/* @__PURE__ */ new Date())), u = C(() => !!t.modelValue), m = C(() => Es(d.value)), f = C(() => t.ariaLabel ?? t.placeholder), g = C(() => {
       const B = "max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2 sm:translate-x-0";
       return t.panelAlign === "end" ? `right-0 left-auto ${B}` : `left-0 right-auto ${B}`;
-    }), g = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], y = C(() => t.modelValue ? Bn(dt(t.modelValue)) : t.placeholder);
+    }), p = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], y = C(() => t.modelValue ? Bn(ut(t.modelValue)) : t.placeholder);
     function k(B, P) {
       return B.getMonth() === P.getMonth() && B.getFullYear() === P.getFullYear();
     }
     function v(B) {
       const P = Ke(B);
       if (t.minDate) {
-        const A = Ke(dt(t.minDate));
+        const A = Ke(ut(t.minDate));
         if (Zt(P, A)) return !0;
       }
       if (t.maxDate) {
-        const A = Ke(dt(t.maxDate));
+        const A = Ke(ut(t.maxDate));
         if (Zt(A, P)) return !0;
       }
       return !1;
     }
     function _(B) {
-      const P = k(B, d.value), A = v(B), O = t.modelValue ? Ot(B, Ke(dt(t.modelValue))) : !1;
+      const P = k(B, d.value), A = v(B), O = t.modelValue ? Ot(B, Ke(ut(t.modelValue))) : !1;
       if (A)
-        return i6;
-      let j = l6;
-      return O && (j = c6), P || (j = `${j} ${r6}`), j;
+        return r6;
+      let j = c6;
+      return O && (j = u6), P || (j = `${j} ${d6}`), j;
     }
     function w(B) {
       if (v(B)) return;
@@ -30557,10 +30549,10 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
       if (B?.stopPropagation(), !r.value) {
         if (r.value = !0, t.modelValue)
           try {
-            d.value = Vt(dt(t.modelValue));
+            d.value = Vt(ut(t.modelValue));
           } catch {
           }
-        Qe(() => l.value?.focus());
+        Je(() => l.value?.focus());
       }
     }
     function M(B) {
@@ -30577,7 +30569,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         P && O && P.contains(O) || (r.value = !1);
       }, 0);
     }
-    return lt(() => {
+    return rt(() => {
       document.addEventListener("click", M);
     }), bt(() => {
       document.removeEventListener("click", M);
@@ -30616,8 +30608,8 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
             u.value ? "" : "text-[color:var(--kiut-text-muted)] dark:text-slate-500"
           ])
         }, T(y.value), 3)
-      ], 42, QA),
-      it(c("div", {
+      ], 42, e6),
+      lt(c("div", {
         ref_key: "panelRef",
         ref: l,
         role: "dialog",
@@ -30625,15 +30617,15 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
         "aria-modal": "true",
         "aria-label": "Calendario",
         class: K([
-          p.value,
+          g.value,
           "absolute top-full z-[120] mt-2 w-[min(calc(100vw-2rem),20rem)] max-w-[calc(100vw-2rem)] rounded-2xl border border-gray-300 bg-[color:var(--kiut-bg-secondary)] shadow-xl outline-none dark:border-[color:var(--kiut-border-light)]"
         ]),
         onKeydown: Sa(Fe($, ["stop"]), ["escape"]),
         onMousedown: P[2] || (P[2] = Fe(() => {
         }, ["prevent"]))
       }, [
-        c("div", e6, [
-          c("div", t6, [
+        c("div", a6, [
+          c("div", n6, [
             c("button", {
               type: "button",
               class: "inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-md border border-gray-300 text-[color:var(--kiut-text-subtitle)] transition hover:bg-black/[0.04] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/30 dark:border-[color:var(--kiut-border-light)] dark:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/[0.06]",
@@ -30645,7 +30637,7 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
                 "aria-hidden": "true"
               })
             ]),
-            c("span", a6, T(L(oa)(d.value)), 1),
+            c("span", o6, T(L(oa)(d.value)), 1),
             c("button", {
               type: "button",
               class: "inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-md border border-gray-300 text-[color:var(--kiut-text-subtitle)] transition hover:bg-black/[0.04] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/30 dark:border-[color:var(--kiut-border-light)] dark:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/[0.06]",
@@ -30658,20 +30650,20 @@ const _D = ["disabled", "aria-expanded", "aria-label"], wD = {
               })
             ])
           ]),
-          c("div", n6, [
-            (h(), x(re, null, ge(g, (A) => c("span", { key: A }, T(A), 1)), 64))
+          c("div", s6, [
+            (h(), x(re, null, pe(p, (A) => c("span", { key: A }, T(A), 1)), 64))
           ]),
-          c("div", o6, [
-            (h(!0), x(re, null, ge(m.value, (A) => (h(), x("button", {
+          c("div", i6, [
+            (h(!0), x(re, null, pe(m.value, (A) => (h(), x("button", {
               key: L(wt)(A),
               type: "button",
               disabled: v(A),
               class: K(["relative flex h-[36px] w-[36px] items-center justify-center text-xs outline-none transition focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 disabled:cursor-not-allowed disabled:opacity-100", _(A)]),
               onMousedown: Fe((O) => w(A), ["prevent"])
-            }, T(A.getDate()), 43, s6))), 128))
+            }, T(A.getDate()), 43, l6))), 128))
           ])
         ])
-      ], 42, JA), [
+      ], 42, t6), [
         [Gt, r.value]
       ])
     ], 544));
@@ -30687,26 +30679,26 @@ function Ln(e) {
 function an(e, a) {
   return `${String(e).padStart(2, "0")}:${String(a).padStart(2, "0")}`;
 }
-function po(e) {
+function go(e) {
   const a = Ln(e);
   return a ? a.hours * 60 + a.minutes : 0;
 }
 function Ps(e, a) {
-  return po(e) < po(a);
+  return go(e) < go(a);
 }
 function Fs(e, a) {
-  return po(e) > po(a);
+  return go(e) > go(a);
 }
-function u6() {
+function f6() {
   return Array.from({ length: 24 }, (e, a) => a);
 }
-function h6(e = 1) {
+function m6(e = 1) {
   const a = Math.max(1, Math.min(30, Math.floor(e))), t = [];
   for (let n = 0; n < 60; n += a)
     t.push(n);
   return t;
 }
-function f6(e, a, t) {
+function p6(e, a, t) {
   const n = an(e, 0), o = an(e, 59);
   return !!(a && Ps(o, a) || t && Fs(n, t));
 }
@@ -30714,7 +30706,7 @@ function Zo(e, a, t, n) {
   const o = an(e, a);
   return !!(t && Ps(o, t) || n && Fs(o, n));
 }
-function m6(e, a, t, n) {
+function g6(e, a, t, n) {
   let o = an(e, a);
   if (t && Ps(o, t)) {
     const s = Ln(t);
@@ -30726,11 +30718,11 @@ function m6(e, a, t, n) {
   }
   return { hours: e, minutes: a };
 }
-function g6(e) {
+function v6(e) {
   const a = Ln(e);
   return a ? an(a.hours, a.minutes) : "";
 }
-const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"], b6 = { class: "p-3" }, y6 = { class: "grid grid-cols-2 gap-2" }, k6 = ["aria-selected", "disabled", "onMousedown"], x6 = ["aria-selected", "disabled", "onMousedown"], _6 = "text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", w6 = "bg-[color:var(--kiut-primary)] font-semibold text-white", C6 = /* @__PURE__ */ le({
+const b6 = ["aria-expanded", "aria-labelledby", "aria-label"], y6 = ["onKeydown"], k6 = { class: "p-3" }, x6 = { class: "grid grid-cols-2 gap-2" }, _6 = ["aria-selected", "disabled", "onMousedown"], w6 = ["aria-selected", "disabled", "onMousedown"], C6 = "text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", $6 = "bg-[color:var(--kiut-primary)] font-semibold text-white", S6 = /* @__PURE__ */ le({
   name: "TimePicker",
   __name: "TimePicker",
   props: {
@@ -30745,10 +30737,10 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, s = `${`kiut-tp-${Je()}`}-lbl`, i = X(null), l = X(null), r = X(null), d = X(null), u = X(!1), m = X(null), f = X(null), p = C(() => !!t.modelValue), g = C(() => u6()), y = C(() => h6(t.minuteStep)), k = C(() => t.ariaLabel ?? t.placeholder), v = C(() => {
+    const t = e, n = a, s = `${`kiut-tp-${et()}`}-lbl`, i = X(null), l = X(null), r = X(null), d = X(null), u = X(!1), m = X(null), f = X(null), g = C(() => !!t.modelValue), p = C(() => f6()), y = C(() => m6(t.minuteStep)), k = C(() => t.ariaLabel ?? t.placeholder), v = C(() => {
       const N = "max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2 sm:translate-x-0";
       return t.panelAlign === "end" ? `right-0 left-auto ${N}` : `left-0 right-auto ${N}`;
-    }), _ = C(() => t.modelValue ? g6(t.modelValue) : t.placeholder);
+    }), _ = C(() => t.modelValue ? v6(t.modelValue) : t.placeholder);
     function w(N) {
       return String(N).padStart(2, "0");
     }
@@ -30761,18 +30753,18 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       m.value = null, f.value = null;
     }
     function $(N) {
-      return f6(N, t.minTime, t.maxTime);
+      return p6(N, t.minTime, t.maxTime);
     }
     function S(N) {
       const G = m.value ?? 0;
       return Zo(G, N, t.minTime, t.maxTime);
     }
     function M(N, G) {
-      return (G === "hour" ? m.value === N : f.value === N) ? w6 : _6;
+      return (G === "hour" ? m.value === N : f.value === N) ? $6 : C6;
     }
     function D() {
       if (m.value == null || f.value == null) return;
-      const N = m6(
+      const N = g6(
         m.value,
         f.value,
         t.minTime,
@@ -30803,7 +30795,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       u.value = !1;
     }
     function j(N) {
-      N?.stopPropagation(), !u.value && (b(), u.value = !0, Qe(() => {
+      N?.stopPropagation(), !u.value && (b(), u.value = !0, Je(() => {
         l.value?.focus(), A();
       }));
     }
@@ -30821,7 +30813,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         G && ie && G.contains(ie) || (u.value = !1);
       }, 0);
     }
-    return lt(() => {
+    return rt(() => {
       document.addEventListener("click", H);
     }), bt(() => {
       document.removeEventListener("click", H);
@@ -30857,11 +30849,11 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         c("span", {
           class: K([
             "min-w-0 flex-1 truncate",
-            p.value ? "" : "text-[color:var(--kiut-text-muted)] dark:text-slate-500"
+            g.value ? "" : "text-[color:var(--kiut-text-muted)] dark:text-slate-500"
           ])
         }, T(_.value), 3)
-      ], 42, p6),
-      it(c("div", {
+      ], 42, b6),
+      lt(c("div", {
         ref_key: "panelRef",
         ref: l,
         role: "dialog",
@@ -30876,12 +30868,12 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         onMousedown: G[0] || (G[0] = Fe(() => {
         }, ["prevent"]))
       }, [
-        c("div", b6, [
+        c("div", k6, [
           G[1] || (G[1] = c("div", { class: "mb-2 grid grid-cols-2 gap-2 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, [
             c("span", null, "Hora"),
             c("span", null, "Min")
           ], -1)),
-          c("div", y6, [
+          c("div", x6, [
             c("div", {
               ref_key: "hourListRef",
               ref: r,
@@ -30889,7 +30881,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
               role: "listbox",
               "aria-label": "Horas"
             }, [
-              (h(!0), x(re, null, ge(g.value, (U) => (h(), x("button", {
+              (h(!0), x(re, null, pe(p.value, (U) => (h(), x("button", {
                 key: U,
                 type: "button",
                 role: "option",
@@ -30897,7 +30889,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                 disabled: $(U),
                 class: K(["flex h-9 w-full items-center justify-center text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 disabled:cursor-not-allowed disabled:opacity-40", M(U, "hour")]),
                 onMousedown: Fe((ie) => B(U), ["prevent"])
-              }, T(w(U)), 43, k6))), 128))
+              }, T(w(U)), 43, _6))), 128))
             ], 512),
             c("div", {
               ref_key: "minuteListRef",
@@ -30906,7 +30898,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
               role: "listbox",
               "aria-label": "Minutos"
             }, [
-              (h(!0), x(re, null, ge(y.value, (U) => (h(), x("button", {
+              (h(!0), x(re, null, pe(y.value, (U) => (h(), x("button", {
                 key: U,
                 type: "button",
                 role: "option",
@@ -30914,16 +30906,16 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                 disabled: S(U),
                 class: K(["flex h-9 w-full items-center justify-center text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 disabled:cursor-not-allowed disabled:opacity-40", M(U, "minute")]),
                 onMousedown: Fe((ie) => P(U), ["prevent"])
-              }, T(w(U)), 43, x6))), 128))
+              }, T(w(U)), 43, w6))), 128))
             ], 512)
           ])
         ])
-      ], 42, v6), [
+      ], 42, y6), [
         [Gt, u.value]
       ])
     ], 544));
   }
-}), $6 = ["aria-expanded", "aria-labelledby", "aria-label"], S6 = ["aria-label", "onKeydown"], M6 = { class: "flex flex-col sm:flex-row" }, T6 = ["aria-label"], D6 = { class: "px-2 pt-1 pb-1.5 text-[10px] font-semibold uppercase dark:text-[color:var(--kiut-text-subtitle)] text-[color:var(--kiut-text-primary)]" }, A6 = { class: "flex flex-col gap-0.5" }, B6 = ["onClick"], L6 = { class: "min-w-0 flex-1 overflow-x-hidden p-3" }, R6 = { class: "mb-4 flex items-center justify-between gap-2" }, I6 = ["aria-label"], E6 = { class: "flex min-w-0 flex-1 justify-center text-center text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, P6 = { class: "min-w-0 truncate px-1 text-sm font-medium sm:hidden" }, F6 = { class: "hidden min-w-0 flex-1 justify-center gap-4 sm:flex" }, O6 = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, V6 = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, N6 = ["aria-label"], z6 = { class: "flex flex-col items-center gap-4 sm:flex-row sm:items-start" }, j6 = { class: "mb-2 grid grid-cols-7 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] font-normal text-[0.8rem]" }, H6 = { class: "grid grid-cols-7 gap-y-2 mt-2" }, W6 = ["disabled", "onClick"], K6 = "rounded-lg text-[color:var(--kiut-text-subtitle)]", U6 = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", Y6 = "opacity-30", q6 = "bg-[color:var(--kiut-primary-hover)] font-medium text-white", G6 = "bg-[color:var(--kiut-primary)] font-semibold text-white", X6 = /* @__PURE__ */ le({
+}), M6 = ["aria-expanded", "aria-labelledby", "aria-label"], T6 = ["aria-label", "onKeydown"], D6 = { class: "flex flex-col sm:flex-row" }, A6 = ["aria-label"], B6 = { class: "px-2 pt-1 pb-1.5 text-[10px] font-semibold uppercase dark:text-[color:var(--kiut-text-subtitle)] text-[color:var(--kiut-text-primary)]" }, L6 = { class: "flex flex-col gap-0.5" }, R6 = ["onClick"], I6 = { class: "min-w-0 flex-1 overflow-x-hidden p-3" }, E6 = { class: "mb-4 flex items-center justify-between gap-2" }, P6 = ["aria-label"], F6 = { class: "flex min-w-0 flex-1 justify-center text-center text-[color:var(--kiut-text-subtitle)] dark:text-[color:var(--kiut-text-primary)]" }, O6 = { class: "min-w-0 truncate px-1 text-sm font-medium sm:hidden" }, V6 = { class: "hidden min-w-0 flex-1 justify-center gap-4 sm:flex" }, N6 = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, z6 = { class: "w-[252px] min-w-0 truncate text-sm font-medium" }, j6 = ["aria-label"], H6 = { class: "flex flex-col items-center gap-4 sm:flex-row sm:items-start" }, W6 = { class: "mb-2 grid grid-cols-7 text-center text-xs font-medium tracking-wide text-[color:var(--kiut-text-subtitle)] font-normal text-[0.8rem]" }, K6 = { class: "grid grid-cols-7 gap-y-2 mt-2" }, U6 = ["disabled", "onClick"], Y6 = "rounded-lg text-[color:var(--kiut-text-subtitle)]", q6 = "rounded-lg text-[color:var(--kiut-text-primary)] hover:bg-[color:var(--kiut-primary)] hover:text-white dark:hover:bg-[color:var(--kiut-primary)] dark:hover:text-white", G6 = "opacity-30", X6 = "bg-[color:var(--kiut-primary-hover)] font-medium text-white", Z6 = "bg-[color:var(--kiut-primary)] font-semibold text-white", Q6 = /* @__PURE__ */ le({
   name: "DatePickerPresets",
   __name: "DatePickerPresets",
   props: {
@@ -30938,12 +30930,12 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, s = `${`kiut-dpp-${Je()}`}-lbl`, i = X(null), l = X(null), r = X(!1), d = X(null), u = X(Vt(/* @__PURE__ */ new Date())), m = C(() => !!(t.modelValue.start && t.modelValue.end)), f = C(() => {
+    const t = e, n = a, s = `${`kiut-dpp-${et()}`}-lbl`, i = X(null), l = X(null), r = X(!1), d = X(null), u = X(Vt(/* @__PURE__ */ new Date())), m = C(() => !!(t.modelValue.start && t.modelValue.end)), f = C(() => {
       const oe = Vt(u.value);
       return [oe, Na(oe, 1)];
-    }), p = C(
+    }), g = C(
       () => t.placeholder ?? (t.locale === "es" ? "Seleccionar fechas" : "Select dates")
-    ), g = C(() => t.ariaLabel ?? p.value), y = C(() => Mc(t.locale)), k = C(() => dT(t.locale)), v = C(() => rT(t.locale)), _ = C(
+    ), p = C(() => t.ariaLabel ?? g.value), y = C(() => Tc(t.locale)), k = C(() => hT(t.locale)), v = C(() => dT(t.locale)), _ = C(
       () => t.locale === "es" ? "Preajustes de rango" : "Range presets"
     ), w = C(
       () => t.locale === "es" ? "Mes anterior" : "Previous month"
@@ -30957,8 +30949,8 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
     }), M = C(
       () => `${oa(f.value[0], t.locale)} – ${oa(f.value[1], t.locale)}`
     ), D = C(() => {
-      if (!t.modelValue.start || !t.modelValue.end) return p.value;
-      const oe = dt(t.modelValue.start), fe = dt(t.modelValue.end);
+      if (!t.modelValue.start || !t.modelValue.end) return g.value;
+      const oe = ut(t.modelValue.start), fe = ut(t.modelValue.end);
       return `${Bn(oe, t.locale)} – ${Bn(fe, t.locale)}`;
     });
     function B(oe, fe) {
@@ -30967,11 +30959,11 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
     function P(oe) {
       const fe = Ke(oe);
       if (t.minDate) {
-        const q = Ke(dt(t.minDate));
+        const q = Ke(ut(t.minDate));
         if (Zt(fe, q)) return !0;
       }
       if (t.maxDate) {
-        const q = Ke(dt(t.maxDate));
+        const q = Ke(ut(t.maxDate));
         if (Zt(q, fe)) return !0;
       }
       return !1;
@@ -30983,7 +30975,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       return ae && Q ? "rounded-lg" : ae ? "rounded-l-lg" : Q ? "rounded-r-lg" : "rounded-none";
     }
     function O(oe) {
-      const fe = fT(
+      const fe = pT(
         t.modelValue,
         oe,
         /* @__PURE__ */ new Date(),
@@ -30993,18 +30985,18 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       return fe ? `${q} font-medium` : q;
     }
     function j(oe, fe) {
-      const q = B(fe, oe), ee = P(fe), R = t.modelValue.start ? Ke(dt(t.modelValue.start)) : null, ae = t.modelValue.end ? Ke(dt(t.modelValue.end)) : null, Q = Ke(fe);
+      const q = B(fe, oe), ee = P(fe), R = t.modelValue.start ? Ke(ut(t.modelValue.start)) : null, ae = t.modelValue.end ? Ke(ut(t.modelValue.end)) : null, Q = Ke(fe);
       if (ee)
-        return K6;
-      let Ce = U6;
-      if (R && ae && Ac(Q, R) && Bc(Q, ae)) {
+        return Y6;
+      let Ce = q6;
+      if (R && ae && Bc(Q, R) && Lc(Q, ae)) {
         const Me = Ot(Q, R), He = Ot(Q, ae);
-        Ce = `${A(Q, R, ae)} ${Me || He ? G6 : q6}`;
+        Ce = `${A(Q, R, ae)} ${Me || He ? Z6 : X6}`;
       }
-      return q || (Ce = `${Ce} ${Y6}`), Ce;
+      return q || (Ce = `${Ce} ${G6}`), Ce;
     }
     function H(oe) {
-      const fe = Dc(Tc(oe), t.minDate, t.maxDate);
+      const fe = Ac(Dc(oe), t.minDate, t.maxDate);
       n("update:modelValue", {
         start: wt(fe.start),
         end: wt(fe.end)
@@ -31033,10 +31025,10 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       }
       if (r.value = !0, d.value = null, t.modelValue.start)
         try {
-          u.value = Vt(dt(t.modelValue.start));
+          u.value = Vt(ut(t.modelValue.start));
         } catch {
         }
-      Qe(() => l.value?.focus());
+      Je(() => l.value?.focus());
     }
     function ie(oe) {
       if (!r.value) return;
@@ -31045,7 +31037,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
     }
     return Ee(r, (oe) => {
       oe && (d.value = null);
-    }), lt(() => {
+    }), rt(() => {
       document.addEventListener("click", ie);
     }), bt(() => {
       document.removeEventListener("click", ie);
@@ -31069,7 +31061,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         "aria-expanded": r.value,
         "aria-haspopup": "dialog",
         "aria-labelledby": e.label ? s : void 0,
-        "aria-label": e.label ? void 0 : g.value,
+        "aria-label": e.label ? void 0 : p.value,
         onClick: U
       }, [
         V(L(So), {
@@ -31082,8 +31074,8 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
             m.value ? "" : "text-[color:var(--kiut-text-muted)] group-hover:text-white dark:text-slate-500"
           ])
         }, T(D.value), 3)
-      ], 10, $6),
-      it(c("div", {
+      ], 10, M6),
+      lt(c("div", {
         ref_key: "panelRef",
         ref: l,
         role: "dialog",
@@ -31096,26 +31088,26 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         ]),
         onKeydown: Sa(Fe(G, ["stop"]), ["escape"])
       }, [
-        c("div", M6, [
+        c("div", D6, [
           c("aside", {
             class: "w-full shrink-0 border-b border-gray-200 p-3 sm:w-[176px] sm:border-r sm:border-b-0 dark:border-[color:var(--kiut-border-light)]",
             "aria-label": _.value
           }, [
-            c("p", D6, T(k.value), 1),
-            c("ul", A6, [
-              (h(!0), x(re, null, ge(y.value, (q) => (h(), x("li", {
+            c("p", B6, T(k.value), 1),
+            c("ul", L6, [
+              (h(!0), x(re, null, pe(y.value, (q) => (h(), x("li", {
                 key: q.id
               }, [
                 c("button", {
                   type: "button",
                   class: K(["w-full rounded-lg px-2 py-1.5 text-left text-xs transition focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40", O(q.id)]),
                   onClick: (ee) => H(q.id)
-                }, T(q.label), 11, B6)
+                }, T(q.label), 11, R6)
               ]))), 128))
             ])
-          ], 8, T6),
-          c("div", L6, [
-            c("div", R6, [
+          ], 8, A6),
+          c("div", I6, [
+            c("div", E6, [
               c("button", {
                 type: "button",
                 class: "inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-md border border-gray-300 text-[color:var(--kiut-text-subtitle)] transition hover:bg-black/[0.04] focus-visible:outline focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/30 dark:border-[color:var(--kiut-border-light)] dark:text-[color:var(--kiut-text-primary)] dark:hover:bg-white/[0.06]",
@@ -31126,12 +31118,12 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                   class: "h-4 w-4",
                   "aria-hidden": "true"
                 })
-              ], 8, I6),
-              c("div", E6, [
-                c("span", P6, T(M.value), 1),
-                c("div", F6, [
-                  c("span", O6, T(L(oa)(f.value[0], e.locale)), 1),
-                  c("span", V6, T(L(oa)(f.value[1], e.locale)), 1)
+              ], 8, P6),
+              c("div", F6, [
+                c("span", O6, T(M.value), 1),
+                c("div", V6, [
+                  c("span", N6, T(L(oa)(f.value[0], e.locale)), 1),
+                  c("span", z6, T(L(oa)(f.value[1], e.locale)), 1)
                 ])
               ]),
               c("button", {
@@ -31144,38 +31136,38 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                   class: "h-4 w-4",
                   "aria-hidden": "true"
                 })
-              ], 8, N6)
+              ], 8, j6)
             ]),
-            c("div", z6, [
-              (h(!0), x(re, null, ge(f.value, (q) => (h(), x("div", {
+            c("div", H6, [
+              (h(!0), x(re, null, pe(f.value, (q) => (h(), x("div", {
                 key: `${q.getFullYear()}-${q.getMonth()}`,
                 class: "w-full max-w-[252px] shrink-0"
               }, [
-                c("div", j6, [
-                  (h(!0), x(re, null, ge(v.value, (ee) => (h(), x("span", { key: ee }, T(ee), 1))), 128))
+                c("div", W6, [
+                  (h(!0), x(re, null, pe(v.value, (ee) => (h(), x("span", { key: ee }, T(ee), 1))), 128))
                 ]),
-                c("div", H6, [
-                  (h(!0), x(re, null, ge(L(Es)(q), (ee) => (h(), x("button", {
+                c("div", K6, [
+                  (h(!0), x(re, null, pe(L(Es)(q), (ee) => (h(), x("button", {
                     key: L(wt)(ee),
                     type: "button",
                     disabled: P(ee),
                     class: K(["relative flex h-[36px] w-[36px] items-center justify-center text-xs outline-none transition focus-visible:ring-2 focus-visible:ring-[color:var(--kiut-primary)]/40 disabled:cursor-not-allowed disabled:opacity-100", j(q, ee)]),
                     onClick: (R) => F(ee)
-                  }, T(ee.getDate()), 11, W6))), 128))
+                  }, T(ee.getDate()), 11, U6))), 128))
                 ])
               ]))), 128))
             ])
           ])
         ])
-      ], 42, S6), [
+      ], 42, T6), [
         [Gt, r.value]
       ])
     ], 512));
   }
-}), Z6 = { class: "kiut-translation-count-badge__content" }, Q6 = { class: "kiut-translation-count-badge__title" }, J6 = { class: "kiut-translation-count-badge__pills" }, eB = {
+}), J6 = { class: "kiut-translation-count-badge__content" }, eB = { class: "kiut-translation-count-badge__title" }, tB = { class: "kiut-translation-count-badge__pills" }, aB = {
   key: 0,
   class: "kiut-translation-count-badge__pill-note"
-}, ao = 8, Xa = 12, tB = /* @__PURE__ */ le({
+}, ao = 8, Xa = 12, nB = /* @__PURE__ */ le({
   name: "TranslationCountBadge",
   __name: "TranslationCountBadge",
   props: {
@@ -31190,8 +31182,8 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       top: "0px",
       left: "0px"
     }), s = X(null), i = X(null), l = C(() => {
-      const p = "whitespace-nowrap rounded-md px-2 py-0.5 text-xs cursor-default font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]";
-      return a.variant === "configured" ? `${p} border border-[color:var(--kiut-primary)]/40 text-[color:var(--kiut-primary-default)] dark:border-[color:var(--kiut-primary-light)]/50 dark:text-[color:var(--kiut-primary-light)]` : a.variant === "autoconfigured" ? `${p} border border-dashed border-green-400 text-green-600 dark:border-green-600 dark:text-green-400` : `${p} border border-gray-500/40 text-gray-500 dark:border-gray-600 dark:text-gray-400`;
+      const g = "whitespace-nowrap rounded-md px-2 py-0.5 text-xs cursor-default font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]";
+      return a.variant === "configured" ? `${g} border border-[color:var(--kiut-primary)]/40 text-[color:var(--kiut-primary-default)] dark:border-[color:var(--kiut-primary-light)]/50 dark:text-[color:var(--kiut-primary-light)]` : a.variant === "autoconfigured" ? `${g} border border-dashed border-green-400 text-green-600 dark:border-green-600 dark:text-green-400` : `${g} border border-gray-500/40 text-gray-500 dark:border-gray-600 dark:text-gray-400`;
     }), r = C(
       () => `kiut-translation-count-badge__pill kiut-translation-count-badge__pill--${a.variant}`
     );
@@ -31199,9 +31191,9 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       t.value = !1;
     }
     function u() {
-      const p = s.value, g = i.value;
-      if (!p || !g) return;
-      const y = p.getBoundingClientRect(), k = g.getBoundingClientRect(), v = y.top - Xa, _ = window.innerHeight - y.bottom - Xa, w = v >= k.height + ao, b = _ >= k.height + ao;
+      const g = s.value, p = i.value;
+      if (!g || !p) return;
+      const y = g.getBoundingClientRect(), k = p.getBoundingClientRect(), v = y.top - Xa, _ = window.innerHeight - y.bottom - Xa, w = v >= k.height + ao, b = _ >= k.height + ao;
       let $ = "top";
       w ? $ = "top" : b ? $ = "bottom" : $ = _ >= v ? "bottom" : "top", n.value = $;
       let S = $ === "top" ? y.top - k.height - ao : y.bottom + ao;
@@ -31220,16 +31212,16 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
     }
     async function m() {
       if (!a.items.length) return;
-      t.value = !0, await Qe();
-      const p = i.value;
-      p && (p.style.visibility = "hidden", u(), p.style.visibility = "visible");
+      t.value = !0, await Je();
+      const g = i.value;
+      g && (g.style.visibility = "hidden", u(), g.style.visibility = "visible");
     }
     function f() {
       t.value && d();
     }
     return window.addEventListener("scroll", f, !0), window.addEventListener("resize", f), bt(() => {
       window.removeEventListener("scroll", f, !0), window.removeEventListener("resize", f);
-    }), (p, g) => (h(), x(re, null, [
+    }), (g, p) => (h(), x(re, null, [
       c("span", {
         ref_key: "triggerRef",
         ref: s,
@@ -31239,7 +31231,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         onFocus: m,
         onBlur: d
       }, T(e.label), 35),
-      (h(), Y(ga, { to: "body" }, [
+      (h(), Y(pa, { to: "body" }, [
         t.value && e.items.length ? (h(), x("div", {
           key: 0,
           ref_key: "tooltipRef",
@@ -31255,15 +31247,15 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
           onMouseenter: m,
           onMouseleave: d
         }, [
-          c("div", Z6, [
-            c("span", Q6, T(e.tooltipTitle), 1),
-            c("div", J6, [
-              (h(!0), x(re, null, ge(e.items, (y) => (h(), x("span", {
+          c("div", J6, [
+            c("span", eB, T(e.tooltipTitle), 1),
+            c("div", tB, [
+              (h(!0), x(re, null, pe(e.items, (y) => (h(), x("span", {
                 key: y.id,
                 class: K(r.value)
               }, [
                 Pe(T(y.label) + " ", 1),
-                y.note ? (h(), x("span", eB, " (" + T(y.note) + ") ", 1)) : E("", !0)
+                y.note ? (h(), x("span", aB, " (" + T(y.note) + ") ", 1)) : E("", !0)
               ], 2))), 128))
             ])
           ])
@@ -31271,10 +31263,10 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       ]))
     ], 64));
   }
-}), aB = ["disabled", "aria-expanded", "aria-label"], nB = { class: "min-w-0 flex-1 truncate" }, oB = ["aria-selected", "onClick", "onMouseenter"], sB = {
+}), oB = ["disabled", "aria-expanded", "aria-label"], sB = { class: "min-w-0 flex-1 truncate" }, iB = ["aria-selected", "onClick", "onMouseenter"], lB = {
   class: "flex w-5 shrink-0 justify-center",
   "aria-hidden": "true"
-}, iB = { class: "min-w-0 flex-1" }, lB = /* @__PURE__ */ le({
+}, rB = { class: "min-w-0 flex-1" }, cB = /* @__PURE__ */ le({
   name: "TagSelect",
   __name: "TagSelect",
   props: {
@@ -31286,11 +31278,11 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
   },
   emits: ["update:modelValue"],
   setup(e, { emit: a }) {
-    const t = e, n = a, s = `${`kiut-tag-select-${Je()}`}-listbox`, i = X(null), l = X(null), r = X(null), d = X(null), u = X(!1), m = X(0), f = X({}), p = C(() => t.options.filter((N) => !N.disabled)), g = C(
+    const t = e, n = a, s = `${`kiut-tag-select-${et()}`}-listbox`, i = X(null), l = X(null), r = X(null), d = X(null), u = X(!1), m = X(0), f = X({}), g = C(() => t.options.filter((N) => !N.disabled)), p = C(
       () => t.options.find((N) => N.value === t.modelValue) ?? null
-    ), y = C(() => g.value?.color ?? "neutral"), k = C(
+    ), y = C(() => p.value?.color ?? "neutral"), k = C(
       () => Xr(y.value, t.outlined)
-    ), v = C(() => g.value ? g.value.label : t.modelValue !== null && t.modelValue !== void 0 && t.modelValue !== "" ? String(t.modelValue) : p.value[0]?.label ?? "Seleccionar…"), _ = C(
+    ), v = C(() => p.value ? p.value.label : t.modelValue !== null && t.modelValue !== void 0 && t.modelValue !== "" ? String(t.modelValue) : g.value[0]?.label ?? "Seleccionar…"), _ = C(
       () => t.ariaLabel ?? `Estado: ${v.value}`
     );
     function w() {
@@ -31320,11 +31312,11 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
     function M() {
       m.value = Math.max(
         0,
-        p.value.findIndex((N) => N.value === t.modelValue)
+        g.value.findIndex((N) => N.value === t.modelValue)
       );
     }
     function D() {
-      w(), M(), Qe(() => d.value?.focus());
+      w(), M(), Je(() => d.value?.focus());
     }
     function B() {
       u.value = !1;
@@ -31353,7 +31345,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       t.disabled || (N.key === "ArrowDown" || N.key === "Enter" || N.key === " ") && (N.preventDefault(), u.value || (u.value = !0, D()));
     }
     function F(N) {
-      const G = p.value;
+      const G = g.value;
       if (N.key === "Escape") {
         N.preventDefault(), B(), l.value?.focus();
         return;
@@ -31374,7 +31366,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         }
       }
     }
-    return lt(() => {
+    return rt(() => {
       document.addEventListener("click", j);
     }), bt(() => {
       document.removeEventListener("click", j);
@@ -31401,14 +31393,14 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
         onClick: O,
         onKeydown: H
       }, [
-        c("span", nB, T(v.value), 1),
-        V(L(pa), {
+        c("span", sB, T(v.value), 1),
+        V(L(ga), {
           class: K(["h-3.5 w-3.5 shrink-0 opacity-70 transition-transform", u.value ? "rotate-180" : ""]),
           "aria-hidden": "true"
         }, null, 8, ["class"])
-      ], 42, aB),
-      (h(), Y(ga, { to: "body" }, [
-        it(c("div", {
+      ], 42, oB),
+      (h(), Y(pa, { to: "body" }, [
+        lt(c("div", {
           ref_key: "panelRef",
           ref: r,
           style: Ie(f.value),
@@ -31422,7 +31414,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
             tabindex: "-1",
             onKeydown: Fe(F, ["stop"])
           }, [
-            (h(!0), x(re, null, ge(p.value, (U, ie) => (h(), x("li", {
+            (h(!0), x(re, null, pe(g.value, (U, ie) => (h(), x("li", {
               key: b(U),
               role: "option",
               "aria-selected": $(U),
@@ -31430,14 +31422,14 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
               onClick: Fe((oe) => P(U), ["stop"]),
               onMouseenter: (oe) => m.value = ie
             }, [
-              c("span", sB, [
+              c("span", lB, [
                 $(U) ? (h(), Y(L(mo), {
                   key: 0,
                   class: "h-4 w-4 text-white"
                 })) : E("", !0)
               ]),
-              c("span", iB, T(U.label), 1)
-            ], 42, oB))), 128))
+              c("span", rB, T(U.label), 1)
+            ], 42, iB))), 128))
           ], 544)
         ], 4), [
           [Gt, u.value]
@@ -31445,13 +31437,13 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       ]))
     ], 512));
   }
-}), rB = ["aria-label"], cB = { class: "flex flex-col gap-1" }, dB = { class: "flex flex-row gap-3 items-center" }, uB = {
+}), dB = ["aria-label"], uB = { class: "flex flex-col gap-1" }, hB = { class: "flex flex-row gap-3 items-center" }, fB = {
   key: 0,
   class: "flex flex-row gap-1 items-center"
-}, hB = {
+}, mB = {
   key: 1,
   class: "flex flex-row gap-1 items-center"
-}, fB = /* @__PURE__ */ le({
+}, pB = /* @__PURE__ */ le({
   __name: "Banner",
   props: {
     id: { default: "banner-warning" },
@@ -31465,11 +31457,11 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
   },
   setup(e) {
     const a = In(), t = e, n = {
-      warning: S8,
-      info: M8,
-      success: $8,
-      feature: D8,
-      danger: A8
+      warning: T8,
+      info: D8,
+      success: M8,
+      feature: B8,
+      danger: L8
     }, o = {
       warning: {
         container: "bg-orange-50 border-orange-300 dark:bg-stone-800 dark:border-yellow-800",
@@ -31545,19 +31537,19 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
           "aria-hidden": "true"
         }, [
           we(l.$slots, "icon", {}, () => [
-            (h(), Y(nt(i.value)))
+            (h(), Y(ot(i.value)))
           ])
         ], 2)
       ], 2),
-      c("div", cB, [
+      c("div", uB, [
         c("h1", {
           class: K([s.value.title, "text-base font-bold"])
         }, T(t.title), 3),
         c("span", {
           class: K([s.value.description, "text-sm leading-snug"])
         }, T(t.description), 3),
-        c("div", dB, [
-          t.date_start ? (h(), x("div", uB, [
+        c("div", hB, [
+          t.date_start ? (h(), x("div", fB, [
             c("span", {
               class: K([
                 s.value.icon_date,
@@ -31577,7 +31569,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
               class: K([s.value.date, "text-xs"])
             }, T(t.date_start), 3)
           ])) : E("", !0),
-          t.date_final ? (h(), x("div", hB, [
+          t.date_final ? (h(), x("div", mB, [
             c("span", {
               class: K([
                 s.value.icon_date,
@@ -31599,19 +31591,19 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
           ])) : E("", !0)
         ])
       ])
-    ], 10, rB));
+    ], 10, dB));
   }
-}), mB = {
+}), gB = {
   key: 0,
   class: "fixed inset-0 z-[200] flex items-center justify-center p-4 [font-family:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]",
   "aria-hidden": "false"
-}, gB = ["id"], pB = { class: "min-w-0 flex-1 space-y-1" }, vB = {
+}, vB = ["id"], bB = { class: "min-w-0 flex-1 space-y-1" }, yB = {
   key: 0,
   class: "text-sm leading-snug text-[color:var(--kiut-text-secondary)] dark:text-slate-400"
-}, bB = { class: "min-h-0 flex-1 overflow-y-auto px-6 py-6" }, yB = {
+}, kB = { class: "min-h-0 flex-1 overflow-y-auto px-6 py-6" }, xB = {
   key: 0,
   class: "flex shrink-0 justify-end gap-3 px-6 pb-6 pt-2"
-}, kB = /* @__PURE__ */ le({
+}, _B = /* @__PURE__ */ le({
   name: "Modal",
   inheritAttrs: !1,
   __name: "Modal",
@@ -31629,7 +31621,7 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
   },
   emits: ["update:modelValue", "cancel", "confirm"],
   setup(e, { emit: a }) {
-    const t = e, n = C(() => ({ maxWidth: `${t.width}px` })), o = a, i = `${`kiut-modal-${Je()}`}-title`, l = X(null);
+    const t = e, n = C(() => ({ maxWidth: `${t.width}px` })), o = a, i = `${`kiut-modal-${et()}`}-title`, l = X(null);
     function r() {
       t.loading || (o("cancel"), o("update:modelValue", !1));
     }
@@ -31649,14 +31641,14 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
           l.value?.focus({ preventScroll: !0 });
         });
       }
-    ), lt(() => {
+    ), rt(() => {
       document.addEventListener("keydown", u);
     }), bt(() => {
       document.removeEventListener("keydown", u);
-    }), (m, f) => (h(), Y(ga, { to: "body" }, [
+    }), (m, f) => (h(), Y(pa, { to: "body" }, [
       V(Ct, { name: "kiut-modal" }, {
         default: I(() => [
-          e.modelValue ? (h(), x("div", mB, [
+          e.modelValue ? (h(), x("div", gB, [
             c("div", {
               class: "absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] dark:bg-black/60",
               "aria-hidden": "true",
@@ -31681,12 +31673,12 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                   e.headerBorder ? "border-b border-slate-100 dark:border-[color:var(--kiut-border-light)]" : ""
                 ]])
               }, [
-                c("div", pB, [
+                c("div", bB, [
                   c("h2", {
                     id: i,
                     class: "text-xl font-semibold leading-tight tracking-tight text-[color:var(--kiut-text-primary)] dark:text-slate-100"
                   }, T(e.title), 1),
-                  e.subtitle ? (h(), x("p", vB, T(e.subtitle), 1)) : E("", !0)
+                  e.subtitle ? (h(), x("p", yB, T(e.subtitle), 1)) : E("", !0)
                 ]),
                 V(Yt, {
                   variant: "action",
@@ -31701,10 +31693,10 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                   _: 1
                 }, 8, ["disabled"])
               ], 2),
-              c("div", bB, [
+              c("div", kB, [
                 we(m.$slots, "default", {}, void 0, !0)
               ]),
-              e.showFooter ? (h(), x("footer", yB, [
+              e.showFooter ? (h(), x("footer", xB, [
                 V(Yt, {
                   variant: "secondary",
                   type: "button",
@@ -31728,29 +31720,29 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
                   _: 1
                 }, 8, ["loading"])
               ])) : E("", !0)
-            ], 12, gB)
+            ], 12, vB)
           ])) : E("", !0)
         ]),
         _: 3
       })
     ]));
   }
-}), xB = /* @__PURE__ */ be(kB, [["__scopeId", "data-v-f752762f"]]), _B = { class: "text-left font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, wB = {
+}), wB = /* @__PURE__ */ be(_B, [["__scopeId", "data-v-f752762f"]]), CB = { class: "text-left font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)]" }, $B = {
   key: 0,
   class: ""
-}, CB = {
+}, SB = {
   key: 0,
   class: "flex min-w-0 flex-col gap-1.5 mb-4"
-}, $B = { class: "flex min-w-0 flex-1 items-center" }, SB = {
+}, MB = { class: "flex min-w-0 flex-1 items-center" }, TB = {
   key: 0,
   class: "flex shrink-0 flex-wrap items-center gap-2"
-}, MB = {
+}, DB = {
   key: 0,
   class: "flex min-w-0 flex-1 flex-wrap items-center gap-2"
-}, TB = {
+}, AB = {
   key: 1,
   class: "flex shrink-0 flex-wrap items-center gap-2"
-}, DB = /* @__PURE__ */ le({
+}, BB = /* @__PURE__ */ le({
   name: "Section",
   __name: "Section",
   setup(e) {
@@ -31758,19 +31750,19 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
       const n = !!a.filters, o = !!a.actions;
       return n && o ? "justify-between" : o ? "justify-end" : "";
     });
-    return (n, o) => (h(), x("section", _B, [
-      n.$slots.description || n.$slots.tabs || n.$slots.filters || n.$slots.actions ? (h(), x("header", wB, [
-        n.$slots.description ? (h(), x("div", CB, [
+    return (n, o) => (h(), x("section", CB, [
+      n.$slots.description || n.$slots.tabs || n.$slots.filters || n.$slots.actions ? (h(), x("header", $B, [
+        n.$slots.description ? (h(), x("div", SB, [
           we(n.$slots, "description")
         ])) : E("", !0),
         n.$slots.tabs ? (h(), x("div", {
           key: 1,
           class: K(["flex flex-wrap items-center gap-2", n.$slots.filters ? "" : "justify-between"])
         }, [
-          c("div", $B, [
+          c("div", MB, [
             we(n.$slots, "tabs")
           ]),
-          n.$slots.actions && !n.$slots.filters ? (h(), x("div", SB, [
+          n.$slots.actions && !n.$slots.filters ? (h(), x("div", TB, [
             we(n.$slots, "actions")
           ])) : E("", !0)
         ], 2)) : E("", !0),
@@ -31782,10 +31774,10 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
             t.value
           ])
         }, [
-          n.$slots.filters ? (h(), x("div", MB, [
+          n.$slots.filters ? (h(), x("div", DB, [
             we(n.$slots, "filters")
           ])) : E("", !0),
-          n.$slots.actions ? (h(), x("div", TB, [
+          n.$slots.actions ? (h(), x("div", AB, [
             we(n.$slots, "actions")
           ])) : E("", !0)
         ], 2)) : E("", !0)
@@ -31803,33 +31795,33 @@ const p6 = ["aria-expanded", "aria-labelledby", "aria-label"], v6 = ["onKeydown"
     ]));
   }
 });
-function AB(e, a) {
+function LB(e, a) {
   if (!e) return null;
   let t = null;
   for (const n of a)
     !n || !(e === n || e.startsWith(`${n}/`)) || (t === null || n.length > t.length) && (t = n);
   return t;
 }
-const BB = { class: "flex flex-1 min-h-0" }, LB = {
+const RB = { class: "flex flex-1 min-h-0" }, IB = {
   key: 0,
   class: "flex justify-center items-center my-4 shrink-0"
-}, RB = {
+}, EB = {
   class: "flex-1 overflow-y-auto p-1 flex flex-col gap-1",
   "aria-label": "Sections"
-}, IB = ["aria-current", "data-has-active", "title", "onClick"], EB = {
+}, PB = ["aria-current", "data-has-active", "title", "onClick"], FB = {
   key: 1,
   class: "footer-section shrink-0 border-t [background-color:var(--kiut-lateral-bg)]"
-}, PB = { class: "px-4 py-4 shrink-0" }, FB = { class: "text-[12px] font-bold uppercase tracking-widest text-start [color:var(--kiut-text-subtitle)]" }, OB = {
+}, OB = { class: "px-4 py-4 shrink-0" }, VB = { class: "text-[12px] font-bold uppercase tracking-widest text-start [color:var(--kiut-text-subtitle)]" }, NB = {
   class: "flex-1 overflow-y-auto px-1 pb-3 flex flex-col gap-0.5",
   "aria-label": "Section items"
-}, VB = ["data-nav-id", "aria-current", "onClick"], NB = { class: "flex items-center justify-between px-5 py-3 shrink-0" }, zB = { class: "text-xs font-bold uppercase tracking-widest [color:var(--kiut-text-muted)]" }, jB = {
+}, zB = ["data-nav-id", "aria-current", "onClick"], jB = { class: "flex items-center justify-between px-5 py-3 shrink-0" }, HB = { class: "text-xs font-bold uppercase tracking-widest [color:var(--kiut-text-muted)]" }, WB = {
   class: "overflow-y-auto flex-1 px-3 pb-5 flex flex-col gap-1",
   "aria-label": "Section items"
-}, HB = ["data-nav-id", "aria-current", "onClick"], WB = { class: "truncate text-[15px]" }, KB = ["aria-current", "data-has-active", "onClick"], UB = {
+}, KB = ["data-nav-id", "aria-current", "onClick"], UB = { class: "truncate text-[15px]" }, YB = ["aria-current", "data-has-active", "onClick"], qB = {
   key: 0,
   class: "absolute top-0 w-1/2 h-0.5 rounded-full [background-color:var(--kiut-primary)]",
   "aria-hidden": "true"
-}, YB = { class: "text-[9px] font-semibold leading-none truncate w-full text-center px-0.5" }, qB = /* @__PURE__ */ le({
+}, GB = { class: "text-[9px] font-semibold leading-none truncate w-full text-center px-0.5" }, XB = /* @__PURE__ */ le({
   name: "AppShellNavigation",
   inheritAttrs: !1,
   __name: "AppShellNavigation",
@@ -31853,7 +31845,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
     function d() {
       typeof window > "u" || (r.value = window.innerWidth < n.mobileBreakpoint);
     }
-    lt(() => {
+    rt(() => {
       d(), window.addEventListener("resize", d);
     }), bt(() => {
       window.removeEventListener("resize", d);
@@ -31862,7 +31854,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       const _ = n.sections.find((w) => w.id === n.selectedSectionId);
       return _?.items?.length ? _ : null;
     }), m = C(
-      () => AB(
+      () => LB(
         n.activePath,
         n.sections.flatMap(
           (_) => (_.items ?? []).map((w) => w.path)
@@ -31872,10 +31864,10 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
     function f(_) {
       return _.path === m.value;
     }
-    function p(_) {
+    function g(_) {
       return _.items?.length ? _.items.some(f) : !n.activePath || !_.path ? !1 : n.activePath === _.path || n.activePath.startsWith(_.path + "/");
     }
-    function g(_) {
+    function p(_) {
       if (!_.items?.length) {
         o("update:selectedSectionId", null), o("navigate", {
           section: _,
@@ -31922,8 +31914,8 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
             w[3] || (w[3] = c("div", { class: "flex justify-center pt-3 pb-1 shrink-0" }, [
               c("div", { class: "w-10 h-1 rounded-full [background-color:var(--kiut-lateral-border-color)] dark:bg-[color:var(--kiut-primary)]/30" })
             ], -1)),
-            c("div", NB, [
-              c("p", zB, T(u.value.label), 1),
+            c("div", jB, [
+              c("p", HB, T(u.value.label), 1),
               c("button", {
                 type: "button",
                 class: "w-8 h-8 flex items-center justify-center rounded-lg [color:var(--kiut-text-muted)] hover:bg-[color:var(--kiut-primary)]/10 hover:text-[color:var(--kiut-primary)] dark:hover:bg-[color:var(--kiut-primary)]/20 dark:hover:text-[color:var(--kiut-primary-light)] transition-colors",
@@ -31942,8 +31934,8 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                 ], -1)
               ])])
             ]),
-            c("nav", jB, [
-              (h(!0), x(re, null, ge(u.value.items, (b) => (h(), x("button", {
+            c("nav", WB, [
+              (h(!0), x(re, null, pe(u.value.items, (b) => (h(), x("button", {
                 key: b.id,
                 type: "button",
                 "data-nav-id": b.id,
@@ -31951,14 +31943,14 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                 class: "ksn-item-btn group flex items-center gap-3 w-full text-left px-4 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kiut-primary)]/20 min-h-[52px]",
                 onClick: ($) => v(u.value, b)
               }, [
-                b.icon ? (h(), Y(nt(b.icon), {
+                b.icon ? (h(), Y(ot(b.icon), {
                   key: 0,
                   class: "shrink-0",
                   style: { width: "18px", height: "18px" },
                   "aria-hidden": "true"
                 })) : E("", !0),
-                c("span", WB, T(b.label), 1)
-              ], 8, HB))), 128))
+                c("span", UB, T(b.label), 1)
+              ], 8, KB))), 128))
             ])
           ], 4)) : E("", !0)
         ]),
@@ -31969,23 +31961,23 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
         style: Ie({ height: e.mobileBarHeight }),
         "aria-label": "Sections"
       }, [
-        (h(!0), x(re, null, ge(e.sections, (b) => (h(), x("button", {
+        (h(!0), x(re, null, pe(e.sections, (b) => (h(), x("button", {
           key: b.id,
           type: "button",
           "aria-current": e.selectedSectionId === b.id ? "true" : void 0,
-          "data-has-active": p(b) ? "true" : void 0,
+          "data-has-active": g(b) ? "true" : void 0,
           class: "ksn-section-btn relative flex-1 flex flex-col items-center justify-center gap-1 py-1 px-0.5 min-w-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:ring-2 focus-visible:ring-inset",
-          onClick: ($) => g(b)
+          onClick: ($) => p(b)
         }, [
-          e.selectedSectionId === b.id || p(b) ? (h(), x("span", UB)) : E("", !0),
-          b.icon ? (h(), Y(nt(b.icon), {
+          e.selectedSectionId === b.id || g(b) ? (h(), x("span", qB)) : E("", !0),
+          b.icon ? (h(), Y(ot(b.icon), {
             key: 1,
             class: "shrink-0",
             style: Ie({ width: e.primaryIconSize, height: e.primaryIconSize }),
             "aria-hidden": "true"
           }, null, 8, ["style"])) : E("", !0),
-          c("span", YB, T(b.label), 1)
-        ], 8, KB))), 128))
+          c("span", GB, T(b.label), 1)
+        ], 8, YB))), 128))
       ], 4)
     ], 16)) : (h(), x("aside", ht({
       key: 0,
@@ -31993,7 +31985,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       role: "navigation",
       "aria-label": "Main navigation"
     }, l), [
-      c("div", BB, [
+      c("div", RB, [
         c("div", {
           class: "primary-rail flex flex-col shrink-0 [background-color:var(--kiut-lateral-bg)] border-r justify-center",
           style: Ie({
@@ -32003,20 +31995,20 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
           onMouseenter: w[0] || (w[0] = (b) => t.value = !0),
           onMouseleave: w[1] || (w[1] = (b) => t.value = !1)
         }, [
-          _.$slots.logo ? (h(), x("div", LB, [
+          _.$slots.logo ? (h(), x("div", IB, [
             we(_.$slots, "logo", { expanded: t.value }, void 0, !0)
           ])) : E("", !0),
-          c("nav", RB, [
-            (h(!0), x(re, null, ge(e.sections, (b) => (h(), x("button", {
+          c("nav", EB, [
+            (h(!0), x(re, null, pe(e.sections, (b) => (h(), x("button", {
               key: b.id,
               type: "button",
               "aria-current": e.selectedSectionId === b.id ? "true" : void 0,
-              "data-has-active": p(b) ? "true" : void 0,
+              "data-has-active": g(b) ? "true" : void 0,
               title: b.label,
               class: "ksn-section-btn group relative flex flex-row items-center justify-start gap-1 px-3 py-2.5 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kiut-primary)]/20",
-              onClick: ($) => g(b)
+              onClick: ($) => p(b)
             }, [
-              b.icon ? (h(), Y(nt(b.icon), {
+              b.icon ? (h(), Y(ot(b.icon), {
                 key: 0,
                 class: "shrink-0",
                 style: Ie({ width: e.primaryIconSize, height: e.primaryIconSize }),
@@ -32026,9 +32018,9 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                 class: "leading-tight font-semibold tracking-wide text-left w-full truncate px-1 color-",
                 style: Ie({ fontSize: e.primaryFontSize })
               }, T(b.label), 5)
-            ], 8, IB))), 128))
+            ], 8, PB))), 128))
           ]),
-          _.$slots.footer ? (h(), x("div", EB, [
+          _.$slots.footer ? (h(), x("div", FB, [
             we(_.$slots, "footer", { expanded: t.value }, void 0, !0)
           ])) : E("", !0)
         ], 36),
@@ -32039,11 +32031,11 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
               class: "secondary-panel flex flex-col shrink-0 [background-color:var(--kiut-lateral-bg)] border-r [border-color:var(--kiut-lateral-border-color)] overflow-hidden",
               style: Ie({ width: e.secondaryWidth })
             }, [
-              c("div", PB, [
-                c("p", FB, T(u.value.label), 1)
+              c("div", OB, [
+                c("p", VB, T(u.value.label), 1)
               ]),
-              c("nav", OB, [
-                (h(!0), x(re, null, ge(u.value.items, (b) => (h(), x("button", {
+              c("nav", NB, [
+                (h(!0), x(re, null, pe(u.value.items, (b) => (h(), x("button", {
                   key: b.id,
                   type: "button",
                   "data-nav-id": b.id,
@@ -32051,7 +32043,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                   class: "ksn-item-btn group flex items-center gap-2.5 w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kiut-primary)]/20",
                   onClick: ($) => y(u.value, b)
                 }, [
-                  b.icon ? (h(), Y(nt(b.icon), {
+                  b.icon ? (h(), Y(ot(b.icon), {
                     key: 0,
                     style: Ie({ width: e.secondaryIconSize, height: e.secondaryIconSize })
                   }, null, 8, ["style"])) : E("", !0),
@@ -32059,7 +32051,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                     class: "truncate",
                     style: Ie({ fontSize: e.secondaryFontSize })
                   }, T(b.label), 5)
-                ], 8, VB))), 128))
+                ], 8, zB))), 128))
               ])
             ], 4)) : E("", !0)
           ]),
@@ -32068,10 +32060,10 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       ])
     ], 16));
   }
-}), GB = /* @__PURE__ */ be(qB, [["__scopeId", "data-v-91924e99"]]), XB = ["aria-label"], ZB = {
+}), ZB = /* @__PURE__ */ be(XB, [["__scopeId", "data-v-91924e99"]]), QB = ["aria-label"], JB = {
   key: 0,
   class: "shrink-0 px-4 py-4"
-}, QB = { class: "text-start text-[12px] font-bold uppercase tracking-widest [color:var(--kiut-text-subtitle)]" }, JB = ["aria-label"], eL = ["data-nav-id", "data-testid", "disabled", "aria-current", "onClick"], tL = {
+}, eL = { class: "text-start text-[12px] font-bold uppercase tracking-widest [color:var(--kiut-text-subtitle)]" }, tL = ["aria-label"], aL = ["data-nav-id", "data-testid", "disabled", "aria-current", "onClick"], nL = {
   key: 1,
   class: "h-3.5 w-3.5 shrink-0 opacity-70",
   viewBox: "0 0 24 24",
@@ -32081,7 +32073,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
   "stroke-linecap": "round",
   "stroke-linejoin": "round",
   "aria-hidden": "true"
-}, aL = /* @__PURE__ */ le({
+}, oL = /* @__PURE__ */ le({
   name: "VerticalNavPanel",
   __name: "VerticalNavPanel",
   props: {
@@ -32110,14 +32102,14 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       role: "navigation",
       "aria-label": e.ariaLabel
     }, [
-      e.title ? (h(), x("div", ZB, [
-        c("p", QB, T(e.title), 1)
+      e.title ? (h(), x("div", JB, [
+        c("p", eL, T(e.title), 1)
       ])) : E("", !0),
       c("nav", {
         class: K(["flex flex-1 flex-col gap-0.5 overflow-y-auto px-1 pb-3", { "pt-2": !e.title }]),
         "aria-label": e.title || e.ariaLabel
       }, [
-        (h(!0), x(re, null, ge(e.items, (r) => (h(), x("button", {
+        (h(!0), x(re, null, pe(e.items, (r) => (h(), x("button", {
           key: r.value,
           type: "button",
           "data-nav-id": r.value,
@@ -32127,7 +32119,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
           class: "kvnp-item group flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kiut-primary)]/20 disabled:cursor-not-allowed disabled:opacity-40",
           onClick: (d) => s(r)
         }, [
-          r.icon ? (h(), Y(nt(r.icon), {
+          r.icon ? (h(), Y(ot(r.icon), {
             key: 0,
             class: "shrink-0",
             style: Ie({ width: e.iconSize, height: e.iconSize }),
@@ -32137,14 +32129,14 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
             class: "min-w-0 flex-1 truncate",
             style: Ie({ fontSize: e.fontSize })
           }, T(r.label), 5),
-          o(r) ? (h(), x("svg", tL, [...l[0] || (l[0] = [
+          o(r) ? (h(), x("svg", nL, [...l[0] || (l[0] = [
             c("path", { d: "M9 6l6 6-6 6" }, null, -1)
           ])])) : E("", !0)
-        ], 8, eL))), 128))
-      ], 10, JB)
-    ], 12, XB));
+        ], 8, aL))), 128))
+      ], 10, tL)
+    ], 12, QB));
   }
-}), Ic = /* @__PURE__ */ be(aL, [["__scopeId", "data-v-27f22072"]]), nL = { class: "kiut-module-nav-layout flex min-h-0 w-full" }, oL = { class: "min-w-0 flex-1" }, sL = /* @__PURE__ */ le({
+}), Ec = /* @__PURE__ */ be(oL, [["__scopeId", "data-v-27f22072"]]), sL = { class: "kiut-module-nav-layout flex min-h-0 w-full" }, iL = { class: "min-w-0 flex-1" }, lL = /* @__PURE__ */ le({
   name: "ModuleNavLayout",
   __name: "ModuleNavLayout",
   props: {
@@ -32159,8 +32151,8 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
   emits: ["update:modelValue", "change"],
   setup(e, { emit: a }) {
     const t = a;
-    return (n, o) => (h(), x("div", nL, [
-      V(Ic, {
+    return (n, o) => (h(), x("div", sL, [
+      V(Ec, {
         title: e.title,
         items: e.items,
         "model-value": e.modelValue,
@@ -32171,7 +32163,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
         "onUpdate:modelValue": o[0] || (o[0] = (s) => t("update:modelValue", s)),
         onChange: o[1] || (o[1] = (s) => t("change", s))
       }, null, 8, ["title", "items", "model-value", "aria-label", "panel-width", "font-size", "icon-size"]),
-      c("div", oL, [
+      c("div", iL, [
         n.$slots.default ? (h(), Y(Ct, {
           key: 0,
           name: "module-nav-panel",
@@ -32190,13 +32182,13 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       ])
     ]));
   }
-}), iL = /* @__PURE__ */ be(sL, [["__scopeId", "data-v-d36ff00b"]]), lL = {
+}), rL = /* @__PURE__ */ be(lL, [["__scopeId", "data-v-d36ff00b"]]), cL = {
   class: "font-[family-name:var(--kiut-font-ui,'Inter',ui-sans-serif,system-ui,sans-serif)] text-[color:var(--kiut-text-primary)]",
   "data-testid": "notifications"
-}, rL = { class: "mb-5 max-w-5xl text-[15px] leading-relaxed text-[color:var(--kiut-text-secondary)]" }, cL = { class: "overflow-visible rounded-xl border border-slate-200 bg-white dark:border-[#2c2c34] dark:bg-[#1c1c21]" }, dL = { class: "notifications-grid notifications-grid--head border-b border-slate-200 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 dark:border-[#2c2c34] dark:text-[#8d8d98]" }, uL = { class: "ml-auto max-w-[5.5rem] text-right leading-tight" }, hL = ["data-testid"], fL = { class: "min-w-0" }, mL = { class: "text-[15px] font-semibold leading-snug" }, gL = { class: "mt-0.5 text-[13px] leading-snug text-slate-500 dark:text-[#8f8f9a]" }, pL = { class: "flex flex-wrap items-center gap-2" }, vL = {
+}, dL = { class: "mb-5 max-w-5xl text-[15px] leading-relaxed text-[color:var(--kiut-text-secondary)]" }, uL = { class: "overflow-visible rounded-xl border border-slate-200 bg-white dark:border-[#2c2c34] dark:bg-[#1c1c21]" }, hL = { class: "notifications-grid notifications-grid--head border-b border-slate-200 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 dark:border-[#2c2c34] dark:text-[#8d8d98]" }, fL = { class: "ml-auto max-w-[5.5rem] text-right leading-tight" }, mL = ["data-testid"], pL = { class: "min-w-0" }, gL = { class: "text-[15px] font-semibold leading-snug" }, vL = { class: "mt-0.5 text-[13px] leading-snug text-slate-500 dark:text-[#8f8f9a]" }, bL = { class: "flex flex-wrap items-center gap-2" }, yL = {
   key: 0,
   class: "inline-flex h-8 items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 text-[13px] text-slate-400 dark:border-[#34343c] dark:bg-[#24242a] dark:text-[#7c7c88]"
-}, bL = ["data-testid"], yL = ["title"], kL = { class: "relative" }, xL = ["aria-label", "aria-expanded", "data-testid", "onClick"], _L = ["aria-label"], wL = { class: "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:bg-[color:var(--kiut-bg-primary)]" }, CL = ["checked", "onChange"], $L = ["checked", "onChange"], SL = { class: "flex justify-end pr-1" }, ML = ["disabled", "title", "aria-pressed", "data-testid", "onClick"], TL = { class: "mt-4 flex items-center gap-2 text-sm text-[color:var(--kiut-text-secondary)]" }, Qo = "inline-flex h-8 max-w-[11rem] items-center truncate rounded-full border border-slate-200 bg-slate-50 px-3.5 text-[13px] font-medium text-slate-800 dark:border-[#3a3a44] dark:bg-[#2a2a32] dark:text-[#ececf1]", DL = /* @__PURE__ */ le({
+}, kL = ["data-testid"], xL = ["title"], _L = { class: "relative" }, wL = ["aria-label", "aria-expanded", "data-testid", "onClick"], CL = ["aria-label"], $L = { class: "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:bg-[color:var(--kiut-bg-primary)]" }, SL = ["checked", "onChange"], ML = ["checked", "onChange"], TL = { class: "flex justify-end pr-1" }, DL = ["disabled", "title", "aria-pressed", "data-testid", "onClick"], AL = { class: "mt-4 flex items-center gap-2 text-sm text-[color:var(--kiut-text-secondary)]" }, Qo = "inline-flex h-8 max-w-[11rem] items-center truncate rounded-full border border-slate-200 bg-slate-50 px-3.5 text-[13px] font-medium text-slate-800 dark:border-[#3a3a44] dark:bg-[#2a2a32] dark:text-[#ececf1]", BL = /* @__PURE__ */ le({
   name: "Notifications",
   __name: "Notifications",
   props: {
@@ -32244,18 +32236,18 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
     function f(_) {
       o.value = o.value === _ ? null : _;
     }
-    function p(_, w) {
+    function g(_, w) {
       n(
         "update:items",
         t.items.map((b) => b.id === _.id ? { ...b, ...w } : b)
       );
     }
-    function g(_, w) {
+    function p(_, w) {
       const b = _.roleIds.includes(w) ? _.roleIds.filter(($) => $ !== w) : [..._.roleIds, w];
-      p(_, { roleIds: b });
+      g(_, { roleIds: b });
     }
     function y(_) {
-      p(_, {
+      g(_, {
         roleIds: l(_) ? [] : t.roles.map((w) => w.id)
       });
     }
@@ -32263,47 +32255,47 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       return !_.userLinkedEditable && !_.userLinked ? t.userLinkedLockedHint : t.userLinkedHint;
     }
     function v(_) {
-      _.userLinkedEditable && p(_, { userLinked: !_.userLinked });
+      _.userLinkedEditable && g(_, { userLinked: !_.userLinked });
     }
-    return (_, w) => (h(), x("section", lL, [
-      c("p", rL, [
+    return (_, w) => (h(), x("section", cL, [
+      c("p", dL, [
         we(_.$slots, "intro", {}, () => [
           Pe(T(e.intro), 1)
         ], !0)
       ]),
-      c("div", cL, [
-        c("div", dL, [
+      c("div", uL, [
+        c("div", hL, [
           c("span", null, T(e.columnNotice), 1),
           c("span", null, T(e.columnRoles), 1),
-          c("span", uL, T(e.columnUser), 1)
+          c("span", fL, T(e.columnUser), 1)
         ]),
         c("ul", null, [
-          (h(!0), x(re, null, ge(e.items, (b) => (h(), x("li", {
+          (h(!0), x(re, null, pe(e.items, (b) => (h(), x("li", {
             key: b.id,
             class: "notifications-grid border-b border-slate-200 px-5 py-4 last:border-b-0 dark:border-[#2a2a31]",
             "data-testid": `notification-row-${b.id}`
           }, [
-            c("div", fL, [
-              c("p", mL, T(b.title), 1),
-              c("p", gL, T(b.description), 1)
-            ]),
             c("div", pL, [
-              b.roleIds.length === 0 ? (h(), x("span", vL, T(e.emptyRoles), 1)) : l(b) ? (h(), x("span", {
+              c("p", gL, T(b.title), 1),
+              c("p", vL, T(b.description), 1)
+            ]),
+            c("div", bL, [
+              b.roleIds.length === 0 ? (h(), x("span", yL, T(e.emptyRoles), 1)) : l(b) ? (h(), x("span", {
                 key: 1,
                 class: K(Qo)
               }, T(e.allRolesLabel(e.roles.length)), 1)) : (h(), x(re, { key: 2 }, [
-                (h(!0), x(re, null, ge(r(b), ($) => (h(), x("span", {
+                (h(!0), x(re, null, pe(r(b), ($) => (h(), x("span", {
                   key: $.id,
                   class: K(Qo),
                   "data-testid": `notification-role-${b.id}-${$.id}`
-                }, T($.label), 9, bL))), 128)),
+                }, T($.label), 9, kL))), 128)),
                 d(b) > 0 ? (h(), x("span", {
                   key: 0,
                   class: K(Qo),
                   title: u(b)
-                }, T(m(d(b))), 9, yL)) : E("", !0)
+                }, T(m(d(b))), 9, xL)) : E("", !0)
               ], 64)),
-              c("div", kL, [
+              c("div", _L, [
                 c("button", {
                   type: "button",
                   class: "inline-flex size-8 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-lg leading-none text-slate-500 transition-colors hover:text-slate-800 dark:border-[#3a3a44] dark:bg-[#24242a] dark:text-[#c7c7d1] dark:hover:text-white",
@@ -32311,23 +32303,23 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                   "aria-expanded": o.value === b.id,
                   "data-testid": `notification-add-${b.id}`,
                   onClick: ($) => f(b.id)
-                }, " + ", 8, xL),
+                }, " + ", 8, wL),
                 o.value === b.id ? (h(), x("div", {
                   key: 0,
                   class: "absolute left-0 z-20 mt-1 min-w-[14rem] rounded-lg border border-[color:var(--kiut-border-light)] bg-[color:var(--kiut-bg-secondary)] py-1 shadow-lg",
                   role: "group",
                   "aria-label": e.addRoleLabel
                 }, [
-                  c("label", wL, [
+                  c("label", $L, [
                     c("input", {
                       type: "checkbox",
                       class: "size-3.5 accent-emerald-600",
                       checked: l(b),
                       onChange: ($) => y(b)
-                    }, null, 40, CL),
+                    }, null, 40, SL),
                     Pe(" " + T(e.selectAllLabel), 1)
                   ]),
-                  (h(!0), x(re, null, ge(e.roles, ($) => (h(), x("label", {
+                  (h(!0), x(re, null, pe(e.roles, ($) => (h(), x("label", {
                     key: $.id,
                     class: "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:bg-[color:var(--kiut-bg-primary)]"
                   }, [
@@ -32335,14 +32327,14 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                       type: "checkbox",
                       class: "size-3.5 accent-emerald-600",
                       checked: b.roleIds.includes($.id),
-                      onChange: (S) => g(b, $.id)
-                    }, null, 40, $L),
+                      onChange: (S) => p(b, $.id)
+                    }, null, 40, ML),
                     Pe(" " + T($.label), 1)
                   ]))), 128))
-                ], 8, _L)) : E("", !0)
+                ], 8, CL)) : E("", !0)
               ])
             ]),
-            c("div", SL, [
+            c("div", TL, [
               c("button", {
                 type: "button",
                 class: K(["inline-flex size-[22px] items-center justify-center rounded-full border", [
@@ -32369,12 +32361,12 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
                     "stroke-linejoin": "round"
                   })
                 ], -1)
-              ])], 10, ML)
+              ])], 10, DL)
             ])
-          ], 8, hL))), 128))
+          ], 8, mL))), 128))
         ])
       ]),
-      c("p", TL, [
+      c("p", AL, [
         w[2] || (w[2] = c("svg", {
           viewBox: "0 0 20 20",
           class: "size-4 shrink-0",
@@ -32406,7 +32398,7 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       ])
     ]));
   }
-}), AL = /* @__PURE__ */ be(DL, [["__scopeId", "data-v-a97c8193"]]), BL = { class: "flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100" }, LL = { class: "truncate" }, RL = { class: "mt-0.5 text-sm leading-snug text-slate-500 dark:text-slate-400" }, IL = { class: "mt-1 text-xs text-slate-400 dark:text-slate-500" }, EL = /* @__PURE__ */ le({
+}), LL = /* @__PURE__ */ be(BL, [["__scopeId", "data-v-a97c8193"]]), RL = { class: "flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100" }, IL = { class: "truncate" }, EL = { class: "mt-0.5 text-sm leading-snug text-slate-500 dark:text-slate-400" }, PL = { class: "mt-1 text-xs text-slate-400 dark:text-slate-500" }, FL = /* @__PURE__ */ le({
   __name: "NotificationCard",
   props: {
     item: {}
@@ -32414,9 +32406,9 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
   emits: ["select"],
   setup(e, { emit: a }) {
     const t = e, n = a, o = {
-      message: V0,
+      message: N0,
       pending: ja,
-      alert: K0
+      alert: U0
     }, s = {
       message: "bg-[color:var(--kiut-primary)]",
       pending: "bg-amber-400",
@@ -32442,31 +32434,31 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
         class: K([r.value, "flex flex-1"])
       }, [
         c("div", null, [
-          c("span", BL, [
-            (h(), Y(nt(i.value), {
+          c("span", RL, [
+            (h(), Y(ot(i.value), {
               class: "h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400",
               "aria-hidden": "true"
             })),
-            c("span", LL, T(e.item.title), 1)
+            c("span", IL, T(e.item.title), 1)
           ]),
-          c("p", RL, T(e.item.body), 1)
+          c("p", EL, T(e.item.body), 1)
         ]),
         c("div", null, [
-          c("p", IL, T(e.item.time), 1)
+          c("p", PL, T(e.item.time), 1)
         ])
       ], 2)
     ], 2));
   }
-}), PL = {
+}), OL = {
   key: 0,
   class: "pointer-events-none absolute -right-1 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-semibold text-white"
-}, FL = {
+}, VL = {
   key: 1,
   class: "absolute right-0 top-full z-50 mt-2 w-[22.5rem] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl shadow-slate-900/10 dark:border-[#2c2c34] dark:bg-[#1c1c21] dark:text-slate-100 dark:shadow-black/40"
-}, OL = { class: "flex items-center justify-between gap-3 px-4 pb-2 pt-4" }, VL = { class: "text-base font-semibold tracking-tight" }, NL = { class: "flex items-center gap-2 px-3 pb-2" }, zL = { class: "max-h-80 overflow-y-auto" }, jL = {
+}, NL = { class: "flex items-center justify-between gap-3 px-4 pb-2 pt-4" }, zL = { class: "text-base font-semibold tracking-tight" }, jL = { class: "flex items-center gap-2 px-3 pb-2" }, HL = { class: "max-h-80 overflow-y-auto" }, WL = {
   key: 0,
   class: "px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400"
-}, d7 = /* @__PURE__ */ le({
+}, h7 = /* @__PURE__ */ le({
   __name: "ButtonNotification",
   props: {
     items: { default: () => [
@@ -32529,10 +32521,10 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       o.value = !1, n("view-all");
     }
     function m(f) {
-      const p = i.value;
-      !p || !o.value || f.target instanceof Node && p.contains(f.target) || (o.value = !1);
+      const g = i.value;
+      !g || !o.value || f.target instanceof Node && g.contains(f.target) || (o.value = !1);
     }
-    return lt(() => document.addEventListener("pointerdown", m)), bt(() => document.removeEventListener("pointerdown", m)), (f, p) => (h(), x("div", {
+    return rt(() => document.addEventListener("pointerdown", m)), bt(() => document.removeEventListener("pointerdown", m)), (f, g) => (h(), x("div", {
       ref_key: "rootRef",
       ref: i,
       class: "relative inline-flex font-sans"
@@ -32542,31 +32534,31 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
         class: "!h-10 !w-10 !min-w-10 !p-0 !bg-white/80 !text-gray-600 hover:!border-[color:var(--kiut-primary-light)]/40 dark:!bg-[color:var(--kiut-bg-secondary)]/80 dark:!text-[color:var(--kiut-primary-light)]",
         "aria-label": e.ariaLabel,
         "aria-expanded": o.value,
-        onClick: p[0] || (p[0] = (g) => o.value = !o.value)
+        onClick: g[0] || (g[0] = (p) => o.value = !o.value)
       }, {
         icon: I(() => [
-          V(L(L0), { class: "h-5 w-5" })
+          V(L(R0), { class: "h-5 w-5" })
         ]),
         _: 1
       }, 8, ["aria-label", "aria-expanded"]),
-      l.value > 0 ? (h(), x("span", PL, T(l.value), 1)) : E("", !0),
-      o.value ? (h(), x("div", FL, [
-        c("header", OL, [
-          c("h2", VL, T(e.titleNotification), 1),
+      l.value > 0 ? (h(), x("span", OL, T(l.value), 1)) : E("", !0),
+      o.value ? (h(), x("div", VL, [
+        c("header", NL, [
+          c("h2", zL, T(e.titleNotification), 1),
           c("button", {
             type: "button",
             class: "text-sm text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100",
-            onClick: p[1] || (p[1] = (g) => n("mark-all"))
+            onClick: g[1] || (g[1] = (p) => n("mark-all"))
           }, T(e.markAll), 1)
         ]),
-        c("div", NL, [
+        c("div", jL, [
           c("button", {
             type: "button",
             class: K([
               "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
               s.value === "all" ? "border border-slate-200 text-slate-900 dark:border-white/15 dark:text-slate-100" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
             ]),
-            onClick: p[2] || (p[2] = (g) => s.value = "all")
+            onClick: g[2] || (g[2] = (p) => s.value = "all")
           }, T(e.allText) + " (" + T(e.items.length) + ") ", 3),
           c("button", {
             type: "button",
@@ -32574,14 +32566,14 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
               "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
               s.value === "unread" ? "border border-slate-200 text-slate-900 dark:border-white/15 dark:text-slate-100" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
             ]),
-            onClick: p[3] || (p[3] = (g) => s.value = "unread")
+            onClick: g[3] || (g[3] = (p) => s.value = "unread")
           }, T(e.notRead) + " (" + T(l.value) + ") ", 3)
         ]),
-        c("div", zL, [
-          r.value.length === 0 ? (h(), x("p", jL, T(e.emptyText), 1)) : E("", !0),
-          (h(!0), x(re, null, ge(r.value, (g) => (h(), Y(EL, {
-            key: g.id,
-            item: g,
+        c("div", HL, [
+          r.value.length === 0 ? (h(), x("p", WL, T(e.emptyText), 1)) : E("", !0),
+          (h(!0), x(re, null, pe(r.value, (p) => (h(), Y(FL, {
+            key: p.id,
+            item: p,
             onSelect: d
           }, null, 8, ["item"]))), 128))
         ]),
@@ -32593,15 +32585,15 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
       ])) : E("", !0)
     ], 512));
   }
-}), HL = {
+}), KL = {
   key: 0,
   class: "flex w-full max-w-[22.5rem] flex-col gap-2 font-sans",
   "data-testid": "float"
-}, WL = ["data-testid"], KL = ["aria-label", "data-testid", "onClick"], UL = { class: "flex gap-3 pr-6" }, YL = { class: "min-w-0 flex-1" }, qL = { class: "text-sm font-semibold leading-snug text-slate-900 dark:text-white" }, GL = { class: "mt-1 line-clamp-2 text-sm leading-snug text-slate-500 dark:text-slate-400" }, XL = { class: "mt-2 flex justify-end" }, ZL = ["data-testid", "onClick"], QL = {
+}, UL = ["data-testid"], YL = ["aria-label", "data-testid", "onClick"], qL = { class: "flex gap-3 pr-6" }, GL = { class: "min-w-0 flex-1" }, XL = { class: "text-sm font-semibold leading-snug text-slate-900 dark:text-white" }, ZL = { class: "mt-1 line-clamp-2 text-sm leading-snug text-slate-500 dark:text-slate-400" }, QL = { class: "mt-2 flex justify-end" }, JL = ["data-testid", "onClick"], e7 = {
   key: 0,
   class: "flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-[#23232a]",
   "data-testid": "float-overflow"
-}, JL = /* @__PURE__ */ le({
+}, t7 = /* @__PURE__ */ le({
   __name: "Float",
   props: {
     items: {},
@@ -32639,203 +32631,203 @@ const BB = { class: "flex flex-1 min-h-0" }, LB = {
     }, m = {
       warning: Ur,
       error: Dn,
-      chat: I0,
-      check: E0,
+      chat: E0,
+      check: P0,
       clock: ja
     };
-    return (f, p) => e.items.length ? (h(), x("div", HL, [
-      (h(!0), x(re, null, ge(r.value, (g) => (h(), x("article", {
-        key: g.id,
+    return (f, g) => e.items.length ? (h(), x("div", KL, [
+      (h(!0), x(re, null, pe(r.value, (p) => (h(), x("article", {
+        key: p.id,
         class: "relative rounded-2xl border border-slate-200 bg-white px-3.5 py-3 shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-[#23232a] dark:shadow-black/40",
-        "data-testid": `float-card-${g.id}`
+        "data-testid": `float-card-${p.id}`
       }, [
         c("button", {
           type: "button",
           class: "absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-slate-100",
           "aria-label": e.closeLabel,
-          "data-testid": `float-close-${g.id}`,
-          onClick: (y) => n("dismiss", g)
+          "data-testid": `float-close-${p.id}`,
+          onClick: (y) => n("dismiss", p)
         }, [
           V(L(Dn), {
             class: "h-4 w-4",
             "aria-hidden": "true"
           })
-        ], 8, KL),
-        c("div", UL, [
+        ], 8, YL),
+        c("div", qL, [
           c("span", {
-            class: K(["mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full", u[g.tone]]),
+            class: K(["mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full", u[p.tone]]),
             "aria-hidden": "true"
           }, [
-            (h(), Y(nt(m[g.icon]), { class: "h-4 w-4" }))
+            (h(), Y(ot(m[p.icon]), { class: "h-4 w-4" }))
           ], 2),
-          c("div", YL, [
-            c("p", qL, T(g.title), 1),
-            c("p", GL, T(g.subtitle), 1)
+          c("div", GL, [
+            c("p", XL, T(p.title), 1),
+            c("p", ZL, T(p.subtitle), 1)
           ])
         ]),
-        c("div", XL, [
+        c("div", QL, [
           c("button", {
             type: "button",
             class: "rounded-lg bg-slate-100 px-3 py-1 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-200 dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15",
-            "data-testid": `float-action-${g.id}`,
-            onClick: (y) => o(g)
-          }, T(g.actionLabel || e.actionLabel), 9, ZL)
+            "data-testid": `float-action-${p.id}`,
+            onClick: (y) => o(p)
+          }, T(p.actionLabel || e.actionLabel), 9, JL)
         ])
-      ], 8, WL))), 128)),
-      l.value ? (h(), x("div", QL, [
+      ], 8, UL))), 128)),
+      l.value ? (h(), x("div", e7, [
         c("button", {
           type: "button",
           class: "text-sm font-medium text-[color:var(--kiut-primary)]",
           "data-testid": "float-toggle",
-          onClick: p[0] || (p[0] = (g) => s.value = !s.value)
+          onClick: g[0] || (g[0] = (p) => s.value = !s.value)
         }, T(s.value ? e.showLessLabel : d.value), 1),
         c("button", {
           type: "button",
           class: "text-sm text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-300 dark:hover:text-white",
           "data-testid": "float-dismiss-all",
-          onClick: p[1] || (p[1] = (g) => n("dismiss-all"))
+          onClick: g[1] || (g[1] = (p) => n("dismiss-all"))
         }, T(e.dismissAllLabel), 1)
       ])) : E("", !0)
     ])) : E("", !0);
   }
-}), u7 = {
+}), f7 = {
   install(e) {
-    e.component("KiutChartBar", Kt), e.component("KiutChartLine", mt), e.component("KiutPieChart", $o), e.component("KiutBoxplotChart", Kg), e.component("KiutCandlestickChart", Lp), e.component("KiutHistogramChart", zr), e.component("KiutSankeyChart", ba), e.component("KiutAgentsPerDay", Nv), e.component("KiutBookingManager", xb), e.component("KiutCheckin", Pb), e.component("KiutCheckinContainer", Ck), e.component("KiutCheckinMetrics", Jr), e.component("KiutCheckinErrorReasons", oc), e.component("KiutCheckinSegments", ic), e.component("KiutDisruption", Wk), e.component("KiutFAQ", Qk), e.component("KiutMessagesPerAgent", uc), e.component("KiutRecordLocator", Tx), e.component("KiutSalesByChannel", Ex), e.component("KiutSeller", gc), e.component("KiutSellerContainer", f2), e.component("KiutAncillaries", L2), e.component("KiutAncillariesCR", R2), e.component("KiutTopAgents", N2), e.component("KiutPaymentMethod", lw), e.component("KiutAgentHumanConversations", Iw), e.component("KiutChannelMetrics", kc), e.component("KiutConversationsHandledByAgent", Xw), e.component("KiutHumanFirstResponseTime", n5), e.component("KiutConversationVolume", o5), e.component("KiutTriageCombinations", b5), e.component("KiutSelectLanguage", C5), e.component("KiutGuardrails", I5), e.component("KiutDisruptionNotifier", eC), e.component("KiutTotalConversationsCard", aC), e.component("KiutCsatP95Card", oC), e.component("KiutCsatPulseCard", sC), e.component("KiutCSATContainer", RC), e.component("KiutAiGeneratedRevenueCard", EC), e.component("KiutAiGeneratedChart", YC), e.component("KiutTransactionsChart", s$), e.component("KiutCostCard", l$), e.component("KiutHumanEscalations", p$), e.component("KiutHumanEscalationsCard", b$), e.component("KiutAvgResolutionTime", T$), e.component("KiutAvgResolutionTimeCard", E$), e.component("KiutCheckinCR", F$), e.component("KiutCheckinKPI", sc), e.component("KiutCheckinVolume", lc), e.component("KiutCheckinInteractions", rc), e.component("KiutCheckinCompletionTime", cc), e.component("KiutSellerCR", V$), e.component("KiutSellerKPI", pc), e.component("KiutSellerInteractions", vc), e.component("KiutSellerCompletionTime", bc), e.component("KiutBookingManagerCR", z$), e.component("KiutNpsDailyMetrics", _c), e.component("KiutNpsMetrics", wc), e.component("KiutNpsOverviewMetrics", xc), e.component("KiutAWSCost", G$), e.component("KiutCostUsage", s4), e.component("KiutTokenUsage", g4), e.component("KiutConversationCount", $4), e.component("KiutTopAgentsAnalysis", F4), e.component("KiutTopAgentsPie", U4), e.component("KiutDailyCostTrends", o3), e.component("KiutModelUsage", y3), e.component("KiutMessageRoles", T3), e.component("KiutCostPerConversations", N3), e.component("KiutAwsCostCard", Y3), e.component("KiutTotalCost", eS), e.component("KiutTotalTokens", sS), e.component("KiutMeanConversationCost", dS), e.component("Tabs", Cc), e.component("Table", nc), e.component("TableVersions", n8), e.component("TableComparative", C8), e.component("Filters", rM), e.component("InputText", Sc), e.component("InputPassword", _M), e.component("InputTextarea", MM), e.component("InputFile", YM), e.component("ImageUploadCircle", eT), e.component("InputDateTime", ET), e.component("InputTime", HT), e.component("InputRange", nD), e.component("InputNumber", rD), e.component("InputColorPicker", vD), e.component("EmojiPicker", ED), e.component("Select", $t), e.component("LanguageSelect", PD), e.component("LanguagePicker", UD), e.component("MultiSelect", dA), e.component("Toggle", $c), e.component("Checkbox", fA), e.component("InputPhone", xA), e.component("SelectablePills", TA), e.component("SegmentedControl", LA), e.component("DateRangePicker", ZA), e.component("DatePicker", d6), e.component("TimePicker", C6), e.component("DatePickerPresets", X6), e.component("Tag", kt), e.component("TagSelect", lB), e.component("TranslationCountBadge", tB), e.component("Button", Yt), e.component("Banner", fB), e.component("Modal", xB), e.component("Section", DB), e.component("KiutAppShellNavigation", GB), e.component("ModuleNavLayout", iL), e.component("VerticalNavPanel", Ic), e.component("Notifications", AL), e.component("Float", JL);
+    e.component("KiutChartBar", Kt), e.component("KiutChartLine", mt), e.component("KiutPieChart", $o), e.component("KiutBoxplotChart", Up), e.component("KiutCandlestickChart", Rg), e.component("KiutHistogramChart", zr), e.component("KiutSankeyChart", ba), e.component("KiutAgentsPerDay", zv), e.component("KiutBookingManager", wb), e.component("KiutCheckin", Ob), e.component("KiutCheckinContainer", Sk), e.component("KiutCheckinMetrics", ec), e.component("KiutCheckinErrorReasons", sc), e.component("KiutCheckinSegments", lc), e.component("KiutDisruption", Uk), e.component("KiutFAQ", ex), e.component("KiutMessagesPerAgent", hc), e.component("KiutRecordLocator", Ax), e.component("KiutSalesByChannel", Fx), e.component("KiutSeller", gc), e.component("KiutSellerContainer", p2), e.component("KiutAncillaries", I2), e.component("KiutAncillariesCR", E2), e.component("KiutTopAgents", j2), e.component("KiutPaymentMethod", cw), e.component("KiutAgentHumanConversations", Pw), e.component("KiutChannelMetrics", xc), e.component("KiutConversationsHandledByAgent", Qw), e.component("KiutHumanFirstResponseTime", s5), e.component("KiutConversationVolume", i5), e.component("KiutTriageCombinations", k5), e.component("KiutSelectLanguage", S5), e.component("KiutGuardrails", P5), e.component("KiutDisruptionNotifier", aC), e.component("KiutTotalConversationsCard", oC), e.component("KiutCsatP95Card", iC), e.component("KiutCsatPulseCard", lC), e.component("KiutCSATContainer", EC), e.component("KiutAiGeneratedRevenueCard", FC), e.component("KiutAiGeneratedChart", GC), e.component("KiutTransactionsChart", l$), e.component("KiutCostCard", c$), e.component("KiutHumanEscalations", b$), e.component("KiutHumanEscalationsCard", k$), e.component("KiutAvgResolutionTime", A$), e.component("KiutAvgResolutionTimeCard", F$), e.component("KiutCheckinCR", V$), e.component("KiutCheckinKPI", ic), e.component("KiutCheckinVolume", rc), e.component("KiutCheckinInteractions", cc), e.component("KiutCheckinCompletionTime", dc), e.component("KiutSellerCR", z$), e.component("KiutSellerKPI", vc), e.component("KiutSellerInteractions", bc), e.component("KiutSellerCompletionTime", yc), e.component("KiutBookingManagerCR", H$), e.component("KiutNpsDailyMetrics", wc), e.component("KiutNpsMetrics", Cc), e.component("KiutNpsOverviewMetrics", _c), e.component("KiutAWSCost", Z$), e.component("KiutCostUsage", l4), e.component("KiutTokenUsage", v4), e.component("KiutConversationCount", M4), e.component("KiutTopAgentsAnalysis", V4), e.component("KiutTopAgentsPie", q4), e.component("KiutDailyCostTrends", i3), e.component("KiutModelUsage", x3), e.component("KiutMessageRoles", A3), e.component("KiutCostPerConversations", j3), e.component("KiutAwsCostCard", G3), e.component("KiutTotalCost", aS), e.component("KiutTotalTokens", lS), e.component("KiutMeanConversationCost", hS), e.component("Tabs", $c), e.component("Table", oc), e.component("TableVersions", s8), e.component("TableComparative", S8), e.component("Filters", dM), e.component("InputText", Mc), e.component("InputPassword", CM), e.component("InputTextarea", DM), e.component("InputFile", GM), e.component("ImageUploadCircle", aT), e.component("InputDateTime", FT), e.component("InputTime", KT), e.component("InputRange", sD), e.component("InputNumber", dD), e.component("InputColorPicker", yD), e.component("EmojiPicker", FD), e.component("Select", $t), e.component("LanguageSelect", OD), e.component("LanguagePicker", qD), e.component("MultiSelect", hA), e.component("Toggle", Sc), e.component("Checkbox", pA), e.component("InputPhone", wA), e.component("SelectablePills", AA), e.component("SegmentedControl", IA), e.component("DateRangePicker", JA), e.component("DatePicker", h6), e.component("TimePicker", S6), e.component("DatePickerPresets", Q6), e.component("Tag", kt), e.component("TagSelect", cB), e.component("TranslationCountBadge", nB), e.component("Button", Yt), e.component("Banner", pB), e.component("Modal", wB), e.component("Section", BB), e.component("KiutAppShellNavigation", ZB), e.component("ModuleNavLayout", rL), e.component("VerticalNavPanel", Ec), e.component("Notifications", LL), e.component("Float", t7);
   }
 };
 export {
-  G$ as AWSCost,
-  Iw as AgentHumanConversations,
-  Nv as AgentsPerDay,
-  YC as AiGeneratedChart,
-  EC as AiGeneratedRevenueCard,
-  L2 as Ancillaries,
-  R2 as AncillariesCR,
-  GB as AppShellNavigation,
-  T$ as AvgResolutionTime,
-  E$ as AvgResolutionTimeCard,
-  Y3 as AwsCostCard,
-  fB as Banner,
-  xb as BookingManager,
-  z$ as BookingManagerCR,
-  Kg as BoxplotChart,
+  Z$ as AWSCost,
+  Pw as AgentHumanConversations,
+  zv as AgentsPerDay,
+  GC as AiGeneratedChart,
+  FC as AiGeneratedRevenueCard,
+  I2 as Ancillaries,
+  E2 as AncillariesCR,
+  ZB as AppShellNavigation,
+  A$ as AvgResolutionTime,
+  F$ as AvgResolutionTimeCard,
+  G3 as AwsCostCard,
+  pB as Banner,
+  wb as BookingManager,
+  H$ as BookingManagerCR,
+  Up as BoxplotChart,
   Yt as Button,
-  d7 as ButtonNotification,
-  RC as CSATContainer,
-  Lp as CandlestickChart,
-  kc as ChannelMetrics,
+  h7 as ButtonNotification,
+  EC as CSATContainer,
+  Rg as CandlestickChart,
+  xc as ChannelMetrics,
   Kt as ChartBar,
   mt as ChartLine,
-  fA as Checkbox,
-  Pb as Checkin,
-  F$ as CheckinCR,
-  cc as CheckinCompletionTime,
-  Ck as CheckinContainer,
-  oc as CheckinErrorReasons,
-  rc as CheckinInteractions,
-  sc as CheckinKPI,
-  Jr as CheckinMetrics,
-  ic as CheckinSegments,
-  lc as CheckinVolume,
-  $4 as ConversationCount,
-  o5 as ConversationVolume,
-  Xw as ConversationsHandledByAgent,
-  l$ as CostCard,
-  N3 as CostPerConversations,
-  s4 as CostUsage,
-  oC as CsatP95Card,
-  sC as CsatPulseCard,
-  Lc as DEFAULT_CATEGORY_LABELS,
-  x1 as DEFAULT_CHECKIN_KPI_LABELS,
-  Rc as DEFAULT_EMOJI_CATALOG,
-  p_ as DEFAULT_SELLER_KPI_LABELS,
-  o8 as DEFAULT_TABLE_COMPARATIVE_LABELS,
-  PS as DEFAULT_TABLE_VERSIONS_LABELS,
-  o3 as DailyCostTrends,
-  d6 as DatePicker,
-  X6 as DatePickerPresets,
-  ZA as DateRangePicker,
-  Wk as Disruption,
-  eC as DisruptionNotifier,
-  FS as ENDPOINT_TABLE_VERSIONS_COLUMNS,
-  ED as EmojiPicker,
-  Qk as FAQ,
-  rM as Filters,
-  JL as Float,
-  I5 as Guardrails,
+  pA as Checkbox,
+  Ob as Checkin,
+  V$ as CheckinCR,
+  dc as CheckinCompletionTime,
+  Sk as CheckinContainer,
+  sc as CheckinErrorReasons,
+  cc as CheckinInteractions,
+  ic as CheckinKPI,
+  ec as CheckinMetrics,
+  lc as CheckinSegments,
+  rc as CheckinVolume,
+  M4 as ConversationCount,
+  i5 as ConversationVolume,
+  Qw as ConversationsHandledByAgent,
+  c$ as CostCard,
+  j3 as CostPerConversations,
+  l4 as CostUsage,
+  iC as CsatP95Card,
+  lC as CsatPulseCard,
+  Rc as DEFAULT_CATEGORY_LABELS,
+  w1 as DEFAULT_CHECKIN_KPI_LABELS,
+  Ic as DEFAULT_EMOJI_CATALOG,
+  b_ as DEFAULT_SELLER_KPI_LABELS,
+  i8 as DEFAULT_TABLE_COMPARATIVE_LABELS,
+  OS as DEFAULT_TABLE_VERSIONS_LABELS,
+  i3 as DailyCostTrends,
+  h6 as DatePicker,
+  Q6 as DatePickerPresets,
+  JA as DateRangePicker,
+  Uk as Disruption,
+  aC as DisruptionNotifier,
+  VS as ENDPOINT_TABLE_VERSIONS_COLUMNS,
+  FD as EmojiPicker,
+  ex as FAQ,
+  dM as Filters,
+  t7 as Float,
+  P5 as Guardrails,
   zr as HistogramChart,
-  p$ as HumanEscalations,
-  b$ as HumanEscalationsCard,
-  n5 as HumanFirstResponseTime,
-  eT as ImageUploadCircle,
-  vD as InputColorPicker,
-  ET as InputDateTime,
-  YM as InputFile,
-  rD as InputNumber,
-  _M as InputPassword,
-  xA as InputPhone,
-  nD as InputRange,
-  Sc as InputText,
-  MM as InputTextarea,
-  HT as InputTime,
-  u7 as KiutUIPlugin,
-  UD as LanguagePicker,
-  PD as LanguageSelect,
-  dS as MeanConversationCost,
-  T3 as MessageRoles,
-  uc as MessagesPerAgent,
-  xB as Modal,
-  y3 as ModelUsage,
-  iL as ModuleNavLayout,
-  dA as MultiSelect,
-  EL as NotificationCard,
-  AL as Notifications,
-  _c as NpsDailyMetrics,
-  wc as NpsMetrics,
-  xc as NpsOverviewMetrics,
-  lw as PaymentMethod,
+  b$ as HumanEscalations,
+  k$ as HumanEscalationsCard,
+  s5 as HumanFirstResponseTime,
+  aT as ImageUploadCircle,
+  yD as InputColorPicker,
+  FT as InputDateTime,
+  GM as InputFile,
+  dD as InputNumber,
+  CM as InputPassword,
+  wA as InputPhone,
+  sD as InputRange,
+  Mc as InputText,
+  DM as InputTextarea,
+  KT as InputTime,
+  f7 as KiutUIPlugin,
+  qD as LanguagePicker,
+  OD as LanguageSelect,
+  hS as MeanConversationCost,
+  A3 as MessageRoles,
+  hc as MessagesPerAgent,
+  wB as Modal,
+  x3 as ModelUsage,
+  rL as ModuleNavLayout,
+  hA as MultiSelect,
+  FL as NotificationCard,
+  LL as Notifications,
+  wc as NpsDailyMetrics,
+  Cc as NpsMetrics,
+  _c as NpsOverviewMetrics,
+  cw as PaymentMethod,
   $o as PieChart,
-  r7 as RESOURCE_TABLE_VERSIONS_COLUMNS,
-  Tx as RecordLocator,
-  Ex as SalesByChannel,
+  d7 as RESOURCE_TABLE_VERSIONS_COLUMNS,
+  Ax as RecordLocator,
+  Fx as SalesByChannel,
   ba as SankeyChart,
-  DB as Section,
-  LA as SegmentedControl,
+  BB as Section,
+  IA as SegmentedControl,
   $t as Select,
-  C5 as SelectLanguage,
-  TA as SelectablePills,
+  S5 as SelectLanguage,
+  AA as SelectablePills,
   gc as Seller,
-  V$ as SellerCR,
-  bc as SellerCompletionTime,
-  f2 as SellerContainer,
-  vc as SellerInteractions,
-  pc as SellerKPI,
-  nc as Table,
-  C8 as TableComparative,
-  n8 as TableVersions,
-  Cc as Tabs,
+  z$ as SellerCR,
+  yc as SellerCompletionTime,
+  p2 as SellerContainer,
+  bc as SellerInteractions,
+  vc as SellerKPI,
+  oc as Table,
+  S8 as TableComparative,
+  s8 as TableVersions,
+  $c as Tabs,
   kt as Tag,
-  lB as TagSelect,
-  C6 as TimePicker,
-  $c as Toggle,
-  g4 as TokenUsage,
-  N2 as TopAgents,
-  F4 as TopAgentsAnalysis,
-  U4 as TopAgentsPie,
-  aC as TotalConversationsCard,
-  eS as TotalCost,
-  sS as TotalTokens,
-  s$ as TransactionsChart,
-  tB as TranslationCountBadge,
-  b5 as TriageCombinations,
-  Ic as VerticalNavPanel,
-  xD as appendEmojiToDraft,
+  cB as TagSelect,
+  S6 as TimePicker,
+  Sc as Toggle,
+  v4 as TokenUsage,
+  j2 as TopAgents,
+  V4 as TopAgentsAnalysis,
+  q4 as TopAgentsPie,
+  oC as TotalConversationsCard,
+  aS as TotalCost,
+  lS as TotalTokens,
+  l$ as TransactionsChart,
+  nB as TranslationCountBadge,
+  k5 as TriageCombinations,
+  Ec as VerticalNavPanel,
+  wD as appendEmojiToDraft,
   xl as buildCheckinKpiFromRecord,
-  c7 as buildDefaultCategories,
+  u7 as buildDefaultCategories,
   Ml as buildSellerKpiFromRecord,
-  kD as extractEmojis,
-  yD as filterEmojiCatalog,
-  q1 as mergeCheckinKpiWithPrevious,
-  r2 as mergeSellerKpiWithPrevious
+  _D as extractEmojis,
+  xD as filterEmojiCatalog,
+  X1 as mergeCheckinKpiWithPrevious,
+  d2 as mergeSellerKpiWithPrevious
 };
 //# sourceMappingURL=kiut-ui.es.js.map
