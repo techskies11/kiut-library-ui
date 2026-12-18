@@ -47,7 +47,7 @@
 import { computed, ref, toRef } from 'vue'
 import CardMetric from '../../Utils/CardMetric/CardMetric.vue'
 import { useThemeDetection, type Theme } from '../../../../composables/useThemeDetection'
-import { useCompactCurrencyFormat } from '../../../../plugins/numberFormat'
+import { useCompactCurrencyFormat, useCostCurrencyFormat } from '../../../../plugins/numberFormat'
 
 const DEFAULT_LABEL = 'AWS cost'
 const DEFAULT_TOOLTIP =
@@ -77,18 +77,17 @@ const props = withDefaults(
 const cardMetricRef = ref<InstanceType<typeof CardMetric> | null>(null)
 const { isDark } = useThemeDetection(toRef(props, 'theme'))
 
-const formattedTotalCost = computed(() => useCompactCurrencyFormat(props.totalCost))
+const formattedTotalCost = computed(() =>
+  props.totalCost !== 0 && Math.abs(props.totalCost) < 1
+    ? useCostCurrencyFormat(props.totalCost, 2)
+    : useCompactCurrencyFormat(props.totalCost),
+)
 
 const showDailyMean = computed(() => props.dailyMean > 0)
 
 const formattedDailyMean = computed(() => {
   if (!showDailyMean.value) return ''
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(props.dailyMean)
+  return useCostCurrencyFormat(props.dailyMean, 0)
 })
 
 const hasPreviousData = computed(

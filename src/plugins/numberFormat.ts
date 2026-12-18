@@ -20,6 +20,36 @@ export const useCurrencyFormat = (value: number | undefined | null, currency: st
   }).format(value);
 };
 
+/** Usual precision, plus two decimals when the amount is under $1. Sub-cent costs get at least 4. */
+export const costFractionDigits = (
+  value: number,
+  baseDigits: number,
+): { minimumFractionDigits: number; maximumFractionDigits: number } => {
+  if (!Number.isFinite(value) || value === 0 || Math.abs(value) >= 1) {
+    return { minimumFractionDigits: baseDigits, maximumFractionDigits: baseDigits };
+  }
+  return {
+    minimumFractionDigits: baseDigits,
+    maximumFractionDigits: Math.max(baseDigits + 2, 4),
+  };
+};
+
+export const useCostCurrencyFormat = (
+  value: number | undefined | null,
+  baseDigits = 2,
+  currency = 'USD',
+): string => {
+  if (value === undefined || value === null || Number.isNaN(Number(value))) {
+    return '$0.00';
+  }
+  const amount = Number(value);
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    ...costFractionDigits(amount, baseDigits),
+  }).format(amount);
+};
+
 export const useCompactNumberFormat = (value: number | undefined | null): string => {
   if (value === undefined || value === null) return '0'
 

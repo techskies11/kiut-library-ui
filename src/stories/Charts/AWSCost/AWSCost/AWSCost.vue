@@ -15,12 +15,12 @@
           <CardInfo
             :color="colors.primaryLight"
             title="Total Allocated"
-            :value="useCurrencyFormat(normalizedData.total_allocated_cost)"
+            :value="useCostCurrencyFormat(normalizedData.total_allocated_cost)"
           />
           <CardInfo
             color="#FF9900"
             title="Total AWS"
-            :value="useCurrencyFormat(normalizedData.total_cost)"
+            :value="useCostCurrencyFormat(normalizedData.total_cost)"
           />
         </div>
       </div>
@@ -50,7 +50,7 @@ import { computed, toRef } from 'vue'
 import ChartLine from '../../Line/ChartLine.vue'
 import ChartMetricContainer from '../../Utils/ChartMetricContainer/ChartMetricContainer.vue'
 import CardInfo from '../../Utils/CardInfo/CardInfo.vue'
-import { useCurrencyFormat } from '../../../../plugins/numberFormat'
+import { useCostCurrencyFormat } from '../../../../plugins/numberFormat'
 import { ChartBarIcon } from '@heroicons/vue/24/outline'
 import { useThemeDetection } from '../../../../composables/useThemeDetection'
 import { chartFontFamily } from '../../chartInterFont'
@@ -188,7 +188,7 @@ const chartOptions = computed(() => ({
           const prefix = context.dataset.label ? `${context.dataset.label}: ` : ''
           const v = context.parsed.y
           if (context.dataset.yAxisID === 'y') {
-            return prefix + useCurrencyFormat(v)
+            return prefix + useCostCurrencyFormat(v)
           }
           return prefix + String(v)
         },
@@ -207,7 +207,7 @@ const chartOptions = computed(() => ({
       ticks: {
         color: colors.value.textSecondary,
         font: { family: chartFontFamily(), size: 10 },
-        callback: (val) => useCurrencyFormat(val),
+        callback: (val) => useCostCurrencyFormat(val),
       },
     },
     y1: {
