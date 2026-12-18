@@ -21,7 +21,7 @@ export default defineConfig({
         environment: 'node',
         include: [
           'src/components/AppShellNavigation/**/*.spec.ts',
-          'addonVitestPin.spec.ts',
+          'storybookPin.spec.ts',
         ],
       },
     },
