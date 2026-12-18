@@ -19,7 +19,10 @@ export default defineConfig({
       test: {
         name: 'unit',
         environment: 'node',
-        include: ['src/components/AppShellNavigation/**/*.spec.ts'],
+        include: [
+          'src/components/AppShellNavigation/**/*.spec.ts',
+          'addonVitestPin.spec.ts',
+        ],
       },
     },
     {
